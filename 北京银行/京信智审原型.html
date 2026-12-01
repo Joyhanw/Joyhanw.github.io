@@ -1993,8 +1993,19 @@ function rcRuleLib(){
   return `<tr><td>${r.st==='待发布'?`<input type="checkbox" class="chkbox" ${(S.rc.rsel||{})[r.id]?'checked':''} onchange="S.rc.rsel=S.rc.rsel||{};S.rc.rsel['${r.id}']=this.checked?1:0">`:`<input type="checkbox" class="chkbox" disabled>`}</td><td><a class="link" onclick="openRule('${r.id}')">${r.nm}</a></td><td>${r.rtp==='h'?'<span class="tag tg-eng">确定性规则</span>':'<span class="tag tg-ai">定性规则</span>'}</td><td>${(r.tags||[]).map(t=>`<span class="tag tg-gy">${t}</span>`).join(' ')||'<span class="mini">—</span>'}</td><td>${rStTag(r)}</td><td class="op"><a onclick="openRule('${r.id}')">查看</a><a onclick="openRuleEdit('${r.id}')">编辑</a>${r.st==='待发布'?`<a onclick="publishOneById('${r.id}')">发布</a>`:''}${r.st==='已发布'?`<a onclick="ruleToggle('${r.id}')">停用</a>`:''}${r.st==='已停用'?`<a onclick="ruleToggle('${r.id}')">启用</a>`:''}${r.id==='R-033'?'<a onclick="openTodo(\'T1\')">审阅</a>':r.id==='Q-19'?'<a onclick="openTodo(\'T2\')">审阅</a>':r.id==='R-034'?'<a onclick="openTodo(\'T4\')">审阅</a>':''}</td></tr>`;}).join('')}
   </tbody></table>`+pgnHtml('rules',list.length);
 }
-function openRule(id){closeDW();S.rc.rview={t:'detail',id};render();}
-function openRuleEdit(id){closeDW();const isH=!!RHARD.find(x=>x.id===id);openNewRule(isH?'h':'s',id);}
+function openRule(id){
+  closeDW();S.rc.rview={t:'detail',id};
+  const h=location.hash.replace('#','');
+  if(h==='/rule/rules')render();else go('#/rule/rules');
+}
+function openRuleEdit(id){
+  closeDW();
+  const isH=!!RHARD.find(x=>x.id===id);
+  S.rc.rview={t:'edit'};
+  const h=location.hash.replace('#','');
+  if(h==='/rule/rules'){openNewRule(isH?'h':'s',id);}
+  else{openNewRule(isH?'h':'s',id);go('#/rule/rules');}
+}
 function backRuleList(){S.rc.rview=null;S.rc.nr=null;render();}
 function ruleToggle(id){
   const r=RHARD.find(x=>x.id===id)||RSOFT.find(x=>x.id===id);if(!r)return;
@@ -2064,10 +2075,16 @@ function ruleOpsCard(r){
   </div>`;
 }
 /* ---- 规则详情（整页） ---- */
+function instSrcPreview(fid){
+  const fi=INSTITUTIONS.find(x=>x.id===fid);if(!fi)return;
+  openMO(`<div data-t="文件预览 · ${fi.nm}"></div>
+  <div class="row" style="margin-bottom:10px"><span class="tag tg-b">${fi.ftype||'制度文件'}</span><span class="mini">${fi.nm}${fi.no&&fi.no!=='—'?'　'+fi.no:''}${fi.ver&&fi.ver!=='—'?' · '+fi.ver:''}</span></div>
+  ${filePaper(fi)}`);
+}
 function ruleSrcPaper(fid,clause,page,txt){
   const f=INSTITUTIONS.find(x=>x.id===fid);
   return `<div class="card mt12"><div class="card-t">规则来源</div>
-    <div class="row mb12" style="flex-wrap:wrap"><span class="mini">来源文件：</span><a class="link" onclick="openInstCheck('${fid}')">${f?f.nm:fid}</a>${f?`<span class="mini">　${f.no}</span>`:''}${clause?`<span class="mini">　${clause}${page?' · 第 '+page+' 页':''}</span>`:''}</div>
+    <div class="row mb12" style="flex-wrap:wrap"><span class="mini">来源文件：</span><a class="link" onclick="instSrcPreview('${fid}')">${f?f.nm:fid}</a>${f?`<span class="mini">　${f.no}</span>`:''}${clause?`<span class="mini">　${clause}${page?' · 第 '+page+' 页':''}</span>`:''}</div>
     <div class="paper"><div class="pm">${f?f.nm+'　'+f.no:'制度文件'}</div><div style="font-weight:600">${clause||'相关条款'}</div><div class="pl hl">${txt}</div></div>
   </div>`;
 }
@@ -2124,7 +2141,8 @@ function openNewRule(tp,editId){
     tags:(r?(r.tags||RULE_TAGS[r.id]||[]):[]).slice(),
     inds:(r?(r.inds||RULE_INDS[r.id]||[]):[]).slice(),
     froms:(r?(r.froms||[r.from]).filter(Boolean):['F02']).slice(),
-    items:r?(r.dims||'').split('／').filter(Boolean):[],
+    conds:r?(function(){const sv=(r.conds&&r.conds.length)?JSON.parse(JSON.stringify(r.conds)):(r.inds||RULE_INDS[r.id]||[]).map(function(id){return {ind:id,way:'数值判断',rel:'≥',thr:(r.inds&&r.inds.length===1&&r.thr)?r.thr:''};});return sv;})():[],
+    items:r?((r.itemList&&r.itemList.length)?JSON.parse(JSON.stringify(r.itemList)):(r.dims||'').split('／').filter(Boolean).map(function(nm,idx){return {nm:nm,std:idx===0?(r.std||''):''};})):[{nm:'',std:''}],
     evs:r?(r.need||'').split('／').filter(Boolean):[],
     files:r?(r.files||[]).slice():[]};
   render();
@@ -2142,19 +2160,28 @@ function nrRender(){
       <button class="btn ${isH?'btn-p':'btn-g'}" onclick="nrSetType('h')">确定性规则</button>
       <button class="btn ${!isH?'btn-p':'btn-g'}" onclick="nrSetType('s')">定性规则</button>
       </div></div>`;
-  const indLab=nr.inds.length?nr.inds.map(id=>{const m=INDICATORS.find(x=>x.id===id);return m?m.nm:id;}).join('、'):'请选择（可多选）';
-  const indDD=`<div style="position:relative">
-    <div class="ipt" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px" onclick="ddToggle('nr-dd-inds');event.stopPropagation()">
-      <span id="nr-inds-lab" style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${nr.inds.length?'':'color:var(--gray)'}">${indLab}</span><span style="color:var(--gray)">▾</span>
-    </div>
-    <div id="nr-dd-inds" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:220px;overflow-y:auto;margin-top:4px;padding:4px 2px" onclick="event.stopPropagation()">
-      ${INDICATORS.map(m=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12.5px;cursor:pointer;margin:0;border-radius:6px" onmouseover="this.style.background='#F6F7F9'" onmouseout="this.style.background=''"><input type="checkbox" style="width:auto;flex:none" ${nr.inds.includes(m.id)?'checked':''} onchange="nrToggleArr('inds','${m.id}',this.checked);nrSyncInds()"><span>${m.nm}</span></label>`).join('')}
-    </div>
-  </div>`;
   const fileList=nrFileListHtml();
-  const itemEd=isH?'':`${sec('规则配置')}<div class="mini mb12">评估事项，多项文本维护，可增删。</div>
-    ${chips(nr.items,"nrChipDel('i')",'tg-b')}
-    <div class="row" style="margin-top:8px"><div class="ipt" style="flex:1;max-width:320px"><input id="nr-item-inp" placeholder="新增评估事项"></div><button class="btn btn-g btn-sm" onclick="nrChipAdd('i')">添加</button></div>`;
+  const indNm=id=>{const mm=INDICATORS.find(x=>x.id===id);return mm?mm.nm:id;};
+  const indUnit=id=>{const mm=INDICATORS.find(x=>x.id===id);return mm?(mm.unit||''):'';};
+  const condTb=isH?`${sec('关联指标及判断条件')}
+  <div class="spread mb12"><button class="btn btn-g btn-sm" onclick="nrCondAdd()">＋ 添加指标</button></div>
+  <table class="tbl"><thead><tr><th>关联指标</th><th style="width:120px">判断方式</th><th style="width:120px">判断关系</th><th>阈值</th><th style="width:44px">操作</th></tr></thead><tbody>
+  ${nr.conds.map((c,i)=>`<tr>
+    <td><select class="ipt" style="width:100%;padding:4px 8px" onchange="S.rc.nr.conds[${i}].ind=this.value"><option value="" ${!c.ind?'selected':''}>请选择指标</option>${INDICATORS.filter(mm=>mm.st==='已发布'&&(c.ind===mm.id||!nr.conds.some(o=>o.ind===mm.id))).map(mm=>`<option value="${mm.id}" ${c.ind===mm.id?'selected':''}>${mm.nm}</option>`).join('')}</select></td>
+    <td><select class="ipt" style="width:100%;padding:4px 8px" onchange="S.rc.nr.conds[${i}].way=this.value">${['数值判断','区间判断','名单比对','文本判断'].map(w=>`<option ${c.way===w?'selected':''}>${w}</option>`).join('')}</select></td>
+    <td><select class="ipt" style="width:100%;padding:4px 8px" onchange="S.rc.nr.conds[${i}].rel=this.value">${['>','≥','<','≤','=','≠'].map(o=>`<option value="${o}" ${c.rel===o?'selected':''}>${o}</option>`).join('')}</select></td>
+    <td><div class="ipt"><input value="${c.thr||''}" placeholder="例如：800万元" oninput="S.rc.nr.conds[${i}].thr=this.value"></div></td>
+    <td class="op"><a onclick="nrCondDel(${i})">删除</a></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--t2)">暂未添加指标 · 点击右上角「＋ 添加指标」</td></tr>'}
+  </tbody></table>
+`
+  :`${sec('评估事项')}
+  <div class="spread mb12"><button class="btn btn-g btn-sm" onclick="nrItemAdd()">＋ 添加评估事项</button></div>
+  ${nr.items.map((it,i)=>`<div class="card" style="margin-bottom:10px;background:#FBFCFD">
+    <div class="row" style="margin-bottom:8px"><b style="font-size:12.5px;flex:none">评估事项${i+1}：</b><div class="ipt" style="flex:1"><input value="${it.nm||''}" placeholder="评估事项名称，例如：经营连续性" oninput="S.rc.nr.items[${i}].nm=this.value"></div>
+    ${nr.items.length>1?`<a class="link" style="flex:none" onclick="nrItemDel(${i})">删除</a>`:''}</div>
+    <div class="mini mb6" style="margin-bottom:4px">评估标准</div>
+    <div class="ipt"><input value="${it.std||''}" placeholder="评估该项的具体标准，例如：评估企业持续经营时间、经营历史及是否存在长期停业等情况" oninput="S.rc.nr.items[${i}].std=this.value"></div>
+  </div>`).join('')||''}`;
   const head=`<div class="spread mb12"><b style="font-size:14px">${nr.edit?'编辑规则':'新增规则'}</b><a class="link mini" onclick="nrCancel()">返回列表</a></div>`;
   return head+`
   <div class="card" style="max-width:880px"><div style="padding:14px 16px">
@@ -2175,9 +2202,7 @@ function nrRender(){
       </div>
     </div>
     <div id="nr-tags-chips" style="margin-top:6px">${nr.tags.length?nr.tags.map(t=>`<span class="tag tg-gy" style="cursor:pointer;margin-right:6px" onclick="nrTagDel('${t}')">${t} ✕</span>`).join(''):'<span class="mini">暂无</span>'}</div></div>
-  ${isH?`${sec('规则配置')}
-  <div class="fi"><label class="req">关联指标</label>${indDD}</div>`
-  :itemEd}
+  ${condTb}
   ${sec('规则来源')}
   <div class="fi"><label class="req">来源文件</label>
     <div style="border:1px dashed #C9CED4;border-radius:8px;padding:10px 12px;text-align:center;background:#FBFCFD">
@@ -2192,12 +2217,11 @@ function nrRender(){
   </div>
   </div></div>`;
 }
-function nrToggleArr(key,id,on){const nr=S.rc.nr;if(!nr)return;nr[key]=nr[key]||[];if(on){if(!nr[key].includes(id))nr[key].push(id);}else nr[key]=nr[key].filter(x=>x!==id);}
+function nrCondAdd(){const nr=S.rc.nr;if(!nr)return;nr.conds.push({ind:'',way:'数值判断',rel:'≥',thr:''});render();}
+function nrCondDel(i){S.rc.nr.conds.splice(i,1);render();}
+function nrItemAdd(){S.rc.nr.items.push({nm:'',std:''});render();}
+function nrItemDel(i){S.rc.nr.items.splice(i,1);render();}
 function ddToggle(id){const p=$('#'+id);if(p)p.style.display=p.style.display==='none'?'block':'none';}
-function nrSyncInds(){
-  const nr=S.rc.nr;if(!nr)return;
-  const l=$('#nr-inds-lab');if(l){l.textContent=nr.inds.length?nr.inds.map(id=>{const m=INDICATORS.find(x=>x.id===id);return m?m.nm:id;}).join('、'):'请选择（可多选）';l.style.color=nr.inds.length?'var(--t1)':'var(--gray)';}
-}
 function nrFileListHtml(){
   const nr=S.rc.nr;if(!nr)return '';
   return (nr.files||[]).length?nr.files.map((f,i)=>`<div class="np-it" style="padding:6px 2px"><span style="color:var(--t2)">${IC.file}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</span><span class="mini" style="flex:none">${fmtSize(f.size)}</span><a class="link" style="flex:none" onclick="nrFilePreview(${i})">预览</a><a class="link" style="flex:none;color:var(--t2)" onclick="S.rc.nr.files.splice(${i},1);render()">删除</a></div>`).join(''):'<div class="mini" style="padding:4px 2px">未上传附件</div>';
@@ -2228,13 +2252,6 @@ function nrTagAdd(){
   if(nr.tags.includes(v)){toast('标签已存在');if(inp)inp.value='';return;}
   nr.tags.push(v);if(inp)inp.value='';nrTagSync();
 }
-function nrChipDel(kind,i){(kind==='i'?S.rc.nr.items:S.rc.nr.evs).splice(i,1);render();}
-function nrChipAdd(kind){
-  const inp=$(kind==='i'?'#nr-item-inp':'#nr-ev-inp');
-  const v=(inp&&inp.value||'').trim();
-  if(!v){toast('请输入内容');return;}
-  (kind==='i'?S.rc.nr.items:S.rc.nr.evs).push(v);render();
-}
 function nrFiles(inp){S.rc.nr.files=(S.rc.nr.files||[]).concat([...inp.files].map(f=>({name:f.name,size:f.size})));inp.value='';render();}
 function fmtSize(n){return n==null?'—':n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';}
 function indName(id){const m=INDICATORS.find(x=>x.id===id);return m?m.nm:id;}
@@ -2246,8 +2263,17 @@ function saveNewRule(){
   const content=(nr.content||'').trim()||nm;
   const common={nm,content,prod:nr.prod,stage:nr.stage,imp:nr.imp,from:(nr.froms||[])[0]||'',froms:(nr.froms||[]).slice(),files:(nr.files||[]).slice(),tags:nr.tags.slice(),clause:(nr.clause||'').trim(),page:(nr.page||'').trim()};
   let base;
-  if(isH)base=Object.assign({cond:nr.cond||content,ind:nr.inds[0]||'',inds:nr.inds.slice(),cmp:nr.cmp,thr:nr.thr,exc:(nr.exc||'').trim(),miss:nr.miss},common);
-  else base=Object.assign({dims:nr.items.join('／'),need:(nr.evs.length?nr.evs:['按条款要求确认']).join('／'),std:nr.std||content},common);
+  if(isH){
+    if(!nr.conds.length){toast('请至少添加一个关联指标及判断条件');return;}
+    if(nr.conds.some(c=>!c.ind)){toast('请为每一行选择关联指标');return;}
+    if(nr.conds.some(c=>!c.thr.trim())){toast('请填写每个指标的阈值');return;}
+    const condTxt=nr.conds.map(c=>`${indName(c.ind)} ${c.rel} ${c.thr}`).join(' 且 ');
+    base=Object.assign({cond:nr.cond||condTxt,ind:nr.conds[0].ind,inds:nr.conds.map(c=>c.ind),conds:JSON.parse(JSON.stringify(nr.conds)),cmp:nr.conds[0].rel,thr:nr.conds[0].thr,exc:(nr.exc||'').trim(),miss:nr.miss},common);
+  }else{
+    if(!nr.items.length||!nr.items.some(it=>it.nm.trim())){toast('请至少配置一个评估事项及标准');return;}
+    if(nr.items.some(it=>!it.nm.trim())){toast('请填写每个评估事项的名称');return;}
+    base=Object.assign({dims:nr.items.map(it=>it.nm.trim()).join('／'),need:'按条款要求确认',std:nr.items.map(it=>`${it.nm.trim()}：${(it.std||'').trim()}`).join('；'),itemList:nr.items.map(it=>({nm:it.nm.trim(),std:(it.std||'').trim()}))},common);
+  }
   const edit=nr.edit?(isH?RHARD:RSOFT).find(x=>x.id===nr.edit):null;
   if(edit){
     Object.assign(edit,base);edit.upd='2026-11-30';
