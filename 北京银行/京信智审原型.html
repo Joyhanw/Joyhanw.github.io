@@ -197,12 +197,22 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--t1);outline
 .fileit .fn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ===== 右侧详情/对话上下分栏（客户经理工作台） ===== */
 .chat-split{display:flex;flex-direction:column;flex:1;min-height:0}
+.dtl-hd{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line);background:#FBFCFD;flex:none;font-size:12.5px}
+.dtl-hd b{font-size:12.5px}
+.dtl-hd .mini{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dtl-panel{background:#fff;overflow-y:auto;padding:14px 16px;min-height:110px;flex:none}
 .dtl-empty{padding:36px 12px;text-align:center}
 .dragbar-h{height:6px;flex:none;position:relative;cursor:row-resize;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FBFCFD}
 .dragbar-h:after{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:transparent;transition:.15s}
 .dragbar-h:hover:after{background:var(--red)}
 .chat-sub{flex:1;display:flex;flex-direction:column;min-height:0}
+.pv-wrap{max-width:840px;margin:0 auto}
+.pv-page{position:relative;background:#fff;border:1px solid #E3E6EA;border-radius:4px;padding:38px 46px 52px;margin-bottom:16px;box-shadow:0 2px 12px rgba(32,36,43,.09);min-height:840px}
+.pv-head{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);border-bottom:1px solid #ECEEF1;padding-bottom:6px;margin-bottom:10px}
+.pv-foot{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;color:var(--gray)}
+.pv-page .pl{font-size:13px;line-height:1.95}
+.pv-sign{text-align:right;font-size:12px;margin-top:20px;line-height:1.9}
+.pv-seal{position:absolute;right:30px;bottom:42px;width:92px;height:92px;border:3px solid rgba(196,30,44,.5);border-radius:50%;color:rgba(196,30,44,.62);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;transform:rotate(-12deg);text-align:center;line-height:1.35;padding:10px;pointer-events:none;background:rgba(196,30,44,.04)}
 .foldcard{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
 .fold-h{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:#FBFCFD}
 .fold-h:hover{background:#F6F7F9}
@@ -465,7 +475,22 @@ const RISK = {
   clue:{time:'2026-11-26 10:26', url:'https://www.qcc.com/firm/HUA YU', items:['采购对手方「北京华宇智联商贸有限公司」监事 张建军，与实控人张建峰姓氏相同且户籍同区，数据源提示疑似近亲属关系','系统已列为待核实事项，建议客户经理补充说明并留档'], title:'疑似关联线索'}
 };
 /* 证据抽屉库 */
-function paperDoc(title, meta, lines){return {t:'doc', title, meta, lines};}
+function pvPages(title,meta,lines,opt){
+  opt=opt||{};
+  const per=opt.per||13;
+  const pages=[];
+  for(let i=0;i<lines.length;i+=per)pages.push(lines.slice(i,i+per));
+  if(!pages.length)pages.push([]);
+  return `<div class="pv-wrap">`+pages.map((pg,pi)=>`<div class="pv-page">
+    <div class="pv-head"><span>${opt.org||''}</span><span class="mono">${opt.no||''}</span></div>
+    ${pi===0?`<div style="text-align:center;font-size:16px;font-weight:700;letter-spacing:2px;margin:10px 0 4px">${title.split(' · ')[0]}</div><div style="text-align:center;font-size:11.5px;color:var(--t2);margin-bottom:14px">${meta}</div>`:''}
+    ${pg.map(l=>typeof l==='string'?`<div class="pl" style="line-height:2.05">${l}</div>`:`<div class="pl hl" style="line-height:2.05">${l.hl}</div>`).join('')}
+    ${pi===pages.length-1&&opt.sign?`<div class="pv-sign">${opt.sign}</div>`:''}
+    ${pi===pages.length-1&&opt.seal?`<div class="pv-seal"><span>${opt.seal}</span></div>`:''}
+    <div class="pv-foot">第 ${pi+1} 页 · 共 ${pages.length} 页</div>
+  </div>`).join('')+`</div>`;
+}
+function paperDoc(title, meta, lines, opts){return Object.assign({t:'doc', title, meta, lines},opts||{});}
 const EV = {
   d1: paperDoc('营业执照', '北京晟远智控科技有限公司 ／ 统一社会信用代码 91110108MA01X3Y56K',
     ['名　称：北京晟远智控科技有限公司','类　型：有限责任公司（自然人投资或控股）','法定代表人：张建峰', {hl:'成立日期：2016年05月11日'},'注册资本：1,200万元','住　所：北京市朝阳区慧科路12号院3号楼5层','经营范围：工业自动化控制系统装置制造；技术服务、技术开发……']),
@@ -697,7 +722,7 @@ const S = {
     ]
   },
   flags:{admit:false, upload:false, ddreport:false, precheck:false, handover:false, receive:false, review:false, diff:false, riskrun:false},
-  rvBiz:'main', ht:'', chatCl:false, split:62, view:null, detail:null, vsplit:52, ruleTab:'all', newTask:false, upFiles:[], nameEdit:false, clPage:1, pkgTab:'h', colUp:true, colGen:true, colDocs:false, pkgExp:false, gen:{cl:false},
+  rvBiz:'main', ht:'', chatCl:false, split:62, view:null, detail:null, dtlFold:true, vsplit:52, ruleTab:'all', newTask:false, upFiles:[], nameEdit:false, clPage:1, pkgTab:'h', colUp:true, colGen:true, colDocs:false, pkgExp:false, gen:{cl:false},
   histOpen:false, paneCl:false, homeFilter:'all', hq:{kw:'',st:''},
   busy:{},
   rep:{gen:false, opinion:'', final:false, submit:'', logs:[], simFail:false},
@@ -749,7 +774,9 @@ function closeMO(){$('#ov-root').innerHTML='';DW=null;}
 function EVHTML(id){
   if(EV[id] && EV[id].t==='doc'){
     const d=EV[id];
-    return `<div data-t="${d.title}"></div><div class="paper"><div class="ph">${d.title.split(' · ')[0]}</div><div class="pm">${d.meta}</div>${d.lines.map(l=>typeof l==='string'?`<div class="pl">${l}</div>`:`<div class="pl hl">${l.hl}</div>`).join('')}</div>`;
+    const deco={d1:{org:'北京市市场监督管理局',no:'91110108MA01X3Y56K'},d3:{org:'中兴华会计师事务所（特殊普通合伙）',no:'中兴华审字〔2026〕第302188号',seal:'中兴华会计师事务所（特殊普通合伙）',sign:'报告日期：2026年3月15日'},d5:{org:'中国人民银行征信中心',no:'授权编号：SQ-2026-118436'},d8:{org:'设备采购合同',no:'合同编号：HY-2026-0311',seal:'北京华宇智联商贸有限公司合同专用章',sign:'买方（盖章）：北京晟远智控科技有限公司　　卖方（盖章）：北京华宇智联商贸有限公司'},d9:{org:'北京市税务局',no:'纳税信用年度评价'},d10:{org:'北京市不动产登记事务中心',no:'查询编号：BDCC-2026-1107-3345',seal:'北京市不动产登记事务中心查询专用章'},dd:{org:'北京晟远智控科技有限公司',no:'JX2026110087-DD-01',sign:'经办人：唯安　　2026年11月27日'},handover:{org:'北京银行股份有限公司朝外支行',no:'JX2026110087',seal:'北京银行股份有限公司朝外支行'}};
+    const dc=deco[id]||{};
+    return `<div data-t="${d.title}"></div>`+pvPages(d.title,d.meta,d.lines,{org:dc.org||'',no:dc.no||'',seal:dc.seal,sign:dc.sign});
   }
   if(EV.ruleSrc[id]){
     const r=EV.ruleSrc[id];
@@ -848,7 +875,7 @@ function render(){
   if(_m){if(_mode==='bottom')_m.scrollTop=_m.scrollHeight;else _m.scrollTop=Math.min(_st,Math.max(0,_m.scrollHeight-_m.clientHeight));}
   window.scrollTo(0,0);
 }
-function setRole(r){S.role=r;S.agent=r==='cm'?'cm':'rv';S.view=null;S.detail=null;S.histOpen=false;S.hq={kw:'',st:''};const h=location.hash.replace('#','');if(h==='/home'||h==='/biz'||h.startsWith('/biz/agent')){render();}else go('#/home');}
+function setRole(r){S.role=r;S.agent=r==='cm'?'cm':'rv';S.view=null;S.detail=null;S.dtlFold=true;S.histOpen=false;S.hq={kw:'',st:''};const h=location.hash.replace('#','');if(h==='/home'||h==='/biz'||h.startsWith('/biz/agent')){render();}else go('#/home');}
 function setAgent(a){S.agent=a;S.view=null;render();}
 window.addEventListener('hashchange',render);
 function todoCount(){return TODOS.filter(t=>t.st==='待处理').length;}
@@ -927,12 +954,12 @@ function pickClient(no){
   if(S.role==='cm'){
     if(no==='JX2026109063'){toast('华信印刷已移交授信审查，请切换信审员视角查看');return;}
     if(no==='JX2026108866'){toast('该申请已按负面清单拦截终止');return;}
-    S.agent='cm';S.sess.cm=no==='JX2026110021'?1:0;S.view=null;S.detail=null;go('#/biz/agent/cm');
+    S.agent='cm';S.sess.cm=no==='JX2026110021'?1:0;S.view=null;S.detail=null;S.dtlFold=true;go('#/biz/agent/cm');
   }else{
     if(no==='JX2026109063'){toast('华信印刷审查已完成归档，演示请进入主线业务');return;}
     if(no==='JX2026110021'){toast('恒泽机电已退回客户经理补件，演示请进入主线业务');return;}
     if(no==='JX2026108866'){toast('该申请已按负面清单拦截终止');return;}
-    S.role='rv';S.agent='rv';S.rvBiz='main';S.view=null;S.detail=null;S.histOpen=false;go('#/biz/agent/rv');
+    S.role='rv';S.agent='rv';S.rvBiz='main';S.view=null;S.detail=null;S.dtlFold=true;S.histOpen=false;go('#/biz/agent/rv');
   }
 }
 function clientRows(){
@@ -999,7 +1026,7 @@ function renderChat(agent){
   const paneBtn=S.paneCl?'<button class="pane-toggle" style="left:2px;top:14px" onclick="S.paneCl=false;render()" title="展开列表">›</button>':'';
   const gridCols=S.chatCl?`1fr 36px`:`${S.split}fr 6px ${100-S.split}fr`;
   const drag=S.chatCl?'':'<div class="dragbar" onmousedown="dragStart(event)" title="拖动调整宽度"></div>';
-  const chatCol=S.chatCl?chatRail():`<div class="chat-split"><div class="dtl-panel" style="height:${S.vsplit}%">${detailPaneHtml()}</div><div class="dragbar-h" onmousedown="dragVStart(event)" title="拖动调整高度"></div><div class="chat-sub">${chatBody(agent,msgs,chipsRow,inputRow)}</div></div>`;
+  const chatCol=S.chatCl?chatRail():`<div class="chat-split">${dtlHeader()}${S.dtlFold?'':`<div class="dtl-panel" style="height:${S.vsplit}%">${detailPaneHtml()}</div><div class="dragbar-h" onmousedown="dragVStart(event)" title="拖动调整高度"></div>`}<div class="chat-sub">${chatBody(agent,msgs,chipsRow,inputRow)}</div></div>`;
   return `<div class="chat" style="grid-template-columns:${gridCols}">
   <div class="content-main">
     ${ctxPanel(agent)}
@@ -1030,7 +1057,6 @@ function paneHtml(agent){
   return `<div class="tab-pane" style="width:248px">
     <div class="spread" style="margin-bottom:10px"><span class="side-t" style="padding:0">材料中心</span><button class="btn btn-t" style="padding:0 4px;font-size:14px" onclick="S.paneCl=true;render()" title="收起列表">‹</button></div>
     ${contentList(agent)}
-    <button class="pane-toggle" style="right:-11px;top:14px" onclick="S.paneCl=true;render()" title="收起列表">‹</button>
   </div>`;
 }
 function chatBody(agent,msgs,chipsRow,inputRow){
@@ -1082,6 +1108,11 @@ function dragStart(e){
 }
 function openReport(){S.view={type:'report'};render();}
 function evdocBack(){if(S.view&&S.view.type==='evdoc'&&S.view.stack.length>1){S.view.stack.pop();render();}else closePanel();}
+function closeEvPreview(){
+  if(S.rc.prevView&&S.rc.prevView.type!=='evdoc'){S.view=S.rc.prevView;S.rc.prevView=null;}
+  else S.view=null;
+  render();
+}
 function closePanel(){S.view=null;render();}
 function panelReport(){
   if(!S.rep.gen)return `<div class="card" style="padding:34px;text-align:center;margin-top:8px">
@@ -1092,7 +1123,7 @@ function panelReport(){
   const btns=sub==='ok'
     ?`<span class="tag tg-g"><span class="dot d-g"></span>已提交</span>`
     :`${sub==='fail'?'<span class="tag tg-r">提交失败</span>':''}<button class="btn btn-g btn-sm" onclick="toast('审查报告已下载（模拟）')">下载报告</button><button class="btn btn-p btn-sm" onclick="submitReport()">${sub==='fail'?'重新提交':'提交'}</button>`;
-  return `<div class="spread mb12"><b style="font-size:13.5px">授信审查报告 · V1.0</b><span class="row" style="gap:8px">${btns}<a class="link mini" onclick="closePanel()">关闭</a></span></div>
+  return `<div class="spread mb12"><b style="font-size:13.5px">授信审查报告 · V1.0</b><span class="mini mono">${BIZ.no}</span><span class="row" style="gap:8px">${btns}<a class="link mini" onclick="closePanel()">关闭</a></span></div>
   ${(S.rep.logs&&S.rep.logs.length)?`<div class="mini mb12" style="color:var(--t2)">操作记录：${S.rep.logs.map(l=>`<span class="mono">${l.t}</span> ${l.txt}`).join('；')}</div>`:''}
   <div class="mini mb12" style="color:var(--t2)">AI 生成内容为初稿，正式审查意见及最终结论由信审员核对、填写和确认。</div>
   ${repHTML()}`;
@@ -1194,7 +1225,7 @@ function contentListRv(){
 function openMetric(mid){
   const m=METRICS.find(x=>x.id===mid);
   if(!m){toast('指标详情未配置');return;}
-  if(S.ws==='biz'){S.detail={type:'metric',mid};render();return;}
+  if(S.ws==='biz'){S.dtlFold=false;S.detail={type:'metric',mid};render();return;}
   S.view={type:'metric',mid};render();
 }
 function metricsView(){
@@ -1263,7 +1294,7 @@ function viewCol(agent){
     if(v&&v.type==='evdoc'){
       const stk=v.stack||[];const top=stk[stk.length-1];
       const alts=(v.alts||[]).filter(x=>x.id!==top);
-      return `<div class="spread mb12"><b style="font-size:13.5px">${evTitle(top)}</b><span class="row" style="gap:8px"><button class="btn btn-g btn-sm" onclick="toast('文件已下载（模拟）')">下载</button><a class="link mini" onclick="closePanel()">← 返回详情</a></span></div>${docPreviewHtml(top)}${alts.length?`<div class="card mt12"><div class="card-t">关联来源文件</div>${alts.map(x=>`<div class="sw-file" onclick="switchEvPane('${x.id}')"><span class="fico">${IC.file}</span><span class="fn" style="white-space:normal">${x.fn}</span><span class="tag tg-b" style="flex:none">切换预览</span></div>`).join('')}</div>`:''}`;
+      return `<div class="spread mb12"><b style="font-size:13.5px">${evTitle(top)}</b><span class="row" style="gap:8px"><button class="btn btn-g btn-sm" onclick="toast('文件已下载（模拟）')">下载</button>${S.rc.prevView&&S.rc.prevView.type!=='evdoc'?'<a class="link mini" onclick="closeEvPreview()">← 返回详情</a>':'<a class="link mini" onclick="closePanel()">关闭</a>'}</span></div>${docPreviewHtml(top)}${alts.length?`<div class="card mt12"><div class="card-t">关联来源文件</div>${alts.map(x=>`<div class="sw-file" onclick="switchEvPane('${x.id}')"><span class="fico">${IC.file}</span><span class="fn" style="white-space:normal">${x.fn}</span><span class="tag tg-b" style="flex:none">切换预览</span></div>`).join('')}</div>`:''}`;
     }
     if(v&&v.type==='checklist')return checklistViewCm();
     if(v&&v.type==='report')return ddReportView();
@@ -1275,7 +1306,7 @@ function viewCol(agent){
   if(v&&v.type==='evdoc'){
     const stk=v.stack||[];const top=stk[stk.length-1];
     const alts=(v.alts||[]).filter(x=>x.id!==top);
-    return `<div class="spread mb12"><b style="font-size:13.5px">${evTitle(top)}</b><span class="row" style="gap:8px"><button class="btn btn-g btn-sm" onclick="toast('文件已下载（模拟）')">下载</button><a class="link mini" onclick="closePanel()">← 返回详情</a></span></div>${docPreviewHtml(top)}${alts.length?`<div class="card mt12"><div class="card-t">关联来源文件</div>${alts.map(x=>`<div class="sw-file" onclick="switchEvPane('${x.id}')"><span class="fico">${IC.file}</span><span class="fn" style="white-space:normal">${x.fn}</span><span class="tag tg-b" style="flex:none">切换预览</span></div>`).join('')}</div>`:''}`;
+    return `<div class="spread mb12"><b style="font-size:13.5px">${evTitle(top)}</b><span class="row" style="gap:8px"><button class="btn btn-g btn-sm" onclick="toast('文件已下载（模拟）')">下载</button>${S.rc.prevView&&S.rc.prevView.type!=='evdoc'?'<a class="link mini" onclick="closeEvPreview()">← 返回详情</a>':'<a class="link mini" onclick="closePanel()">关闭</a>'}</span></div>${docPreviewHtml(top)}${alts.length?`<div class="card mt12"><div class="card-t">关联来源文件</div>${alts.map(x=>`<div class="sw-file" onclick="switchEvPane('${x.id}')"><span class="fico">${IC.file}</span><span class="fn" style="white-space:normal">${x.fn}</span><span class="tag tg-b" style="flex:none">切换预览</span></div>`).join('')}</div>`:''}`;
   }
   if(v&&v.type==='rvrules')return rulesViewRv();
   if(v&&v.type==='risk')return riskViewRv();
@@ -1289,7 +1320,7 @@ function viewCol(agent){
 function contentListCm(){
   let h='';
   const ups=(S.newTask?[]:DOCS.filter(d=>!d.hide)).concat(S.upFiles||[]).sort((a,b)=>(b.time||'')>(a.time||'')?1:-1);
-  h+=`<div class="mg">上传的资料（${ups.length}）</div>`;
+  h+=`<div class="mg">上传的资料</div>`;
   if(!ups.length)h+=`<div class="mini" style="padding:2px 0 10px;color:var(--gray)">暂无资料</div>`;
   else h+=ups.map(d=>`<div class="fileit" onclick="openDocPreview('${d.id}')"><span class="fico">${IC.file}</span><span class="fn" style="white-space:normal">${d.fn}</span></div>`).join('');
   const gen=[];
@@ -1301,11 +1332,12 @@ function contentListCm(){
   h+=`<div class="mg" style="margin-top:4px;margin-bottom:0">规则列表</div><div class="fileit" onclick="S.view={type:'rules'};render()"><span class="fico">${IC.review}</span><span class="fn">规则清单</span></div>`;
   return h;
 }
-function openDocPreview(id){S.view={type:'evdoc',stack:[id]};render();}
+function openDocPreview(id){if(S.view&&S.view.type!=='evdoc')S.rc.prevView=S.view;S.view={type:'evdoc',stack:[id]};render();}
 function docPreviewHtml(id){
   if(EV[id])return EVHTML(id);
   const d=(S.upFiles||[]).find(x=>x.id===id);
-  return `<div class="paper"><div class="ph">${d?d.fn:'文件预览'}</div><div class="pm">${d&&d.time?'上传时间 '+d.time+'　':''}演示原型 · 原始文件</div><div class="pl">演示环境未嵌入原始文件内容，实际系统展示文件原文，支持按页浏览与关键字定位。</div></div>`;
+  const lines=['第一条　合同双方本着平等自愿、诚实信用、互利共赢的原则，经友好协商，就本协议所涉业务合作事宜达成如下约定。','第二条　双方应按照本协议约定的内容全面履行各自义务，任何一方不得擅自变更或解除本协议。','第三条　本协议项下的权利义务受中华人民共和国有关法律法规约束，如有争议由双方协商解决。','第四条　本协议自双方签字（盖章）之日起生效，一式两份，双方各执一份，具有同等法律效力。'];
+  return pvPages(d?d.fn:'文件预览',d&&d.time?('上传时间 '+d.time):'原始文件',lines,{org:'北京晟远智控科技有限公司',sign:'北京晟远智控科技有限公司（盖章）　　年　　月　　日',seal:'北京晟远智控科技有限公司'});
 }
 function metricsViewCm(){
   if(S.agent==='cm'&&!S.flags.upload)return viewColEmpty('指标尚未提取 · 上传资料后自动完成提取与计算');
@@ -1374,7 +1406,7 @@ function riskViewRv(){
   </div>
   <div class="mini mt12">外部信息仅展示查询结果及来源，不将 AI 识别的关联线索认定为确定风险；风险洞察结果与规则审查结果独立展示。</div>`;
 }
-function openRiskPane(key){S.detail={type:'risk',key};render();}
+function openRiskPane(key){S.dtlFold=false;S.detail={type:'risk',key};render();}
 /* ---- 信审员：风险详情面板 ---- */
 function riskPane(key){
   const d=RISK_PANE[key];if(!d)return '<div class="mini">风险详情未配置</div>';
@@ -1389,6 +1421,18 @@ function riskPane(key){
   <div class="card"><div class="card-t">说明</div><div class="mini" style="line-height:1.9">外部信息仅展示查询结果及来源，不将 AI 识别的关联线索认定为确定风险。</div></div>`;
 }
 /* ---- 右侧详情面板 ---- */
+function detailTitle(){
+  const d=S.detail;if(!d)return '';
+  if(d.type==='metric'){const m=METRICS.find(x=>x.id===d.mid);return m?m.nm:'指标详情';}
+  if(d.type==='rule'){const r=RHARD.find(x=>x.id===d.rid)||RSOFT.find(x=>x.id===d.rid);return r?r.nm:'规则详情';}
+  if(d.type==='risk'){const k=RISK_PANE[d.key];return k?k.cat+' 详情':'风险详情';}
+  if(d.type==='ev')return evTitle(d.id);
+  return '';
+}
+function dtlHeader(){
+  return `<div class="dtl-hd"><b>详情</b><span class="mini">${detailTitle()}</span><button class="btn btn-t" style="margin-left:auto;padding:0 6px;font-size:13px" onclick="dtlFoldToggle()" title="${S.dtlFold?'展开详情面板':'折叠详情面板'}">${S.dtlFold?'▾':'▴'}</button></div>`;
+}
+function dtlFoldToggle(){S.dtlFold=!S.dtlFold;render();}
 function detailPaneHtml(){
   const d=S.detail;
   if(!d)return `<div class="dtl-empty"><div class="mini">详情面板<br>点击中间列表中的指标或规则名称，在此查看计算依据、原文对照与疑点</div></div>`;
@@ -1402,14 +1446,14 @@ function paneHead(title,back){
   return `<div class="spread" style="margin-bottom:10px"><b style="font-size:13.5px">${title}</b><span class="row" style="gap:10px">${back?`<a class="link mini" onclick="${back}">← 返回详情</a>`:''}<a class="link mini" onclick="closeDetail()">关闭</a></span></div>`;
 }
 function closeDetail(){S.detail=null;render();}
-function openRulePane(rid){S.detail={type:'rule',rid};render();}
+function openRulePane(rid){S.dtlFold=false;S.detail={type:'rule',rid};render();}
 function srcAlts(back){
   const out=[];const push=(id,tip)=>{if(id&&!out.some(x=>x.id===id)){const d=DOCS.find(f=>f.id===id);out.push({id,fn:d?d.fn:(EV[id]&&EV[id].title)||id,tip:tip||''});}};
   if(back&&back.type==='metric'){const m=METRICS.find(x=>x.id===back.mid);if(m){m.sys.forEach(s=>push(s[0],s[2]||'系统取值'));m.chk.forEach(s=>push(s[0],''));}}
   if(back&&back.type==='rule'){const r=HARD.find(x=>x.id===back.rid);if(r){push(r.ev,'核验取值文件');const c=r.calc&&EV.calc[r.calc];if(c)(Array.isArray(c.ev)?c.ev:[c.ev]).forEach(x=>push(x,'计算依据'));}}
   return out;
 }
-function openEvPane(id,back){S.view={type:'evdoc',stack:[id],alts:srcAlts(back)};render();}
+function openEvPane(id,back){if(S.view&&S.view.type!=='evdoc')S.rc.prevView=S.view;S.view={type:'evdoc',stack:[id],alts:srcAlts(back)};render();}
 function switchEvPane(id){if(S.view&&S.view.type==='evdoc'){S.view.stack[S.view.stack.length-1]=id;render();}}
 function evPane(d){
   const back=d.back&&d.back.type==='metric'?`openMetric('${d.back.mid}')`:d.back&&d.back.type==='rule'?`openRulePane('${d.back.rid}')`:'';
@@ -1519,11 +1563,7 @@ function quickOnepage(){genChecklist();}
 function openRulesFiltered(t){S.ruleTab=t;S.view={type:'rules'};render();}
 function quickGenReport(){genReport();}
 function quickUpload(){
-  const inp=document.createElement('input');inp.type='file';inp.multiple=true;
-  inp.onchange=()=>{const fs=[...inp.files];
-    if(fs.length){S.upFiles=S.upFiles||[];fs.forEach((f,i)=>S.upFiles.push({id:'up'+Date.now()+'_'+i,fn:f.name,time:now2(),st:'ok'}));}
-    runFlow('cm','upload',fs.length?`上传企业资料（${fs.length} 份）`:'上传企业资料');};
-  inp.click();
+  runFlow('cm','upload','上传企业资料');
 }
 
 /* ==================== 流程引擎 ==================== */
@@ -1689,7 +1729,6 @@ function repHTML(){
   const hst=s=>s==='pass'?'<b style="color:var(--green)">通过</b>':s==='warn'?'<b style="color:var(--orange)">通过（临界）</b>':s==='miss'?'<b style="color:var(--orange)">缺失</b>':'<b style="color:var(--fail)">不通过</b>';
   return `<div class="report-paper fadeup">
   <h1>授信审查报告</h1>
-  <div class="rmeta">业务编号：${BIZ.no}　｜　报告模板：授信审查报告模板 v2026　｜　规则包：${BIZ.pkg.name} ${BIZ.pkg.ver}（锁定）</div>
   <h2>一、授信业务基本情况</h2>
   <table><tr><th style="width:110px">申请人</th><td>${BIZ.ent.name}（${evc('d1','统一社会信用代码 '+BIZ.ent.uscc)}）</td></tr>
   <tr><th>授信产品</th><td>${BIZ.product}　申请金额：${BIZ.amount}　期限：${BIZ.term}</td></tr>
