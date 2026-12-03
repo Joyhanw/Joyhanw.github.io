@@ -58,7 +58,6 @@
         .error { color: #ef4444; font-size: 14px; margin-top: 15px; display: none; }
 
         /* ==== 主内容界面样式 ==== */
-        /* 默认隐藏，密码验证成功后通过 JS 改成 block */
         #main-content { display: none; padding-bottom: 60px; }
         
         .header {
@@ -138,6 +137,7 @@
         .color-red { color: #ef4444; }
         .color-teal { color: #14b8a6; }
         .color-gray { color: #64748b; }
+        .color-pink { color: #ec4899; }
     </style>
 </head>
 <body>
@@ -171,7 +171,7 @@
 
     <script>
         // ========================================================
-        // 👇👇👇 重新排序后的完整清单 👇👇👇
+        // 👇👇👇 最终完整清单 👇👇👇
         // ========================================================
         const filesData = [
             {
@@ -228,6 +228,12 @@
                 ]
             },
             {
+                category: "海牛应用案例集", // 👈 这里是你新加的
+                files: [
+                    { name: "海牛AI应用案例集", path: "/海牛AI应用案例集/海牛AI应用案例集.html", icon: "fa-folder-open", color: "color-pink" }
+                ]
+            },
+            {
                 category: "河南律所-AI",
                 files: [
                     { name: "AMC行业AI数字员工应用全景", path: "/河南律所-AI/AMC行业AI数字员工应用全景.html", icon: "fa-users-gear", color: "color-green" },
@@ -261,6 +267,12 @@
                 files: [
                     { name: "河南律所智能化增强_全景图(骨科)", path: "/骨科AI/河南律所智能化增强_全景图.html", icon: "fa-bone", color: "color-gray" }
                 ]
+            },
+            {
+                category: "创联项目", // 👈 这里是你新加的，放到最后了
+                files: [
+                    { name: "清单方案编制智能体", path: "/创联项目/清单方案编制智能体.html", icon: "fa-list-check", color: "color-blue" }
+                ]
             }
         ];
         // ========================================================
@@ -270,7 +282,6 @@
         // 1. 密码验证逻辑
         const CORRECT_PASSWORD = "weian20260410";
         
-        // 页面加载时检查是否已经验证过
         if (sessionStorage.getItem("weian_auth") === "true") {
             showMainContent();
         }
@@ -294,7 +305,7 @@
 
         function showMainContent() {
             document.getElementById("login-wrapper").style.display = "none";
-            document.getElementById("main-content").style.display = "block"; // 显示主体
+            document.getElementById("main-content").style.display = "block";
             renderCards(); 
         }
 
