@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: var(--bg-color);
             background-image: 
-                radial-gradient(at 0% 0%, hsla(253,16%,7%,0.05) 0, transparent 50%), 
-                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.05) 0, transparent 50%), 
-                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.05) 0, transparent 50%),
-                linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,0.03) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.03) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.03) 0, transparent 50%),
+                linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
             margin: 0; padding: 0; color: var(--text-main);
             min-height: 100vh;
@@ -36,11 +36,11 @@
             height: 100vh; 
         }
         .login-box {
-            background: rgba(255, 255, 255, 0.9); 
+            background: rgba(255, 255, 255, 0.95); 
             backdrop-filter: blur(10px);
             padding: 40px; border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center;
-            max-width: 400px; width: 90%; border: 1px solid rgba(255,255,255,0.5);
+            max-width: 400px; width: 90%; border: 1px solid #e2e8f0;
         }
         .login-box h2 { margin-top: 0; margin-bottom: 20px; color: #1e293b; font-size: 24px;}
         .login-box input {
@@ -58,13 +58,14 @@
         .error { color: #ef4444; font-size: 14px; margin-top: 15px; display: none; }
 
         /* ==== 主内容界面样式 ==== */
+        /* 默认隐藏，密码验证成功后通过 JS 改成 block */
         #main-content { display: none; padding-bottom: 60px; }
+        
         .header {
             background-color: #0f172a; color: white;
             text-align: center; padding: 60px 20px 70px;
             position: relative; overflow: hidden;
         }
-        /* 头部增加一点装饰光晕 */
         .header::before {
             content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
             width: 80%; height: 200%; background: radial-gradient(circle, rgba(79,70,229,0.2) 0%, transparent 60%);
@@ -83,7 +84,7 @@
             box-sizing: border-box; outline: none; transition: all 0.3s; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
         }
         .search-box input:focus { border-color: var(--primary); box-shadow: 0 8px 25px rgba(79, 70, 229, 0.15); }
-        .search-box i { position: absolute; left: 36px; top: 20px; color: #94a3b8; font-size: 18px; }
+        .search-box i { position: absolute; left: 38px; top: 21px; color: #94a3b8; font-size: 18px; }
 
         .container { max-width: 1200px; margin: 0 auto 40px; padding: 0 20px; }
         
@@ -269,6 +270,7 @@
         // 1. 密码验证逻辑
         const CORRECT_PASSWORD = "weian20260410";
         
+        // 页面加载时检查是否已经验证过
         if (sessionStorage.getItem("weian_auth") === "true") {
             showMainContent();
         }
@@ -292,7 +294,7 @@
 
         function showMainContent() {
             document.getElementById("login-wrapper").style.display = "none";
-            document.getElementById("main-content").style.display = "block";
+            document.getElementById("main-content").style.display = "block"; // 显示主体
             renderCards(); 
         }
 
