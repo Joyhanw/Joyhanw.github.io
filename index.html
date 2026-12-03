@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唯安产品集 - 安全验证</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-sub: #6b7280;
+            --primary: #4f6ef7;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 0; color: var(--text-main);
+        }
+        
+        /* ==== 密码锁屏界面样式 ==== */
+        #login-wrapper {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: var(--bg-color);
+        }
+        .login-box {
+            background: white; padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center;
+            max-width: 400px; width: 100%;
+        }
+        .login-box h2 { margin-top: 0; margin-bottom: 20px; color: #333; }
+        .login-box input {
+            width: 100%; padding: 12px; margin-bottom: 20px;
+            border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px;
+        }
+        .login-box input:focus { outline: none; border-color: var(--primary); }
+        .login-box button {
+            width: 100%; padding: 12px; background-color: var(--primary);
+            color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer;
+        }
+        .login-box button:hover { background-color: #005bb5; }
+        .error { color: #ef4444; font-size: 14px; margin-top: 15px; display: none; }
+
+        /* ==== 主内容界面样式 ==== */
+        #main-content { display: none; padding-bottom: 50px; }
+        .header {
+            background-color: #111827; color: white;
+            text-align: center; padding: 50px 20px 60px;
+        }
+        .header h1 { margin: 0; font-size: 32px; font-weight: 600; letter-spacing: 1px; }
+        .header p { margin: 10px 0 0 0; color: #9ca3af; font-size: 15px; }
+        
+        /* 搜索框 */
+        .search-box {
+            max-width: 600px; margin: -25px auto 40px; padding: 0 20px;
+            position: relative; z-index: 10;
+        }
+        .search-box input {
+            width: 100%; padding: 16px 20px 16px 50px; font-size: 16px;
+            border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-sizing: border-box; outline: none; transition: box-shadow 0.3s;
+        }
+        .search-box input:focus { box-shadow: 0 4px 20px rgba(79, 110, 247, 0.2); }
+        .search-box i { position: absolute; left: 36px; top: 18px; color: #9ca3af; font-size: 18px; }
+
+        .container { max-width: 1200px; margin: 0 auto 40px; padding: 0 20px; }
+        
+        /* 分类标题 */
+        .category-title {
+            font-size: 20px; font-weight: 600; margin: 40px 0 20px 0;
+            padding-bottom: 10px; border-bottom: 2px solid #e5e7eb;
+            display: flex; align-items: center; gap: 10px; color: #1f2937;
+        }
+        
+        /* 卡片网格：改为 Flex 布局，卡片更小，自动换行 */
+        .card-grid {
+            display: flex; flex-wrap: wrap; gap: 16px;
+        }
+        .card {
+            background-color: var(--card-bg); border-radius: 10px; padding: 16px;
+            text-decoration: none; color: inherit; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.2s ease;
+            display: flex; flex-direction: column;
+            /* 调整卡片宽度，最小 240px，自适应填满一行 */
+            flex: 1 1 240px;
+            max-width: 320px; /* 限制最大宽度，防止在大屏上拉得太长 */
+            border: 1px solid #f3f4f6;
+        }
+        .card:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 15px -3px rgba(0,0,0,0.1);
+            border-color: #e5e7eb;
+        }
+        
+        /* 卡片内部元素 */
+        .card .icon { font-size: 22px; margin-bottom: 10px; }
+        .card .name { font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; color: #111827; }
+        .card .path { font-size: 12px; color: var(--text-sub); margin-bottom: 16px; word-break: break-all; display: none; /* 隐藏冗长的路径，保持卡片清爽 */ }
+        .card .tag { 
+            font-size: 12px; padding: 4px 10px; border-radius: 20px; 
+            background-color: #eef2ff; color: var(--primary); font-weight: 500; 
+            align-self: flex-start; margin-top: auto; /* 把标签推到底部 */
+        }
+        
+        .no-result { text-align: center; color: var(--text-sub); padding: 60px 20px; font-size: 16px; display: none; }
+
+        /* 颜色 */
+        .color-blue { color: #4f6ef7; }
+        .color-purple { color: #8b5cf6; }
+        .color-orange { color: #f59e0b; }
+        .color-green { color: #10b981; }
+        .color-red { color: #ef4444; }
+        .color-teal { color: #14b8a6; }
+        .color-gray { color: #6b7280; }
+    </style>
+</head>
+<body>
+
+    <!-- 密码锁屏 -->
+    <div id="login-wrapper">
+        <div class="login-box">
+            <h2><i class="fas fa-lock" style="color:#4f6ef7; margin-right:8px;"></i>唯安产品集</h2>
+            <p style="color:#666; font-size:14px; margin-bottom:20px;">内部测试环境，请输入访问密码</p>
+            <input type="password" id="passwordInput" placeholder="请输入访问密码" onkeypress="handleKeyPress(event)">
+            <button onclick="checkPassword()">验证并进入</button>
+            <div class="error" id="errorMsg">密码错误，请重试</div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div id="main-content">
+        <div class="header">
+            <h1>唯安产品集</h1>
+            <p>全景原型导航中心 · 开发测试专用</p>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="搜索项目名称或文件名（如：北京、智能体）...">
+        </div>
+
+        <div class="container" id="mainContainer">
+            <!-- 卡片由 JS 动态渲染 -->
+        </div>
+    </div>
+
+    <script>
+        // ========================================================
+        // 👇👇👇 完整项目清单数据 👇👇👇
+        // ========================================================
+        const filesData = [
+            {
+                category: "北京银行",
+                files: [
+                    { name: "京信智审原型", path: "/北京银行/京信智审原型.html", icon: "fa-building-columns", color: "color-red" }
+                ]
+            },
+            {
+                category: "宁波银行",
+                files: [
+                    { name: "AI精准营销与客群经营数字员工", path: "/宁波银行/demo-AI精准营销与客群经营数字员工.html", icon: "fa-bullseye", color: "color-blue" },
+                    { name: "合作机构材料审核数字员工", path: "/宁波银行/demo-合作机构材料审核数字员工.html", icon: "fa-file-shield", color: "color-blue" },
+                    { name: "消费金融经营分析数字员工", path: "/宁波银行/demo-消费金融经营分析数字员工.html", icon: "fa-chart-pie", color: "color-blue" },
+                    { name: "远程银行中心AI业务场景全景", path: "/宁波银行/远程银行中心AI业务场景全景.html", icon: "fa-building", color: "color-blue" }
+                ]
+            },
+            {
+                category: "华消萧山消防",
+                files: [
+                    { name: "目录页", path: "/华消萧山消防/目录页.html", icon: "fa-list", color: "color-red" }
+                ]
+            },
+            {
+                category: "味冠项目",
+                files: [
+                    { name: "海牛智慧经营蓝图", path: "/味冠项目/味冠海牛智慧经营蓝图.html", icon: "fa-map", color: "color-orange" },
+                    { name: "存货周转分析智能体", path: "/味冠项目/存货周转分析智能体.html", icon: "fa-boxes-stacked", color: "color-orange" },
+                    { name: "智能补货智能体", path: "/味冠项目/智能补货智能体.html", icon: "fa-cart-plus", color: "color-orange" },
+                    { name: "毛利分析智能体", path: "/味冠项目/毛利分析智能体.html", icon: "fa-chart-line", color: "color-orange" },
+                    { name: "经营决策驾驶舱-规范文档", path: "/味冠项目/经营决策驾驶舱-指标计算公式规范文档.html", icon: "fa-clipboard-check", color: "color-orange" }
+                ]
+            },
+            {
+                category: "大金SE",
+                files: [
+                    { name: "SE能力评价系统v2.0", path: "/大金SE/SE能力评价系统v2.0.html", icon: "fa-star", color: "color-green" },
+                    { name: "大金SE能力指标化平台", path: "/大金SE/大金SE能力指标化平台.html", icon: "fa-chart-simple", color: "color-green" },
+                    { name: "大金数字化课题调研", path: "/大金SE/大金数字化课题调研.html", icon: "fa-magnifying-glass-chart", color: "color-green" },
+                    { name: "大金指标化平台演示交互", path: "/大金SE/demo.html", icon: "fa-desktop", color: "color-green" }
+                ]
+            },
+            {
+                category: "数字员工",
+                files: [
+                    { name: "数字员工-Ai生成", path: "/数字员工/数字员工-Ai生成.html", icon: "fa-robot", color: "color-teal" },
+                    { name: "海牛AI智能体平台", path: "/数字员工/海牛AI智能体平台.html", icon: "fa-microchip", color: "color-teal" }
+                ]
+            },
+            {
+                category: "智慧应用",
+                files: [
+                    { name: "智慧应用原型", path: "/智慧应用/智慧应用原型.html", icon: "fa-lightbulb", color: "color-purple" }
+                ]
+            },
+            {
+                category: "河南AMC",
+                files: [
+                    { name: "河南AMC_AI能力管理平台v1.0", path: "/河南AMC/河南AMC_AI能力管理平台v1.0.html", icon: "fa-building-columns", color: "color-blue" }
+                ]
+            },
+            {
+                category: "河南律所-AI",
+                files: [
+                    { name: "AMC行业AI数字员工应用全景", path: "/河南律所-AI/AMC行业AI数字员工应用全景.html", icon: "fa-users-gear", color: "color-green" },
+                    { name: "河南律所智能化增强_全景图", path: "/河南律所-AI/河南律所智能化增强_全景图.html", icon: "fa-scale-balanced", color: "color-green" }
+                ]
+            },
+            {
+                category: "泰隆银行",
+                files: [
+                    { name: "AI应用创新平台_一期原型", path: "/泰隆银行/泰隆银行AI应用创新平台_一期原型.html", icon: "fa-building-columns", color: "color-purple" },
+                    { name: "AI应用创新平台_蓝图方案", path: "/泰隆银行/泰隆银行AI应用创新平台_蓝图方案.html", icon: "fa-drafting-compass", color: "color-purple" }
+                ]
+            },
+            {
+                category: "海牛工作台",
+                files: [
+                    { name: "AI应用生成器", path: "/海牛工作台/AI应用生成器.html", icon: "fa-wand-magic-sparkles", color: "color-teal" },
+                    { name: "海牛AI应用创新平台v1.0", path: "/海牛工作台/海牛AI应用创新平台v1.0.html", icon: "fa-brain", color: "color-teal" },
+                    { name: "海牛工作台2.0讨论稿", path: "/海牛工作台/海牛工作台2.0讨论稿.html", icon: "fa-comments", color: "color-teal" },
+                    { name: "研发工作台", path: "/海牛工作台/研发工作台.html", icon: "fa-code", color: "color-teal" }
+                ]
+            },
+            {
+                category: "骨科AI",
+                files: [
+                    { name: "河南律所智能化增强_全景图(骨科)", path: "/骨科AI/河南律所智能化增强_全景图.html", icon: "fa-bone", color: "color-gray" }
+                ]
+            }
+        ];
+        // ========================================================
+        // 👆👆👆 清单结束 👆👆👆
+        // ========================================================
+
+        // 1. 密码验证逻辑
+        const CORRECT_PASSWORD = "weian20260410";
+        
+        if (sessionStorage.getItem("weian_auth") === "true") {
+            showMainContent();
+        }
+
+        function checkPassword() {
+            const input = document.getElementById("passwordInput").value;
+            const errorMsg = document.getElementById("errorMsg");
+
+            if (input === CORRECT_PASSWORD) {
+                sessionStorage.setItem("weian_auth", "true");
+                showMainContent();
+            } else {
+                errorMsg.style.display = "block";
+                document.getElementById("passwordInput").value = "";
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") { checkPassword(); }
+        }
+
+        function showMainContent() {
+            document.getElementById("login-wrapper").style.display = "none";
+            document.getElementById("main-content").style.display = "block";
+            renderCards(); 
+        }
+
+        // 2. 渲染卡片逻辑
+        const mainContainer = document.getElementById('mainContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        function renderCards(searchText = '') {
+            mainContainer.innerHTML = '';
+            let hasResult = false;
+            searchText = searchText.toLowerCase();
+
+            filesData.forEach(group => {
+                const matchedFiles = group.files.filter(file => 
+                    file.name.toLowerCase().includes(searchText) || 
+                    group.category.toLowerCase().includes(searchText) ||
+                    file.path.toLowerCase().includes(searchText)
+                );
+
+                if (matchedFiles.length > 0) {
+                    hasResult = true;
+                    
+                    // 渲染大类标题
+                    const title = document.createElement('div');
+                    title.className = 'category-title';
+                    title.innerHTML = `<i class="fas fa-folder-open" style="color:#9ca3af"></i> ${group.category}`;
+                    mainContainer.appendChild(title);
+
+                    // 渲染卡片容器
+                    const grid = document.createElement('div');
+                    grid.className = 'card-grid';
+
+                    matchedFiles.forEach(file => {
+                        const a = document.createElement('a');
+                        a.className = 'card';
+                        a.href = file.path;
+                        a.target = "_blank"; // 新窗口打开
+                        
+                        a.innerHTML = `
+                            <div class="icon ${file.color}"><i class="fas ${file.icon}"></i></div>
+                            <div class="name">${file.name}</div>
+                            <span class="tag">点击查看</span>
+                        `;
+                        grid.appendChild(a);
+                    });
+
+                    mainContainer.appendChild(grid);
+                }
+            });
+
+            if (!hasResult) {
+                mainContainer.innerHTML = `<div class="no-result" style="display:block;">没有找到匹配的文件，请换个关键词试试。</div>`;
+            }
+        }
+
+        // 搜索框输入监听
+        searchInput.addEventListener('input', (e) => {
+            renderCards(e.target.value);
+        });
+    </script>
+</body>
+</html>
