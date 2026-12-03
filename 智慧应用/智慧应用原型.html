@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧CRM — 智慧应用解决方案演示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#262626;background:#f5f7fa;overflow:hidden}
+button{font-family:inherit;font-size:13px;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:13px;color:#262626;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#257de0!important}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#d9dee6;border-radius:4px}
+.topbar{height:48px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 16px;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1f2d3d}
+.logo .dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#257de0,#0f4a96);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.toptabs{display:flex;gap:4px;height:48px}
+.toptab{display:flex;align-items:center;gap:6px;padding:0 16px;color:#595959;border-bottom:2px solid transparent}
+.toptab:hover{color:#257de0}
+.toptab.active{color:#257de0;border-bottom-color:#257de0;font-weight:600}
+.topright{margin-left:auto;display:flex;align-items:center;gap:10px}
+.avatar{width:26px;height:26px;border-radius:50%;background:#257de0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.uname{color:#262626}
+.udept{color:#8c8c8c;font-size:12px}
+.layout{display:flex;height:calc(100vh - 48px)}
+.nav{width:240px;background:#1c2733;display:flex;flex-direction:column;flex-shrink:0;transition:width .18s ease}
+.nav.mini{width:56px}
+.nscroll{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;padding:10px 0 12px}
+.nscroll::-webkit-scrollbar-thumb{background:#33445c}
+.nav .g{padding:14px 16px 4px;font-size:11px;color:#5e718a;letter-spacing:.06em}
+.nav.mini .g{display:none}
+.ng{position:relative;margin:3px 10px}
+.ngh{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:6px;color:#c2cfdf;cursor:pointer;font-size:13px;white-space:nowrap}
+.ngh:hover{background:rgba(255,255,255,.07);color:#fff}
+.ngh.on{background:#257de0;color:#fff;font-weight:600}
+.ngh svg{flex-shrink:0}
+.ngh .chev{margin-left:auto;opacity:.5;transition:transform .18s;display:flex}
+.ng.open>.ngh .chev{transform:rotate(90deg)}
+.ngb{display:none}
+.ng.open>.ngb{display:block}
+.ns{display:flex;align-items:center;height:35px;margin:2px 0 2px 26px;padding:0 12px;border-radius:6px;color:#93a5bb;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns:hover{background:rgba(255,255,255,.07);color:#fff}
+.ns.on{background:#257de0;color:#fff;font-weight:600}
+.nav.mini .ngh{justify-content:center;padding:0}
+.nscroll>.ngh{margin:3px 10px;height:42px}
+.nav.mini .ngh>span,.nav.mini .ngb{display:none!important}
+.fly{display:none;position:absolute;left:52px;top:0;background:#fff;border-radius:6px;box-shadow:0 8px 28px rgba(10,30,60,.22);padding:8px;min-width:170px;z-index:75}
+.nav.mini .ng:hover .fly{display:block}
+.fly .ft{font-size:12px;color:#8c8c8c;padding:2px 10px 7px;white-space:nowrap;border-bottom:1px solid #f0f0f0;margin-bottom:5px}
+.fly .fitem{padding:7px 12px;border-radius:4px;color:#434343;cursor:pointer;font-size:13px;white-space:nowrap}
+.fly .fitem:hover{background:#f0f6ff;color:#257de0}
+.fly .fitem.on{color:#257de0;font-weight:600;background:#f0f6ff}
+.hsec{border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding:10px 12px 8px}
+.hsec .ht{font-size:11px;color:#5e718a;padding:2px 10px 8px;letter-spacing:.06em}
+.hitem{position:relative;display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:5px;color:#93a5bb;cursor:pointer;font-size:12.5px;margin-bottom:2px}
+.hitem:hover{background:rgba(255,255,255,.07);color:#fff}
+.hitem.on{background:rgba(37,125,224,.3);color:#fff}
+.hitem .st{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hitem .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav.mini .hsec{display:none}
+.sfoot{height:42px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sfoot button{color:#8ea0b5;height:30px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:12.5px}
+.sfoot button:hover{color:#fff}
+.main{flex:1;overflow-y:auto;min-width:0}
+.crumb{padding:10px 16px;color:#8c8c8c;font-size:12px}
+.crumb b{color:#434343;font-weight:400}
+.crumb a{color:#8c8c8c;text-decoration:none;cursor:pointer}
+.crumb a:hover{color:#257de0}
+.body{padding:0 16px 24px}
+.card{background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:14px 16px;margin-bottom:12px}
+.card .ct{font-size:13px;font-weight:600;color:#262626;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card .ct .sub{font-weight:400;color:#8c8c8c;font-size:12px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:12px 16px}
+.qi{display:flex;align-items:center;gap:6px}
+.qi label{color:#595959;white-space:nowrap}
+.qi input,.qi select{height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 8px;background:#fff}
+.qi input{width:180px}
+.ops{display:flex;justify-content:flex-end;gap:8px;margin:12px 0}
+.btn{height:30px;padding:0 14px;border-radius:4px;display:inline-flex;align-items:center;gap:5px}
+.btn-p{background:#257de0;color:#fff}
+.btn-p:hover{background:#1b64be}
+.btn-o{background:#fff;color:#434343;border:1px solid #d9d9d9}
+.btn-o:hover{color:#257de0;border-color:#257de0}
+.btn-t{color:#257de0;padding:0 6px;height:24px}
+.btn-t:hover{background:#f0f6ff}
+.btn-t.red{color:#c53030}
+.btn-danger{background:#c53030;color:#fff}
+.btn-danger:hover{background:#a82626}
+table{width:100%;border-collapse:collapse;background:#fff}
+.tblwrap{background:#fff;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden}
+th{text-align:left;background:#fafafa;color:#595959;font-weight:600;padding:9px 12px;border-bottom:1px solid #e8e8e8;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid #f0f0f0;color:#434343;white-space:nowrap}
+tr:hover td{background:#fafafa}
+tr.newrow td{background:#f0f8ff}
+tr.newrow:hover td{background:#e8f2ff}
+.lk{color:#257de0;cursor:pointer}
+.lk:hover{text-decoration:underline}
+.tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;line-height:18px}
+.t-blue{background:#e8f2ff;color:#1b64be}
+.t-green{background:#e8f7ea;color:#0a7d1c}
+.t-orange{background:#fff3e6;color:#c25e0a}
+.t-gray{background:#f2f3f5;color:#8c8c8c}
+.t-red{background:#ffeceb;color:#c53030}
+.t-cyan{background:#e6f7f5;color:#0a7d6e}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #f0f0f0}
+.pager .pg{min-width:26px;height:26px;border:1px solid #d9d9d9;border-radius:4px;background:#fff;color:#434343;font-size:12px}
+.pager .pg.on{background:#257de0;color:#fff;border-color:#257de0}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:14px 16px}
+.stat .l{color:#8c8c8c;font-size:12px;margin-bottom:6px}
+.stat .v{font-size:22px;font-weight:600;color:#1f2d3d}
+.stat .v small{font-size:12px;font-weight:400;color:#8c8c8c;margin-left:4px}
+.stat .d{font-size:12px;margin-top:4px}
+.d-up{color:#0a7d1c}.d-dn{color:#c53030}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid32{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:#595959;margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.axis{font-size:11px;fill:#8c8c8c}
+.barchart{display:flex;align-items:flex-end;gap:18px;height:150px;padding:6px 4px 0}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;cursor:default}
+.bcol .bv{font-size:12px;color:#434343}
+.bcol .bar{width:22px;max-width:36px;background:#257de0;border-radius:4px 4px 0 0;transition:height .5s}
+.bcol .bl{font-size:11px;color:#8c8c8c;white-space:nowrap}
+.bcol:hover .bar{background:#1b64be}
+.meter{height:8px;background:#cce3fd;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:#257de0;border-radius:4px}
+.frow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.frow .fl{width:88px;font-size:12px;color:#595959;text-align:right;flex-shrink:0}
+.frow .fbar{height:20px;border-radius:0 4px 4px 0;position:relative}
+.frow .fv{font-size:12px;color:#434343;white-space:nowrap}
+.hbar{display:flex;align-items:center;margin-bottom:8px}
+.hbar .hl{width:76px;font-size:12px;color:#595959;flex-shrink:0}
+.hbar .htrack{flex:1;height:20px;background:#f5f7fa;border-radius:0 4px 4px 0;position:relative}
+.hbar .hfill{height:100%;border-radius:0 4px 4px 0}
+.hbar .hv{margin-left:10px;font-size:12px;color:#434343;white-space:nowrap}
+.empty{padding:40px 0;text-align:center;color:#8c8c8c}
+.empty .eicon{font-size:28px;margin-bottom:8px;color:#d9dee6}
+</style>
+<style>
+/* ===== 表单 ===== */
+.formsec{margin-bottom:4px}
+.formsec .fs-t{font-size:13px;font-weight:600;padding:8px 0 12px;border-bottom:1px solid #f0f0f0;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px 24px;padding:2px 0 16px}
+.fi{display:flex;align-items:flex-start;gap:8px}
+.fi label{width:118px;text-align:right;color:#595959;line-height:30px;flex-shrink:0;white-space:nowrap}
+.fi .req{color:#c53030;margin-right:2px}
+.fi input,.fi select,.fi textarea{flex:1;height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 8px;background:#fff;min-width:0}
+.fi textarea{height:60px;padding:6px 8px;resize:none;line-height:1.5}
+.fi .ai-locked{background:#f7fafd}
+.flash{animation:fillflash 1.2s}
+@keyframes fillflash{0%{background:#dff0ff;border-color:#257de0}100%{}}
+.fbtns{display:flex;justify-content:flex-end;gap:8px;padding:6px 0 12px}
+.aibanner{display:flex;align-items:center;gap:10px;background:#e8f2ff;border:1px solid #bcd8fb;border-radius:6px;padding:10px 14px;margin-bottom:12px;color:#1b64be}
+.aibanner.done{background:#e8f7ea;border-color:#b7e5bd;color:#0a7d1c}
+.aibanner .sp{width:14px;height:14px;border:2px solid #bcd8fb;border-top-color:#257de0;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+.aibanner.done .sp{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 详情页 ===== */
+.dhead{background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.dhead .dn{font-size:17px;font-weight:600;color:#1f2d3d}
+.dhead .meta{display:flex;gap:18px;color:#595959;margin-left:6px}
+.dhead .meta span b{color:#262626;font-weight:400}
+.dhead .acts{margin-left:auto;display:flex;gap:8px}
+.dtabs{display:flex;gap:2px;background:#fff;border-bottom:1px solid #e8e8e8;padding:0 4px;margin-bottom:12px}
+.dtab{padding:10px 16px;color:#595959;border-bottom:2px solid transparent;cursor:pointer}
+.dtab:hover{color:#257de0}
+.dtab.on{color:#257de0;border-bottom-color:#257de0;font-weight:600}
+.dtabs .dacts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px}
+.kv .k{color:#8c8c8c;font-size:12px;margin-bottom:4px}
+.kv .v{color:#262626}
+
+/* ===== Tab页 ===== */
+.inl-tabs{display:flex;gap:2px;border-bottom:1px solid #e8e8e8;margin-bottom:12px}
+.inl-tab{padding:9px 16px;color:#595959;border-bottom:2px solid transparent;cursor:pointer}
+.inl-tab:hover{color:#257de0}
+.inl-tab.on{color:#257de0;border-bottom-color:#257de0;font-weight:600}
+
+/* ===== 悬浮助手 ===== */
+.fab{position:fixed;right:24px;bottom:24px;height:42px;padding:0 16px;border-radius:21px;background:linear-gradient(135deg,#257de0,#0f4a96);color:#fff;display:flex;align-items:center;gap:7px;box-shadow:0 4px 14px rgba(15,74,150,.35);z-index:60}
+.fab:hover{box-shadow:0 6px 18px rgba(15,74,150,.45)}
+.asst-mask{position:fixed;inset:0;background:transparent;z-index:60}
+.asst{position:fixed;right:24px;bottom:78px;width:372px;max-height:calc(100vh - 130px);background:#fff;border:1px solid #e8e8e8;border-radius:8px;box-shadow:0 8px 32px rgba(31,45,61,.16);z-index:79;display:flex;flex-direction:column}
+.asst .ah{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #f0f0f0;font-weight:600;color:#1f2d3d}
+.asst .ah .x{margin-left:auto;color:#8c8c8c;font-size:16px;padding:0 4px}
+.asst .ah .x:hover{color:#262626}
+.asst .abody{padding:12px 14px;overflow-y:auto;max-height:290px}
+.asgreet{color:#595959;line-height:1.6}
+.areply{background:#f0f6ff;border-radius:8px;padding:9px 12px;color:#1b64be;line-height:1.6;margin-top:8px;font-size:12.5px}
+.mrow{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+.mrow.u{flex-direction:row-reverse}
+.mav{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.mav.ai{background:#e8f1fd}
+.mav.us{background:#257de0;color:#fff}
+.bub{background:#f4f6f9;border-radius:8px;padding:9px 12px;color:#262626;line-height:1.6;font-size:12.5px;max-width:calc(100% - 34px);overflow-wrap:break-word}
+.mrow.u .bub{background:#257de0;color:#fff}
+.bub .asgreet{margin:0}
+.bub .ares,.bub .aisteps,.bub .areply{margin:0}
+.ares .rhead{display:flex;align-items:center;gap:8px;font-weight:600;color:#1f2d3d}
+.ares .rtxt{color:#595959;margin:8px 0 10px;line-height:1.6}
+.ares .rnote{color:#8c8c8c;font-size:12px;margin:8px 0 12px}
+.aattach{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.ftag{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid #e0e6ee;background:#f7f9fb;border-radius:6px;padding:5px 24px 5px 8px;max-width:100%;cursor:pointer;font-size:12px}
+.ftag:hover{border-color:#bcd8fb;background:#f7fbff}
+.ftag .tico{width:22px;height:22px;border-radius:4px;background:#e8f2ff;color:#257de0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0}
+.ftag .fname{max-width:170px;white-space:nowrap;overflow:hidden;color:#434343}
+.ftag .fst{color:#8c8c8c;font-size:11px;flex-shrink:0}
+.ftag.bad{border-color:#f3b6b6;background:#fff5f5}
+.ftag.bad .tico{background:#ffeceb;color:#c53030}
+.ftag .fdel{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:#8c8c8c;color:#fff;font-size:11px;line-height:13px;text-align:center;cursor:pointer;border:2px solid #fff}
+.ftag .fdel:hover{background:#c53030}
+.xfile{color:#8c8c8c;padding:0 5px;font-size:15px;cursor:pointer}
+.xfile:hover{color:#c53030}
+.flash-skip{animation:skipf 1.2s}
+@keyframes skipf{0%{border-color:#f0b269;background:#fff8ef}100%{}}
+.flash-req{animation:reqf 1.5s}
+@keyframes reqf{0%,60%{border-color:#e05a5a!important;background:#fff5f5}100%{}}
+.bstat{background:#fff;border-radius:4px;padding:2px 9px;font-size:12px;color:#434343;margin-right:8px;display:inline-block}
+.aibanner.done{align-items:flex-start}
+.fchip{display:flex;align-items:center;gap:8px;border:1px solid #e8e8e8;border-radius:6px;padding:8px 10px;background:#fff;cursor:default}
+.fchip:hover{border-color:#d9d9d9}
+.fchip .fico{width:28px;height:28px;border-radius:4px;background:#ffeceb;color:#c53030;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.fchip .fn{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#262626}
+.fchip .fs2{color:#8c8c8c;font-size:12px}
+.aisteps{margin:4px 0 10px}
+.aisteps .srow{display:flex;align-items:center;gap:8px;padding:5px 0;color:#8c8c8c}
+.aisteps .srow.run{color:#1b64be}
+.aisteps .srow.ok{color:#434343}
+.aisteps .sic{width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.aisteps .srow.run .sic .sp{width:12px;height:12px;border:2px solid #bcd8fb;border-top-color:#257de0;border-radius:50%;animation:spin .8s linear infinite}
+.aisteps .srow.ok .sic{color:#0a7d1c;font-size:12px}
+.exrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #f0f0f0}
+.exrow .ek{width:118px;color:#8c8c8c;flex-shrink:0}
+.exrow .ev{flex:1;color:#262626;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exrow .eok{color:#0a7d1c;font-size:12px;flex-shrink:0}
+.asst .af{padding:10px 14px 8px;display:flex;gap:8px;align-items:center}
+.af .pick{width:32px;height:32px;border:1px solid #d9d9d9;border-radius:8px;color:#595959;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;cursor:pointer}
+.af .pick:hover{color:#257de0;border-color:#257de0}
+.af input{flex:1;height:32px;border:1px solid #d9d9d9;border-radius:16px;padding:0 12px;min-width:0}
+.af .send{width:32px;height:32px;border-radius:50%;background:#257de0;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.af .send:hover{background:#1b64be}
+.hintline{padding:2px 16px 12px;color:#b9c4cf;font-size:11px}
+
+/* ===== 智能体 ===== */
+.aiwrap{display:flex;gap:12px;height:100%}
+.applist{width:200px;flex-shrink:0;background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:8px;overflow-y:auto}
+.appitem{padding:9px 10px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:8px;color:#434343;margin-bottom:2px}
+.appitem:hover{background:#f0f6ff}
+.appitem.on{background:#e8f2ff;color:#1b64be;font-weight:600}
+.appitem .aic2{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex-shrink:0}
+.appitem .an{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.applist .sec{font-size:12px;color:#8c8c8c;padding:8px 10px 4px}
+.chatpage{height:calc(100vh - 48px);display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.chead{height:46px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0}
+.chead .cT{font-weight:600;color:#1f2d3d;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chead .cTsub{color:#8c8c8c;font-size:12px}
+.cmsgs{flex:1;overflow-y:auto;background:#f7f9fb}
+.cinner{max-width:860px;margin:0 auto;padding:26px 40px 12px}
+.welcome{max-width:680px;margin:0 auto;padding:88px 24px 16px;text-align:center}
+.welcome .wt{font-size:21px;font-weight:600;color:#1f2d3d;margin-bottom:8px}
+.welcome .ws{color:#8c8c8c}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;text-align:left}
+.chipx{border:1px solid #e0e6ee;border-radius:10px;padding:13px 15px;background:#fff;color:#434343;line-height:1.55;transition:all .15s;cursor:pointer}
+.chipx:hover{border-color:#257de0;color:#257de0;box-shadow:0 2px 12px rgba(37,125,224,.14)}
+.chipx .cl{display:flex;align-items:center;gap:6px;color:#257de0;font-size:12px;font-weight:600;margin-bottom:5px}
+.msg{display:flex;gap:10px;margin-bottom:20px}
+.msg.u{flex-direction:row-reverse}
+.msg .mico{width:28px;height:28px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.msg.u .mico{background:#3d9bfb}
+.msg.a .mico{background:linear-gradient(135deg,#257de0,#0f4a96)}
+.msg .mbody{max-width:76%;min-width:0;display:flex;flex-direction:column}
+.msg.u .mbody{align-items:flex-end}
+.msg .mbub{border-radius:8px;padding:10px 14px;line-height:1.6;text-align:left}
+.msg.u .mbub{background:#257de0;color:#fff;border-radius:10px 2px 10px 10px}
+.msg.a .mbub{background:#fff;color:#262626;border:1px solid #eceff3;border-radius:2px 10px 10px 10px}
+.incard{border:1px solid #e8e8e8;border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.incard .icht{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #f0f0f0;font-weight:600;color:#1f2d3d}
+.incard .icbd{padding:14px}
+.incard .icft{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #f0f0f0;background:#fafafa}
+.optrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.optbtn{border:1px solid #257de0;color:#257de0;background:#fff;border-radius:15px;padding:4px 14px}
+.optbtn:hover{background:#e8f2ff}
+.cinput{border-top:1px solid #e8e8e8;padding:12px 24px 16px;background:#fff;flex-shrink:0}
+.cbox{max-width:900px;margin:0 auto;border:1px solid #d9d9d9;border-radius:10px;padding:10px 12px 8px;background:#fff}
+.cbox:focus-within{border-color:#257de0;box-shadow:0 0 0 2px rgba(37,125,224,.12)}
+.cbox textarea{width:100%;border:none!important;padding:2px 6px;resize:none;line-height:1.5;min-height:24px;background:transparent;font-size:13.5px}
+.cbox textarea:focus{box-shadow:none!important}
+.cbox-b{display:flex;align-items:center;gap:4px;margin-top:6px}
+.cbox-b .qentry{width:26px;height:26px;border-radius:6px;color:#595959;display:flex;align-items:center;justify-content:center}
+.cbox-b .qentry:hover{color:#257de0;background:#f0f6ff}
+.cbox-b .hint{color:#b9c4cf;font-size:12px;margin-left:8px}
+
+/* ===== 应用管理侧栏 ===== */
+.editbar{width:300px;flex-shrink:0;background:#fff;border:1px solid #e8e8e8;border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.editbar .eh{padding:12px 14px;font-weight:600;color:#1f2d3d;border-bottom:1px solid #f0f0f0}
+.editbar .etabs{display:flex;border-bottom:1px solid #f0f0f0}
+.editbar .etab{flex:1;text-align:center;padding:9px 0;color:#595959;cursor:pointer;font-size:12px}
+.editbar .etab.on{color:#257de0;font-weight:600;border-bottom:2px solid #257de0}
+.editbar .elist{flex:1;overflow-y:auto;padding:10px}
+.ecard{border:1px solid #e8e8e8;border-radius:6px;padding:10px 12px;margin-bottom:8px}
+.ecard .en{display:flex;align-items:center;gap:8px;font-weight:600;color:#262626;margin-bottom:8px}
+.ecard .er{display:flex;justify-content:space-between;align-items:center}
+.ecard .esrc{color:#8c8c8c;font-size:12px}
+.editbar .ef{padding:10px 12px;border-top:1px solid #f0f0f0;display:flex;gap:8px}
+.editbar .ef .btn{flex:1;justify-content:center}
+.mgr-preview{flex:1;min-width:0;background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:14px;overflow-y:auto}
+.mgr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mgcell{border:1px solid #e8e8e8;border-radius:6px;padding:12px;min-height:96px}
+.mgcell .mn{font-weight:600;color:#1f2d3d;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mgcell .md{color:#8c8c8c;font-size:12px}
+
+.appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.appsearch{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.appsearch input{height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 10px;width:220px;font-size:13px}
+.appsearch input:focus{border-color:#257de0!important;box-shadow:none}
+.appcard{background:#fff;border:1px solid #e8e8e8;border-radius:8px;position:relative}
+.appcard:hover{border-color:#d3deea;box-shadow:0 2px 10px rgba(31,45,61,.08)}
+.athumb{position:relative;height:158px;background:#f4f7fb;cursor:pointer;overflow:hidden;border-radius:8px 8px 0 0}
+.tslide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.tdots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.tdots i{width:5px;height:5px;border-radius:50%;background:#c3ceda}
+.tdots i.on{background:#257de0}
+.ameta{padding:10px 12px 12px;display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.anm{font-weight:600;color:#1f2d3d;font-size:13.5px}
+.anm:hover{color:#257de0}
+.atime{color:#8c8c8c;font-size:12px;margin-top:3px}
+.adots{margin-left:auto;color:#8c8c8c;width:26px;height:26px;border-radius:5px;letter-spacing:2px;flex-shrink:0;cursor:pointer;border:none;background:none;font-size:14px}
+.adots:hover{background:#f0f6ff;color:#257de0}
+.menuwrap{position:fixed;inset:0;z-index:70}
+.mpop{position:absolute;background:#fff;border:1px solid #e8e8e8;border-radius:6px;box-shadow:0 6px 20px rgba(10,30,60,.16);padding:5px;min-width:110px;z-index:71}
+.mpop .mi{padding:7px 12px;border-radius:4px;cursor:pointer;font-size:13px;color:#434343;white-space:nowrap}
+.mpop .mi:hover{background:#f0f6ff;color:#257de0}
+.mpop .mi.danger{color:#c53030}
+.mpop .mi.danger:hover{background:#fff1f0}
+.hitem{position:relative}
+.hmore{display:none;margin-left:auto;color:#8c8c8c;letter-spacing:2px;padding:0 2px;flex-shrink:0}
+.hitem:hover .hmore{display:block}
+.ren-in{border:1px solid #257de0;border-radius:3px;height:22px;font-size:12px;padding:0 3px;width:96px}
+.ren-btn{border:none;background:none;color:#257de0;cursor:pointer;font-size:11px;padding:0 2px;flex-shrink:0}
+.chatcols{flex:1;display:flex;min-height:0}
+.chatmain{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.aprev{width:400px;border-left:1px solid #e8e8e8;display:flex;flex-direction:column;background:#fff;flex-shrink:0}
+.aprev .ph{height:46px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #f0f0f0;flex-shrink:0}
+.aprev .pb{flex:1;overflow-y:auto;padding:14px;background:#f7f9fb}
+.aprev .pf{padding:10px 14px;border-top:1px solid #f0f0f0;flex-shrink:0}
+.aprev .pf .btn{width:100%;justify-content:center}
+.ptab{position:absolute;right:0;top:110px;width:26px;height:66px;background:#257de0;color:#fff;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+.ptab:hover{background:#1b64be}
+.qa-row{display:flex;gap:8px;margin-bottom:8px}
+.qa-btn{border:1px solid #d9d9d9;background:#fff;color:#434343;border-radius:14px;height:26px;padding:0 12px;font-size:12px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qa-btn:hover{color:#257de0;border-color:#257de0}
+.qa-btn:disabled{color:#b9c4cf;border-color:#e5e9ee;background:#fafbfc;cursor:not-allowed}
+.htip-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1f2d3d;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;z-index:80;pointer-events:none}
+.qentry:hover .htip-box,.qa-btn:hover .htip-box{display:block}
+.htip-box{display:none}
+#cin.preset{color:#257de0}
+.ipop{position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid #e8e8e8;border-radius:8px;box-shadow:0 8px 24px rgba(10,30,60,.16);padding:6px;z-index:72;max-height:240px;overflow-y:auto}
+.ipop .ih{font-size:11px;color:#8c8c8c;padding:4px 10px 3px}
+.ipop .ii{padding:8px 10px;border-radius:5px;cursor:pointer;font-size:13px;color:#434343;display:flex;gap:8px;align-items:center}
+.ipop .ii:hover{background:#f0f6ff;color:#257de0}
+.umenu{position:absolute;top:40px;right:0;background:#fff;border:1px solid #e8e8e8;border-radius:6px;box-shadow:0 6px 20px rgba(10,30,60,.16);padding:5px;min-width:120px;z-index:72}
+.umenu .mi{padding:8px 14px;border-radius:4px;cursor:pointer;font-size:13px;color:#434343;white-space:nowrap}
+.umenu .mi:hover{background:#f0f6ff;color:#257de0}
+.topuser{display:flex;align-items:center;gap:10px;cursor:pointer;position:relative;padding:4px 6px;border-radius:6px}
+.topuser:hover{background:#f5f7fa}
+
+.skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.skcard{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:9px}
+.skcard:hover{border-color:#bcd8fb;box-shadow:0 2px 10px rgba(37,125,224,.1)}
+.skh{display:flex;align-items:center;gap:10px}
+.skico{width:34px;height:34px;border-radius:8px;background:#e8f2ff;color:#257de0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.skn{font-weight:600;color:#1f2d3d;font-size:13.5px}
+.skt{color:#8c8c8c;font-size:11.5px;margin-top:2px}
+.skd{color:#595959;font-size:12.5px;line-height:1.55;height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.skf{display:flex;align-items:center;gap:8px;border-top:1px solid #f2f4f7;padding-top:9px}
+.gline{display:flex;align-items:center;gap:8px;color:#595959;font-size:12.5px;padding:5px 2px}
+.gline .sp{width:12px;height:12px;border:2px solid #d6e6fb;border-top-color:#257de0;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+.gline .gt{color:#434343;font-weight:600}
+.gline.done{color:#9aa6b2}
+.gline .gok{color:#0a7d1c}
+.cdiv{width:1px;height:16px;background:#e5e9ee;margin:0 3px;flex-shrink:0}
+.mbtn{border:1px solid #e0e6ee;background:#fff;border-radius:12px;height:24px;padding:0 10px;font-size:12px;color:#595959;cursor:pointer;display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
+.mbtn:hover{color:#257de0;border-color:#257de0}
+.aprev{position:relative}
+.aprev .grip{position:absolute;left:-3px;top:0;bottom:0;width:7px;cursor:col-resize;z-index:6}
+.aprev .grip:hover{background:rgba(37,125,224,.15)}
+
+.trace{padding:2px 0;max-width:520px}
+.trace .tn{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:12.5px;color:#9aa6b2}
+.trace .tn.ok{color:#434343}
+.trace .tn.run{color:#1b64be}
+.trace .tic{width:15px;flex-shrink:0;text-align:center}
+.trace .tn.run .tic .sp{width:11px;height:11px;border:2px solid #d6e6fb;border-top-color:#257de0;border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:-2px}
+.trace .tout{color:#8c8c8c;font-size:12px}
+.gsum .gs-row{display:flex;gap:10px;padding:4px 0;font-size:12.5px}
+.gsum .gs-row span{color:#8c8c8c;width:70px;flex-shrink:0}
+.foldbtn{width:26px;height:26px;border:1px solid #e0e6ee;background:#fff;border-radius:6px;color:#595959;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.twin{position:absolute;inset:12px 14px;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(31,45,61,.14);overflow:hidden}
+.twin-bar{height:20px;background:#eef2f7;display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid #e6ebf1}
+.twin-bar i{width:6px;height:6px;border-radius:50%;background:#d3dde8}
+.twin-bar span{margin-left:4px;font-size:9px;color:#8c99a8;white-space:nowrap;overflow:hidden}
+.twin-body{padding:8px 10px}
+.foldbtn:hover{color:#257de0;border-color:#257de0}
+.athumb::after{content:'打开应用';position:absolute;top:8px;right:8px;background:rgba(31,45,61,.72);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;opacity:0;transition:opacity .15s}
+.athumb:hover::after{opacity:1}
+.drawer-mask{position:fixed;inset:0;background:rgba(31,45,61,.35);z-index:78}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:440px;background:#fff;z-index:79;box-shadow:-8px 0 24px rgba(10,30,60,.18);display:flex;flex-direction:column;animation:drin .22s ease}
+@keyframes drin{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.drawer .dh{padding:14px 18px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:8px;font-weight:600;color:#1f2d3d;flex-shrink:0}
+.drawer .db{flex:1;overflow-y:auto;padding:18px}
+.drawer .df{padding:12px 18px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+
+/* ===== 编辑应用弹层 ===== */
+.ovl{position:fixed;inset:0;background:rgba(31,45,61,.4);z-index:80;display:flex;align-items:center;justify-content:center}
+.ovl .obox{width:420px;background:#fff;border-radius:8px;overflow:hidden}
+.ovl .oht{display:flex;align-items:center;padding:14px 18px;font-weight:600;color:#1f2d3d;border-bottom:1px solid #f0f0f0}
+.ovl .oht .x{margin-left:auto;color:#8c8c8c;font-size:16px;padding:0 2px;cursor:pointer;font-weight:400}
+.obox .fi label{width:76px;text-align:left}
+.ovl .obd{padding:18px}
+.frow2{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.frow2 label{width:78px;text-align:right;color:#595959;line-height:30px;flex-shrink:0;font-size:12.5px;white-space:nowrap}
+.frow2 .fval{flex:1;line-height:30px;color:#262626;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow2 select,.frow2 input{flex:1;height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 8px;background:#fff;min-width:0}
+.frow2 textarea{flex:1;height:74px;border:1px solid #d9d9d9;border-radius:4px;padding:6px 8px;resize:none;line-height:1.5;min-width:0}
+.frow2:last-child{margin-bottom:2px}
+.ovl .of{padding:12px 18px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px}
+
+/* ===== Toast ===== */
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#1f2d3d;color:#fff;padding:9px 20px;border-radius:6px;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.2);animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+.hidden{display:none!important}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mb12{margin-bottom:12px}
+.red{color:#c53030}.gray{color:#8c8c8c}
+.ctip{position:fixed;z-index:99;background:#fff;border:1px solid #e5e9ee;box-shadow:0 4px 16px rgba(10,30,60,.16);border-radius:5px;padding:7px 11px;font-size:12px;color:#434343;pointer-events:none;white-space:nowrap}
+.ctip .tt{color:#8c8c8c;margin-bottom:3px}
+.stat{cursor:pointer}
+.stat .u{font-size:12px;color:#8c8c8c;font-weight:400;margin-left:3px}
+.tcut{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tblwrap tbody tr:hover,.tblwrap tr:hover{background:#f7fafd}
+.tnum{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><span class="dot">智</span>智慧CRM</div>
+  <nav class="toptabs">
+    <button class="toptab" id="tab-crm" onclick="A.tab('crm')">CRM</button>
+    <button class="toptab" id="tab-ai" onclick="A.tab('ai')">智能体</button>
+  </nav>
+  <div class="topright" id="topuser"></div>
+</header>
+<div class="layout">
+  <aside class="nav" id="crmnav"></aside>
+  <aside class="nav hidden" id="ainav"></aside>
+  <main class="main" id="main"></main>
+</div>
+<button class="fab" id="fab" onclick="A.fab()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.4" fill="#fff"/><circle cx="15" cy="13" r="1.4" fill="#fff"/><path d="M12 7V4M8 4h8"/></svg>AI 助手</button>
+<div id="asst"></div>
+<div id="ovl"></div>
+<div id="toastbox"></div>
+<div id="charttip" class="ctip" style="display:none"></div>
+<script>
+/* ================= 数据 ================= */
+const TODAY = '2026-12-02';
+function dStr(d){const t=new Date(2026,11,2-d);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+const OWNERS=['唯安','张明','李静','王强','赵敏','陈晨'];
+const C=[
+{id:1,name:'华卓智能装备有限公司',code:'KH-2026-0031',ind:'智能装备制造',lv:'A',src:'展会',rg:'苏州',ow:'张明',st:'合作中',fd:2,cr:'2025-03-14'},
+{id:2,name:'珀莱医疗器械股份有限公司',code:'KH-2026-0044',ind:'医疗器械',lv:'A',src:'官网',rg:'上海',ow:'张明',st:'合作中',fd:1,cr:'2025-05-22'},
+{id:3,name:'泰衡检测认证有限公司',code:'KH-2026-0052',ind:'专业服务',lv:'A',src:'400电话',rg:'上海',ow:'张明',st:'合作中',fd:1,cr:'2025-06-18'},
+{id:4,name:'蓝湾生物科技有限公司',code:'KH-2026-0067',ind:'生物医药',lv:'A',src:'转介绍',rg:'上海',ow:'李静',st:'合作中',fd:5,cr:'2025-08-05'},
+{id:5,name:'曜石新材料有限公司',code:'KH-2026-0071',ind:'新材料',lv:'A',src:'展会',rg:'苏州',ow:'李静',st:'跟进中',fd:15,cr:'2025-09-11'},
+{id:6,name:'望川精密机械有限公司',code:'KH-2026-0086',ind:'智能装备制造',lv:'A',src:'转介绍',rg:'无锡',ow:'张明',st:'跟进中',fd:13,cr:'2026-01-09'},
+{id:7,name:'星驰汽车零部件股份有限公司',code:'KH-2026-0093',ind:'汽车零部件',lv:'B',src:'官网',rg:'宁波',ow:'张明',st:'跟进中',fd:12,cr:'2026-02-27'},
+{id:8,name:'恒基物流集团有限公司',code:'KH-2026-0104',ind:'物流仓储',lv:'B',src:'400电话',rg:'宁波',ow:'王强',st:'跟进中',fd:9,cr:'2026-04-15'},
+{id:9,name:'启程教育科技集团有限公司',code:'KH-2026-0112',ind:'软件和信息技术服务业',lv:'B',src:'转介绍',rg:'杭州',ow:'陈晨',st:'合作中',fd:6,cr:'2026-05-20'},
+{id:10,name:'中锐建筑设计院',code:'KH-2026-0125',ind:'建筑工程',lv:'B',src:'转介绍',rg:'南京',ow:'李静',st:'跟进中',fd:11,cr:'2026-06-30'},
+{id:11,name:'拓界信息技术有限公司',code:'KH-2026-0131',ind:'软件和信息技术服务业',lv:'B',src:'展会',rg:'南京',ow:'赵敏',st:'跟进中',fd:8,cr:'2026-07-16'},
+{id:12,name:'白鹭化纤股份有限公司',code:'KH-2026-0138',ind:'新材料',lv:'B',src:'官网',rg:'南京',ow:'李静',st:'跟进中',fd:7,cr:'2026-08-08'},
+{id:13,name:'峰领体育用品有限公司',code:'KH-2026-0145',ind:'商贸零售',lv:'B',src:'展会',rg:'杭州',ow:'陈晨',st:'合作中',fd:5,cr:'2026-08-21'},
+{id:14,name:'澜悦食品有限公司',code:'KH-2026-0152',ind:'食品饮料',lv:'C',src:'官网',rg:'杭州',ow:'赵敏',st:'跟进中',fd:4,cr:'2026-09-05'},
+{id:15,name:'云杉环保设备有限公司',code:'KH-2026-0159',ind:'智能装备制造',lv:'C',src:'400电话',rg:'无锡',ow:'王强',st:'跟进中',fd:21,cr:'2026-09-17'},
+{id:16,name:'瑞可达连接器股份有限公司',code:'KH-2026-0166',ind:'汽车零部件',lv:'B',src:'展会',rg:'苏州',ow:'王强',st:'跟进中',fd:6,cr:'2026-10-09'},
+{id:17,name:'禾望电子科技有限公司',code:'KH-2026-0173',ind:'软件和信息技术服务业',lv:'C',src:'转介绍',rg:'杭州',ow:'赵敏',st:'合作中',fd:10,cr:'2026-10-23'},
+{id:18,name:'绿茵环境工程有限公司',code:'KH-2026-0178',ind:'建筑工程',lv:'C',src:'400电话',rg:'宁波',ow:'陈晨',st:'跟进中',fd:18,cr:'2026-11-04'},
+{id:19,name:'千屿供应链管理有限公司',code:'KH-2026-0183',ind:'物流仓储',lv:'C',src:'其他',rg:'上海',ow:'王强',st:'跟进中',fd:25,cr:'2026-11-12'},
+{id:20,name:'岚山文化旅游发展有限公司',code:'KH-2026-0187',ind:'专业服务',lv:'C',src:'其他',rg:'杭州',ow:'陈晨',st:'暂停',fd:30,cr:'2026-11-18'},
+{id:21,name:'鼎汇建材集团有限公司',code:'KH-2026-0191',ind:'建筑工程',lv:'C',src:'官网',rg:'苏州',ow:'李静',st:'暂停',fd:9,cr:'2026-11-24'}
+];
+let NEWC=null; // AI/手动新增客户（置顶+新增角标）
+const LVcls={'A':'t-red','B':'t-blue','C':'t-gray'};
+const STcls={'合作中':'t-green','跟进中':'t-blue','暂停':'t-gray','流失':'t-red'};
+const APPS=[
+{id:'dash',name:'销售业绩看板',inMy:true,updated:'2026-12-02 14:30',taskId:'ts_dash'},
+{id:'follow',name:'客户跟进提醒工具',inMy:false,created:false,updated:'2026-12-02 10:20'},
+{id:'funnel',name:'商机漏斗看板',inMy:true,updated:'2026-12-01 17:26',taskId:'ts_funnel'},
+{id:'pay',name:'回款进度跟踪',inMy:true,updated:'2026-11-28 16:12',taskId:'ts_pay'},
+{id:'srcstat',name:'本月新增客户统计',inMy:false,created:false,updated:'2026-12-02 11:05'}
+];
+const RULES_TEXT='优先使用 CRM 中的业务数据回答问题。\n输出内容尽量采用表格形式。\n涉及业务数据提交时，需要人工确认。';
+const SKILLS=[
+{n:'商机赢率评估',prompt:'角色：销售赢率评估专家\n输入：商机名称（默认当前商机）\n\n步骤：\n1. 读取商机阶段、金额、关键动作与时间线\n2. 比对近 90 天同类赢单商机\n3. 输出 0-100 赢率评分与三条改进建议\n\n输出：表格（评分 / 关键因子 / 建议）',d:'读取商机阶段、关键动作与时间线，输出赢率评分和赢单建议',sc:'周销售会议、单点商机突破',inp:'商机名称（默认当前商机）',act:'汇总商机字段、联系人与拜访记录，按赢率模型打分并给出三条改进建议',owner:'系统管理员',time:'2026-08-12'},
+{n:'拜访纪要生成',prompt:'角色：销售助理\n输入：拜访笔记或录音转写文本\n\n步骤：\n1. 按时间线提取沟通要点\n2. 识别客户关注点与异议\n3. 生成待办清单与下一步计划\n\n输出：背景 / 要点 / 待办 / 风险 四段结构',d:'把拜访笔记整理成标准纪要，自动提取待办与下一步计划',sc:'客户拜访结束当天',inp:'拜访笔记或录音转写文本',act:'按公司纪要模板输出背景、要点、待办、风险四段结构',owner:'系统管理员',time:'2026-08-12'},
+{n:'合同风险扫描',prompt:'角色：合同审查助手（法务规则库 v2）\n输入：合同文件（PDF / Word）\n\n步骤：\n1. 提取付款、验收、违约、知识产权条款\n2. 逐条比对风险清单\n3. 输出高/中/低风险与修改建议\n\n输出：风险清单表格',d:'检查合同中付款、验收、违约条款并标记风险等级',sc:'合同签订前自查',inp:'合同文件（PDF / Word）',act:'条款级比对风险清单，输出高/中/低风险与修改建议',owner:'法务部共享',time:'2026-09-03'},
+{n:'周报一键生成',prompt:'角色：销售运营助手\n输入：统计周期（默认本周）\n\n步骤：\n1. 汇总跟进、商机推进与回款数据\n2. 与上周对比变化\n3. 按部门周报模板成稿\n\n输出：周报正文 + 数据附表',d:'汇总本周跟进、商机推进与回款，按模板生成销售周报',sc:'每周五提交周报前',inp:'统计周期（默认本周）',act:'拉取 CRM 数据按部门模板成稿，可一键抄送主管',owner:'系统管理员',time:'2026-09-03'},
+{n:'公海回收提醒',prompt:'角色：销售运营助手\n输入：回收规则（默认 30 天未跟进）\n\n步骤：\n1. 筛选超期未跟进客户\n2. 标记最后跟进人与原因\n3. 生成回收执行清单\n\n输出：回收名单表格',d:'扫描超期未跟进客户，生成公海回收名单与执行清单',sc:'每月公海清理',inp:'回收规则（默认 30 天未跟进）',act:'按规则筛出客户名单，标记最后跟进人与原因',owner:'销售运营部',time:'2026-10-15'},
+{n:'报价单初稿生成',prompt:'角色：售前报价助手\n输入：客户名称 + 产品清单\n\n步骤：\n1. 匹配产品目录与价格策略\n2. 计算标准价与建议折扣\n3. 生成报价单草稿并预留折扣审批位\n\n输出：报价单草稿',d:'依据产品目录与折扣规则生成报价单初稿',sc:'客户询价响应',inp:'客户名称 + 产品清单',act:'套用价格策略生成报价单草稿，预留折扣审批位',owner:'销售运营部',time:'2026-10-15'}];
+let MY_SKILLS=[{n:'客户逾期回款催办',prompt:'角色：回款催办助手\n输入：客户名称或账期\n\n输出：催办话术与跟进清单表格',d:'按逾期天数生成催办话术与跟进清单',sc:'回款逾期跟进',inp:'客户名称或账期',act:'生成催办清单与话术模板',owner:'李静',time:'2026-11-20'}];
+const ORG={root:'全公司',depts:['销售一部','销售二部','销售三部','销售运营部','法务部','市场部']};
+const APPROVALS=[
+{id:'ap1',name:'客户逾期回款催办',by:'李静',st:'待审批',appr:'唯安',d:'按逾期天数生成催办话术与跟进清单',sc:'回款逾期跟进',act:'生成催办清单与话术模板'},
+{id:'ap2',name:'商机赢率自评助手',by:'王强',st:'待审批',appr:'唯安',d:'根据商机阶段与互动记录评估赢率',sc:'商机复盘',act:'输出赢率评分与关键影响因子'},
+{id:'ap3',name:'周报数据自动汇总',by:'陈晨',st:'已通过',appr:'唯安',d:'按周汇总跟进与回款生成周报',sc:'每周例会前',act:'汇总 CRM 数据并生成周报',scope:['销售一部','销售二部']},
+{id:'ap4',name:'竞品动态周报',by:'赵敏',st:'已驳回',appr:'唯安',reason:'数据来源未接入，暂不具备落地条件',d:'汇总本周竞品公开动态',sc:'市场竞争分析',act:'抓取并汇总竞品信息'}];
+let TASKS=[
+{id:'ts_dash',name:'创建销售业绩看板',type:'应用创建',time:'12-02 14:28',status:'已完成',msgs:[
+{role:'u',text:'帮我创建一个销售业绩看板，展示目标完成和近 6 个月趋势'},
+{role:'a',trace:[{n:'需求分析',st:'ok',out:'识别为数据看板 · 数据源：销售目标与签单数据'},{n:'匹配 CRM 数据',st:'ok',out:'命中 8 个指标 · 近 6 个月数据'},{n:'生成应用页面',st:'ok',out:'1 个看板页 + 1 个趋势图'},{n:'渲染组件',st:'ok',out:'用时 2.6 秒'}]},
+{role:'a',card:'appResult',appId:'dash',res:['看板页 · 趋势图 · 重点客户','销售目标与签单数据']}]},
+{id:'ts_follow',name:'创建客户跟进提醒工具',type:'应用创建',time:'12-02 10:18',status:'已完成',msgs:[
+{role:'u',text:'帮我创建一个客户跟进提醒工具，展示超过 7 天未跟进的客户，支持按负责人筛选'},
+{role:'a',trace:[{n:'需求分析',st:'ok',out:'识别为提醒列表 · 数据源：客户跟进记录'},{n:'匹配 CRM 数据',st:'ok',out:'命中客户表 12 个字段 · 跟进记录 6 条'},{n:'生成应用页面',st:'ok',out:'1 个提醒列表 + 1 个负责人筛选器'},{n:'渲染组件',st:'ok',out:'用时 2.8 秒'}]},
+{role:'a',text:'「客户跟进提醒工具」已生成，可在右侧预览查看。'}]},
+{id:'ts_funnel',name:'创建商机漏斗看板',type:'应用创建',time:'12-01 17:24',status:'已完成',msgs:[
+{role:'u',text:'帮我创建一个商机漏斗看板，展示各阶段数量和金额'},
+{role:'a',trace:[{n:'需求分析',st:'ok',out:'识别为漏斗图 · 数据源：商机表'},{n:'匹配 CRM 数据',st:'ok',out:'命中 5 个阶段 · 金额 3600 万'},{n:'生成应用页面',st:'ok',out:'1 个漏斗图 + 1 张转化率表'},{n:'渲染组件',st:'ok',out:'用时 2.5 秒'}]},
+{role:'a',text:'「商机漏斗看板」已生成，可在右侧预览查看。'}]},
+{id:'ts_goal',name:'生成销售目标分析卡片',type:'数据分析',time:'12-01 16:40',status:'已完成',msgs:[
+{role:'u',text:'帮我生成今年销售目标完成情况分析卡片'},
+{role:'a',text:'已根据 CRM 数据生成分析卡片：',card:'goal'}]},
+{id:'ts_pay',name:'创建回款进度跟踪',type:'应用创建',time:'11-28 16:10',status:'已完成',msgs:[
+{role:'u',text:'帮我创建一个回款进度跟踪应用，展示累计回款和逾期'},
+{role:'a',trace:[{n:'需求分析',st:'ok',out:'识别为进度看板 · 数据源：合同与回款表'},{n:'匹配 CRM 数据',st:'ok',out:'命中 4 个指标 · 待回款 128.6 万'},{n:'生成应用页面',st:'ok',out:'1 个进度看板 + 1 张回款表'},{n:'渲染组件',st:'ok',out:'用时 2.7 秒'}]},
+{role:'a',text:'「回款进度跟踪」已生成，可在右侧预览查看。'}]}];
+let TID='t0';
+const ICONS={
+home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/>',
+book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+box:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+headset:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>',
+sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/>',
+zap:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+chev:'<path d="M9 18l6-6-6-6"/>',
+chevR:'<path d="M9 18l6-6-6-6"/>',
+chevL:'<path d="M15 18l-6-6 6-6"/>',
+up:'<path d="M21 15V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11l5-5z"/><path d="M12 8v6M9 11h6"/>',
+send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+book2:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/>'
+};
+function ic(n,s=15){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
+const GICON={'工作台':'home','线索管理':'userplus','客户管理':'users','联系人管理':'book','商机管理':'target','跟进管理':'phone','产品与报价':'box','合同与回款':'file','服务管理':'headset','数据分析':'chart','审批中心':'check','系统管理':'sliders'};
+const AICON={'apps':'grid','newtask':'edit','skills':'zap','approve':'check','rules':'sliders'};
+const CRM_NAV=[['工作台',[['工作台','workbench'],['待办事项','p2'],['消息通知','p2']]],
+['线索管理',[['线索列表','lead'],['线索池','p2'],['线索转化','p2']]],
+['客户管理',[['客户列表','cust'],['客户公海','p2'],['客户标签','p2']]],
+['联系人管理',[['联系人列表','p2'],['联系人关系','p2']]],
+['商机管理',[['商机列表','opp'],['销售漏斗','funnel'],['商机预测','p2']]],
+['跟进管理',[['跟进记录','followp'],['跟进计划','p2']]],
+['产品与报价',[['产品目录','p2'],['报价单','p2']]],
+['合同与回款',[['合同列表','contract'],['合同审批','p2'],['回款管理','p2']]],
+['服务管理',[['服务工单','p2'],['客户反馈','p2']]],
+['数据分析',[['客户分析','p2'],['销售分析','analysis'],['业绩报表','p2']]],
+['审批中心',[['我的申请','p2'],['待我审批','p2']]],
+['系统管理',[['用户管理','p2'],['角色权限','p2'],['基础配置','p2']]]];
+const AI_NAV=[['我的应用','apps'],['新建任务','newtask'],['技能库','skills'],['审批','approve'],['规则','rules']];
+
+/* ================= 状态 ================= */
+const S={tab:'crm',crm:'workbench',ai:'apps',custId:null,dtab:'基本信息',clist:C.slice(),page:1,query:null,formMode:'new',editId:null,editFrom:null,delId:null,fuCustId:null,fuExtra:{},
+leadId:null,ldtab:'基本信息',leadVals:{},leadUid:0,aiFill:false,fillIdx:0,fillTimer:null,fillDone:false,autoSaveT:null,fillFile:null,
+myApps:['dash'],editMode:false,editSnap:null,editTab:'all',curApp:'dash',threshold:7,
+tasks:TASKS,curTask:'t0',msgs:TASKS[0].msgs.slice(),genBusy:false,
+asstOpen:false,asstStep:'idle',skillFill:'',mini:false,gOpen:{'工作台':true},
+appView:null,menuApp:null,pop:null,model:'标准模式',chatFile:null,genApp:null,prevFold:false,prevW:560,pendingCreate:false,renTask:null,renApp:null,hMenu:null,sklTab:'企业技能',skillDet:null,skillQ:'',rulesText:RULES_TEXT,rulesUpdated:'2026-12-02 09:00',uMenu:null,apvId:null,apvRej:null,skFiles:[],skEdit:false,inputDraft:''};
+
+/* ================= 图表 ================= */
+function lineChart(data,labels,w,h,unit,s2,n2,tips){
+ const all=s2?s2.concat(data):data;
+ const raw=Math.max(...all)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),norm=raw/mag;
+ const step=([1,2,3,4,5,6,8,10].find(x=>x>=norm))*mag,max=step*4,min=0;
+ const dec=Math.max(0,-Math.floor(Math.log10(step)+1e-9));
+ const W=w-46,H=h-30,gw=W/(data.length-1);
+ const yv=v=>6+(H-12)*(1-(v-min)/(max-min));
+ let g='';for(let i=1;i<=4;i++){const y=yv(max*i/4);g+=`<line x1="40" y1="${y.toFixed(1)}" x2="${w-6}" y2="${y.toFixed(1)}" stroke="#eceff3" stroke-width="1"/>`}
+ g+=`<line x1="40" y1="${H-4}" x2="${w-6}" y2="${H-4}" stroke="#d9dee6" stroke-width="1"/>`;
+ const ft=v=>dec===0?String(Math.round(v)):v.toFixed(dec).replace(/\.0$/,'');
+ const ticks=[0,1,2,3,4].map(i=>{const y=yv(max*i/4)+4;return `<text x="36" y="${y.toFixed(1)}" text-anchor="end" class="axis tnum">${ft(max*i/4)}</text>`}).join('');
+ const xl=labels.map((l,i)=>{if(!l)return '';const a=i===0?'start':i===data.length-1?'end':'middle';return `<text x="${(40+gw*i).toFixed(1)}" y="${h-8}" text-anchor="${a}" class="axis">${l}</text>`}).join('');
+ const gid='lg'+w+'x'+h+(s2?'s':'');
+ const grad=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(37,125,224,.16)"/><stop offset="1" stop-color="rgba(37,125,224,0)"/></linearGradient></defs>`;
+ const pts=data.map((v,i)=>[40+gw*i,yv(v)]);
+ const pl=pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+ const area=`${pl} ${(40+gw*(data.length-1)).toFixed(1)},${H-4} 40,${H-4}`;
+ let s2m='';
+ if(s2){const p2=s2.map((v,i)=>[40+gw*i,yv(v)].map(n=>n.toFixed(1)).join(',')).join(' ');
+  s2m=`<polyline points="${p2}" fill="none" stroke="#9aa7b5" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>`;}
+ const dense=data.length>12;
+ const dots=dense
+  ?`<circle cx="${pts[pts.length-1][0].toFixed(1)}" cy="${pts[pts.length-1][1].toFixed(1)}" r="3.5" fill="#257de0" stroke="#fff" stroke-width="2"/>`
+  :pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="${i===pts.length-1?'#257de0':'#fff'}" stroke="#257de0" stroke-width="2"/>`).join('');
+ const lp=pts[pts.length-1];
+ const endL=`<text x="${(lp[0]-3).toFixed(1)}" y="${(lp[1]-10).toFixed(1)}" text-anchor="end" class="tnum" style="font-size:12px;font-weight:600" fill="#1f2d3d">${data[data.length-1]}${unit||''}</text>`;
+ const l1=s2?'本年':'当前';
+ const tps=tips||labels;
+ const hits=labels.map((l,i)=>{const p=pts[i];
+  return `<rect x="${(40+gw*i-gw/2).toFixed(1)}" y="4" width="${gw.toFixed(1)}" height="${H-2}" fill="transparent" onmousemove="A.cTip(event,'${tps[i]}','${l1}','${data[i]}${unit||''}','${s2?`${n2||'上年同期'}：${s2[i]}${unit||''}`:''}');A.cDot('${gid}hd',${p[0].toFixed(1)},${p[1].toFixed(1)})" onmouseleave="A.hTip();A.cHide('${gid}hd')"/>`;
+ }).join('');
+ const hd=`<circle id="${gid}hd" r="4" fill="#257de0" stroke="#fff" stroke-width="2" style="display:none" pointer-events="none"/>`;
+ return `<svg width="100%" viewBox="0 0 ${w} ${h}" style="display:block">${grad}${g}${ticks}${xl}<polygon points="${area}" fill="url(#${gid})"/>${s2m}<polyline points="${pl}" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}${endL}${hits}${hd}</svg>`;
+}
+function barChart(items,unit){
+ const max=Math.max(...items.map(i=>i[1]));
+ return `<div class="barchart">${items.map(it=>`<div class="bcol" title="${it[0]}：${it[1]}${unit}"><span class="bv tnum">${it[1]}</span><div class="bar" style="height:${Math.max(4,Math.round(it[1]/max*108))}px"></div><span class="bl">${it[0]}</span></div>`).join('')}</div>`;
+}
+function funnel(stages){
+ const cols=['#84b9f3','#519ced','#257de0','#1b64be','#0f4a96'];
+ const max=stages[0][1];
+ return `<div>${stages.map((s,i)=>`<div class="hbar" title="${s[0]}：${s[1]}个 / ${s[2]}万"><span class="hl">${s[0]}</span><div class="htrack"><div class="hfill" style="width:${Math.round(s[1]/max*100)}%;background:${cols[i]};min-width:24px"></div></div><span class="hv tnum">${s[1]}个 · ${s[2]}万</span></div>`).join('')}</div>`;
+}
+/* ================= 渲染：框架 ================= */
+function itemOn(k,n){return k!=='p2'?S.crm===k:(S.crm==='p2'&&S.p2name===n)}
+function sfoot(){return `<div class="sfoot"><button onclick="A.toggleMini()">${S.mini?ic('chev'):ic('chevL')}<span${S.mini?' style="display:none"':''}>收起菜单</span></button></div>`}
+function navCRM(){
+ return `<div class="nscroll">`+CRM_NAV.map(([g,items])=>{
+  const open=S.gOpen[g];
+  return `<div class="ng ${open?'open':''}">
+   <div class="ngh" onclick="A.toggleGroup('${g}')" title="${g}">${ic(GICON[g]||'grid')}<span>${g}</span><span class="chev">${ic('chev',13)}</span></div>
+   <div class="ngb">`+items.map(x=>`<div class="ns ${itemOn(x[1],x[0])?'on':''}" onclick="A.navCrm('${x[1]}','${x[0]}')">${x[0]}</div>`).join('')+`</div>
+   <div class="fly"><div class="ft">${g}</div>`+items.map(x=>`<div class="fitem ${itemOn(x[1],x[0])?'on':''}" onclick="A.navCrm('${x[1]}','${x[0]}')">${x[0]}</div>`).join('')+`</div>
+  </div>`;
+ }).join('')+`</div>`+sfoot();
+}
+function navAI(){
+ return `<div class="nscroll">`+AI_NAV.map(([n,k])=>`<div class="ngh ${S.ai===k&&!S.editing?'on':''}" onclick="A.navAi('${k}')" title="${n}">${ic(AICON[k])}<span>${n}</span></div>`).join('')
+ +`<div class="hsec"><div class="ht">历史任务</div>`+(S.tasks.length?S.tasks.map(t=>{
+   const ren=S.renTask===t.id;
+   return `<div class="hitem ${S.ai==='newtask'&&S.curTask===t.id?'on':''}" ${ren?'':`onclick="A.taskOpen('${t.id}')"`} title="${t.name}">
+    ${t.status==='处理中'?'<span class="sp" style="width:11px;height:11px;border:2px solid #d6e6fb;border-top-color:#4aa3ff;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0"></span>':''}
+    <span class="nm">${ren?`<input class="ren-in" id="renin" value="${t.name}" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter')A.renSave()"><span class="ren-btn" onclick="event.stopPropagation();A.renSave()">存</span><span class="ren-btn" style="color:#8c8c8c" onclick="event.stopPropagation();A.renCancel()">取</span>`:t.name}</span>
+    <span class="hmore" onclick="event.stopPropagation();A.hMenu('${t.id}')">⋯</span>
+    ${S.hMenu===t.id?`<div class="menuwrap" onclick="A.hMenuClose()"></div><div class="mpop" style="top:26px;right:6px"><div class="mi" onclick="A.hMenuClose();A.hRename('${t.id}')">重命名</div><div class="mi danger" onclick="A.hMenuClose();A.taskDelConfirm('${t.id}')">删除</div></div>`:''}
+   </div>`}).join(''):'<div style="padding:4px 10px;color:#5e718a;font-size:12px">暂无任务</div>')+`</div></div>`+sfoot();
+}
+function crumb(path,home){return `<div class="crumb"><a onclick="${home||"A.navCrm('workbench','工作台')"}">首页</a>`+path.map((p,i)=>` / `+(i===path.length-1?`<b>${p[0]}</b>`:`<a onclick="${p[1]}">${p[0]}</a>`)).join('')+`</div>`;}
+
+function topUserHtml(){return `<div class="topuser" onclick="A.uMenuToggle()"><span class="avatar">唯</span><span class="uname">唯安</span><span class="gray" style="font-size:10px">▾</span>${S.uMenu?'<div class="menuwrap" onclick="event.stopPropagation();A.uMenuToggle()"></div><div class="umenu"><div class="mi" onclick="event.stopPropagation();A.uCenter()">个人中心</div><div class="mi" onclick="event.stopPropagation();A.logout()">退出登录</div></div>':''}</div>`}
+function rUserCenter(){
+ return crumb([['个人中心','']])+`<div class="body">
+ <div class="card"><div class="ct">基本信息<button class="btn btn-o" style="margin-left:auto" onclick="toast('演示环境不可修改')">编辑资料</button></div>
+  <div style="display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;margin-bottom:14px"><span class="avatar" style="width:52px;height:52px;font-size:20px">唯</span><div style="line-height:1.8"><div style="font-weight:600;font-size:15px">唯安</div><div class="gray">销售一部 · 销售人员</div></div></div>
+  <div class="kv">${[['账号','weian@company.cn'],['手机','138****8888'],['邮箱','weian@company.cn']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
+ </div>
+ <div class="card"><div class="ct">安全设置</div>
+  <div class="kv" style="grid-template-columns:1fr 1fr;gap:10px 18px">
+   <div><div class="k">登录密码</div><div class="v">已设置，上次修改 2026-09-18　<button class="btn-t" onclick="toast('演示环境不可修改')">修改</button></div></div>
+   <div><div class="k">上次登录</div><div class="v tnum">2026-12-02 08:47　IP 10.12.86.24（内网）</div></div>
+  </div>
+ </div>
+ </div>`;
+}
+function render(){
+ document.getElementById('topuser').innerHTML=topUserHtml();
+ document.getElementById('tab-crm').classList.toggle('active',S.tab==='crm');
+ document.getElementById('tab-ai').classList.toggle('active',S.tab==='ai');
+ document.getElementById('crmnav').classList.toggle('hidden',S.tab!=='crm');
+ document.getElementById('ainav').classList.toggle('hidden',S.tab!=='ai');
+ document.getElementById('crmnav').classList.toggle('mini',S.mini);
+ document.getElementById('ainav').classList.toggle('mini',S.mini);
+ document.getElementById('crmnav').innerHTML=navCRM();
+ document.getElementById('ainav').innerHTML=navAI();
+ document.getElementById('fab').classList.toggle('hidden',S.tab!=='crm'||S.crm==='ucenter');
+ if(!S.asstOpen)document.getElementById('asst').innerHTML='';
+ const ci0=document.getElementById('cin');if(ci0)S.inputDraft=ci0.value;
+ const m=document.getElementById('main');
+ if(S.tab==='crm'){
+   const F={workbench:rWorkbench,cust:rCustList,custnew:rCustNew,custdetail:rCustDetail,ucenter:rUserCenter,lead:rLead,leadnew:rLeadNew,leaddetail:rLeadDetail,opp:rOpp,funnel:rFunnel,followp:rFollowRec,contract:rContract,analysis:rAnalysis,p2:rP2};
+   m.innerHTML=(F[S.crm]||rP2)();
+   m.scrollTop=0;
+ }else{
+   const F={apps:rApps,newtask:rNewTask,skills:rSkills,approve:rApprove,rules:rRules};
+   m.innerHTML=(F[S.ai]||rApps)();
+   m.scrollTop=0;
+   if(S.ai==='newtask')renderChat();
+ }
+}
+function toast(msg){const b=document.getElementById('toastbox');b.innerHTML=`<div class="toast">${msg}</div>`;clearTimeout(toast._t);toast._t=setTimeout(()=>b.innerHTML='',2200);}
+
+/* ================= CRM 工作台 ================= */
+const WB_D30=[0.41,0.38,0.52,0.47,0.08,0.05,0.43,0.55,0.49,0.36,0.58,0.11,0.06,0.44,0.39,0.86,0.47,0.52,0.09,0.04,0.45,0.51,0.38,0.56,0.61,0.07,0.05,0.42,0.55,0.52];
+const WB_L30=['11/03','','','','','','','11/10','','','','','','','11/17','','','','','','','11/24','','','','','','','','12/02'];
+const WB_TIP30=['11月3日','11月4日','11月5日','11月6日','11月7日','11月8日','11月9日','11月10日','11月11日','11月12日','11月13日','11月14日','11月15日','11月16日','11月17日','11月18日','11月19日','11月20日','11月21日','11月22日','11月23日','11月24日','11月25日','11月26日','11月27日','11月28日','11月29日','11月30日','12月1日','12月2日'];
+const FUW=['沟通二期方案细节，约定下周演示','确认预算范围与决策流程','同步实施计划，客户确认排期','发送产品资料，约下次沟通'];
+function rWorkbench(){
+ const tiles=[['我的客户','46','户','+3 较上月','cust','客户列表'],['本月新增客户','3','户','+1 较上月同期','cust','客户列表'],['本月新增商机','2','个','+1 较上月同期','opp','商机列表'],['本月销售额','1.6','万元','上月同期 1.2','analysis','销售分析']]
+ .map(t=>`<div class="stat" onclick="A.navCrm('${t[4]}','${t[5]}')"><div class="l">${t[0]}</div><div class="v tnum">${t[1]}<span class="u">${t[2]}</span></div><div class="d ${t[3].startsWith('+')?'d-up':''}">${t[3]}</div></div>`).join('');
+ const todo=[['今日 14:00','华卓智能装备 · 二次拜访','待办',0,1],['今日 16:30','恒基物流 · 报价单审批','审批',0,8],['已逾期 2 天','3个客户超过7天未跟进','提醒',1,0],['12月5日','泰衡检测 · 合同回款到期','提醒',0,3]].map(x=>`<tr><td class="tnum ${x[3]?'red':''}" style="width:84px">${x[0]}</td><td class="lk" onclick="A.wbTodo(${x[4]||''})">${x[1]}</td><td style="width:64px"><span class="tag ${x[2]==='审批'?'t-orange':x[2]==='提醒'?'t-cyan':'t-blue'}">${x[2]}</span></td></tr>`).join('');
+ const recents=C.slice(0,6).map((c,i)=>`<tr><td class="lk" onclick="A.openCustomer(${c.id})">${c.name}</td><td class="tcut" title="${FUW[i%4]}">${FUW[i%4]}</td><td>${c.ow}</td><td class="gray tnum">${dStr(c.fd).slice(5)}</td></tr>`).join('');
+ const sel=`<select style="margin-left:auto;height:26px;border:1px solid #d9d9d9;border-radius:4px;font-size:12px;color:#434343;padding:0 4px" onchange="A.wbTrend(this.value)"><option ${S.wbTrend!=='6m'?'selected':''} value="30d">近30天</option><option ${S.wbTrend==='6m'?'selected':''} value="6m">近6个月</option></select>`;
+ const chart=S.wbTrend==='6m'
+  ?lineChart([8.2,9.6,7.9,10.8,9.4,1.6],['7月','8月','9月','10月','11月','12月'],560,190,'万',[6.5,7.8,6.2,8.4,7.6,1.2],'上年同期')
+  :lineChart(WB_D30,WB_L30,560,190,'万',null,null,WB_TIP30);
+ const lg=S.wbTrend==='6m'?`<span style="margin-left:14px;display:flex;gap:14px;font-size:12px;color:#595959;font-weight:400"><span><i style="display:inline-block;width:14px;height:2px;background:#257de0;vertical-align:middle;margin-right:5px"></i>本年</span><span><i style="display:inline-block;width:14px;border-top:2px dashed #9aa7b5;vertical-align:middle;margin-right:5px"></i>上年同期</span></span>`:'';
+ return crumb([['工作台','']])+`<div class="body"><div class="statgrid">${tiles}</div>
+ <div class="grid32">
+  <div class="card"><div class="ct">销售额趋势<span class="sub">${S.wbTrend==='6m'?'近6个月 · 万元 · 12月截至2日':'近30天 · 万元'} </span>${lg}${sel}</div>${chart}</div>
+  <div class="card"><div class="ct">年度目标完成<span class="sub">2026 · 万元</span></div>
+   <div style="padding:10px 4px 4px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="tnum" style="font-size:20px;font-weight:600">88%</span><span class="gray tnum">105.5 / 120 万</span></div><div class="meter"><i style="width:88%"></i></div></div>
+   <table style="margin-top:14px"><tr><th>季度</th><th>目标</th><th>实际</th><th>达成率</th></tr>${[['Q1',28,24.6,'88%'],['Q2',30,27.8,'93%'],['Q3',32,30.1,'94%'],['Q4',30,23.0,'77% <span class="tag t-blue">进行中</span>']].map(q=>`<tr><td>${q[0]}</td><td class="tnum">${q[1]}万</td><td class="tnum">${q[2]}万</td><td class="tnum">${q[3]}</td></tr>`).join('')}</table>
+  </div>
+ </div>
+ <div class="grid2 mt12">
+  <div class="card" style="margin:0"><div class="ct">待办事项</div><table><tr><th>时间</th><th>事项</th><th>类型</th></tr>${todo}</table></div>
+  <div class="card" style="margin:0"><div class="ct">最近跟进</div><table><tr><th>客户</th><th>跟进内容</th><th>跟进人</th><th>日期</th></tr>${recents}</table></div>
+ </div></div>`;
+}
+
+/* ================= 客户列表 ================= */
+function custRows(){
+ let list=S.clist.slice();
+ if(NEWC)list.unshift(NEWC);
+ if(S.query){const q=S.query;list=list.filter(c=>(!q.kw||c.name.includes(q.kw))&&(!q.ind||c.ind===q.ind)&&(!q.lv||c.lv===q.lv)&&(!q.src||c.src===q.src)&&(!q.ow||c.ow===q.ow));}
+ return list;
+}
+function rCustList(){
+ const list=custRows();const ps=10;const pages=Math.max(1,Math.ceil(list.length/ps));if(S.page>pages)S.page=1;
+ const rows=list.slice((S.page-1)*ps,S.page*ps).map(c=>`<tr class="${c.isNew?'newrow':''}">
+  <td class="lk" onclick="A.openCustomer(${c.id})">${c.name}</td><td>${c.ind}</td>
+  <td><span class="tag ${LVcls[c.lv]}">${c.lv}类</span></td><td>${c.src}</td><td>${c.rg}</td><td>${c.ow}</td>
+  <td><span class="tag ${STcls[c.st]}">${c.st}</span></td><td class="gray">${dStr(c.fd)}</td>
+  <td><button class="btn-t" onclick="A.custEdit(${c.id})">编辑</button><button class="btn-t red" onclick="A.custDel(${c.id})">删除</button></td></tr>`).join('');
+ const q=S.query||{};
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return crumb([['客户管理',''],['客户列表','']])+`<div class="body">
+ <div class="qbar">
+  <div class="qi"><label>客户名称</label><input id="q-kw" placeholder="请输入客户名称" value="${q.kw||''}"></div>
+  <div class="qi"><label>所属行业</label>${sel('q-ind',['软件和信息技术服务业','智能装备制造','汽车零部件','医疗器械','生物医药','新材料','食品饮料','物流仓储','建筑工程','专业服务','商贸零售'],q.ind,'全部')}</div>
+  <div class="qi"><label>客户等级</label>${sel('q-lv',['A','B','C'],q.lv,'全部')}</div>
+  <div class="qi"><label>客户来源</label>${sel('q-src',['官网','转介绍','展会','400电话','其他'],q.src,'全部')}</div>
+  <div class="qi"><label>负责人</label>${sel('q-ow',OWNERS,q.ow,'全部')}</div>
+  <button class="btn btn-p" onclick="A.queryList()">查询</button>
+  <button class="btn btn-o" onclick="A.resetList()">重置</button>
+ </div>
+ <div class="ops"><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导入</button><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导出</button><button class="btn btn-p" onclick="A.custNew()">+ 新增客户</button></div>
+ <div class="tblwrap"><table>
+  <tr><th>客户名称</th><th>所属行业</th><th>客户等级</th><th>客户来源</th><th>所属地区</th><th>负责人</th><th>客户状态</th><th>最近跟进</th><th style="width:110px">操作</th></tr>
+  ${rows||'<tr><td colspan="9"><div class="empty"><div class="eicon">📭</div>暂无符合条件的客户</div></td></tr>'}</table>
+  <div class="pager"><span class="gray tnum">共 ${list.length} 条</span>
+  ${Array.from({length:pages},(_,i)=>`<button class="pg ${S.page===i+1?'on':''}" onclick="A.pageTo(${i+1})">${i+1}</button>`).join('')}
+  <select style="height:26px;border:1px solid #d9d9d9;border-radius:4px" onchange="A.toast('演示版本暂未开放')"><option>10条/页</option><option>20条/页</option></select></div>
+ </div></div>`;
+}
+/* ================= 新增客户（含AI填报） ================= */
+const FORM=[
+ ['企业基本信息',[
+  ['name','客户名称',1,'text','请输入客户全称'],['credit','统一社会信用代码',0,'text','请输入18位代码'],['ind','所属行业',1,'sel','',['软件和信息技术服务业','智能装备制造','汽车零部件','医疗器械','生物医药','新材料','食品饮料','物流仓储','建筑工程','专业服务','商贸零售']],
+  ['scale','企业规模',0,'sel','请选择',['大型企业（500人以上）','中型企业（100-499人）','小型企业（100人以下）']],['capital','注册资本',0,'text','如：5000万元'],['founded','成立年份',0,'text','如：2018年'],
+  ['site','企业官网',0,'text','https://'],['rg','所属地区',1,'sel','请选择',['杭州','苏州','宁波','上海','南京','无锡']],['addr','详细地址',0,'text','请输入详细地址']]],
+ ['客户分类信息',[
+  ['lv','客户等级',1,'sel','请选择',['A','B','C']],['src','客户来源',1,'sel','请选择',['官网','转介绍','展会','400电话','其他']],['st','客户状态',0,'sel','', ['跟进中','合作中','暂停','流失']]]],
+ ['联系人信息',[
+  ['cn','联系人姓名',1,'text','请输入姓名'],['ct','职务',0,'text','如：市场总监'],['cp','联系电话',1,'text','请输入手机号'],['ce','电子邮箱',0,'text','name@company.com']]],
+ ['业务归属信息',[
+  ['dept','所属部门',1,'sel','请选择',['销售一部','销售二部','销售三部']],['ow','客户负责人',1,'sel','请选择',OWNERS]]],
+ ['其他补充信息',[
+  ['rm','备注',0,'ta','补充说明客户背景、需求等信息']]]
+];
+const FLABEL={};FORM.forEach(([g,fs])=>fs.forEach(f=>FLABEL[f[0]]=f[1]));
+const QH={name:'青禾科技有限公司',credit:'91330106MA2H0F8X7K',ind:'软件和信息技术服务业',scale:'中型企业（100-499人）',capital:'5000万元',founded:'2018年',site:'www.qinghe-tech.com',rg:'杭州',addr:'西湖区文一西路99号数字经济产业园A座12层',lv:'A',src:'展会',st:'跟进中',cn:'王莉',ct:'市场总监',cp:'13857661234',ce:'wangli@qinghe-tech.com',dept:'销售一部',ow:'张明',rm:'2026智能制造（杭州）展会采集资料，重点意向客户，需求：客户全生命周期管理。'};
+function rCustNew(){
+ const banner=S.aiFill?(S.fillDone
+  ?`<div class="aibanner done"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a7d1c" stroke-width="3" style="margin-top:2px;flex-shrink:0"><path d="M5 13l4 4L19 7"/></svg><div style="flex:1"><div style="font-weight:600">AI 自动填写完成 <span class="tag t-green" style="margin-left:6px">已完成</span></div><div style="margin-top:4px">已成功填写 14 项客户信息，系统将自动保存并返回客户列表。</div></div></div>`
+  :`<div class="aibanner"><span class="sp"></span><div style="flex:1"><div style="font-weight:600">AI 正在自动填写客户信息 <span class="tag t-blue" style="margin-left:6px">处理中</span></div><div style="margin:8px 0 0;height:4px;background:#e6edf5;border-radius:2px;overflow:hidden"><div id="fillbar" style="height:100%;width:0;background:#257de0;transition:width .25s"></div></div><div style="margin-top:5px;font-size:12px">正在填写：<b id="fillfield">—</b><span class="gray">（<b id="fillprog" class="tnum">0</b> / 14）</span></div></div></div>`):'';
+ const dv=k=>(S.formVals&&S.formVals[k])||(k==='dept'?'销售一部':k==='ow'?'唯安':'');
+ const secs=FORM.map(([gt,fields])=>`<div class="formsec"><div class="fs-t">${gt}</div><div class="fgrid">${fields.map(f=>{
+  const [k,lab,req,tp,ph,opts]=f;
+  const sv=dv(k);
+  let ctl;
+  if(tp==='sel')ctl=`<select id="f-${k}"><option value="">${ph||'请选择'}</option>${(opts||[]).map(o=>`<option ${o===sv?'selected':''}>${o}</option>`).join('')}</select>`;
+  else if(tp==='ta')ctl=`<textarea id="f-${k}" placeholder="${ph}">${sv}</textarea>`;
+  else ctl=`<input id="f-${k}" placeholder="${ph}" value="${sv}">`;
+  return `<div class="fi"><label><span class="req">${req?'*':' '}</span>${lab}</label>${ctl}</div>`;
+ }).join('')}</div></div>`).join('');
+ return crumb([['客户管理','A.navCrm2()'],[S.formMode==='edit'?'编辑客户':'新增客户','']])+`<div class="body">${banner}
+ <div class="card">${secs}
+ <div class="fbtns"><button class="btn btn-o" onclick="A.custCancel()">取消</button><button class="btn btn-p" onclick="A.saveCustomer()">保 存</button></div>
+ </div></div>`;
+}
+function startAIFill(){
+ clearTimeout(S.fillTimer);clearTimeout(S.autoSaveT);S.fillDone=false;S.fillIdx=0;
+ const keys=['name','credit','ind','scale','capital','founded','site','rg','addr','lv','src','cn','ct','cp'];
+ const step=()=>{
+  if(!S.aiFill||S.crm!=='custnew')return;
+  const prog=document.getElementById('fillprog');
+  if(S.fillIdx>=keys.length){S.fillDone=true;render();toast('填写完成，正在保存…');S.autoSaveT=setTimeout(()=>{if(S.crm==='custnew'&&S.aiFill)A.saveCustomer()},900);return}
+  const k=keys[S.fillIdx++];const el=document.getElementById('f-'+k);
+  if(prog)prog.textContent=S.fillIdx;
+  const bar=document.getElementById('fillbar');if(bar)bar.style.width=Math.round(S.fillIdx/keys.length*100)+'%';
+  const ff=document.getElementById('fillfield');if(ff&&FLABEL[k])ff.textContent=FLABEL[k];
+  if(el){try{el.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+   el.value=QH[k]||'';S.formVals[k]=el.value;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}
+  paintAsst();
+  S.fillTimer=setTimeout(step,230);
+ };
+ S.fillTimer=setTimeout(step,500);
+}
+
+/* ================= 客户详情 ================= */
+function detailOf(c){
+ if(c.name==='华卓智能装备有限公司')return{
+  contacts:[['刘建国','总经理','13906218877','liujg@huazhuo.com'],['吴敏','采购总监','13812774556','wumin@huazhuo.com']],
+  opps:[['OP-2026-0312','智能仓储管理系统','86万','商务谈判','2026-12-20'],['OP-2026-0287','设备数据采集平台','45万','方案报价','2027-01-15']],
+  cons:[['HT-2026-0058','智能仓储系统采购合同','78万','履行中'],['HT-2026-0031','设备维保服务合同','12万','已签订']],
+  pays:[['第一期（30%）','23.4万','2026-10-15','已回款'],['第二期（30%）','23.4万','2026-12-10','待回款']],
+  fus:[['上门拜访','演示智能仓储系统二期方案，客户希望增加移动端审批','2026-11-30','张明'],['电话','确认采购预算与付款节奏','2026-11-18','张明'],['线上会议','技术方案评审，IT部提出数据接口需求','2026-11-06','张明']]};
+ if(c.isNew&&c.name==='青禾科技有限公司')return{
+  contacts:[['王莉','市场总监','13857661234','wangli@qinghe-tech.com'],['周正','采购经理','13968012345','zhouzheng@qinghe-tech.com']],
+  opps:[['OP-2026-0298','客户全生命周期管理平台','120万','方案报价','2027-01-30']],
+  cons:[],pays:[],
+  fus:[['展会','智能制造（杭州）展会现场交流，获取企业资料','2026-12-01',c.ow],['电话','初次回访，确认客户管理信息化需求','2026-12-02',c.ow]]};
+ return{
+  contacts:c.lcn?[[c.lcn,c.lct||'联系人',c.lcp,c.lce||'—']]:[['刘伟','总经理','13900000000','liuwei@company.com']],
+  opps:(c.lv==='A'&&!c.isNew)?[['OP-2026-'+(300+c.id),c.name.slice(0,4)+'管理系统采购','60万','方案报价','2027-02-01']]:[],
+  cons:[],pays:[],fus:[['电话','常规回访，了解近期采购计划','2026-11-25',c.ow]]};
+}
+function rCustDetail(){
+ const c=[NEWC,...S.clist].find(x=>x&&x.id===S.custId);if(!c)return rCustList();
+ const d=detailOf(c);
+ const tabs=['基本信息','联系人','关联商机','合同与回款','跟进记录','操作记录'];
+ const T=S.dtab;
+ let body='';
+ if(T==='基本信息'){body=`<div class="kv">${[['客户编号',c.code],['客户名称',c.name],['所属行业',c.ind],['客户等级',c.lv+'类客户'],['客户来源',c.src],['客户状态',c.st],['所属地区',c.rg],['负责人',c.ow],['创建时间',c.cr]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;}
+ else if(T==='联系人')body=d.contacts.length?`<table><tr><th>姓名</th><th>职务</th><th>手机</th><th>邮箱</th></tr>${d.contacts.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="tnum">${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</table>`:emptyBox('暂无联系人');
+ else if(T==='关联商机')body=d.opps.length?`<table><tr><th>商机编号</th><th>商机名称</th><th>预计金额</th><th>阶段</th><th>预计成交</th></tr>${d.opps.map(x=>`<tr><td class="gray tnum">${x[0]}</td><td class="lk">${x[1]}</td><td class="tnum">${x[2]}</td><td><span class="tag t-blue">${x[3]}</span></td><td>${x[4]}</td></tr>`).join('')}</table>`:emptyBox('暂无关联商机');
+ else if(T==='合同与回款')body=d.cons.length?`<div class="ct" style="font-weight:600;margin-bottom:8px">关联合同</div><table><tr><th>合同编号</th><th>合同名称</th><th>金额</th><th>状态</th></tr>${d.cons.map(x=>`<tr><td class="gray tnum">${x[0]}</td><td>${x[1]}</td><td class="tnum">${x[2]}</td><td><span class="tag t-green">${x[3]}</span></td></tr>`).join('')}</table><div class="ct" style="font-weight:600;margin:16px 0 8px">回款记录</div><table><tr><th>期次</th><th>金额</th><th>约定日期</th><th>状态</th></tr>${d.pays.map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}</td><td class="tnum">${x[2]}</td><td><span class="tag ${x[3]==='已回款'?'t-green':'t-orange'}">${x[3]}</span></td></tr>`).join('')}</table>`:emptyBox('暂无合同与回款');
+ else if(T==='跟进记录'){const fus=[...(S.fuExtra[c.id]||[]),...d.fus];body=`<table><tr><th>方式</th><th>跟进摘要</th><th>时间</th><th>跟进人</th></tr>${fus.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="gray">${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</table>`;}
+ else body=`<table><tr><th>操作</th><th>内容</th><th>操作人</th><th>时间</th></tr><tr><td>新增</td><td>创建客户</td><td>${c.ow}</td><td class="gray">${c.cr}</td></tr>${c.isNew?'':'<tr><td>编辑</td><td>更新客户资料</td><td>'+c.ow+'</td><td class="gray">'+dStr(c.fd)+'</td></tr>'}</table>`;
+ return crumb([['客户管理','A.navCrm2()'],['客户详情','']])+`<div class="body">
+ <div class="dtabs">${tabs.map(t=>`<div class="dtab ${T===t?'on':''}" onclick="A.dtab('${t}')">${t}</div>`).join('')}
+  <div class="dacts"><button class="btn btn-o" onclick="A.custBack()">返回列表</button><button class="btn btn-o" onclick="A.custEdit(${c.id},'detail')">编辑</button><button class="btn btn-p" onclick="A.followNew(${c.id})">添加跟进记录</button></div></div>
+ <div class="card">${body}</div></div>`;
+}
+function emptyBox(t){return `<div class="empty"><div class="eicon">📭</div>${t}</div>`}
+
+/* ================= P1 / P2 页面 ================= */
+function simplePage(name,cols,rows){
+ return crumb([[name,'']])+`<div class="body">
+ <div class="qbar"><div class="qi"><label>关键词</label><input placeholder="请输入关键词" style="width:200px"></div>
+ <div class="qi"><label>状态</label><select style="height:30px"><option>全部</option><option>进行中</option><option>已完成</option></select></div>
+ <button class="btn btn-p" onclick="A.toast('演示版本暂未开放')">查询</button><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">重置</button></div>
+ <div class="ops"><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导出</button><button class="btn btn-p" onclick="A.toast('演示版本暂未开放')">+ 新增</button></div>
+ <div class="tblwrap"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}<th style="width:96px">操作</th></tr>
+ ${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}<td><button class="btn-t" onclick="A.toast('演示版本暂未开放')">查看</button><button class="btn-t" onclick="A.toast('演示版本暂未开放')">编辑</button></td></tr>`).join('')}</table>
+ <div class="pager"><span class="gray tnum">共 ${rows.length} 条</span></div></div></div>`;
+}
+const LEADS=[
+ {id:'l1',no:'XS-2026-0401',name:'明州智能科技-仓储系统意向',contact:'周涛',ct:'采购经理',phone:'13951128834',ce:'zhoutao@mz-znkj.com',src:'展会',ind:'智能装备制造',rg:'宁波',addr:'宁波市鄞州区首南街道创新大厦1808室',ow:'张明',st:'跟进中',cr:'2026-11-28',intent:'仓储系统二期建设，重点移动端审批与数据看板。',fus:[['电话','确认仓储系统二期预算范围与决策流程','2026-11-27','张明'],['微信','发送智能仓储方案资料，约下周演示','2026-11-25','张明']]},
+ {id:'l2',no:'XS-2026-0397',name:'宁钢集团-设备监控需求',contact:'孙丽',ct:'采购主管',phone:'13805742169',ce:'sunli@ngjt.com',src:'官网',ind:'新材料',rg:'杭州',addr:'杭州市拱墅区祥园路33号宁钢大厦',ow:'李静',st:'跟进中',cr:'2026-11-25',intent:'设备运行监控与数据可视化，分批上线。',fus:[['电话','初步沟通设备监控需求，客户关注数据看板','2026-11-24','李静']]},
+ {id:'l3',no:'XS-2026-0390',name:'杭湾食品-客户管理软件',contact:'李强',ct:'信息部主管',phone:'13735664182',ce:'liqiang@hwsp.com',src:'400电话',ind:'食品饮料',rg:'嘉兴',addr:'嘉兴市南湖区中环南路188号',ow:'王强',st:'未跟进',cr:'2026-11-21',intent:'客户管理与进销存一体化，预算待定。',fus:[]},
+ {id:'l4',no:'XS-2026-0384',name:'启润贸易-CRM选型',contact:'陈芳',ct:'电商负责人',phone:'13605712845',ce:'chenfang@qirun.com',src:'转介绍',ind:'商贸零售',rg:'上海',addr:'上海市静安区恒丰路218号',ow:'唯安',st:'跟进中',cr:'2026-11-18',intent:'门店与线上客户统一管理，多渠道会员打通。',fus:[['上门拜访','了解门店与线上客户管理现状，演示标准版','2026-11-17','唯安']]},
+ {id:'l5',no:'XS-2026-0376',name:'海创能源-数据平台咨询',contact:'赵鹏',ct:'IT经理',phone:'13906219987',ce:'zhaopeng@hcny.cn',src:'展会',ind:'软件和信息技术服务业',rg:'南京',addr:'南京市建邺区江东中路102号',ow:'张明',st:'已转化',cr:'2026-11-12',intent:'数据平台咨询与数据治理规划。',fus:[]},
+ {id:'l6',no:'XS-2026-0371',name:'联达包装-进销存需求',contact:'王静',ct:'仓储主管',phone:'13812884567',ce:'wangjing@ldbz.com',src:'官网',ind:'商贸零售',rg:'无锡',addr:'无锡市新吴区菱湖大道200号',ow:'赵敏',st:'未跟进',cr:'2026-11-08',intent:'进销存与仓储管理，年内启动。',fus:[]},
+ {id:'l7',no:'XS-2026-0365',name:'苏南电子-智能制造项目',contact:'马超',ct:'项目经理',phone:'13621558743',ce:'machao@sndz.com',src:'转介绍',ind:'智能装备制造',rg:'苏州',addr:'苏州市工业园区金鸡湖大道99号',ow:'陈晨',st:'已转化',cr:'2026-11-02',intent:'智能制造项目系统集成与数据采集。',fus:[]}
+];
+const INDS=['软件和信息技术服务业','智能装备制造','汽车零部件','医疗器械','生物医药','新材料','食品饮料','物流仓储','建筑工程','专业服务','商贸零售'];
+const LSTcls={'未跟进':'t-orange','跟进中':'t-blue','已转化':'t-green'};
+const LFORM=[
+ ['基本信息',[['name','线索名称',1,undefined,'请输入线索名称（如：明州智能科技-仓储系统意向）'],['ind','所属行业',0,'sel','',INDS],['rg','所属地区',0,undefined,'如：杭州'],['addr','详细地址',0,undefined,'请输入详细地址'],['src','线索来源',1,'sel','',['展会','官网','400电话','转介绍','其他']],['ow','负责人',0,'sel','',OWNERS]]],
+ ['联系信息',[['contact','联系人',1,undefined,'请输入联系人姓名'],['ct','职务',0,undefined,'如：采购经理'],['phone','手机',1,undefined,'请输入联系手机号'],['ce','邮箱',0,undefined,'如：name@company.com']]],
+ ['需求信息',[['intent','需求意向',0,'ta','客户需求与意向描述']]]
+];
+const LLABEL={};LFORM.forEach(([g,fs])=>fs.forEach(f=>LLABEL[f[0]]=f[1]));
+let leadSeq=402,nextCustId=951,custSeq=199;
+function rLead(){
+ const q=S.lq;
+ const flt=q?LEADS.filter(l=>(!q.kw||l.name.includes(q.kw))&&(!q.d1||l.cr>=q.d1)&&(!q.d2||l.cr<=q.d2)&&(!q.ind||l.ind===q.ind)&&(!q.src||l.src===q.src)&&(!q.ow||l.ow===q.ow)&&(!q.st||l.st===q.st)):LEADS;
+ const rows=flt.map(l=>{
+  const act=l.st==='已转化'?'<span class="gray">已转化</span>':`<button class="btn-t" onclick="A.leadConvert('${l.id}')">转客户</button>`;
+  return `<tr><td class="lk" onclick="A.openLead('${l.id}')">${l.name}</td><td>${l.ind||'—'}</td><td>${l.src}</td><td>${l.ow}</td><td><span class="tag ${LSTcls[l.st]}">${l.st}</span></td><td class="gray tnum">${l.cr}</td><td style="width:90px">${act}</td></tr>`;
+ }).join('');
+ const cq=S.lq||{};
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return crumb([['线索管理',''],['线索列表','']])+`<div class="body">
+ <div class="qbar">
+  <div class="qi"><label>关键词</label><input id="lq-kw" placeholder="请输入线索名称" value="${cq.kw||''}" style="width:180px"></div>
+  <div class="qi"><label>创建时间</label><input type="date" id="lq-d1" value="${cq.d1||''}" style="width:140px"><span class="gray" style="margin:0 4px">至</span><input type="date" id="lq-d2" value="${cq.d2||''}" style="width:140px"></div>
+  <div class="qi"><label>所属行业</label>${sel('lq-ind',INDS,cq.ind,'全部')}</div>
+  <div class="qi"><label>来源</label>${sel('lq-src',['展会','官网','400电话','转介绍'],cq.src,'全部')}</div>
+  <div class="qi"><label>负责人</label>${sel('lq-ow',OWNERS,cq.ow,'全部')}</div>
+  <div class="qi"><label>状态</label>${sel('lq-st',['未跟进','跟进中','已转化'],cq.st,'全部')}</div>
+  <button class="btn btn-p" onclick="A.leadQuery()">查询</button>
+  <button class="btn btn-o" onclick="A.leadReset()">重置</button>
+ </div>
+ <div class="ops"><button class="btn btn-p" onclick="A.leadNew()">+ 新建线索</button></div>
+ <div class="tblwrap"><table>
+  <tr><th>线索名称</th><th>所属行业</th><th>来源</th><th>负责人</th><th>状态</th><th>创建时间</th><th>操作</th></tr>
+  ${rows||'<tr><td colspan="7"><div class="empty"><div class="eicon">📭</div>暂无符合条件的线索</div></td></tr>'}</table>
+  <div class="pager"><span class="gray tnum">共 ${flt.length} 条</span></div>
+ </div></div>`;
+}
+function rLeadNew(){
+ const banner='';
+ const dv=k=>(S.leadVals&&S.leadVals[k])||(k==='ow'?'唯安':'');
+ const secs=LFORM.map(([gt,fields])=>`<div class="formsec"><div class="fs-t">${gt}</div><div class="fgrid">${fields.map(f=>{
+  const [k,lab,req,tp,ph,opts]=f;
+  const sv=dv(k);
+  let ctl;
+  if(tp==='sel')ctl=`<select id="lf-${k}"><option value="">${ph||'请选择'}</option>${(opts||[]).map(o=>`<option ${o===sv?'selected':''}>${o}</option>`).join('')}</select>`;
+  else if(tp==='ta')ctl=`<textarea id="lf-${k}" placeholder="${ph||''}">${sv}</textarea>`;
+  else ctl=`<input id="lf-${k}" placeholder="${ph||''}" value="${sv}">`;
+  return `<div class="fi"><label><span class="req">${req?'*':' '}</span>${lab}</label>${ctl}</div>`;
+ }).join('')}</div></div>`).join('');
+ return crumb([['线索管理',"A.navLeadList()"],['新建线索','']])+`<div class="body">${banner}
+ <div class="card">${secs}
+ <div class="fbtns"><button class="btn btn-o" onclick="A.leadCancel()">取消</button><button class="btn btn-p" onclick="A.saveLead()">保 存</button></div>
+ </div></div>`;
+}
+function rLeadDetail(){
+ const l=LEADS.find(x=>x.id===S.leadId);
+ if(!l)return crumb([['线索管理',"A.navLeadList()"],['线索详情','']])+`<div class="body"><div class="card">${emptyBox('线索不存在或已删除')}</div></div>`;
+ const tabs=['基本信息','跟进记录'];
+ const T=S.ldtab;
+ let body='';
+ if(T==='基本信息'){
+  body=`<div class="kv">${[['线索名称',l.name],['联系人',l.contact],['职务',l.ct||'—'],['手机','<span class="tnum">'+l.phone+'</span>'],['邮箱',l.ce||'—'],['线索来源',l.src],['所属行业',l.ind||'—'],['所属地区',l.rg||'—'],['详细地址',l.addr||'—'],['负责人',l.ow],['线索状态','<span class="tag '+LSTcls[l.st]+'">'+l.st+'</span>'],['创建时间',l.cr]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
+  <div class="kv" style="grid-template-columns:1fr;gap:10px;margin-top:12px"><div><div class="k">需求意向</div><div class="v">${l.intent||'—'}</div></div></div>`;
+ }else{
+  const frs=(l.fus||[]).map(fu=>`<tr><td>${fu[0]}</td><td>${fu[1]}${fu[4]?' <span class="tag t-cyan">AI 生成</span>':''}</td><td>${fu[3]}</td><td class="gray tnum">${fu[2]}</td></tr>`).join('');
+  body=`<div class="tblwrap"><table><tr><th style="width:80px">方式</th><th>跟进内容</th><th style="width:80px">跟进人</th><th style="width:100px">时间</th></tr>
+  ${frs||'<tr><td colspan="4">'+emptyBox('暂无跟进记录')+'</td></tr>'}</table></div>`;
+ }
+ const act=l.st==='已转化'
+  ?`<button class="btn btn-p" onclick="A.openCustomer(${l.custId})">查看客户</button>`
+  :`<button class="btn btn-p" onclick="A.leadConvert('${l.id}')">转客户</button>`;
+ return crumb([['线索管理',"A.navLeadList()"],['线索详情','']])+`<div class="body">
+ <div class="dtabs">${tabs.map(t=>`<div class="dtab ${T===t?'on':''}" onclick="A.ldtab('${t}')">${t}</div>`).join('')}
+  <div class="dacts"><button class="btn btn-o" onclick="A.navLeadList()">返回列表</button>${act}</div></div>
+ <div class="card">${body}</div></div>`;
+}
+function rOpp(){return simplePage('商机列表',['商机编号','商机名称','客户','预计金额','阶段','预计成交'],[
+ ['OP-2026-0312','智能仓储管理系统','华卓智能装备','86万','商务谈判','2026-12-20'],['OP-2026-0298','客户全生命周期管理平台','青禾科技有限公司','120万','方案报价','2027-01-30'],
+ ['OP-2026-0287','设备数据采集平台','华卓智能装备','45万','方案报价','2027-01-15'],['OP-2026-0274','生产管理系统二期','星驰汽车零部件','68万','需求确认','2027-02-10'],
+ ['OP-2026-0261','实验室信息管理系统','泰衡检测认证','52万','商务谈判','2026-12-28'],['OP-2026-0249','供应商协同平台','望川精密机械','39万','初步接触','2027-03-05'],
+ ['OP-2026-0236','营销数据中台','拓界信息技术','44万','需求确认','2027-01-20'],['OP-2026-0228','环保设备远程运维','云杉环保设备','28万','初步接触','2027-03-15']]);}
+function rFunnel(){return crumb([['销售漏斗','']])+`<div class="body"><div class="grid32">
+ <div class="card"><div class="ct">商机漏斗<span class="sub">2026年 · 个 / 万元</span></div>${funnel([['全部线索',480,3600],['有效商机',186,2140],['方案报价',92,1480],['商务谈判',47,920],['成交签约',28,655]])}</div>
+ <div class="card"><div class="ct">阶段转化</div><table><tr><th>阶段</th><th>数量</th><th>转化率</th></tr>${[['全部线索','—'],['有效商机','38.8%'],['方案报价','49.5%'],['商务谈判','51.1%'],['成交签约','59.6%']].map((x,i)=>`<tr><td>${x[0]}</td><td class="tnum">${[480,186,92,47,28][i]}</td><td class="tnum">${x[1]}</td></tr>`).join('')}</table></div>
+</div></div>`;}
+function rFollowRec(){return simplePage('跟进记录',['客户','方式','跟进摘要','跟进人','时间'],C.slice(0,7).map((c,i)=>[c.name,['上门拜访','电话','线上会议','微信'][i%4],['沟通二期方案细节，约定下周演示','确认预算范围与决策流程','同步实施计划，客户确认排期','发送产品资料，约下次沟通'][i%4],c.ow,dStr(c.fd)]));}
+function rContract(){return simplePage('合同列表',['合同编号','合同名称','客户','金额','签订日期','状态'],[
+ ['HT-2026-0058','智能仓储系统采购合同','华卓智能装备','78万','2026-09-20','履行中'],['HT-2026-0051','客户管理平台服务合同','蓝湾生物科技','36万','2026-09-02','履行中'],
+ ['HT-2026-0047','实验室信息管理系统合同','泰衡检测认证','52万','2026-08-18','已签订'],['HT-2026-0039','生产管理系统一期合同','星驰汽车零部件','45万','2026-07-30','已回款'],
+ ['HT-2026-0031','设备维保服务合同','华卓智能装备','12万','2026-06-15','履行中'],['HT-2026-0026','营销系统年度服务合同','峰领体育用品','8万','2026-05-28','已签订']]);}
+function rAnalysis(){return crumb([['销售分析','']])+`<div class="body"><div class="grid2">
+ <div class="card" style="margin:0"><div class="ct">销售额趋势<span class="sub">近6个月 · 万元</span></div>${lineChart([62,71,68,75,82,86.5],['7月','8月','9月','10月','11月','12月'],480,180,'万')}</div>
+ <div class="card" style="margin:0"><div class="ct">客户来源分布<span class="sub">全年 · 新增客户数</span></div>${barChart([['官网',38],['转介绍',31],['展会',26],['400电话',19],['其他',12]],'户')}</div>
+</div><div class="card mt12"><div class="ct">销售业绩排名<span class="sub">本季度 · 万元</span></div>
+<table><tr><th>排名</th><th>销售</th><th>部门</th><th>签单额</th><th>目标完成</th></tr>${[['1','张明','销售一部','112.6','94%'],['2','李静','销售一部','98.4','82%'],['3','王强','销售二部','86.2','72%'],['4','赵敏','销售二部','77.8','65%'],['5','陈晨','销售三部','69.5','58%']].map(r=>`<tr><td class="tnum">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="tnum">${r[3]}万</td><td class="tnum">${r[4]}</td></tr>`).join('')}</table></div></div>`;}
+function rP2(){return simplePage(S.p2name||'页面',['名称','类型','负责人','状态','更新时间'],C.slice(0,5).map((c,i)=>[c.name+'-'+(S.p2name||'记录'),['标准','扩展','定制'][i%3],c.ow,['启用','启用','停用'][i%3],dStr(c.fd+i)]));}
+/* ================= 智能体：我的应用 ================= */
+const SRCmap={system:'系统预置',shared:'共享',mine:'我创建的'};
+function appContent(app){
+ if(app.id==='dash')return `<div class="card" style="margin:0"><div class="ct">销售业绩看板<span class="sub">2026-12</span></div>
+  <div class="statgrid" style="margin-bottom:8px">
+   <div class="stat"><div class="l">本月销售额</div><div class="v tnum">86.5<small>万</small></div><div class="d d-up">环比 +5.5%</div></div>
+   <div class="stat"><div class="l">目标完成</div><div class="v tnum">72<small>%</small></div></div>
+   <div class="stat"><div class="l">本月新增客户</div><div class="v tnum">12<small>户</small></div></div>
+   <div class="stat"><div class="l">本月成交</div><div class="v tnum">3<small>单</small></div></div></div>
+  <div class="ct" style="font-weight:600">销售额趋势（近6个月 · 万元）</div>${lineChart([62,71,68,75,82,86.5],['7月','8月','9月','10月','11月','12月'],900,190,'万')}
+  <div class="ct" style="font-weight:600;margin-top:10px">商机阶段分布（个）</div>${barChart([['初步接触',12],['需求确认',8],['方案报价',6],['商务谈判',4],['成交',3]],'个')}
+  <div class="ct" style="font-weight:600;margin-top:10px">重点客户（按签单额）</div>
+  <table><tr><th>客户</th><th>签单额</th><th>商机阶段</th></tr>${[['华卓智能装备','90万','商务谈判'],['泰衡检测认证','52万','商务谈判'],['星驰汽车零部件','45万','需求确认']].map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table></div>`;
+ if(app.id==='follow')return followApp();
+ if(app.id==='funnel')return `<div class="card" style="margin:0"><div class="ct">商机漏斗看板<span class="sub">2026年 · 个 / 万元</span></div>
+  ${funnel([['全部线索',480,3600],['有效商机',186,2140],['方案报价',92,1480],['商务谈判',47,920],['成交签约',28,655]])}
+  <table class="mt8"><tr><th>阶段</th><th>商机数</th><th>金额</th><th>转化率</th></tr>${[['全部线索',480,'3600万','—'],['有效商机',186,'2140万','38.8%'],['方案报价',92,'1480万','49.5%'],['商务谈判',47,'920万','51.1%'],['成交签约',28,'655万','59.6%']].map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}</td><td class="tnum">${x[2]}</td><td class="tnum">${x[3]}</td></tr>`).join('')}</table></div>`;
+ if(app.id==='pay')return `<div class="card" style="margin:0"><div class="ct">回款进度跟踪<span class="sub">2026年</span></div>
+  <div class="statgrid" style="margin-bottom:8px"><div class="stat"><div class="l">本年累计回款</div><div class="v tnum">655<small>万</small></div><div class="d d-up">计划内回款率 88%</div></div><div class="stat"><div class="l">待回款</div><div class="v tnum">128.6<small>万</small></div></div><div class="stat"><div class="l">已逾期</div><div class="v tnum" style="color:#c53030">18.2<small>万</small></div></div><div class="stat"><div class="l">本月已回款</div><div class="v tnum">42.0<small>万</small></div></div></div>
+  <table><tr><th>客户</th><th>合同</th><th>本期应收</th><th>约定日期</th><th>状态</th></tr>${[['华卓智能装备','智能仓储系统采购合同','23.4万','2026-12-10','待回款'],['珀莱医疗器械','设备采购合同','18.0万','2026-12-05','待回款'],['蓝湾生物科技','平台服务合同','9.6万','2026-11-28','已回款'],['星驰汽车零部件','生产管理系统一期','15.0万','2026-11-20','已逾期']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="tnum">${x[2]}</td><td class="gray tnum">${x[3]}</td><td><span class="tag ${x[4]==='已回款'?'t-green':x[4]==='已逾期'?'t-red':'t-orange'}">${x[4]}</span></td></tr>`).join('')}</table></div>`;
+ if(app.id==='srcstat')return `<div class="card" style="margin:0"><div class="ct">本月新增客户统计<span class="sub">2026-12 · 按客户来源</span></div>
+  <div class="stat" style="border:none;padding:0;margin-bottom:10px"><div class="l">本月新增客户</div><div class="v tnum">32<small>户</small></div></div>
+  ${barChart([['官网',9],['转介绍',8],['展会',6],['400电话',5],['其他',4]],'户')}
+  <table class="mt8"><tr><th>客户来源</th><th>新增客户数</th><th>占比</th></tr>${[['官网',9,'28.1%'],['转介绍',8,'25.0%'],['展会',6,'18.8%'],['400电话',5,'15.6%'],['其他',4,'12.5%']].map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}户</td><td class="tnum">${x[2]}</td></tr>`).join('')}</table></div>`;
+ return `<div class="card" style="margin:0"><div class="ct">客户来源分析<span class="sub">2026全年 · 新增客户数</span></div>
+  ${barChart([['官网',38],['转介绍',31],['展会',26],['400电话',19],['其他',12]],'户')}
+  <table class="mt8"><tr><th>客户来源</th><th>新增客户数</th><th>占比</th></tr>${[['官网',38,'32.2%'],['转介绍',31,'26.3%'],['展会',26,'22.0%'],['400电话',19,'16.1%'],['其他',12,'10.2%']].map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}户</td><td class="tnum">${x[2]}</td></tr>`).join('')}</table></div>`;
+}
+function followApp(){
+ const th=S.threshold;const list=C.filter(c=>c.fd>th);
+ const sel=`<select style="height:28px;border:1px solid #d9d9d9;border-radius:4px" onchange="A.followOwner(this.value)"><option value="">全部负责人</option>${OWNERS.map(o=>`<option ${S.fow===o?'selected':''}>${o}</option>`).join('')}</select>`;
+ const rows=list.filter(c=>!S.fow||c.ow===S.fow).map(c=>`<tr><td class="lk" onclick="A.tab('crm');A.openCustomer(${c.id})">${c.name}</td><td>${c.ow}</td><td class="gray">${dStr(c.fd)}</td><td class="tnum ${c.fd>14?'red':''}">${c.fd}天</td><td><span class="tag ${STcls[c.st]}">${c.st}</span></td></tr>`).join('');
+ return `<div class="card" style="margin:0"><div class="ct">客户跟进提醒<span class="sub">未跟进超过 ${th} 天的客户</span></div>
+ <div class="qbar" style="padding:8px 10px;border:none"><div class="qi"><label>负责人</label>${sel}</div>
+ <div class="qi" style="margin-left:auto"><span class="gray">共 <b class="tnum">${list.filter(c=>!S.fow||c.ow===S.fow).length}</b> 个客户需跟进</span></div></div>
+ <table><tr><th>客户名称</th><th>负责人</th><th>最近跟进</th><th>未跟进天数</th><th>状态</th></tr>${rows||'<tr><td colspan="5">'+emptyBox('没有超过阈值的客户')+'</td></tr>'}</table></div>`;
+}
+function thumbSlide(a){
+ let body='';
+ if(a.id==='dash')body=`<div style="display:flex;gap:6px;margin-bottom:7px">${[['86.5万','本月销售额'],['72%','目标完成']].map(x=>`<div style="flex:1;background:#f6f9fd;border-radius:4px;padding:5px 7px"><div style="font-size:12px;font-weight:700;color:#1f2d3d">${x[0]}</div><div style="font-size:9px;color:#8c99a8">${x[1]}</div></div>`).join('')}</div>
+  <svg width="100%" height="50" viewBox="0 0 200 50" preserveAspectRatio="none"><polygon points="0,38 33,30 66,33 100,26 133,20 166,14 200,8 200,50 0,50" fill="rgba(37,125,224,.08)"/><polyline points="0,38 33,30 66,33 100,26 133,20 166,14 200,8" fill="none" stroke="#257de0" stroke-width="2"/></svg>
+  <div style="display:flex;gap:6px;margin-top:6px">${[['华卓智能 · 90万'],['泰衡检测 · 52万']].map(x=>`<div style="flex:1;font-size:9px;color:#434343;background:#f6f9fd;border-radius:4px;padding:4px 6px">${x[0]}</div>`).join('')}</div>`;
+ else if(a.id==='follow')body=`<div style="display:flex;gap:6px;margin-bottom:6px">${[['16','待跟进'],['7天','提醒阈值']].map(x=>`<div style="flex:1;background:#fff8ef;border-radius:4px;padding:5px 7px"><div style="font-size:12px;font-weight:700;color:#c25e0a">${x[0]}</div><div style="font-size:9px;color:#8c99a8">${x[1]}</div></div>`).join('')}</div>
+  ${['曜石新材料 · 15天','云杉环保 · 21天'].map(n=>`<div style="font-size:9.5px;color:#434343;background:#f6f9fd;border-radius:4px;padding:4px 7px;margin-bottom:4px">${n}</div>`).join('')}`;
+ else if(a.id==='funnel')body=`${[['全部线索',92],['有效商机',72],['方案报价',52],['商务谈判',36],['成交签约',22]].map((s,i)=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span style="width:46px;font-size:9.5px;color:#595959;text-align:right;flex-shrink:0">${s[0]}</span><div style="flex:1;height:13px;background:#eef2f7;border-radius:0 3px 3px 0"><div style="height:100%;width:${s[1]}%;background:${['#84b9f3','#519ced','#257de0','#1b64be','#0f4a96'][i]};border-radius:0 3px 3px 0"></div></div></div>`).join('')}`;
+ else if(a.id==='pay')body=`<div style="text-align:center;margin-bottom:6px"><div style="font-size:15px;font-weight:700;color:#1f2d3d">655<span style="font-size:10px;color:#8c8c8c;font-weight:400"> 万</span></div><div style="font-size:9px;color:#8c99a8">本年累计回款 · 回款率 88%</div></div><div style="margin:0 4px 8px;height:5px;background:#cce3fd;border-radius:3px"><div style="width:88%;height:100%;background:#257de0;border-radius:3px"></div></div>${['待回款 128.6万','逾期 18.2万'].map(n=>`<div style="font-size:9.5px;color:#434343;background:#f6f9fd;border-radius:4px;padding:4px 7px;margin-bottom:4px">${n}</div>`).join('')}`;
+ else body=`<div style="text-align:center;margin-bottom:6px"><div style="font-size:15px;font-weight:700;color:#1f2d3d">32</div><div style="font-size:9px;color:#8c99a8">本月新增客户</div></div><div style="display:flex;align-items:flex-end;gap:7px;height:46px;padding:6px 12px 0;justify-content:center">${[9,8,6,5,4].map(v=>`<div style="width:13px;height:${v*4}px;background:#257de0;border-radius:3px 3px 0 0"></div>`).join('')}</div>`;
+ return `<div class="twin"><div class="twin-bar"><i></i><i></i><i></i><span>${a.name}</span></div><div class="twin-body">${body}</div></div>`;
+}
+function rApps(){
+ if(S.appView){const a=APPS.find(x=>x.id===S.appView);
+  if(a){
+   const ren=S.renApp===a.id;
+   const head=ren
+    ?`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><input id="rnapp" value="${a.name}" style="height:30px;border:1px solid #257de0;border-radius:4px;padding:0 8px;width:280px;font-weight:600" onkeydown="if(event.key==='Enter')A.appRenameSave('${a.id}')"><button class="btn btn-p" style="height:28px" onclick="A.appRenameSave('${a.id}')">保存</button><button class="btn btn-o" style="height:28px" onclick="A.appRenameCancel()">取消</button></div>`
+    :`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+   <span style="font-size:15px;font-weight:600;color:#1f2d3d">${a.name}</span>
+   <button class="pnb" title="重命名" onclick="A.appRename('${a.id}')">✎</button>
+   <span class="gray" style="font-size:12px">更新时间：${a.updated}</span><span style="flex:1"></span>
+   ${a.inMy?`<button class="btn btn-o" onclick="A.appSync('${a.id}')">更新应用</button>`:`<button class="btn btn-p" onclick="A.joinApp('${a.id}')">添加到我的应用</button>`}
+   <button class="btn btn-o" onclick="A.appBack()">返 回</button></div>`;
+   return crumb([['我的应用',"A.navAi('apps')"],[a.name,'']],"A.navAi('apps')")+`<div class="body">${head}
+  ${appContent(a)}</div>`;
+  }
+  S.appView=null;}
+ const mine=APPS.filter(a=>a.inMy);
+ if(!mine.length)return crumb([['我的应用','']],"A.navAi('apps')")+`<div class="body"><div class="card" style="text-align:center;padding:70px 0"><div class="empty"><div class="eicon">🧩</div>还没有应用，去「新建任务」创建一个</div><button class="btn btn-p" onclick="A.navAi('newtask')">去新建任务</button></div></div>`;
+ const cards=mine.map(a=>{
+  return `<div class="appcard">
+   <div class="athumb" onclick="A.appOpen('${a.id}')" title="打开应用">${thumbSlide(a)}</div>
+   <div class="ameta" onclick="A.appOpen('${a.id}')">
+    <div style="min-width:0"><div class="anm">${a.name}</div><div class="atime">更新时间：${a.updated}</div></div>
+    <button class="adots" title="更多" onclick="event.stopPropagation();A.appMenu('${a.id}')">⋯</button>
+   </div>
+   ${S.menuApp===a.id?`<div class="menuwrap" onclick="A.menuClose()"></div><div class="mpop" style="top:calc(100% - 8px);right:10px"><div class="mi" onclick="A.menuClose();A.editApp('${a.id}')">编辑</div><div class="mi danger" onclick="A.menuClose();A.appRemoveConfirm('${a.id}')">移除</div></div>`:''}
+  </div>`;}).join('');
+ return crumb([['我的应用','']],"A.navAi('apps')")+`<div class="body"><div class="appgrid">${cards}</div>${S.menuApp?'<div class="menuwrap" onclick="A.menuClose()"></div>':''}</div>`;
+}
+/* ================= 智能体：新建任务 ================= */
+function prevPanel(app){
+ return `<div class="aprev" style="width:${S.prevW||560}px"><span class="grip" title="拖拽调整宽度" onmousedown="A.prevDrag(event)"></span><div class="ph"><b style="font-size:13px;color:#1f2d3d">${app.name}</b><span class="tag t-green">已生成</span><span style="flex:1"></span><button class="foldbtn" title="收起预览" onclick="A.prevToggle()">${ic('chevR',13)}</button></div>
+ <div class="pb">${appContent(app)}</div>
+ <div class="pf" style="display:flex;gap:8px">${app.inMy?`<button class="btn btn-o" style="flex:1;justify-content:center" onclick="A.appOpen('${app.id}','chat')">打开应用</button><button class="btn btn-o" style="flex:1;justify-content:center" disabled>已添加到我的应用</button>`:`<button class="btn btn-p" style="flex:1;justify-content:center" onclick="A.joinApp('${app.id}')">添加到我的应用</button>`}</div></div>`;
+}
+function skillPop(){
+ return `<div class="ipop" style="left:6px;right:auto;width:250px"><div class="ih">企业技能</div>${SKILLS.map(s=>`<div class="ii" onclick="A.popSkill('${s.n}')">${s.n}</div>`).join('')}
+ ${MY_SKILLS.length?`<div class="ih" style="margin-top:4px">个人技能</div>`+MY_SKILLS.map(s=>`<div class="ii" onclick="A.popSkill('${s.n}')">${s.n}</div>`).join(''):``}</div>`;
+}
+function resPop(){
+ const mine=APPS.filter(a=>a.inMy);
+ return `<div class="ipop" style="left:40px;right:auto;width:250px"><div class="ih">引用我的应用</div>${mine.map(a=>`<div class="ii" onclick="A.popRes('${a.name}')">${a.name}</div>`).join('')||'<div class="ii gray">暂无应用</div>'}</div>`;
+}
+function modelPop(){
+ return `<div class="ipop" style="left:auto;right:64px;width:190px">${['标准模式','深度思考模式'].map(m=>`<div class="ii" onclick="A.setModel('${m}')">${m}${S.model===m?'<span style="margin-left:auto">✓</span>':''}</div>`).join('')}</div>`;
+}
+function rNewTask(){
+ const t=S.curTask?S.tasks.find(x=>x.id===S.curTask):null;
+ const app=S.genApp?APPS.find(x=>x.id===S.genApp):null;
+ const editing=app&&S.editCtx===app.id;
+ return `<div class="chatpage">
+ <div class="chead"><span class="cT">${editing?`编辑：${app.name}`:(t?t.name:'新对话')}</span>${editing?'':(t?`<span class="cTsub">${t.type} · ${t.time}</span>`:'')}
+  <span style="flex:1"></span><button class="btn btn-o" style="height:28px" ${S.msgs.length&&!editing?'':'disabled'} title="将当前对话中的可复用流程总结为技能" onclick="A.qaSkill()">总结为技能</button></div>
+ <div class="chatcols">
+ <div class="chatmain">
+ <div class="cmsgs" id="cmsgs"></div>
+ <div class="cinput" style="position:relative">
+  <div class="cbox">
+  <textarea id="cin" rows="1" placeholder="输入任务描述，或直接提问…" onkeydown="A.chatKey(event)" oninput="A.cinInput(this)">${S.inputDraft||''}</textarea>
+  <div class="cbox-b">
+   <button class="qentry" title="上传文件" onclick="A.chatPick()">${ic('up',14)}</button>
+   <button class="qentry" title="选择技能" onclick="A.popToggle('skill')">${ic('book2',14)}</button>
+   <button class="qentry" title="引用应用" onclick="A.popToggle('res')"><span style="font-size:12px;font-weight:600">@</span></button>
+   <span class="cdiv"></span>
+   <button class="qa-btn" title="将需求转化为可长期使用的应用" onclick="A.qaCreate()">${ic('grid',12)} 创建应用</button>
+   <span style="flex:1"></span>
+   <button class="mbtn" onclick="A.popToggle('model')">${S.model} <span style="font-size:9px">▾</span></button>
+   <button class="btn btn-p" style="height:28px" ${S.genBusy?'disabled style="opacity:.5"':''} onclick="A.chatSend()">发送</button>
+  </div>
+  </div>
+  ${S.chatFile?`<div class="aattach" style="padding:8px 0 0">${fileChip(S.chatFile,'done')}</div>`:''}
+  ${S.pop==='skill'?skillPop():''}${S.pop==='res'?resPop():''}${S.pop==='model'?modelPop():''}
+  ${S.pop?'<div class="menuwrap" onclick="A.popClose()"></div>':''}
+ </div>
+ </div>
+ ${app&&!S.prevFold?prevPanel(app):''}
+ </div>
+ ${app&&S.prevFold?`<div class=\"ptab\" onclick="A.prevToggle()" title="展开应用预览"><span style="writing-mode:vertical-rl;letter-spacing:3px;font-size:12px">预览</span></div>`:''}
+ <input type="file" id="chatfile" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="A.chatFileChosen(this)">
+ </div>`;
+}
+function msgHtml(m){
+ if(m.role==='u')return `<div class="msg u"><div class="mico">唯</div><div class="mbody"><div class="mbub">${m.text}</div></div></div>`;
+ if(m.trace)return `<div class="msg a"><div class="mbody"><div class="trace">${m.trace.map(n=>`<div class="tn ${n.st}"><span class="tic">${n.st==='ok'?'✓':n.st==='run'?'<span class="sp"></span>':''}</span><span>${n.n}</span>${n.out?`<span class="tout" style="margin-left:6px">${n.out}</span>`:''}</div>`).join('')}</div></div></div>`;
+ let h=`<div class="msg a"><div class="mico">AI</div><div class="mbody">`;
+ if(m.steps){h+=`<div class="mbub" style="background:#f5f7fa"><div class="aisteps">`+m.steps.map(s=>`<div class="srow ${s.st}" id="st-${m.mid}-${s.n}"><span class="sic">${s.st==='ok'?'✓':s.st==='run'?'<span class="sp"></span>':''}</span><span>${s.n}</span></div>`).join('')+`</div></div>`;}
+ if(m.text)h+=`<div class="mbub" style="background:#f5f7fa">${m.text}</div>`;
+ if(m.card)h+=cardHtml(m.card,m);
+ if(m.opts)h+=`<div class="optrow">`+m.opts.map((o,i)=>`<button class="optbtn" onclick="A.optPick(${i})">${o}</button>`).join('')+`</div>`;
+ h+=`</div></div></div>`;
+ return h+`</div></div>`;
+}
+function cardHtml(k,m){
+ if(k==='srcstat')return `<div class="incard"><div class="icht">📊 本月新增客户统计</div><div class="icbd">
+  <div class="stat" style="border:none;padding:0;margin-bottom:8px"><div class="l">本月新增客户（按客户来源）</div><div class="v tnum">32<small>户</small></div></div>
+  ${barChart([['官网',9],['转介绍',8],['展会',6],['400电话',5],['其他',4]],'户')}</div></div>`;
+ if(k==='appResult'){const a=APPS.find(x=>x.id===(m.appId||''))||{};const r=m.res||[];
+  return `<div class="incard"><div class="icht">🧩 ${a.name||'应用'}<span class="tag t-green" style="margin-left:auto">已生成</span></div><div class="icbd">
+  <div class="gsum"><div class="gs-row"><span>包含组件</span><b>${r[0]||''}</b></div><div class="gs-row"><span>数据来源</span><b>${r[1]||''}</b></div><div class="gs-row"><span>生成用时</span><b>2.8 秒</b></div></div></div>
+  <div class="icft"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="A.openGenApp('${m.appId}')">打 开</button></div></div>`;}else if(st==='run'){
+  body=`${S.asstText?`<div class="areply" style="margin:0 0 10px">${S.asstText}</div>`:''}
+  <div class="aisteps">${['正在解析文件','正在识别企业信息','正在匹配 CRM 字段'].map((n,i)=>`<div class="srow" id="as-s${i}"><span class="sic"></span><span>${n}</span></div>`).join('')}</div>
+  <div class="gray" style="font-size:12px;padding-top:6px">正在处理，请稍候…</div>`;
+ }else if(st==='fill'){
+  body=`<div style="padding:4px 2px"><div style="font-weight:600">正在自动填写客户信息</div><div class="gray" style="font-size:12px;margin-top:4px">${S.fillDone?'填写完成，正在保存…':`已完成 <b class="tnum">${S.fillIdx}</b> / 14 项`}</div></div>`;
+ }else if(st==='done'){
+  body=`<div class="ares">
+   <div class="rhead">资料识别完成 <span class="tag t-green">成功</span></div>
+   <div class="rtxt">已从《${(S.asstFile&&S.asstFile.name)||'企业资料.pdf'}》提取 <b>14</b> 项字段信息。</div>
+   <button class="btn btn-p" style="width:100%;justify-content:center" onclick="A.asstFill()">开始自动填写</button>
+  </div>`;
+ }
+ const ph=st==='idle'&&!f?'描述需要处理的工作，或上传资料':'可以补充说明需要处理的内容…';
+ return `<div class="asst"><div class="ah"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#257de0" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.4" fill="#257de0"/><circle cx="15" cy="13" r="1.4" fill="#257de0"/><path d="M12 7V4M8 4h8"/></svg>AI 助手<button class="x" onclick="A.asstClose()">×</button></div>
+ <div class="abody">${body}</div>
+ <div class="af"><button class="pick" title="上传文件" onclick="A.asstPick()">${ic('up',15)}</button>
+ <input id="asin" placeholder="${ph}" onkeydown="if(event.key==='Enter')A.asstSend()">
+ <button class="send" title="发送" onclick="A.asstSend()">${ic('send',15)}</button></div>
+ ${f?`<div class="aattach">${fileChip(f,st)}</div>`:''}
+ <input type="file" id="asfile" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="A.asstFileChosen(this)">
+ </div>`;
+}
+function asstRecognize(){
+ S.asstStep='run';S.asstReply=null;paintAsst();
+ let i=0;
+ const tick=()=>{
+  if(!S.asstOpen||S.asstStep!=='run')return;
+  const el=document.getElementById('as-s'+i);
+  if(i>0){const p=document.getElementById('as-s'+(i-1));if(!p)return;p.className='srow ok';p.querySelector('.sic').textContent='✓';}
+  if(el){el.className='srow run';el.querySelector('.sic').innerHTML='<span class="sp"></span>';}
+  i++;if(i<=3)setTimeout(tick,850);else setTimeout(()=>{if(!S.asstOpen||S.asstStep!=='run')return;S.asstStep='done';paintAsst();},600);
+ };
+ setTimeout(tick,250);
+}
+
+/* ================= 编辑应用弹层 ================= */
+function editHtml(app){
+ const isFollow=app.id==='follow';
+ return `<div class="ovl" onclick="if(event.target===this)A.editAppClose()"><div class="obox">
+ <div class="oht">编辑应用</div><div class="obd">
+ <div class="fi" style="margin-bottom:12px"><label>应用名称</label><input id="e-name" value="${app.name}"></div>
+ ${isFollow?`<div class="fi"><label>提醒阈值（天）</label><input id="e-th" type="number" value="${S.threshold}"></div>`:''}
+ </div><div class="of"><button class="btn btn-o" onclick="A.editAppClose()">取消</button><button class="btn btn-p" onclick="A.editAppSave('${app.id}')">保 存</button></div></div></div>`;
+}
+
+/* ================= 动作 ================= */
+// ===== 恢复块：补回被重构删除的函数定义 =====
+function fmtSize(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB'}
+function asstHtml(){
+ const st=S.asstStep;const f=S.asstFile;
+ const aiSvg=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#257de0" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.4" fill="#257de0"/><circle cx="15" cy="13" r="1.4" fill="#257de0"/><path d="M12 7V4M8 4h8"/></svg>`;
+ const ai=inner=>`<div class="mrow"><div class="mav ai">${aiSvg}</div><div class="bub">${inner}</div></div>`;
+ const usr=inner=>`<div class="mrow u"><div class="mav us">唯</div><div class="bub">${inner}</div></div>`;
+ let body=ai(`<div class="asgreet">您好，可以描述需要处理的工作，或上传资料，我来协助您完成。</div>`);
+ if(S.asstReply)body+=ai(`<div>${S.asstReply}</div>`);
+ if(S.asstText)body+=usr(S.asstText);
+ if(st==='run')body+=ai(`<div class="aisteps" style="margin:0">${['正在解析文件','正在识别企业信息','正在匹配 CRM 字段'].map((n,i)=>`<div class="srow" id="as-s${i}"><span class="sic"></span><span>${n}</span></div>`).join('')}</div><div class="gray" style="font-size:12px;padding-top:4px">正在处理，请稍候…</div>`);
+ if(st==='done')body+=ai(`<div class="ares"><div class="rhead">资料识别完成 <span class="tag t-green">成功</span></div><div class="rtxt">已从《${(f&&f.name)||'企业资料.pdf'}》提取 <b>14</b> 项字段信息。</div><button class="btn btn-p" style="width:100%;justify-content:center" onclick="A.asstFill()">开始自动填写</button></div>`);
+ const ph=st==='idle'&&!f?'描述需要处理的工作，或上传资料':'可以补充说明需要处理的内容…';
+ const chip=f?`<div class="aattach">${fileChip(f,st)}</div>`:'';
+ return `<div class="asst-mask" onclick="A.asstClose()"></div><div class="asst"><div class="ah">AI 助手<button class="x" onclick="A.asstClose()">×</button></div>
+ <div class="abody">${body}</div>
+ <div class="af"><button class="pick" title="上传文件" onclick="A.asstPick()">${ic('up',15)}</button>
+ <input id="asin" placeholder="${ph}" onkeydown="if(event.key==='Enter')A.asstSend()">
+ <button class="send" title="发送" onclick="A.asstSend()">${ic('send',15)}</button></div>
+ ${chip}
+ <input type="file" id="asfile" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="A.asstFileChosen(this)">
+ </div>`;
+}
+function paintAsst(){const d=document.getElementById('asst');if(S.asstOpen){d.innerHTML=asstHtml();const b=d.querySelector('.abody');if(b)b.scrollTop=b.scrollHeight;}else d.innerHTML='';}
+function asstReset(){S.asstStep='idle';S.asstFile=null;S.asstReply=null;S.asstText=null;clearTimeout(S.asstTimer);}
+function fileChip(f,st){
+ const stTxt=f.bad?'不支持的文件格式':f.up?'上传中':(st==='run'?'处理中':st==='done'?'识别完成':'已上传');
+ const ext=(f.name.split('.').pop()||'').toUpperCase().slice(0,4);
+ let act='';
+ if(f.bad)act=`<span class="lk" onclick="A.asstPick()">重新上传</span>`;
+ else if(st==='run')act=`<span class="sp" style="width:12px;height:12px;border:2px solid #d6e6fb;border-top-color:#257de0;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0"></span>`;
+ else if(st==='idle'&&!f.up)act=`<span class="xfile" title="删除" onclick="A.asstFileDel()">×</span>`;
+ return `<div class="ftag ${f.bad?'bad':''}" style="${f.bad?'border-color:#f3b6b6;background:#fff5f5':''}">
+  <div class="ftag-ico" style="${f.bad?'':'background:#e8f2ff;color:#257de0'}">${ext}</div>
+  <div style="flex:1;text-align:left;min-width:0"><div class="fname" title="${f.name}">${f.name}</div><div class="fmeta">${fmtSize(f.size)} · ${stTxt}</div></div>${act}</div>`;
+}
+function previewHtml(){
+ const f=S.asstFile||{name:'企业资料.pdf'};
+ return `<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox"><div class="oht">文件预览<span style="margin-left:8px;color:#8c8c8c;font-weight:400;font-size:12px">${f.name}</span><button class="x" style="margin-left:auto;color:#8c8c8c;font-size:16px" onclick="A.ovlClose()">×</button></div>
+ <div class="obd" style="background:#f0f3f7"><div style="background:#fff;border:1px solid #e5e8ee;border-radius:4px;padding:26px 34px;max-width:430px;margin:0 auto">
+ <div style="text-align:center;font-size:17px;font-weight:700;letter-spacing:8px;color:#c0392b;margin-bottom:18px">营业执照</div>
+ ${[['统一社会信用代码','91330106MA2H0F8X7K'],['名　　称','青禾科技有限公司'],['类　　型','有限责任公司（自然人投资或控股）'],['住　　所','西湖区文一西路99号数字经济产业园A座12层'],['法定代表人','周建国'],['注册资本','伍仟万元整'],['成 立 日 期','2018年06月12日']].map(x=>`<div style="display:flex;padding:5px 0;font-size:12.5px"><span style="color:#8c8c8c;width:122px;flex-shrink:0">${x[0]}</span><span style="color:#262626">${x[1]}</span></div>`).join('')}
+ <div style="margin-top:14px;border:1px dashed #d9d9d9;border-radius:4px;height:60px;display:flex;align-items:center;justify-content:center;color:#c9d2dc;font-size:11px">（国徽）</div>
+ </div></div></div>`;
+}
+function confirmBox(msg,ok){document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox" style="width:360px"><div class="oht">提示</div><div class="obd" style="line-height:1.6">${msg}</div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" style="background:#c53030" onclick="${ok}">确 定</button></div></div></div>`;}
+function skillAddHtml(){
+ const fs=S.skFiles||[];
+ const chips=fs.map((f,i)=>`<div class="ftag" style="margin:0 0 6px"><div class="ftag-ico">${(f.name.split('.').pop()||'').toUpperCase().slice(0,4)}</div><div style="flex:1;text-align:left;min-width:0"><div class="fname">${f.name}</div><div class="fmeta">${fmtSize(f.size)}</div></div><span class="lk" onclick="A.skPreview(${i})">预览</span><span class="lk" style="color:#c53030" onclick="A.skDel(${i})">删除</span></div>`).join('');
+ const prev=S.skPrev!=null&&fs[S.skPrev]?`<div style="background:#f6f9fd;border:1px solid #e5e9ee;border-radius:6px;padding:10px 12px;margin-top:6px;font-size:12px;color:#434343"><b>${fs[S.skPrev].name}</b> · ${fmtSize(fs[S.skPrev].size)}<div class="gray" style="margin-top:6px;line-height:1.7">包含文件：<br>skill.json（技能定义）<br>prompts/main.txt（执行 Prompt）<br>README.md（使用说明）</div></div>`:'';
+ const zone=`<div onclick="A.skillPick()" style="border:1px dashed #bcd8fb;background:#f7fbff;border-radius:8px;padding:18px 12px;text-align:center;color:#595959;cursor:pointer"><div style="font-size:18px;color:#257de0;margin-bottom:4px">⬆</div>点击上传技能压缩包，可批量添加<br><span class="gray" style="font-size:12px">支持 .zip / .rar，包含 skill.json 与资源文件</span></div>`;
+ return `<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox"><div class="oht">添加技能</div><div class="obd">
+  ${zone}${fs.length?`<div style="margin-top:10px">${chips}${prev}</div>`:''}
+  <input type="file" id="skfile" class="hidden" accept=".zip,.rar" multiple onchange="A.skillFileChosen(this)">
+ </div>
+ <div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" ${fs.length?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="A.skillSubmit()">确 定</button></div></div></div>`;
+}
+function apvDetailHtml(id){
+ const a=APPROVALS.find(x=>x.id===id);if(!a)return '';
+ const rej=S.apvRej===id;
+ const stTag=`<span class="tag ${a.st==='待审批'?'t-orange':a.st==='已通过'?'t-green':'t-red'}">${a.st}</span>`;
+ return `<div class="drawer-mask" onclick="A.ovlClose()"></div><div class="drawer">
+ <div class="dh">审批详情 ${stTag}<button class="x" style="margin-left:auto;color:#8c8c8c;font-size:16px;background:none;border:none;cursor:pointer" onclick="A.ovlClose()">×</button></div>
+ <div class="db"><div class="kv" style="grid-template-columns:1fr;gap:12px">
+  <div><div class="k">技能名称</div><div class="v">${a.name}</div></div>
+  <div><div class="k">技能简介</div><div class="v">${a.d}</div></div>
+  <div><div class="k">适用场景</div><div class="v">${a.sc}</div></div>
+  <div><div class="k">技能内容</div><div class="v">${a.act}</div></div>
+  <div><div class="k">提交人</div><div class="v">${a.by}</div></div>
+  ${a.st==='已通过'&&a.scope?`<div><div class="k">适用范围</div><div class="v">${(a.scope||[]).map(s=>`<span class="tag t-blue" style="margin:0 4px 4px 0">${s}</span>`).join('')}</div></div>`:''}
+  ${a.st==='已驳回'&&a.reason?`<div><div class="k">驳回原因</div><div class="v">${a.reason}</div></div>`:''}
+  ${rej?`<div><div class="k" style="color:#c53030">驳回原因</div><textarea id="apv-reason" style="width:100%;height:80px;border:1px solid #d9d9d9;border-radius:6px;padding:8px 10px;resize:none" placeholder="请填写驳回原因">${a.reason||''}</textarea></div>`:''}
+ </div></div>
+ <div class="df">${a.st==='待审批'?(rej?`<button class="btn btn-o" onclick="A.apvRejToggle('${a.id}')">取 消</button><button class="btn btn-p" style="background:#c53030" onclick="A.apvRejectOk('${a.id}')">确认驳回</button>`:`<button class="btn btn-o" onclick="A.apvRejToggle('${a.id}')">驳 回</button><button class="btn btn-p" onclick="A.apvPass('${a.id}');A.ovlClose()">通 过</button>`):`<button class="btn btn-o" onclick="A.ovlClose()">关 闭</button>`}</div></div>`;
+}
+function scopeHtml(id){
+ const a=APPROVALS.find(x=>x.id===id);if(!a)return '';
+ const sel=[...(S.orgSel||[])];
+ const all=sel.includes(ORG.root);
+ return `<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox" style="width:380px">
+ <div class="oht">设置适用范围</div>
+ <div class="obd">
+  <div style="display:flex;align-items:center;gap:8px;padding:7px 4px;font-weight:600"><input type="checkbox" ${all?'checked':''} onchange="A.orgAll(this.checked)"><span>${ORG.root}</span></div>
+  <div style="padding-left:26px">
+  ${ORG.depts.map(d=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 4px"><input type="checkbox" ${sel.includes(d)?'checked':''} onchange="A.orgToggle('${d}',this.checked)"><span>${d}</span></div>`).join('')}
+  </div>
+  <div class="gray" style="font-size:12px;margin-top:8px">勾选「${ORG.root}」将对全部部门生效</div>
+ </div>
+ <div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" onclick="A.scopeSave('${id}')">确 定</button></div></div></div>`;
+}
+function rRules(){
+ return crumb([['智能体',''],['规则','']])+`<div class="body"><div class="card">
+ <div style="display:flex;align-items:center;margin-bottom:10px"><span class="gray" style="font-size:12px">添加的规则将应用于你的所有应用和任务，AI 执行时优先遵循</span><span style="flex:1"></span><button class="btn btn-p" onclick="A.ruleSave()">保 存</button></div>
+ <textarea id="ruletext" style="width:100%;height:150px;border:1px solid #d9d9d9;border-radius:6px;padding:10px 12px;line-height:1.8;resize:none">${S.rulesText}</textarea>
+ <div style="padding-top:10px"><span class="gray" style="font-size:12px">最近更新：${S.rulesUpdated}</span></div></div></div>`;
+}
+function rApprove(){
+ return crumb([['智能体',''],['审批','']])+`<div class="body">
+ <div class="tblwrap"><table><tr><th>审批名称</th><th>提交人</th><th>审批状态</th><th>审批人</th><th style="width:170px">操作</th></tr>
+ ${APPROVALS.map(a=>`<tr><td class="lk" onclick="A.apvDetail('${a.id}')">${a.name}</td><td>${a.by}</td>
+ <td><span class="tag ${a.st==='待审批'?'t-orange':a.st==='已通过'?'t-green':'t-red'}">${a.st}</span></td><td>${a.appr}</td>
+ <td>${a.st==='待审批'?`<button class="btn-t" onclick="A.apvPass('${a.id}')">通过</button><button class="btn-t" style="color:#c53030" onclick="A.apvReject('${a.id}')">驳回</button>`:`<button class="btn-t" onclick="A.apvDetail('${a.id}')">查看</button>${a.st==='已通过'?`<button class="btn-t" onclick="A.scopeSet('${a.id}')">适用范围</button>`:''}`}</td></tr>`).join('')}</table></div></div>`;
+}
+function rSkills(){
+ if(S.skillDet){const s=SKILLS.concat(MY_SKILLS).find(x=>x.n===S.skillDet);
+  if(s){
+   const personal=!!MY_SKILLS.find(x=>x.n===s.n);
+   return crumb([['技能库',"A.navAi('skills')"],['技能详情','']],"A.navAi('skills')")+`<div class="body">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+    <span style="font-size:15px;font-weight:600;color:#1f2d3d">${s.n}</span>
+    <span class="tag ${personal?'t-blue':'t-gray'}">${personal?'个人技能':'企业技能'}</span>
+    <span style="flex:1"></span>
+    <button class="btn btn-o" onclick="A.navAi('skills')">返回技能库</button>
+    ${personal?'<button class="btn btn-p" onclick="A.skillSavePrompt()">保 存</button>':''}
+    <button class="btn btn-o" onclick="A.toast('技能文件已开始下载')">下 载</button>
+    <button class="btn btn-p" onclick="A.skillUse('${s.n}')">使 用</button></div>
+   <div class="gray" style="margin:-4px 0 10px">${s.d}</div>
+   <div class="card"><div class="kv" style="grid-template-columns:1fr 1fr;gap:14px 20px">
+    <div><div class="k">适用场景</div><div class="v">${s.sc}</div></div>
+    ${personal?'':'<div><div class="k">输入要求</div><div class="v">'+s.inp+'</div></div>'}
+    <div><div class="k">创建人</div><div class="v">${s.owner}</div></div>
+    <div><div class="k">发布时间</div><div class="v">${s.time}</div></div>
+   </div></div>
+   <div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-weight:600;color:#1f2d3d">技能内容（Prompt）</span>${personal?'':'<span class="tag t-gray">企业内置 · 只读</span>'}</div>
+    <textarea id="sk-prompt" style="width:100%;height:230px;border:1px solid #d9d9d9;border-radius:6px;padding:10px 12px;line-height:1.7;resize:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px" ${personal?'':'readonly style="background:#fafbfc"'}>${s.prompt||s.act}</textarea></div></div>`;
+  }
+  S.skillDet=null;}
+ const q=(S.skillQ||'').trim();
+ const base=S.sklTab==='企业技能'?SKILLS:MY_SKILLS;
+ const list=base.filter(s=>!q||s.n.includes(q)||s.d.includes(q));
+ const cards=list.map(s=>{
+  const personal=!!MY_SKILLS.find(x=>x.n===s.n);
+  return `<div class="skcard" data-k="${s.n}${s.d}" onclick="A.skillDetail('${s.n}')">
+   <div class="skh"><span class="skico">${s.n[0]}</span><div style="min-width:0"><div class="skn">${s.n}</div><div class="skt">${s.owner} · ${s.time}</div></div></div>
+   <div class="skd">${s.d}</div>
+   <div class="skf"><span class="gray" style="font-size:11.5px">创建人：${s.owner}</span><span style="flex:1"></span><button class="btn-t" onclick="event.stopPropagation();A.skillUse('${s.n}')">使用</button></div>
+  </div>`;}).join('');
+ return crumb([['智能体',''],['技能库','']])+`<div class="body">
+ <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+  <div class="inl-tabs" style="margin:0;border:none"><div class="inl-tab ${S.sklTab==='企业技能'?'on':''}" onclick="A.sklTabSet('企业技能')">企业技能</div><div class="inl-tab ${S.sklTab==='个人技能'?'on':''}" onclick="A.sklTabSet('个人技能')">个人技能</div></div>
+  <span style="flex:1"></span>
+  <div class="qi"><input id="skq" placeholder="搜索技能" style="width:200px" value="${q}" oninput="skFilter(this.value)"></div>
+  <button class="btn btn-p" onclick="A.skillAdd()">+ 添加技能</button>
+ </div>
+ <div class="skgrid" id="skgrid">${cards||`<div class="empty" style="grid-column:1/-1"><div class="eicon">🧩</div>暂无技能${q?'，换个关键词试试':''}</div>`}</div></div>`;
+}
+function skFilter(v){
+ v=v.trim();document.querySelectorAll('#skgrid .skcard').forEach(c=>{c.style.display=(!v||c.getAttribute('data-k').includes(v))?'':'none';});
+}
+function renderChat(){
+ const box=document.getElementById('cmsgs');if(!box)return;
+ let h='';
+ if(!S.msgs.length)h=`<div class="welcome" style="padding-top:130px"><div class="wt">你好，唯安</div><div class="ws">您可以直接告诉我您的需求，例如查询数据、提交申请、填写记录、查看进度或生成统计结果。</div></div>`;
+ else h=`<div class="cinner">`+S.msgs.map(m=>msgHtml(m)).join('')+`</div>`;
+ box.innerHTML=h;box.scrollTop=box.scrollHeight;
+ if(S.skillFill){const i=document.getElementById('cin');i.value=S.skillFill;i.classList.add('preset');S.skillFill='';i.focus();}
+}
+function createTask(text,type){
+ let nm=text.replace(/^帮我/,'').replace(/^创建一个?/,'').trim();
+ if(type==='应用创建')nm=nm.split(/[，,。；]/)[0].slice(0,14);
+ else nm=nm.slice(0,18);
+ const t={id:'t'+Date.now(),name:nm,type,time:'12-02 ' + new Date().toTimeString().slice(0,5),status:'处理中',msgs:S.msgs};
+ S.tasks.unshift(t);S.curTask=t.id;TID=t.id;
+}
+function completeTask(){const t=S.tasks.find(x=>x.id===S.curTask);if(t)t.status='已完成';}
+const RES_MAP={follow:['提醒列表 · 负责人筛选器 · 逾期天数标记','客户跟进记录（命中 6 条）'],srcstat:['来源分布柱状图 · 客户明细表','客户表 · 来源标签（5 类）']};
+function finishCreate(appId,mid){
+ const m=S.msgs.find(x=>x.mid===mid);if(m&&m.steps)m.steps.forEach(s=>s.st='ok');
+ const a=APPS.find(x=>x.id===appId);
+ if(!a){S.genBusy=false;return}
+ a.created=true;a.taskId=S.curTask;S.genApp=appId;S.prevFold=true;
+ S.msgs.push({role:'a',card:'appResult',appId,res:RES_MAP[appId]||['应用卡片','CRM 数据']});
+ S.genBusy=false;completeTask();render();
+}
+function openGenApp(appId){S.genApp=appId;S.prevFold=false;render();}
+// ===== 恢复块结束 =====
+const A={
+ tab(t){S.tab=t;S.asstOpen=false;S.asstStep='idle';render();},
+ wbTrend(v){S.wbTrend=v;render();},
+ wbTodo(id){if(id)A.openCustomer(id);else A.navCrm('cust','客户列表');},
+ cTip(e,l,t1,v1,t2){const b=document.getElementById('charttip');b.innerHTML=`<div class="tt">${l}</div>${t1}：<b class="tnum">${v1}</b>${t2?`<div style="margin-top:2px">${t2}</div>`:''}`;b.style.display='block';b.style.left=Math.min(e.clientX+14,window.innerWidth-170)+'px';b.style.top=(e.clientY-14)+'px';},
+ hTip(){document.getElementById('charttip').style.display='none';},
+ cDot(id,x,y){const c=document.getElementById(id);if(c){c.setAttribute('cx',x);c.setAttribute('cy',y);c.style.display='block'}},
+ cHide(id){const c=document.getElementById(id);if(c)c.style.display='none'},
+ navCrm(k,name){S.tab='crm';if(k==='custnew'){A.custNew();return}if(k==='p2'){const g=CRM_NAV.find(([gg,items])=>items.some(x=>x[0]===name));if(g)S.gOpen[g[0]]=true;S.crm='p2';S.p2name=name;render();return}S.crm=k;const g2=CRM_NAV.find(([gg,items])=>items.some(x=>x[1]===k));if(g2)S.gOpen[g2[0]]=true;render();},
+ toggleGroup(g){if(S.mini)return;S.gOpen[g]=!S.gOpen[g];render();},
+ toggleMini(){S.mini=!S.mini;render();},
+ navCrm2(){A.navCrm('cust','客户列表');},
+ navAi(k){S.tab='ai';S.ai=k;if(k==='apps'){S.appView=null;S.menuApp=null;}if(k==='skills'){S.skillDet=null;}if(k==='newtask'&&S.editing){S.editing=false;S.genApp=null;S.prevFold=true;}if(k==='newtask'){S.msgs=[];S.curTask=null;TID=null;S.genBusy=false;S.pendingCreate=false;S.genApp=null;S.prevFold=true;S.editing=false;}render();},
+ openCustomer(id){S.custId=id;S.dtab='基本信息';S.crm='custdetail';render();},
+ dtab(t){S.dtab=t;render();},
+ custNew(){clearTimeout(S.autoSaveT);S.tab='crm';S.aiFill=false;S.fillDone=false;S.formVals={};S.formMode='new';S.editId=null;S.editFrom=null;S.crm='custnew';render();},
+ custEdit(id,from){
+  const c=[NEWC,...S.clist].find(x=>x&&x.id===id);if(!c)return;
+  S.editId=id;S.formMode='edit';S.editFrom=from||'list';
+  const fv={name:c.name,ind:c.ind,rg:c.rg,lv:c.lv,src:c.src,st:c.st,ow:c.ow};
+  const ct=detailOf(c).contacts[0]||[];
+  if(ct.length===4){fv.cn=ct[0];fv.ct=ct[1];fv.cp=ct[2];fv.ce=ct[3];}
+  S.formVals=fv;S.tab='crm';S.aiFill=false;S.fillDone=false;clearTimeout(S.autoSaveT);S.crm='custnew';render();
+ },
+ custCancel(){clearTimeout(S.fillTimer);clearTimeout(S.autoSaveT);S.aiFill=false;S.asstStep='idle';const from=S.editFrom;S.formMode='new';S.editId=null;S.editFrom=null;S.formVals={};if(from==='detail'&&S.custId!=null){S.crm='custdetail';render()}else A.navCrm('cust','客户列表');},
+ custBack(){S.crm='cust';render();},
+ custDel(id){const c=[NEWC,...S.clist].find(x=>x&&x.id===id);if(!c)return;S.delId=id;document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox"><div class="oht">删除客户</div><div class="obd" style="line-height:1.6">确定要删除客户「${c.name}」吗？删除后该客户数据将无法恢复。</div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-danger" onclick="A.custDelOk()">删 除</button></div></div></div>`;},
+ custDelOk(){
+  const id=S.delId;S.delId=null;document.getElementById('ovl').innerHTML='';
+  const ci=C.findIndex(x=>x.id===id);if(ci>-1)C.splice(ci,1);
+  const si=S.clist.findIndex(x=>x.id===id);if(si>-1)S.clist.splice(si,1);
+  if(NEWC&&NEWC.id===id)NEWC=null;
+  if(S.custId===id)S.custId=null;
+  render();toast('客户已删除');
+ },
+ ovlClose(){document.getElementById('ovl').innerHTML='';},
+ followNew(id){
+  const c=[NEWC,...S.clist].find(x=>x&&x.id===id);if(!c)return;S.fuCustId=id;
+  const owSel=OWNERS.map(o=>`<option ${o===c.ow?'selected':''}>${o}</option>`).join('');
+  document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox" style="width:460px"><div class="oht">添加跟进记录<button class="x" onclick="A.ovlClose()">×</button></div><div class="obd">
+   <div class="fi"><label>客户名称</label><div class="fval" title="${c.name}" style="line-height:30px;color:#262626">${c.name}</div></div>
+   <div class="fi"><label><span class="req">*</span>跟进方式</label><select id="fu-way"><option>上门拜访</option><option>电话</option><option>线上会议</option><option>微信</option></select></div>
+   <div class="fi"><label><span class="req">*</span>跟进时间</label><input id="fu-time" type="date" value="${TODAY}"></div>
+   <div class="fi"><label><span class="req">*</span>跟进摘要</label><textarea id="fu-txt" placeholder="请输入本次跟进内容，如沟通要点、客户反馈、下一步计划等"></textarea></div>
+   <div class="fi"><label>跟进人</label><select id="fu-ow">${owSel}</select></div>
+  </div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" onclick="A.followSave()">保 存</button></div></div></div>`;
+ },
+ followSave(){
+  const way=document.getElementById('fu-way').value;
+  const txt=document.getElementById('fu-txt').value.trim();
+  const ow=document.getElementById('fu-ow').value;
+  const tEl=document.getElementById('fu-time');
+  const time=tEl&&tEl.value?tEl.value:TODAY;
+  if(!txt){toast('请填写跟进摘要');const el=document.getElementById('fu-txt');el.classList.add('flash-req');setTimeout(()=>el.classList.remove('flash-req'),1500);return}
+  const c=[NEWC,...S.clist].find(x=>x&&x.id===S.fuCustId);
+  if(c){
+   (S.fuExtra[c.id]=S.fuExtra[c.id]||[]).unshift([way,txt,time,ow]);
+   const p=time.split('-');const dt=new Date(+p[0],+p[1]-1,+p[2]);
+   c.fd=Math.max(0,Math.round((new Date(2026,11,2)-dt)/86400000));
+  }
+  S.fuCustId=null;document.getElementById('ovl').innerHTML='';
+  render();toast('跟进记录已添加');
+ },
+ saveCustomer(){
+  clearTimeout(S.autoSaveT);
+  if(S.aiFill&&!S.fillDone){toast('AI 填写中，请稍候');return}
+  const get=k=>{const el=document.getElementById('f-'+k);return el?el.value.trim():''};
+  const miss=[];['name','ind','rg','lv','src','cn','cp'].forEach(k=>{if(!get(k))miss.push(FLABEL[k])});
+  if(miss.length){toast('请完善必填项：'+miss.join('、'));miss.forEach(k=>{const el=document.getElementById('f-'+k);if(el){el.classList.add('flash-req');setTimeout(()=>el.classList.remove('flash-req'),1500)}});return}
+  if(S.formMode==='edit'){
+   const c=[NEWC,...S.clist].find(x=>x&&x.id===S.editId);
+   if(c)Object.assign(c,{name:get('name'),ind:get('ind'),rg:get('rg'),lv:get('lv'),src:get('src'),st:get('st')||'跟进中',ow:get('ow')||'唯安'});
+   const from=S.editFrom,cid=S.editId;
+   S.formMode='new';S.editId=null;S.editFrom=null;S.formVals={};S.aiFill=false;
+   if(from==='detail'&&cid!=null){S.custId=cid;S.crm='custdetail';render()}else A.navCrm('cust','客户列表');
+   toast('客户信息已更新');return;
+  }
+  const src={name:get('name'),credit:get('credit'),ind:get('ind'),scale:get('scale'),capital:get('capital'),founded:get('founded'),site:get('site'),rg:get('rg'),addr:get('addr'),lv:get('lv'),src:get('src'),st:get('st')||'跟进中',cn:get('cn'),ct:get('ct'),cp:get('cp'),ce:get('ce'),dept:get('dept')||'销售一部',ow:get('ow')||'唯安',rm:get('rm')};
+  NEWC={id:999,name:src.name,code:'KH-2026-0198',ind:src.ind,lv:src.lv,src:src.src,rg:src.rg,ow:src.ow,st:src.st,fd:0,cr:TODAY,isNew:true};
+  S.query=null;S.page=1;S.aiFill=false;S.asstOpen=false;S.formVals={};S.asstFile=null;S.asstStep='idle';
+  A.navCrm('cust','客户列表');toast(`客户「${src.name}」已创建`);
+ },
+ queryList(){S.query={kw:document.getElementById('q-kw').value.trim(),ind:document.getElementById('q-ind').value,lv:document.getElementById('q-lv').value,src:document.getElementById('q-src').value,ow:document.getElementById('q-ow').value};S.page=1;render();},
+ resetList(){S.query=null;S.page=1;render();},
+ leadQuery(){S.lq={kw:document.getElementById('lq-kw').value.trim(),d1:document.getElementById('lq-d1').value,d2:document.getElementById('lq-d2').value,ind:document.getElementById('lq-ind').value,src:document.getElementById('lq-src').value,ow:document.getElementById('lq-ow').value,st:document.getElementById('lq-st').value};render();},
+ leadReset(){S.lq=null;render();},
+ navLeadList(){A.navCrm('lead','线索列表');},
+ leadNew(){S.tab='crm';S.leadVals={};S.crm='leadnew';render();},
+ saveLead(){
+  const get=k=>{const el=document.getElementById('lf-'+k);return el?el.value.trim():''};
+  const miss=[];['name','contact','phone','src'].forEach(k=>{if(!get(k))miss.push(LLABEL[k])});
+  if(miss.length){toast('请完善必填项：'+miss.join('、'));miss.forEach(k=>{const el=document.getElementById('lf-'+k);if(el){el.classList.add('flash-req');setTimeout(()=>el.classList.remove('flash-req'),1500)}});return}
+  const id='u'+(++S.leadUid);
+  LEADS.unshift({id,no:'XS-2026-0'+(leadSeq++),name:get('name'),contact:get('contact'),ct:get('ct'),phone:get('phone'),ce:get('ce'),src:get('src'),ind:get('ind'),rg:get('rg'),addr:get('addr'),ow:get('ow')||'唯安',st:'未跟进',cr:TODAY,intent:get('intent'),fus:[]});
+  S.leadVals={};
+  A.navLeadList();toast(`线索「${get('name')}」已创建`);
+ },
+ leadCancel(){S.leadVals={};A.navLeadList();},
+ openLead(id){S.leadId=id;S.ldtab='基本信息';S.crm='leaddetail';render();},
+ ldtab(t){S.ldtab=t;render();},
+ leadConvert(id){
+  const l=LEADS.find(x=>x.id===id);if(!l||l.st==='已转化')return;
+  S.convId=id;
+  const nm=l.name.split('-')[0];
+  document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox" style="width:520px">
+  <div class="oht">转为客户<span class="x" onclick="A.ovlClose()">×</span></div><div class="obd">
+  <div class="kv" style="grid-template-columns:1fr 1fr;gap:10px 18px">
+   ${[['客户名称',nm],['所属行业',l.ind||'—'],['所属地区',l.rg||'—'],['详细地址',l.addr||'—'],['客户来源',l.src],['联系人',l.contact],['职务',l.ct||'—'],['手机',l.phone],['邮箱',l.ce||'—'],['负责人',l.ow]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}
+  </div>
+  </div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" onclick="A.leadConvertDo('${id}')">确认转客户</button></div></div></div>`;
+ },
+ leadConvertDo(id){
+  const l=LEADS.find(x=>x.id===id);if(!l||l.st==='已转化')return;
+  S.convId=null;
+  const nm=l.name.split('-')[0];const cid=nextCustId++;
+  S.clist.unshift({id:cid,name:nm,code:'KH-2026-0'+(custSeq++),ind:l.ind,lv:'B',src:l.src,rg:l.rg,addr:l.addr,ct:l.ct,ce:l.ce,ow:l.ow,st:'跟进中',fd:0,cr:TODAY,isNew:true,lcn:l.contact,lct:l.ct,lcp:l.phone,lce:l.ce});
+  l.st='已转化';l.custId=cid;
+  A.ovlClose();render();toast(`已转为客户「${nm}」，可在客户列表查看`);
+ },
+ pageTo(p){S.page=p;render();},
+ fab(){S.asstOpen=!S.asstOpen;if(S.asstOpen&&!S.aiFill)asstReset();paintAsst();},
+ asstClose(){S.asstOpen=false;if(!S.aiFill)asstReset();paintAsst();},
+ asstPick(){const el=document.getElementById('asfile');if(el)el.click();},
+ asstFileChosen(inp){
+  const file=inp.files&&inp.files[0];if(!file)return;
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  const ok=['pdf','doc','docx','xls','xlsx','jpg','jpeg','png'].includes(ext);
+  S.asstFile={name:file.name,size:file.size,bad:!ok,up:true};
+  S.asstStep='idle';S.asstReply=null;paintAsst();
+  setTimeout(()=>{if(S.asstFile){S.asstFile.up=false;paintAsst()}},450);
+  inp.value='';
+ },
+ asstFileDel(){S.asstFile=null;paintAsst();},
+ asstPreview(){if(!S.asstFile||S.asstFile.bad)return;document.getElementById('ovl').innerHTML=previewHtml();},
+ ovlClose(){document.getElementById('ovl').innerHTML='';},
+ asstSend(){
+  if(S.asstStep==='run')return;
+  const inp=document.getElementById('asin');const txt=inp?inp.value.trim():'';
+  if(S.asstFile&&!S.asstFile.bad){S.asstText=txt;if(inp)inp.value='';asstRecognize();return}
+  if(!txt)return;
+  S.asstText=txt;
+  if(/你好|您好|hello|hi/i.test(txt))S.asstReply='您好，唯安。上传营业执照或企业资料，我可以自动识别并填写到客户信息中。';
+  else if(/谢谢|感谢/ .test(txt))S.asstReply='不客气，有新的客户资料随时发给我。';
+  else if(/能做|怎么用|帮助|是什么/.test(txt))S.asstReply='我可以识别企业资料并自动填写客户信息：点左下角回形针上传文件，或直接发我一句需求。';
+  else S.asstReply='已收到。上传企业资料或营业执照后，我可以识别内容并直接填写到客户信息中。';
+  if(inp)inp.value='';paintAsst();
+ },
+ asstFill(){
+  S.asstStep='fill';S.asstOpen=false;paintAsst();
+  S.fillFile=S.asstFile?S.asstFile.name:'企业资料.pdf';
+  S.tab='crm';S.aiFill=true;S.fillDone=false;S.formVals={};S.crm='custnew';render();startAIFill();
+ },
+ appOpen(id,from){S.appFrom=from||'grid';S.appView=id;S.menuApp=null;S.ai='apps';S.tab='ai';render();},
+ appSync(id){const a=APPS.find(x=>x.id===id);if(a){a.updated='2026-12-02 '+new Date().toTimeString().slice(0,5)}render();toast('应用已同步对话中的最新调整');},
+ appBack(){if(S.appFrom==='chat'){S.tab='ai';S.ai='newtask';const t=S.curTask?S.tasks.find(x=>x.id===S.curTask):null;if(t)S.msgs=t.msgs;S.genApp=S.appView;S.prevFold=false;render();renderChat();}else{S.ai='apps';S.appView=null;render();}},
+ appMenu(id){S.menuApp=S.menuApp===id?null:id;render();},
+ menuClose(){S.menuApp=null;render();},
+ appRemoveConfirm(id){const a=APPS.find(x=>x.id===id);if(!a)return;confirmBox(`确定移除应用「${a.name}」吗？移除后可重新创建。`,`A.appRemove('${id}')`);},
+ appRemove(id){const a=APPS.find(x=>x.id===id);if(a){a.inMy=false;S.myApps=S.myApps.filter(x=>x!==id);}if(S.appView===id)S.appView=null;A.ovlClose();render();toast('已移除');},
+ joinApp(id){const a=APPS.find(x=>x.id===id);if(!a)return;if(a.inMy){toast('已在我的应用中');return}a.inMy=true;render();toast('已添加到我的应用');},
+ editApp(id){const a=APPS.find(x=>x.id===id);if(!a)return;
+  S.tab='ai';S.ai='newtask';S.editing=true;S.genBusy=false;S.genApp=id;S.editCtx=id;S.prevFold=false;S.appView=null;S.menuApp=null;
+  if(a.taskId){const t=S.tasks.find(x=>x.id===a.taskId);
+   if(t){TID=t.id;S.curTask=t.id;S.msgs=t.msgs;render();return}}
+  S.msgs=[];S.curTask=null;TID=null;
+  S.msgs.push({role:'a',text:`正在编辑应用「${a.name}」，可直接描述需要调整的内容，右侧将实时预览。例如：把提醒阈值改成 14 天。`});render();},
+ appRename(id){S.renApp=id;render();setTimeout(()=>{const el=document.getElementById('rnapp');if(el){el.focus();el.select()}},50);},
+ appRenameSave(id){const el=document.getElementById('rnapp');const a=APPS.find(x=>x.id===id);if(el&&a&&el.value.trim()){a.name=el.value.trim();toast('已重命名')}S.renApp=null;render();},
+ appRenameCancel(){S.renApp=null;render();},
+ prevDrag(e){e.preventDefault();document.body.style.cursor='col-resize';
+  const move=ev=>{S.prevW=Math.min(780,Math.max(420,window.innerWidth-ev.clientX-24));const p=document.querySelector('.aprev');if(p)p.style.width=S.prevW+'px';};
+  const up=()=>{document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);document.body.style.cursor='';};
+  document.addEventListener('mousemove',move);document.addEventListener('mouseup',up);},
+ followOwner(o){S.fow=o;render();if(S.tab==='ai'&&S.ai==='newtask')renderChat();},
+ chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();A.chatSend();}},
+ optPick(i){
+  const m=S.msgs[S.msgs.length-1];if(!m||!m.opts)return;const pick=m.opts[i]||'';delete m.opts;
+  const q=S.pendingQ;S.pendingQ=null;
+  S.msgs.push({role:'u',text:pick});S.genBusy=true;renderChat();
+  if(q==='skillScope'){
+   const mid='s'+Date.now();S.msgs.push({role:'a',trace:[{n:'生成技能配置',st:'run'},{n:i===0?'发布到个人技能库':'提交企业审批',st:''}],mid});renderChat();
+   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[0].st='ok';m.trace[1].st='run';renderChat();},600);
+   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[1].st='ok';m.trace[1].out='完成';m.done=true;
+    const base=S.curTask?(S.tasks.find(x=>x.id===S.curTask)||{}).name:'对话流程';
+    const name=(base||'对话流程')+'技能';
+    if(i===0){MY_SKILLS.unshift({n:name,d:'由对话总结生成的个人技能',sc:'日常流程复用',act:'按总结后的流程执行',owner:'唯安',time:TODAY,prompt:'角色：个人技能（由对话总结生成）\n输入：按对话上下文\n\n输出：按总结后的流程执行'});
+     S.msgs.push({role:'a',text:`「${name}」已发布成功，可在个人技能库中查看。`});}
+    else{APPROVALS.unshift({id:'ap'+Date.now()+Math.random(),name,by:'唯安',st:'待审批',appr:'系统管理员',d:'由对话总结生成的企业技能，等待审批',sc:'日常流程复用',act:'按总结后的流程执行'});
+     S.msgs.push({role:'a',text:`「${name}」已提交审批，审批通过后将发布到企业技能库。`});}
+    S.genBusy=false;completeTask();renderChat();},1200);
+   return;
+  }
+  const mid='c'+Date.now();S.msgs.push({role:'a',trace:[{n:'应用配置',st:'run',out:'筛选方式：'+pick},{n:'渲染应用预览',st:''}],mid});renderChat();
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[0].st='ok';m.trace[1].st='run';renderChat();},500);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[1].st='ok';m.trace[1].out='预览已就绪';finishCreate('follow',mid);},1200);
+ },
+ skillSearchFocus(){},
+ hMenu(id){S.hMenu=S.hMenu===id?null:id;render();},
+ hMenuClose(){S.hMenu=null;render();},
+ hRename(id){S.renTask=id;render();},
+ renSave(){const el=document.getElementById('renin');const t=S.tasks.find(x=>x.id===S.renTask);if(el&&t&&el.value.trim())t.name=el.value.trim();S.renTask=null;render();toast('已重命名');},
+ renCancel(){S.renTask=null;render();},
+ taskDelConfirm(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;confirmBox(`确定删除任务「${t.name}」吗？`,`A.taskDel('${id}')`);},
+ taskDel(id){S.tasks=S.tasks.filter(x=>x.id!==id);if(S.curTask===id){S.curTask=null;TID=null;S.msgs=[];}A.ovlClose();render();toast('任务已删除');},
+ qaCreate(){const i=document.getElementById('cin');if(i){i.value='创建一个客户跟进提醒工具，展示超过7天未跟进的客户，支持按负责人筛选';i.style.height='auto';i.style.height=Math.min(i.scrollHeight,120)+'px';i.focus()}},
+ cinInput(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';el.classList.remove('preset');},
+ qaSkill(){
+  if(!S.msgs.length)return;S.genBusy=true;
+  const mid='k'+Date.now();S.msgs.push({role:'a',trace:[{n:'分析对话内容',st:'run'},{n:'提取可复用流程',st:''},{n:'生成技能',st:''}],mid});renderChat();
+  const done=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>done(0,'识别 1 个可复用流程：跟进提醒'),700);
+  setTimeout(()=>done(1,'流程 4 步 · 输入 1 项'),1400);
+  setTimeout(()=>{done(2,'技能包已就绪');
+   S.pendingQ='skillScope';
+   S.msgs.push({role:'a',text:'请选择技能的发布范围：',opts:['发布到个人技能库','发布到企业技能库（需审批）']});S.genBusy=false;renderChat();},2100);
+ },
+ skillAdd(){S.skFiles=[];S.skPrev=null;document.getElementById('ovl').innerHTML=skillAddHtml();},
+ skillPick(){const el=document.getElementById('skfile');if(el)el.click();},
+ skillFileChosen(inp){const fs=Array.from(inp.files||[]);if(!fs.length)return;fs.forEach(f=>(S.skFiles=S.skFiles||[]).push({name:f.name,size:f.size}));S.skPrev=null;document.getElementById('ovl').innerHTML=skillAddHtml();inp.value='';},
+ skDel(i){(S.skFiles||[]).splice(i,1);S.skPrev=null;document.getElementById('ovl').innerHTML=skillAddHtml();},
+ skPreview(i){S.skPrev=S.skPrev===i?null:i;document.getElementById('ovl').innerHTML=skillAddHtml();},
+ skillSavePrompt(){toast('技能内容已保存');},
+ skillSubmit(){const fs=S.skFiles||[];if(!fs.length)return;
+  fs.forEach(f=>APPROVALS.unshift({id:'ap'+Date.now()+Math.random(),name:f.name.replace(/\.(zip|rar)$/i,''),by:'唯安',st:'待审批',appr:'唯安',d:'上传的技能包，等待审批',sc:'—',inp:'—',act:'—'}));
+  const n=fs.length;S.skFiles=[];S.skPrev=null;A.ovlClose();render();toast(`已上传 ${n} 个技能包，已提交审批`);},
+ popToggle(k){S.pop=S.pop===k?null:k;render();},
+ popClose(){S.pop=null;render();},
+ popSkill(n){S.skillFill=`请使用技能「${n}」`;S.pop=null;render();},
+ popRes(n){S.skillFill=`@${n} `;S.pop=null;render();},
+ setModel(m){S.model=m;S.pop=null;render();},
+ chatPick(){const el=document.getElementById('chatfile');if(el)el.click();},
+ chatFileChosen(inp){const f=inp.files&&inp.files[0];if(!f)return;S.chatFile={name:f.name,size:f.size};render();inp.value='';},
+ prevToggle(){S.prevFold=!S.prevFold;render();},
+ openGenApp(appId){S.genApp=appId;S.prevFold=false;render();},
+ sklTabSet(t){S.sklTab=t;render();},
+ skillDetail(n){S.skillDet=n;S.tab='ai';S.ai='skills';render();},
+ apvDetail(id){S.apvRej=null;const h=apvDetailHtml(id);if(h)document.getElementById('ovl').innerHTML=h;},
+ apvRejToggle(id){S.apvRej=S.apvRej===id?null:id;document.getElementById('ovl').innerHTML=apvDetailHtml(id);},
+ apvPass(id){const a=APPROVALS.find(x=>x.id===id);if(!a)return;a.st='已通过';A.ovlClose();render();toast('已通过审批');},
+ apvRejectInput(id){S.apvId=id;const a=APPROVALS.find(x=>x.id===id);document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox"><div class="oht">驳回原因</div><div class="obd"><textarea id="apv-reason" style="width:100%;height:90px;border:1px solid #d9d9d9;border-radius:6px;padding:8px 10px;resize:none" placeholder="请填写驳回原因">${a&&a.reason||''}</textarea></div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" style="background:#c53030" onclick="A.apvRejectOk()">确认驳回</button></div></div></div>`;},
+ scopeSet(id){const a=APPROVALS.find(x=>x.id===id);if(!a)return;S.scopeId=id;S.orgSel=new Set(a.scope||['全公司']);document.getElementById('ovl').innerHTML=scopeHtml(id);},
+ orgAll(on){const s=S.orgSel||new Set();if(on){s.add(ORG.root);ORG.depts.forEach(d=>s.add(d))}else{ORG.depts.forEach(d=>s.delete(d));s.delete(ORG.root)}S.orgSel=s;document.getElementById('ovl').innerHTML=scopeHtml(S.scopeId);},
+ orgToggle(d,on){const s=S.orgSel||new Set();if(on){s.add(d);s.delete(ORG.root)}else s.delete(d);S.orgSel=s;document.getElementById('ovl').innerHTML=scopeHtml(S.scopeId);},
+ scopeSave(id){const a=APPROVALS.find(x=>x.id===id);const s=[...(S.orgSel||[])];
+  if(!s.includes(ORG.root)&&!ORG.depts.some(d=>s.includes(d))){toast('请至少选择一个部门');return}
+  if(a)a.scope=s.includes(ORG.root)?[ORG.root]:s;
+  A.ovlClose();render();toast('适用范围已更新');},
+ apvRejectOk(id){const a=APPROVALS.find(x=>x.id===(id||S.apvId));const el=document.getElementById('apv-reason');if(a&&el){a.st='已驳回';a.reason=el.value.trim()||'不符合当前发布要求';}S.apvRej=null;A.ovlClose();render();toast('已驳回');},
+ uMenuToggle(){S.uMenu=!S.uMenu;render();},
+ uCenter(){S.uMenu=null;S.tab='crm';S.crm='ucenter';render();},
+ logout(){S.uMenu=null;render();toast('演示环境无需重新登录');},
+ taskOpen(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;TID=id;S.curTask=id;S.msgs=t.msgs;S.tab='ai';S.ai='newtask';render();renderChat();},
+ newChat(){S.msgs=[];S.curTask=null;TID=null;S.genBusy=false;S.editCtx=null;S.editing=false;render();renderChat();},
+ skillUse(n){const map={'商机摘要生成':'请为商机「智能仓储管理系统」生成摘要与下一步建议','拜访纪要整理':'请整理今天华卓智能装备的拜访纪要','合同风险检查':'请检查华卓智能装备采购合同的风险点','销售周报生成':'请生成本周销售周报'};S.tab='ai';S.ai='newtask';S.msgs=[];S.curTask=null;TID=null;S.skillFill=map[n]||n;render();},
+ ruleSave(){const el=document.getElementById('ruletext');if(el)S.rulesText=el.value;toast('规则已保存，对所有应用和任务生效');},
+ toast
+};
+function mark(mid,idx){const m=S.msgs.find(x=>x.mid===mid);if(!m||!m.steps||!m.steps[idx])return;m.steps[idx].st='ok';const el=document.getElementById('st-'+mid+'-'+m.steps[idx].n);if(el){el.className='srow ok';el.querySelector('.sic').textContent='✓';const nx=m.steps[idx+1]?document.getElementById('st-'+mid+'-'+m.steps[idx+1].n):null;if(nx){nx.className='srow run';nx.querySelector('.sic').innerHTML='<span class="sp"></span>';}}}
+/* 原生 chatSend 修正：create 分支的步进动画 */
+A.chatSend=function(forced){
+ if(S.genBusy)return;const inp=document.getElementById('cin');const text=(forced!==undefined?forced:inp?inp.value:'').trim();
+ if(!text)return;if(!forced&&inp)inp.value='';
+ if(!S.curTask)S.msgs=[];
+ S.msgs.push({role:'u',text});
+ const hasFile=S.chatFile;if(hasFile)S.chatFile=null;
+ const willCreate=S.pendingCreate||/创建/.test(text);
+ const isStat=!willCreate&&/统计|新增客户/.test(text);
+ if(!S.curTask)createTask(text,willCreate?'应用创建':(isStat?'数据分析':'对话'));
+ S.pendingCreate=false;
+ S.genBusy=true;
+ if(hasFile){S.msgs.push({role:'a',text:`已收到文件「${hasFile.name}」，我会结合文件内容处理你的需求。`});S.genBusy=false;completeTask();renderChat();return}
+ if(S.genApp&&/改成|调整为?|阈值|天数/.test(text)){
+  const m2=text.match(/(\d+)\s*天/);
+  if(m2){S.threshold=Math.max(1,parseInt(m2[1]));S.msgs.push({role:'a',text:`已将跟进提醒阈值调整为 ${S.threshold} 天，右侧预览已更新。`})}
+  else S.msgs.push({role:'a',text:'已根据你的描述调整应用，可在右侧预览查看最新效果。'});
+  S.genBusy=false;completeTask();render();return;
+ }
+ if(willCreate){
+  const isF=/跟进/.test(text);
+  const mid='g'+Date.now();
+  S.msgs.push({role:'a',trace:[{n:'需求分析',st:'run'},{n:'匹配 CRM 数据',st:''},{n:'生成应用页面',st:''},{n:'渲染组件',st:''}],mid});renderChat();
+  const done=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>done(0,isF?'识别为数据看板 · 数据源：客户跟进记录':'识别为数据看板 · 数据源：客户表'),600);
+  setTimeout(()=>done(1,isF?'命中客户表 12 个字段 · 跟进记录 6 条':'命中客户表 9 个字段 · 来源标签 5 类'),1300);
+  setTimeout(()=>done(2,isF?'1 个提醒列表 + 1 个负责人筛选器':'1 个来源分布图 + 1 张明细表'),2000);
+  setTimeout(()=>done(3,'用时 2.8 秒'),2600);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;S.pendingQ='followFilter';S.msgs.push({role:'a',text:'为了更贴合你的使用场景，请选择应用的筛选方式：',opts:['按负责人筛选','仅提醒我的客户']});S.genBusy=false;renderChat();},3000);
+ }else if(isStat){
+  const mid='s'+Date.now();
+  S.msgs.push({role:'a',steps:[{n:'查询 CRM 数据',st:'run'},{n:'统计分析',st:''}],mid});renderChat();
+  setTimeout(()=>mark(mid,0),800);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;mark(mid,1);S.msgs.push({role:'a',text:'已按客户来源统计本月新增客户：',card:'srcstat'});S.genBusy=false;completeTask();renderChat();},1600);
+ }else{
+  S.msgs.push({role:'a',text:'已收到你的需求，我会尽快处理。'});S.genBusy=false;completeTask();renderChat();
+ }
+};
+window.A = A;
+render();
+</script>
+</body>
+</html>
