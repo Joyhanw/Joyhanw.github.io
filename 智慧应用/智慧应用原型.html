@@ -25,24 +25,29 @@ input:focus,select:focus,textarea:focus{border-color:#2878D0!important;box-shado
 .uname{color:#263445}
 .udept{color:#8E99A6;font-size:12px}
 .layout{display:flex;height:calc(100vh - 54px)}
-.nav{width:240px;background:#fff;border-right:1px solid #E8ECF1;display:flex;flex-direction:column;flex-shrink:0;transition:width .18s ease}
+.nav{width:240px;background:#F2F3F5;border-right:1px solid #E5E9EF;display:flex;flex-direction:column;flex-shrink:0;transition:width .18s ease}
 .nav.mini{width:56px}
+.navswitch{margin:10px 10px 8px;background:#E8EAEE;border-radius:7px;padding:3px;display:flex;flex-shrink:0}
+.navswitch .nv{flex:1;height:30px;border:none;background:none;color:#5A6A80;font-size:12.5px;border-radius:5px;cursor:pointer;font-family:inherit}
+.navswitch .nv.on{background:#fff;color:#2878D0;font-weight:600;box-shadow:0 1px 4px rgba(31,45,61,.14)}
+.nav.mini .navswitch{flex-direction:column;gap:3px;padding:3px 4px;margin:10px 6px 8px}
+.nav.mini .navswitch .nv{font-size:11px;height:26px;padding:0 2px}
 .nscroll{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;padding:10px 0 12px}
 .nscroll::-webkit-scrollbar-thumb{background:#D8DEE6}
 .nav .g{padding:14px 16px 4px;font-size:11px;color:#9AA3AF;letter-spacing:.06em}
 .nav.mini .g{display:none}
 .ng{position:relative;margin:3px 10px}
 .ngh{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:6px;color:#263445;cursor:pointer;font-size:13px;white-space:nowrap}
-.ngh:hover{background:#F5F7FA;color:#2878D0}
-.ngh.on{background:#EAF3FF;color:#2878D0;font-weight:600;box-shadow:inset 3px 0 0 #2878D0}
+.ngh:hover{background:#E9EBEE;color:#2878D0}
+.ngh.on{background:#E5F0FF;color:#2878D0;font-weight:600;box-shadow:inset 3px 0 0 #2878D0}
 .ngh svg{flex-shrink:0}
 .ngh .chev{margin-left:auto;opacity:.5;transition:transform .18s;display:flex}
 .ng.open>.ngh .chev{transform:rotate(90deg)}
 .ngb{display:none}
 .ng.open>.ngb{display:block}
 .ns{display:flex;align-items:center;height:35px;margin:2px 0 2px 26px;padding:0 12px;border-radius:6px;color:#697586;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ns:hover{background:#F5F7FA;color:#2878D0}
-.ns.on{background:#EAF3FF;color:#2878D0;font-weight:600;box-shadow:inset 3px 0 0 #2878D0}
+.ns:hover{background:#E9EBEE;color:#2878D0}
+.ns.on{background:#E5F0FF;color:#2878D0;font-weight:600;box-shadow:inset 3px 0 0 #2878D0}
 .nav.mini .ngh{justify-content:center;padding:0}
 .nscroll>.ngh{margin:3px 10px;height:42px}
 .nav.mini .ngh>span,.nav.mini .ngb{display:none!important}
@@ -57,7 +62,7 @@ input:focus,select:focus,textarea:focus{border-color:#2878D0!important;box-shado
 .hsec .ht{font-size:11px;color:#9AA3AF;padding:2px 10px 8px;letter-spacing:.06em}
 .hitem{position:relative;display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:5px;color:#697586;cursor:pointer;font-size:12.5px;margin-bottom:2px}
 .hitem:hover{background:#F5F7FA;color:#263445}
-.hitem.on{background:#EAF3FF;color:#2878D0;font-weight:600}
+.hitem.on{background:#E5F0FF;color:#2878D0;font-weight:600}
 .hitem .st{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .hitem .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav.mini .hsec{display:none}
@@ -76,7 +81,9 @@ input:focus,select:focus,textarea:focus{border-color:#2878D0!important;box-shado
 .qbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:transparent;border:none;border-radius:0;padding:2px 2px 12px;margin-bottom:4px}
 .qi{display:flex;align-items:center;gap:6px}
 .qi label{color:#5A6A80;white-space:nowrap}
-.qi input,.qi select{height:32px;border:1px solid #D8DEE6;border-radius:5px;padding:0 8px;background:#fff}
+select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238E99A6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;padding-right:26px}
+.qi input,.qi select{height:32px;border:1px solid #D8DEE6;border-radius:5px;padding:0 8px;background-color:#fff}
+.qi select{min-width:88px}
 .qi input{width:180px}
 .ops{display:flex;justify-content:flex-end;gap:8px;margin:12px 0}
 .btn{height:32px;padding:0 14px;border-radius:5px;display:inline-flex;align-items:center;gap:5px}
@@ -148,7 +155,7 @@ tr.newrow:hover td{background:#EAF3FF}
 .fi{display:flex;align-items:flex-start;gap:8px}
 .fi label{width:118px;text-align:right;color:#5A6A80;line-height:30px;flex-shrink:0;white-space:nowrap}
 .fi .req{color:#D94B4B;margin-right:2px}
-.fi input,.fi select,.fi textarea{flex:1;height:30px;border:1px solid #D8DEE6;border-radius:4px;padding:0 8px;background:#fff;min-width:0}
+.fi input,.fi select,.fi textarea{flex:1;height:30px;border:1px solid #D8DEE6;border-radius:4px;padding:0 8px;background-color:#fff;min-width:0}
 .fi textarea{height:60px;padding:6px 8px;resize:none;line-height:1.5}
 .fi .ai-locked{background:#f7fafd}
 .flash{animation:fillflash 1.2s}
@@ -190,6 +197,8 @@ tr.newrow:hover td{background:#EAF3FF}
 .asst .ah .x{margin-left:auto;color:#8E99A6;font-size:16px;padding:0 4px}
 .asst .ah .x:hover{color:#263445}
 .asst .abody{padding:12px 14px;overflow-y:auto;max-height:290px}
+.ahx{margin-left:auto;background:none;border:none;color:#8E99A6;font-size:12px;cursor:pointer;padding:2px 6px;border-radius:4px}
+.ahx:hover{color:#D94B4B;background:#FDF0F0}
 .asgreet{color:#5A6A80;line-height:1.6}
 .areply{background:#EAF3FF;border-radius:8px;padding:9px 12px;color:#1E5FA6;line-height:1.6;margin-top:8px;font-size:12.5px}
 .mrow{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
@@ -233,7 +242,7 @@ tr.newrow:hover td{background:#EAF3FF}
 .aisteps .srow.ok{color:#3D4D61}
 .aisteps .sic{width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .aisteps .srow.run .sic .sp{width:12px;height:12px;border:2px solid #bcd8fb;border-top-color:#2878D0;border-radius:50%;animation:spin .8s linear infinite}
-.aisteps .srow.ok .sic{color:#0F9356;font-size:12px}
+.aisteps .srow.ok .sic{color:#16A36A;font-size:12px}
 .exrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #EEF1F5}
 .exrow .ek{width:118px;color:#8E99A6;flex-shrink:0}
 .exrow .ev{flex:1;color:#263445;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -259,7 +268,7 @@ tr.newrow:hover td{background:#EAF3FF}
 .chead{height:46px;border-bottom:1px solid #E8ECF1;display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0}
 .chead .cT{font-weight:600;color:#263445;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chead .cTsub{color:#8E99A6;font-size:12px}
-.cmsgs{flex:1;overflow-y:auto;background:#F5F7FA}
+.cmsgs{flex:1;overflow-y:auto;background:#FFFFFF}
 .cinner{max-width:860px;margin:0 auto;padding:26px 40px 12px}
 .welcome{max-width:680px;margin:0 auto;padding:88px 24px 16px;text-align:center}
 .welcome .wt{font-size:21px;font-weight:600;color:#263445;margin-bottom:8px}
@@ -276,22 +285,24 @@ tr.newrow:hover td{background:#EAF3FF}
 .msg .mbody{flex:1;max-width:76%;min-width:0;display:flex;flex-direction:column}
 .msg.u .mbody{align-items:flex-end}
 .msg .mbub{border-radius:8px;padding:10px 14px;line-height:1.6;text-align:left}
+.mpanel .msg.a .mbub{background:transparent;border:none;padding:2px 0}
 .msg.u .mbub{background:#EAF3FF;color:#263445;border-radius:8px}
 .msg.a .mbub{background:none;border:none;padding:4px 0;border-radius:0;color:#263445}
-.incard{border:1px solid #E8ECF1;border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.incard{border:1px solid #E5E9EF;border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
 .incard .icht{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #EEF1F5;font-weight:600;color:#263445}
 .incard .icbd{padding:14px}
 .incard .icft{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #EEF1F5;background:#F5F7FA}
 .optrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .optbtn{border:1px solid #2878D0;color:#2878D0;background:#fff;border-radius:15px;padding:4px 14px}
 .optbtn:hover{background:#EAF3FF}
-.cinput{border-top:1px solid #E8ECF1;padding:12px 24px 16px;background:#fff;flex-shrink:0}
-.cbox{max-width:900px;margin:0 auto;border:1px solid #D8DEE6;border-radius:10px;padding:10px 12px 8px;background:#fff}
+.cinput{padding:10px 24px 18px;background:#fff;flex-shrink:0}
+.cbox{max-width:1100px;margin:0 auto;border:1px solid #DCE3EA;border-radius:14px;padding:16px 18px 10px;background:#fff}
 .cbox:focus-within{border-color:#2878D0;box-shadow:0 0 0 2px rgba(40,120,208,.12)}
-.cbox textarea{width:100%;border:none!important;padding:2px 6px;resize:none;line-height:1.5;min-height:24px;background:transparent;font-size:13.5px}
+.cbox textarea{width:100%;border:none!important;padding:2px 4px;resize:none;line-height:1.6;min-height:44px;background:transparent;font-size:13.5px}
 .cbox textarea:focus{box-shadow:none!important}
-.cbox-b{display:flex;align-items:center;gap:4px;margin-top:6px}
+.cbox-b{display:flex;align-items:center;gap:4px;margin-top:10px}
 .cbox-b .qentry{width:26px;height:26px;border-radius:6px;color:#5A6A80;display:flex;align-items:center;justify-content:center}
+button.btn-p:disabled{opacity:.45;cursor:not-allowed}
 .cbox-b .qentry:hover{color:#2878D0;background:#EAF3FF}
 .cbox-b .hint{color:#b9c4cf;font-size:12px;margin-left:8px}
 
@@ -350,6 +361,12 @@ tr.newrow:hover td{background:#EAF3FF}
 .aprev .pb{flex:1;overflow-y:auto;padding:14px;background:#F5F7FA}
 .aprev .pf{padding:10px 14px;border-top:1px solid #EEF1F5;flex-shrink:0}
 .aprev .pf .btn{width:100%;justify-content:center}
+.ptabi{padding:6px 12px;font-size:12.5px;color:#5A6A80;cursor:pointer;border-radius:6px;white-space:nowrap}
+.ptabi.on{color:#2878D0;font-weight:600;background:#EAF3FF}
+.ptabi.dis{opacity:.55}
+.mpanel{position:relative;flex-shrink:0;background:#fff;border:1px solid #E8ECF1;border-radius:8px;display:flex;flex-direction:column;overflow:visible}
+.mpanel .cmsgs{padding-top:10px}
+.menuwrap{position:fixed;inset:0;z-index:55}
 .ptab{position:absolute;right:0;top:110px;width:26px;height:66px;background:#2878D0;color:#fff;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
 .ptab:hover{background:#1E5FA6}
 .qa-row{display:flex;gap:8px;margin-bottom:8px}
@@ -393,20 +410,20 @@ tr.newrow:hover td{background:#EAF3FF}
 .aprev .grip{position:absolute;left:-3px;top:0;bottom:0;width:7px;cursor:col-resize;z-index:6}
 .aprev .grip:hover{background:rgba(40,120,208,.15)}
 
-.trace{padding:2px 0;max-width:520px}
+.trace{background:#F7F8FA;border:1px solid #E5E9EF;border-radius:8px;padding:10px 12px;max-width:560px}
 .backic{width:28px;height:28px;border:1px solid #D8DEE6;border-radius:5px;background:#fff;color:#5A6A80;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .backic:hover{color:#2878D0;border-color:#2878D0}
-.mmeta{font-size:11px;color:#9AA3AF;margin-bottom:4px}
-.trace .tn.ok .tic{color:#0F9356;font-weight:700}
+.mmeta{font-size:11px;color:#8993A2;margin-bottom:4px}
+.trace .tn.ok .tic{color:#16A36A;font-weight:700}
 .trace .tn.fail{color:#D94B4B}
 .trace .tsu{font-size:12px;color:#5A6A80;cursor:pointer;padding:3px 0;user-select:none}
 .trace .tsu:hover{color:#2878D0}
-.trace .tn{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:12.5px;color:#9aa6b2}
+.trace .tn{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:12.5px;color:#8993A2}
 .trace .tn.ok{color:#3D4D61}
 .trace .tn.run{color:#1E5FA6}
 .trace .tic{width:15px;flex-shrink:0;text-align:center}
 .trace .tn.run .tic .sp{width:11px;height:11px;border:2px solid #C9E2F6;border-top-color:#2878D0;border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:-2px}
-.trace .tout{color:#8E99A6;font-size:12px}
+.trace .tout{color:#8993A2;font-size:12px}
 .gsum .gs-row{display:flex;gap:10px;padding:4px 0;font-size:12.5px}
 .gsum .gs-row span{color:#8E99A6;width:70px;flex-shrink:0}
 .foldbtn{width:26px;height:26px;border:1px solid #e0e6ee;background:#fff;border-radius:6px;color:#5A6A80;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -443,7 +460,7 @@ tr.newrow:hover td{background:#EAF3FF}
 .frow2{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
 .frow2 label{width:78px;text-align:right;color:#5A6A80;line-height:30px;flex-shrink:0;font-size:12.5px;white-space:nowrap}
 .frow2 .fval{flex:1;line-height:30px;color:#263445;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.frow2 select,.frow2 input{flex:1;height:30px;border:1px solid #D8DEE6;border-radius:4px;padding:0 8px;background:#fff;min-width:0}
+.frow2 select,.frow2 input{flex:1;height:30px;border:1px solid #D8DEE6;border-radius:4px;padding:0 8px;background-color:#fff;min-width:0}
 .frow2 textarea{flex:1;height:74px;border:1px solid #D8DEE6;border-radius:4px;padding:6px 8px;resize:none;line-height:1.5;min-width:0}
 .frow2:last-child{margin-bottom:2px}
 .ovl .of{padding:12px 18px;border-top:1px solid #EEF1F5;display:flex;justify-content:flex-end;gap:8px}
@@ -451,6 +468,19 @@ tr.newrow:hover td{background:#EAF3FF}
 /* ===== Toast ===== */
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#263445;color:#fff;padding:9px 20px;border-radius:6px;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.2);animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+.chips{display:flex;gap:8px;padding:0 2px 8px}
+.chipq{height:34px;padding:0 18px;border:1px solid #DCE3EA;background:#fff;border-radius:17px;font-size:12.5px;color:#3D4D61;cursor:pointer;font-family:inherit;transition:all .15s}
+.chipq:hover{border-color:#2878D0;color:#2878D0;background:#F5F8FC}
+.chipq.on{border-color:#2878D0;color:#2878D0;background:#E5F0FF;font-weight:600}
+.tn.waituser{color:#D99024}
+.tn.waituser .tic{color:#D99024;font-weight:700}
+.lf2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;width:100%}
+.lf2 .full{grid-column:1/-1}
+.lf2 label{display:block;font-size:12px;color:#5A6A80;margin-bottom:4px}
+.lf2 textarea{width:100%;border:1px solid #D8DEE6;border-radius:5px;padding:6px 8px;font-size:12.5px;font-family:inherit;resize:none;line-height:1.5}
+.cig-t{font-weight:600;font-size:12px;color:#263445;margin:10px 0 6px}
+.cig-t:first-child{margin-top:2px}
+.lf2 input,.lf2 select{width:100%;height:30px;border:1px solid #D8DEE6;border-radius:5px;padding:0 8px;font-size:12.5px;font-family:inherit}
 .hidden{display:none!important}
 .mt8{margin-top:8px}.mt12{margin-top:12px}.mb12{margin-bottom:12px}
 .red{color:#D94B4B}.gray{color:#8E99A6}
@@ -465,11 +495,7 @@ tr.newrow:hover td{background:#EAF3FF}
 </head>
 <body>
 <header class="topbar">
-  <div class="logo"><span class="dot">智</span>智慧CRM</div>
-  <nav class="toptabs">
-    <button class="toptab" id="tab-crm" onclick="A.tab('crm')">CRM</button>
-    <button class="toptab" id="tab-ai" onclick="A.tab('ai')">智能体</button>
-  </nav>
+  <div class="logo" title="智慧CRM 智能应用原型"><span class="dot">智</span>智慧CRM</div>
   <div class="topright" id="topuser"></div>
 </header>
 <div class="layout">
@@ -479,6 +505,7 @@ tr.newrow:hover td{background:#EAF3FF}
 </div>
 <button class="fab" id="fab" onclick="A.fab()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.4" fill="#fff"/><circle cx="15" cy="13" r="1.4" fill="#fff"/><path d="M12 7V4M8 4h8"/></svg>AI 助手</button>
 <div id="asst"></div>
+<script>window.__errs=window.__errs||[];window.onerror=function(m,s,l,c){try{window.__errs.push(String(m).slice(0,120)+' @'+(l||'?')+':'+(c||'?'))}catch(e){}return false};</script>
 <div id="ovl"></div>
 <div id="toastbox"></div>
 <div id="charttip" class="ctip" style="display:none"></div>
@@ -529,6 +556,7 @@ const APPS=[
 {id:'follow',name:'客户跟进提醒工具',inMy:false,created:false,updated:'2026-12-02 10:20',p:{threshold:7}},
 {id:'funnel',name:'商机漏斗看板',inMy:true,updated:'2026-12-01 17:26',taskId:'ts_funnel'},
 {id:'pay',name:'回款进度跟踪',inMy:true,updated:'2026-11-28 16:12',taskId:'ts_pay',p:{overdueStat:false}},
+{id:'opps',name:'商机漏斗分析',inMy:false,created:false,updated:'2026-12-01 09:40',p:{}},
 {id:'srcstat',name:'本月新增客户统计',inMy:false,created:false,updated:'2026-12-02 11:05'},
 {id:'salesapp',name:'销售业绩分析',inMy:false,created:false,updated:'2026-12-02 15:47',p:{}}
 ];
@@ -539,25 +567,31 @@ const SKILLS=[
 {id:'sk3',n:'合同风险扫描',d:'检查合同中付款、验收、违约条款并标记风险等级',inp:'合同文件（PDF / Word）',owner:'法务部共享',source:'系统预置',depts:['全公司'],createdAt:'2026-09-03',updatedAt:'2026-09-03',sc:'合同签订前自查',act:'条款级比对风险清单，输出高/中/低风险与修改建议',time:'2026-09-03',prompt:'角色：合同审查助手（法务规则库 v2）\n输入：合同文件（PDF / Word）\n\n步骤：\n1. 提取付款、验收、违约、知识产权条款\n2. 逐条比对风险清单\n3. 输出高/中/低风险与修改建议\n\n输出：风险清单表格'},
 {id:'sk4',n:'周报一键生成',d:'汇总本周跟进、商机推进与回款，按模板生成销售周报',inp:'统计周期（默认本周）',owner:'系统管理员',source:'系统预置',depts:['全公司'],createdAt:'2026-09-03',updatedAt:'2026-09-03',sc:'每周五提交周报前',act:'拉取 CRM 数据按部门模板成稿，可一键抄送主管',time:'2026-09-03',prompt:'角色：销售运营助手\n输入：统计周期（默认本周）\n\n步骤：\n1. 汇总跟进、商机推进与回款数据\n2. 与上周对比变化\n3. 按部门周报模板成稿\n\n输出：周报正文 + 数据附表'},
 {id:'sk5',n:'公海回收提醒',d:'扫描超期未跟进客户，生成公海回收名单与执行清单',inp:'回收规则（默认 30 天未跟进）',owner:'销售运营部',source:'系统预置',depts:['销售一部','销售二部','销售三部','销售运营部'],createdAt:'2026-10-15',updatedAt:'2026-10-15',sc:'每月公海清理',act:'按规则筛出客户名单，标记最后跟进人与原因',time:'2026-10-15',prompt:'角色：销售运营助手\n输入：回收规则（默认 30 天未跟进）\n\n步骤：\n1. 筛选超期未跟进客户\n2. 标记最后跟进人与原因\n3. 生成回收执行清单\n\n输出：回收名单表格'},
-{id:'sk6',n:'报价单初稿生成',d:'依据产品目录与折扣规则生成报价单初稿',inp:'客户名称 + 产品清单',owner:'销售运营部',source:'系统预置',depts:['销售二部','市场部'],createdAt:'2026-10-15',updatedAt:'2026-10-15',sc:'客户询价响应',act:'套用价格策略生成报价单草稿，预留折扣审批位',time:'2026-10-15',prompt:'角色：售前报价助手\n输入：客户名称 + 产品清单\n\n步骤：\n1. 匹配产品目录与价格策略\n2. 计算标准价与建议折扣\n3. 生成报价单草稿并预留折扣审批位\n\n输出：报价单草稿'}];
+{id:'sk6',n:'报价单初稿生成',d:'依据产品目录与折扣规则生成报价单初稿',inp:'客户名称 + 产品清单',owner:'销售运营部',source:'系统预置',depts:['销售二部','市场部'],createdAt:'2026-10-15',updatedAt:'2026-10-15',sc:'客户询价响应',act:'套用价格策略生成报价单草稿，预留折扣审批位',time:'2026-10-15',prompt:'角色：售前报价助手\n输入：客户名称 + 产品清单\n\n步骤：\n1. 匹配产品目录与价格策略\n2. 计算标准价与建议折扣\n3. 生成报价单草稿并预留折扣审批位\n\n输出：报价单草稿'},
+{id:'sk14',n:'周报数据自动汇总',d:'按周汇总跟进与回款数据，按部门模板生成周报',inp:'统计周期（默认本周）',owner:'陈晨',source:'技能审批',depts:['销售一部','销售二部'],createdAt:'2026-11-25',updatedAt:'2026-11-25',sc:'每周五提交周报前',act:'拉取本周跟进与回款数据，按部门模板汇总成稿',time:'2026-11-25',prompt:'角色：周报汇总助手\n输入：统计周期（默认本周）\n\n步骤：\n1. 拉取本周跟进与回款数据\n2. 与上周对比变化\n3. 按部门周报模板汇总成稿\n\n输出：周报正文 + 数据附表'}];
 let MY_SKILLS=[
 {id:'sk10',n:'客户逾期回款催办',d:'按逾期天数生成催办话术与跟进清单',inp:'客户名称或账期',owner:'唯安',source:'手动创建',st:'已发布',scope:'个人',createdAt:'2026-11-20',updatedAt:'2026-11-28',sc:'回款逾期跟进',act:'生成催办清单与话术模板',time:'2026-11-20',prompt:'角色：回款催办助手\n输入：客户名称或账期\n\n步骤：\n1. 读取客户账期与逾期金额\n2. 按逾期梯度匹配催办话术\n3. 生成跟进清单与升级规则\n\n输出：话术 + 跟进清单表格'},
 {id:'sk11',n:'竞品报价对比分析',d:'对比竞品报价与产品能力，输出差异化竞争建议',inp:'竞品名称（多个）',owner:'唯安',source:'对话总结',st:'审核中',scope:'企业',apprId:'ap5',createdAt:'2026-11-26',updatedAt:'2026-11-26',sc:'投标与商务谈判',act:'汇总竞品公开报价，输出对比表与差异化建议',time:'2026-11-26',prompt:'角色：竞争分析助手\n输入：竞品名称（多个）\n\n步骤：\n1. 汇总各竞品公开报价与产品能力\n2. 与我方产品逐项对比\n3. 输出报价对比表与差异化建议\n\n输出：对比表 + 建议'},
 {id:'sk12',n:'拜访纪要质量检查',d:'检查拜访纪要要素完整性并给出补全建议',inp:'已生成的拜访纪要',owner:'唯安',source:'手动创建',st:'草稿',scope:'个人',createdAt:'2026-11-29',updatedAt:'2026-11-29',sc:'纪要提交前自查',act:'按要素清单检查纪要并给出补全建议',time:'2026-11-29',prompt:'角色：纪要质检助手\n输入：已生成的拜访纪要\n\n步骤：\n1. 检查背景、要点、待办、风险四要素\n2. 标记缺失要素\n3. 给出补全建议\n\n输出：质检清单'},
-{id:'sk13',n:'客户分级标签建议',d:'基于互动记录输出客户分级与打标建议',inp:'客户名称与近期互动记录',owner:'唯安',source:'文件导入',st:'草稿',scope:'个人',rejectReason:'技能内容与现有合同风险扫描重叠，请补充差异化能力说明后重新提交',createdAt:'2026-11-27',updatedAt:'2026-11-27',sc:'客户盘点',act:'按互动频次与商机阶段输出分级建议',time:'2026-11-27',prompt:'角色：客户分级助手\n输入：客户名称与近期互动记录\n\n步骤：\n1. 读取互动频次与商机阶段\n2. 按分级规则输出建议等级\n3. 生成标签与跟进优先级\n\n输出：分级 + 标签'}];
+{id:'sk13',n:'客户分级标签建议',d:'基于互动记录输出客户分级与打标建议',inp:'客户名称与近期互动记录',owner:'唯安',source:'文件导入',st:'已驳回',scope:'个人',rejectReason:'技能内容与现有合同风险扫描重叠，请补充差异化能力说明后重新提交',createdAt:'2026-11-27',updatedAt:'2026-11-27',sc:'客户盘点',act:'按互动频次与商机阶段输出分级建议',time:'2026-11-27',prompt:'角色：客户分级助手\n输入：客户名称与近期互动记录\n\n步骤：\n1. 读取互动频次与商机阶段\n2. 按分级规则输出建议等级\n3. 生成标签与跟进优先级\n\n输出：分级 + 标签'}];
 const ORG={root:'全公司',depts:['销售一部','销售二部','销售三部','销售运营部','法务部','市场部']};
+function apvSync(a){if(a.createdAt===undefined)a.createdAt=TODAY;if(a.updatedAt===undefined)a.updatedAt=a.createdAt;
+ a.approvalId=a.id;a.skillName=a.name;a.submitter=a.by;a.approver=a.appr;a.approvalStatus=a.st;
+ a.approvalResult=a.st==='已通过'?'通过':(a.st==='已驳回'?'驳回':null);
+ a.rejectReason=a.reason||null;a.departments=a.scope||(a.depts||null);return a}
 const APPROVALS=[
-{id:'ap1',skillId:'',name:'回款催办话术生成',by:'李静',st:'待审批',appr:'唯安',d:'按逾期天数生成催办话术与跟进清单',inp:'客户名称或账期',content:'1. 读取客户账期与逾期金额\n2. 按逾期梯度匹配话术模板\n3. 输出催办话术与跟进清单'},
-{id:'ap2',skillId:'',name:'商机赢率自评助手',by:'王强',st:'待审批',appr:'唯安',d:'根据商机阶段与互动记录评估赢率',inp:'商机名称',content:'1. 读取商机阶段与互动记录\n2. 按赢率模型评分\n3. 输出评分与关键影响因子'},
-{id:'ap3',skillId:'',name:'周报数据自动汇总',by:'陈晨',st:'已通过',appr:'唯安',d:'按周汇总跟进与回款生成周报',inp:'统计周期（默认本周）',content:'1. 拉取本周跟进与回款数据\n2. 按部门模板汇总成稿',scope:['销售一部','销售二部']},
-{id:'ap4',skillId:'',name:'竞品动态周报',by:'赵敏',st:'已驳回',appr:'唯安',reason:'数据来源未接入，暂不具备落地条件',d:'汇总本周竞品公开动态',inp:'统计周期',content:'1. 抓取竞品公开信息\n2. 按周汇总输出'},
-{id:'ap5',skillId:'sk11',name:'竞品报价对比分析',by:'唯安',st:'待审批',appr:'张明',d:'对比竞品报价与产品能力，输出差异化竞争建议',inp:'竞品名称（多个）',content:'1. 汇总各竞品公开报价与产品能力\n2. 与我方产品逐项对比\n3. 输出报价对比表与差异化建议'},
-{id:'ap6',skillId:'sk13',name:'客户分级标签建议',by:'唯安',st:'已驳回',appr:'张明',reason:'技能内容与现有合同风险扫描重叠，请补充差异化能力说明后重新提交',d:'基于互动记录输出客户分级与打标建议',inp:'客户名称与近期互动记录',content:'1. 读取互动频次与商机阶段\n2. 按分级规则输出建议等级\n3. 生成标签与跟进优先级'}];
+{id:'ap1',skillId:'',name:'回款催办话术生成',by:'李静',st:'待审批',appr:'唯安',d:'按逾期天数生成催办话术与跟进清单',inp:'客户名称或账期',content:'1. 读取客户账期与逾期金额\n2. 按逾期梯度匹配话术模板\n3. 输出催办话术与跟进清单',createdAt:'2026-11-28',updatedAt:'2026-11-28'},
+{id:'ap2',skillId:'',name:'商机赢率自评助手',by:'王强',st:'待审批',appr:'唯安',d:'根据商机阶段与互动记录评估赢率',inp:'商机名称',content:'1. 读取商机阶段与互动记录\n2. 按赢率模型评分\n3. 输出评分与关键影响因子',createdAt:'2026-11-29',updatedAt:'2026-11-29'},
+{id:'ap3',skillId:'sk14',name:'周报数据自动汇总',by:'陈晨',st:'已通过',appr:'唯安',d:'按周汇总跟进与回款生成周报',inp:'统计周期（默认本周）',content:'1. 拉取本周跟进与回款数据\n2. 按部门模板汇总成稿',scope:['销售一部','销售二部'],createdAt:'2026-11-24',updatedAt:'2026-11-25',apvAt:'2026-11-25'},
+{id:'ap4',skillId:'',name:'竞品动态周报',by:'赵敏',st:'已驳回',appr:'唯安',reason:'数据来源未接入，暂不具备落地条件',d:'汇总本周竞品公开动态',inp:'统计周期',content:'1. 抓取竞品公开信息\n2. 按周汇总输出',createdAt:'2026-11-21',updatedAt:'2026-11-22',apvAt:'2026-11-22'},
+{id:'ap5',skillId:'sk11',name:'竞品报价对比分析',by:'唯安',st:'待审批',appr:'张明',d:'对比竞品报价与产品能力，输出差异化竞争建议',inp:'竞品名称（多个）',content:'1. 汇总各竞品公开报价与产品能力\n2. 与我方产品逐项对比\n3. 输出报价对比表与差异化建议',createdAt:'2026-11-26',updatedAt:'2026-11-26'},
+{id:'ap6',skillId:'sk13',name:'客户分级标签建议',by:'唯安',st:'已驳回',appr:'张明',reason:'技能内容与现有合同风险扫描重叠，请补充差异化能力说明后重新提交',d:'基于互动记录输出客户分级与打标建议',inp:'客户名称与近期互动记录',content:'1. 读取互动频次与商机阶段\n2. 按分级规则输出建议等级\n3. 生成标签与跟进优先级',createdAt:'2026-11-27',updatedAt:'2026-11-27'}];
+APPROVALS.forEach(apvSync);
 let TASKS=[
 {id:'ts_dash',name:'创建销售业绩看板',type:'应用创建',time:'12-02 14:28',status:'已完成',msgs:[
-{role:'u',text:'帮我创建一个销售业绩看板，展示目标完成和近 6 个月趋势'},
+{role:'u',text:'帮我创建一个销售业绩看板，展示目标完成和近 6 个月趋势',file:{name:'华卓智能装备-业务需求清单.pdf',size:184320}},
 {role:'a',trace:[{n:'需求分析',st:'ok',out:'识别为数据看板 · 数据源：销售目标与签单数据'},{n:'匹配 CRM 数据',st:'ok',out:'命中 8 个指标 · 近 6 个月数据'},{n:'生成应用页面',st:'ok',out:'1 个看板页 + 1 个趋势图'},{n:'渲染组件',st:'ok',out:'用时 2.6 秒'}]},
-{role:'a',card:'appResult',appId:'dash',res:['看板页 · 趋势图 · 重点客户','销售目标与签单数据']}]},
+{role:'u',text:'补充一份指标口径说明，看板里按这个口径展示',file:{name:'华卓智能装备-指标口径说明.xlsx',size:96256}},{role:'a',card:'appResult',appId:'dash',res:['看板页 · 趋势图 · 重点客户','销售目标与签单数据']}]},
 {id:'ts_follow',name:'创建客户跟进提醒工具',type:'应用创建',time:'12-02 10:18',status:'已完成',msgs:[
 {role:'u',text:'帮我创建一个客户跟进提醒工具，展示超过 7 天未跟进的客户，支持按负责人筛选'},
 {role:'a',trace:[{n:'需求分析',st:'ok',out:'识别为提醒列表 · 数据源：客户跟进记录'},{n:'匹配 CRM 数据',st:'ok',out:'命中客户表 12 个字段 · 跟进记录 6 条'},{n:'生成应用页面',st:'ok',out:'1 个提醒列表 + 1 个负责人筛选器'},{n:'渲染组件',st:'ok',out:'用时 2.8 秒'}]},
@@ -595,11 +629,12 @@ chevR:'<path d="M9 18l6-6-6-6"/>',
 chevL:'<path d="M15 18l-6-6 6-6"/>',
 up:'<path d="M21 15V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11l5-5z"/><path d="M12 8v6M9 11h6"/>',
 send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-book2:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/>'
+book2:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/>',
+sparkles:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>'
 };
 function ic(n,s=15){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
 const GICON={'工作台':'home','线索管理':'userplus','客户管理':'users','联系人管理':'book','商机管理':'target','跟进管理':'phone','产品与报价':'box','合同与回款':'file','服务管理':'headset','数据分析':'chart','审批中心':'check','系统管理':'sliders'};
-const AICON={'apps':'grid','newtask':'edit','skills':'zap','approve':'check','rules':'sliders'};
+const AICON={'apps':'grid','newtask':'edit','skills':'zap','rules':'sliders'};
 const CRM_NAV=[['工作台',[['工作台','workbench'],['待办事项','p2'],['消息通知','p2']]],
 ['线索管理',[['线索列表','lead'],['线索池','p2'],['线索转化','p2']]],
 ['客户管理',[['客户列表','cust'],['客户公海','p2'],['客户标签','p2']]],
@@ -608,19 +643,19 @@ const CRM_NAV=[['工作台',[['工作台','workbench'],['待办事项','p2'],['�
 ['跟进管理',[['跟进记录','followp'],['跟进计划','p2']]],
 ['产品与报价',[['产品目录','p2'],['报价单','p2']]],
 ['合同与回款',[['合同列表','contract'],['合同审批','p2'],['回款管理','p2']]],
-['服务管理',[['服务工单','p2'],['客户反馈','p2']]],
+['服务管理',[['服务工单','service'],['客户反馈','p2']]],
 ['数据分析',[['客户分析','p2'],['销售分析','analysis'],['业绩报表','p2']]],
 ['审批中心',[['我的申请','p2'],['待我审批','p2']]],
 ['系统管理',[['用户管理','p2'],['角色权限','p2'],['基础配置','p2']]]];
-const AI_NAV=[['我的应用','apps'],['新建任务','newtask'],['技能库','skills'],['审批任务','approve'],['规则','rules']];
+const AI_NAV=[['我的应用','apps'],['新建任务','newtask'],['技能库','skills'],['规则','rules']];
 
 /* ================= 状态 ================= */
-const S={tab:'crm',crm:'workbench',ai:'apps',custId:null,dtab:'基本信息',clist:C.slice(),page:1,query:null,formMode:'new',editId:null,editFrom:null,delId:null,fuCustId:null,fuExtra:{},
+const S={tab:'crm',crm:'myapp',ai:'apps',mpanel:false,mtask:null,mw:480,myappView:null,mmax:false,custId:null,dtab:'基本信息',clist:C.slice(),page:1,query:null,formMode:'new',editId:null,editFrom:null,delId:null,fuCustId:null,fuExtra:{},
 leadId:null,ldtab:'基本信息',leadVals:{},leadUid:0,aiFill:false,fillIdx:0,fillTimer:null,fillDone:false,autoSaveT:null,fillFile:null,
 myApps:['dash'],editMode:false,editSnap:null,editTab:'all',curApp:'dash',threshold:7,
 tasks:TASKS,curTask:'t0',msgs:TASKS[0].msgs.slice(),genBusy:false,
 asstOpen:false,asstStep:'idle',skillFill:'',mini:false,gOpen:{'工作台':true},
-appView:null,menuApp:null,pop:null,model:'标准模式',chatFile:null,genApp:null,prevFold:false,prevW:560,pendingCreate:false,renTask:null,renApp:null,hMenu:null,sklTab:'企业技能',skillDet:null,skillQ:'',rulesText:RULES_TEXT,rulesUpdated:'2026-12-02 09:00',uMenu:null,apvId:null,apvRej:null,skFiles:[],skEdit:false,inputDraft:'',lq:null,sklSt:'全部',skPage:1,skAddMenu:null,skImp:null,skImpTimer:null,skillForm:null,apvTab:'全部',convId:null,asstText:null,asstReply:null,pubId:null,logged:true,pendingName:null,renChat:false,qres:null,tidx:{},appQ:'',dashDept:'',lpage:1};
+appView:null,menuApp:null,pop:null,model:'标准模式',chatFile:null,genApp:null,prevFold:true,prevTab:'files',openTabs:[],activeTab:'list',newFiles:false,prevW:560,pendingCreate:false,renTask:null,renApp:null,hMenu:null,sklTab:'企业技能',skillDet:null,skillQ:'',rulesText:RULES_TEXT,rulesUpdated:'2026-12-02 09:00',uMenu:null,apvId:null,apvDet:null,skFiles:[],skEdit:false,inputDraft:'',lq:null,sklSt:'全部',skPage:1,skAddMenu:null,skImp:null,skImpTimer:null,skillForm:null,apvQ:{k:'',by:'',st:''},convId:null,asstText:null,asstReply:null,pubId:null,logged:true,pendingName:null,renChat:false,qres:null,tidx:{},appQ:'',dashDept:'',lpage:1,asstMsgs:[],oppQ:null,oppage:1,oppId:null,odtab:'基本信息',oppForm:null,oppVals:{},oppFrom:null,oppUid:0,conQ:null,conpage:1,conId:null,cntab:'合同信息',conForm:null,conVals:{},conFrom:null,folQ:null,folpage:1,svcQ:null,svcpage:1,svcId:null};
 
 /* ================= 图表 ================= */
 function lineChart(data,labels,w,h,unit,s2,n2,tips){
@@ -669,8 +704,10 @@ function funnel(stages){
 /* ================= 渲染：框架 ================= */
 function itemOn(k,n){return k!=='p2'?S.crm===k:(S.crm==='p2'&&S.p2name===n)}
 function sfoot(){return `<div class="sfoot"><button onclick="A.toggleMini()">${S.mini?ic('chev'):ic('chevL')}<span${S.mini?' style="display:none"':''}>收起菜单</span></button></div>`}
+function navSwitch(){return `<div class="navswitch"><button class="nv ${S.tab==='ai'?'on':''}" onclick="A.tab('ai')">智能体</button><button class="nv ${S.tab==='crm'?'on':''}" onclick="A.tab('crm')">页面</button></div>`;}
 function navCRM(){
- return `<div class="nscroll">`+CRM_NAV.map(([g,items])=>{
+ const myItem=`<div class="ngh ${S.crm==='myapp'?'on':''}" onclick="A.navCrm('myapp')" title="我的应用">${ic('grid')}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">我的应用</span></div>`;
+ return navSwitch()+`<div class="nscroll">${myItem}`+CRM_NAV.map(([g,items])=>{
   const open=S.gOpen[g];
   return `<div class="ng ${open?'open':''}">
    <div class="ngh" onclick="A.toggleGroup('${g}')" title="${g}">${ic(GICON[g]||'grid')}<span>${g}</span><span class="chev">${ic('chev',13)}</span></div>
@@ -680,7 +717,7 @@ function navCRM(){
  }).join('')+`</div>`+sfoot();
 }
 function navAI(){
- return `<div class="nscroll">`+AI_NAV.map(([n,k])=>`<div class="ngh ${S.ai===k&&!S.editing?'on':''}" onclick="A.navAi('${k}')" title="${n}">${ic(AICON[k])}<span>${n}</span></div>`).join('')
+ return navSwitch()+`<div class="nscroll">`+AI_NAV.map(([n,k])=>`<div class="ngh ${S.ai===k&&!S.editing?'on':''}" onclick="A.navAi('${k}')" title="${n}">${ic(AICON[k])}<span>${n}</span></div>`).join('')
  +`</div><div class="hsec"><div class="ht">最近任务</div>`+(S.tasks.length?S.tasks.map(t=>{
    const ren=S.renTask===t.id;
    return `<div class="hitem ${S.ai==='newtask'&&S.curTask===t.id?'on':''}" ${ren?'':`onclick="A.taskOpen('${t.id}')"`} title="${t.name}">
@@ -704,8 +741,6 @@ function render(){
  if(lg)lg.style.display=S.logged?'none':'flex';
  if(!S.logged)return;
  document.getElementById('topuser').innerHTML=topUserHtml();
- document.getElementById('tab-crm').classList.toggle('active',S.tab==='crm');
- document.getElementById('tab-ai').classList.toggle('active',S.tab==='ai');
  document.getElementById('crmnav').classList.toggle('hidden',S.tab!=='crm');
  document.getElementById('ainav').classList.toggle('hidden',S.tab!=='ai');
  document.getElementById('crmnav').classList.toggle('mini',S.mini);
@@ -717,11 +752,11 @@ function render(){
  const ci0=document.getElementById('cin');if(ci0)S.inputDraft=ci0.value;
  const m=document.getElementById('main');
  if(S.tab==='crm'){
-   const F={workbench:rWorkbench,cust:rCustList,custnew:rCustNew,custdetail:rCustDetail,ucenter:rUserCenter,lead:rLead,leadnew:rLeadNew,leaddetail:rLeadDetail,opp:rOpp,funnel:rFunnel,followp:rFollowRec,contract:rContract,analysis:rAnalysis,p2:rP2};
+   const F={myapp:rMyApp,workbench:rWorkbench,cust:rCustList,custnew:rCustNew,custdetail:rCustDetail,ucenter:rUserCenter,lead:rLead,leadnew:rLeadNew,leaddetail:rLeadDetail,opp:rOpp,oppdetail:rOppDetail,oppform:rOppForm,funnel:rFunnel,followp:rFollowRec,contract:rContract,contractdetail:rContractDetail,contractform:rContractForm,service:rService,servicedetail:rServiceDetail,analysis:rAnalysis,p2:rP2};
    m.innerHTML=(F[S.crm]||rP2)();
    m.scrollTop=0;
  }else{
-   const F={apps:rApps,newtask:rNewTask,skills:rSkills,approve:rApprove,rules:rRules};
+   const F={apps:rApps,newtask:rNewTask,skills:rSkills,rules:rRules};
    m.innerHTML=(F[S.ai]||rApps)();
    m.scrollTop=0;
    if(S.ai==='newtask')renderChat();
@@ -872,7 +907,7 @@ function rCustDetail(){
  const tabs=['客户信息','联系人','关联商机','合同与回款','跟进记录','操作记录'];
  const T=S.dtab||'客户信息';
  let body='';
- if(T==='客户信息'){body=`<div class="kv" style="grid-template-columns:1fr 1fr 1fr">${[['客户编号',c.code],['客户名称',c.name],['所属行业',c.ind],['客户等级',c.lv+'类客户'],['客户来源',c.src],['客户状态',c.st],['所属地区',c.rg],['负责人',c.ow],['所属部门',c.dept||'销售一部'],['创建时间',c.cr],['注册资本','—'],['成立日期','—']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;}
+ if(T==='客户信息'){body=`<div class="kv" style="grid-template-columns:1fr 1fr 1fr">${[['客户编号',c.code],['客户名称',c.name],['所属行业',c.ind],['客户等级',c.lv+'类客户'],['客户来源',c.src],['客户状态',c.st],['所属地区',c.rg],['负责人',c.ow],['所属部门',c.dept||'销售一部'],['创建时间',c.cr],['注册资本',c.capital||'—'],['成立日期',c.founded||'—'],['详细地址',c.addr||'—']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;}
  else if(T==='联系人')body=d.contacts.length?`<table><tr><th>姓名</th><th>职务</th><th>手机</th><th>邮箱</th></tr>${d.contacts.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="tnum">${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</table>`:emptyBox('暂无联系人');
  else if(T==='关联商机')body=d.opps.length?`<table><tr><th>商机编号</th><th>商机名称</th><th>预计金额</th><th>阶段</th><th>预计成交</th></tr>${d.opps.map(x=>`<tr><td class="gray tnum">${x[0]}</td><td class="lk">${x[1]}</td><td class="tnum">${x[2]}</td><td><span class="tag t-blue">${x[3]}</span></td><td>${x[4]}</td></tr>`).join('')}</table>`:emptyBox('暂无关联商机');
  else if(T==='合同与回款')body=d.cons.length?`<div class="ct" style="font-weight:600;margin-bottom:8px">关联合同</div><table><tr><th>合同编号</th><th>合同名称</th><th>金额</th><th>状态</th></tr>${d.cons.map(x=>`<tr><td class="gray tnum">${x[0]}</td><td>${x[1]}</td><td class="tnum">${x[2]}</td><td><span class="tag t-green">${x[3]}</span></td></tr>`).join('')}</table><div class="ct" style="font-weight:600;margin:16px 0 8px">回款记录</div><table><tr><th>期次</th><th>金额</th><th>约定日期</th><th>状态</th></tr>${d.pays.map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}</td><td class="tnum">${x[2]}</td><td><span class="tag ${x[3]==='已回款'?'t-green':'t-orange'}">${x[3]}</span></td></tr>`).join('')}</table>`:emptyBox('暂无合同与回款');
@@ -989,23 +1024,214 @@ function rLeadDetail(){
   :`<button class="btn btn-p" onclick="A.leadConvert('${l.id}')">转客户</button>`;
  return crumb([['线索管理',"A.navLeadList()"],['线索详情','']])+`<div class="body">
  <div class="dtabs">${tabs.map(t=>`<div class="dtab ${T===t?'on':''}" onclick="A.ldtab('${t}')">${t}</div>`).join('')}
-  <div class="dacts"><button class="btn btn-o" onclick="A.navLeadList()">返回列表</button>${act}</div></div>
+  <div class="dacts"><button class="btn btn-o" onclick="A.navLeadList()">返回列表</button><button class="btn btn-o" onclick="A.leadEdit('${l.id}','detail')">编 辑</button>${act}</div></div>
  <div class="card">${body}</div></div>`;
 }
-function rOpp(){return simplePage('商机列表',['商机编号','商机名称','客户','预计金额','阶段','预计成交'],[
- ['OP-2026-0312','智能仓储管理系统','华卓智能装备','86万','商务谈判','2026-12-20'],['OP-2026-0298','客户全生命周期管理平台','青禾科技有限公司','120万','方案报价','2027-01-30'],
- ['OP-2026-0287','设备数据采集平台','华卓智能装备','45万','方案报价','2027-01-15'],['OP-2026-0274','生产管理系统二期','星驰汽车零部件','68万','需求确认','2027-02-10'],
- ['OP-2026-0261','实验室信息管理系统','泰衡检测认证','52万','商务谈判','2026-12-28'],['OP-2026-0249','供应商协同平台','望川精密机械','39万','初步接触','2027-03-05'],
- ['OP-2026-0236','营销数据中台','拓界信息技术','44万','需求确认','2027-01-20'],['OP-2026-0228','环保设备远程运维','云杉环保设备','28万','初步接触','2027-03-15']]);}
+const OPPS=[
+ {id:'o1',no:'OP-2026-0312',name:'智能仓储管理系统',cust:'华卓智能装备有限公司',amount:'86万',stage:'商务谈判',ow:'张明',cr:'2026-11-08',expect:'2026-12-20',fus:[['电话','确认二期采购预算与付款节奏','2026-11-28','张明'],['上门拜访','演示移动端审批与数据看板方案','2026-11-15','张明']]},
+ {id:'o2',no:'OP-2026-0298',name:'客户全生命周期管理平台',cust:'青禾科技有限公司',amount:'120万',stage:'方案报价',ow:'张明',cr:'2026-11-02',expect:'2027-01-30',fus:[['线上会议','评审平台功能清单与报价方案','2026-11-26','张明']]},
+ {id:'o3',no:'OP-2026-0287',name:'设备数据采集平台',cust:'华卓智能装备有限公司',amount:'45万',stage:'方案报价',ow:'李静',cr:'2026-10-28',expect:'2027-01-15',fus:[]},
+ {id:'o4',no:'OP-2026-0274',name:'生产管理系统二期',cust:'星驰汽车零部件股份有限公司',amount:'68万',stage:'需求确认',ow:'王强',cr:'2026-10-20',expect:'2027-02-10',fus:[['电话','确认二期范围：排产与质检模块','2026-11-22','王强']]},
+ {id:'o5',no:'OP-2026-0261',name:'实验室信息管理系统',cust:'泰衡检测认证有限公司',amount:'52万',stage:'商务谈判',ow:'王强',cr:'2026-10-15',expect:'2026-12-28',fus:[]},
+ {id:'o6',no:'OP-2026-0249',name:'供应商协同平台',cust:'望川精密机械有限公司',amount:'39万',stage:'初步接触',ow:'赵敏',cr:'2026-10-08',expect:'2027-03-05',fus:[]},
+ {id:'o7',no:'OP-2026-0236',name:'营销数据中台',cust:'拓界信息技术有限公司',amount:'44万',stage:'需求确认',ow:'陈晨',cr:'2026-09-30',expect:'2027-01-20',fus:[]},
+ {id:'o8',no:'OP-2026-0228',name:'环保设备远程运维',cust:'云杉环保设备有限公司',amount:'28万',stage:'初步接触',ow:'李静',cr:'2026-09-22',expect:'2027-03-15',fus:[]}
+];
+const OSTcls={'初步接触':'t-gray','需求确认':'t-blue','方案报价':'t-cyan','商务谈判':'t-orange','成交签约':'t-green'};
+const CONTRACTS=[
+ {id:'c1',no:'HT-2026-0058',name:'智能仓储系统采购合同',cust:'华卓智能装备有限公司',amount:'78万',sign:'2026-09-20',st:'履行中',ow:'张明',pays:[['第一期（30%）','23.4万','2026-10-15','已回款'],['第二期（30%）','23.4万','2026-12-10','待回款'],['第三期（40%）','31.2万','2027-01-10','未到账']]},
+ {id:'c2',no:'HT-2026-0051',name:'客户管理平台服务合同',cust:'蓝湾生物科技有限公司',amount:'36万',sign:'2026-09-02',st:'履行中',ow:'李静',pays:[['首期（50%）','18万','2026-09-30','已回款'],['尾款（50%）','18万','2026-12-30','待回款']]},
+ {id:'c3',no:'HT-2026-0047',name:'实验室信息管理系统合同',cust:'泰衡检测认证有限公司',amount:'52万',sign:'2026-08-18',st:'已签订',ow:'王强',pays:[['首期（40%）','20.8万','2026-09-15','已回款']]},
+ {id:'c4',no:'HT-2026-0039',name:'生产管理系统一期合同',cust:'星驰汽车零部件股份有限公司',amount:'45万',sign:'2026-07-30',st:'已回款',ow:'王强',pays:[['全款','45万','2026-11-20','已回款']]},
+ {id:'c5',no:'HT-2026-0031',name:'设备维保服务合同',cust:'华卓智能装备有限公司',amount:'12万',sign:'2026-06-15',st:'履行中',ow:'张明',pays:[['全款','12万','2026-07-01','已回款']]},
+ {id:'c6',no:'HT-2026-0026',name:'营销系统年度服务合同',cust:'峰领体育用品有限公司',amount:'8万',sign:'2026-05-28',st:'已签订',ow:'赵敏',pays:[]}
+];
+const CSTcls={'履行中':'t-blue','已签订':'t-cyan','已回款':'t-green','已逾期':'t-red'};
+const FOLLOWS=C.slice(0,10).map((c,i)=>({id:'f'+i,cust:c.name,way:['上门拜访','电话','线上会议','微信'][i%4],txt:['沟通二期方案细节，约定下周演示','确认预算范围与决策流程','同步实施计划，客户确认排期','发送产品资料，约下次沟通','回访系统使用情况，收集优化建议','评审技术方案与接口清单','确认年度续约意向','现场支持数据迁移','培训排期确认','季度业务回顾'][i],ow:c.ow,time:'2026-11-'+String(28-i).padStart(2,'0'),plan:['发送报价单','推进合同签署','安排二次培训','立项评审','升级版本','接口联调','签署续约','上线验收','开展培训','输出报告'][i]}));
+const SVCcls={'待受理':'t-orange','处理中':'t-blue','已完成':'t-green','已关闭':'t-gray'};
+const SERVICES=[
+ {id:'s1',no:'FW-2026-0121',cust:'华卓智能装备有限公司',type:'系统实施',st:'处理中',ow:'张明',cr:'2026-11-26',desc:'二期系统部署环境准备与历史数据迁移',logs:[['2026-11-26','张明','创建服务单，明确迁移范围'],['2026-11-28','张明','完成环境检查，开始数据迁移']]},
+ {id:'s2',no:'FW-2026-0118',cust:'蓝湾生物科技有限公司',type:'使用培训',st:'已完成',ow:'李静',cr:'2026-11-20',desc:'销售部 CRM 操作培训（2 场）',logs:[['2026-11-20','李静','创建培训服务单'],['2026-11-22','李静','完成两场培训，客户签收']]},
+ {id:'s3',no:'FW-2026-0115',cust:'星驰汽车零部件股份有限公司',type:'系统升级',st:'待受理',ow:'王强',cr:'2026-11-24',desc:'生产管理系统一期补丁升级',logs:[['2026-11-24','王强','提交升级申请，待排期']]},
+ {id:'s4',no:'FW-2026-0112',cust:'泰衡检测认证有限公司',type:'数据配置',st:'处理中',ow:'王强',cr:'2026-11-18',desc:'实验室报告模板与字段配置',logs:[['2026-11-18','王强','创建配置服务单'],['2026-11-21','王强','模板已配置，待客户验证']]},
+ {id:'s5',no:'FW-2026-0109',cust:'青禾科技有限公司',type:'使用培训',st:'已完成',ow:'张明',cr:'2026-11-12',desc:'管理员后台与权限配置培训',logs:[['2026-11-12','张明','创建培训服务单'],['2026-11-14','张明','培训完成']]},
+ {id:'s6',no:'FW-2026-0104',cust:'珀莱医疗器械股份有限公司',type:'问题处理',st:'处理中',ow:'李静',cr:'2026-11-10',desc:'客户列表导出字段缺失问题排查',logs:[['2026-11-10','李静','受理问题'],['2026-11-12','李静','定位导出模板配置问题，修复中']]},
+ {id:'s7',no:'FW-2026-0098',cust:'蓝湾生物科技有限公司',type:'系统实施',st:'已完成',ow:'李静',cr:'2026-10-30',desc:'CRM 平台上线实施与初始化',logs:[['2026-10-30','李静','创建实施服务单'],['2026-11-08','李静','上线完成，进入运维期']]},
+ {id:'s8',no:'FW-2026-0093',cust:'华卓智能装备有限公司',type:'问题处理',st:'已关闭',ow:'张明',cr:'2026-10-22',desc:'移动端审批消息推送延迟处理',logs:[['2026-10-22','张明','受理推送延迟问题'],['2026-10-25','张明','推送服务配置修正，验证通过']]}
+];
+function pgBar(total,pages,cur,fn,fnReset){
+ return `<div class="pager"><span class="gray tnum">共 ${total} 条</span>${Array.from({length:pages},(_,i)=>`<button class="pg ${cur===i+1?'on':''}" onclick="${fn}(${i+1})">${i+1}</button>`).join('')}<select style="height:26px;border:1px solid #D8DEE6;border-radius:4px" onchange="A.toast('演示版本暂未开放')"><option>10条/页</option><option>20条/页</option></select></div>`;
+}
+function oppListRows(){
+ const q=S.oppQ||{};
+ let list=OPPS.filter(o=>(!q.kw||o.name.includes(q.kw)||o.cust.includes(q.kw))&&(!q.st||o.stage===q.st)&&(!q.ow||o.ow===q.ow));
+ return list;
+}
+function rOpp(){
+ const q=S.oppQ||{};
+ const list=oppListRows();const ps=10;const pages=Math.max(1,Math.ceil(list.length/ps));if(S.oppage>pages)S.oppage=1;
+ const rows=list.slice((S.oppage-1)*ps,S.oppage*ps).map(o=>`<tr>
+  <td class="gray tnum">${o.no}</td><td class="lk" onclick="A.openOpp('${o.id}')">${o.name}</td><td>${o.cust}</td>
+  <td class="tnum">${o.amount}</td><td><span class="tag ${OSTcls[o.stage]}">${o.stage}</span></td><td>${o.ow}</td><td class="gray tnum">${o.expect}</td>
+  <td style="width:150px"><button class="btn-t" onclick="A.openOpp('${o.id}')">查看</button><button class="btn-t" onclick="A.oppEdit('${o.id}')">编辑</button><button class="btn-t red" onclick="A.oppDel('${o.id}')">删除</button></td></tr>`).join('');
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return crumb([['商机管理','A.navCrm("opp","商机列表")'],['商机列表','']])+`<div class="body">
+ <div class="qbar">
+  <div class="qi"><label>关键词</label><input id="opp-kw" placeholder="商机名称 / 客户名称" value="${q.kw||''}" style="width:200px"></div>
+  <div class="qi"><label>商机阶段</label>${sel('opp-st',['初步接触','需求确认','方案报价','商务谈判','成交签约'],q.st,'全部')}</div>
+  <div class="qi"><label>负责人</label>${sel('opp-ow',OWNERS,q.ow,'全部')}</div>
+  <button class="btn btn-p" onclick="A.oppQuery()">查询</button><button class="btn btn-o" onclick="A.oppReset()">重置</button>
+ </div>
+ <div class="ops"><span class="gray" style="margin-right:auto;font-size:12.5px">共 <b class="tnum">${list.length}</b> 个商机</span><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导出</button><button class="btn btn-p" onclick="A.oppNew()">+ 新增商机</button></div>
+ <div class="tblwrap"><table>
+  <tr><th>商机编号</th><th>商机名称</th><th>客户</th><th>预计金额</th><th>阶段</th><th>负责人</th><th>预计成交</th><th style="width:150px">操作</th></tr>
+  ${rows||'<tr><td colspan="8"><div class="empty"><div class="eicon">📭</div>暂无符合条件的商机</div></td></tr>'}</table>
+  ${pgBar(list.length,pages,S.oppage,'A.oppPageTo')}</div></div>`;
+}
+function rOppDetail(){
+ const o=OPPS.find(x=>x.id===S.oppId);if(!o)return rOpp();
+ const tabs=['基本信息','客户信息','跟进记录','关联合同'];const T=S.odtab||'基本信息';
+ let body='';
+ if(T==='基本信息')body=`<div class="kv" style="grid-template-columns:1fr 1fr 1fr">${[['商机编号',o.no],['商机名称',o.name],['预计金额',o.amount],['商机阶段','<span class="tag '+OSTcls[o.stage]+'">'+o.stage+'</span>'],['负责人',o.ow],['创建时间',o.cr],['预计成交日期',o.expect]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;
+ else if(T==='客户信息')body=`<div class="kv" style="grid-template-columns:1fr 1fr 1fr">${[['客户名称',o.cust],['所属行业',(()=>{const c=S.clist.find(x=>x.name===o.cust);return c?c.ind:'—'})()],['所属地区',(()=>{const c=S.clist.find(x=>x.name===o.cust);return c?c.rg:'—'})()],['负责人',o.ow]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;
+ else if(T==='跟进记录'){const frs=(o.fus||[]).map(fu=>`<tr><td class="gray tnum">${fu[2]}</td><td>${fu[0]}</td><td>${fu[3]}</td><td>${fu[1]}</td></tr>`).join('');body=`<div class="tblwrap"><table><tr><th style="width:110px">跟进时间</th><th style="width:90px">跟进方式</th><th style="width:90px">跟进人</th><th>跟进内容</th></tr>${frs||'<tr><td colspan="4">'+emptyBox('暂无跟进记录')+'</td></tr>'}</table></div>`;}
+ else{const cs=CONTRACTS.filter(x=>x.cust===o.cust);body=cs.length?`<table><tr><th>合同编号</th><th>合同名称</th><th>金额</th><th>状态</th></tr>${cs.map(x=>`<tr><td class="gray tnum">${x.no}</td><td class="lk" onclick="A.openContract('${x.id}')">${x.name}</td><td class="tnum">${x.amount}</td><td><span class="tag ${CSTcls[x.st]}">${x.st}</span></td></tr>`).join('')}</table>`:emptyBox('暂无关联合同');}
+ return crumb([['商机管理',"A.navCrm('opp','商机列表')"],['商机详情','']])+`<div class="body">
+ <div class="dtabs"><span class="cT" style="font-size:15px">${o.name}</span><span class="gray tnum" style="font-size:12px">${o.no}</span><span class="tag ${OSTcls[o.stage]}">${o.stage}</span><span style="flex:1"></span><button class="btn btn-o" onclick="A.oppBack()">返回列表</button><button class="btn btn-p" onclick="A.oppEdit('${o.id}')">编 辑</button></div>
+ <div class="dtabs" style="border-top:none;padding-top:0">${tabs.map(t=>`<div class="dtab ${T===t?'on':''}" onclick="A.odtab('${t}')">${t}</div>`).join('')}</div>
+ <div class="card">${body}</div></div>`;
+}
+function rOppForm(){
+ const f=S.oppForm;const v=S.oppVals||{};
+ return crumb([['商机管理',"A.navCrm('opp','商机列表')"],[f&&f.editId?'编辑商机':'新增商机','']])+`<div class="body"><div class="card">
+  <div class="fgrid">
+   <div class="fi"><label><span class="req">*</span>商机名称</label><input id="of-name" value="${v.name||''}" placeholder="请输入商机名称"></div>
+   <div class="fi"><label><span class="req">*</span>关联客户</label><select id="of-cust">${C.map(c=>`<option ${c.name===v.cust?'selected':''}>${c.name}</option>`).join('')}</select></div>
+   <div class="fi"><label><span class="req">*</span>预计金额</label><input id="of-amount" value="${v.amount||''}" placeholder="如：86万"></div>
+   <div class="fi"><label><span class="req">*</span>商机阶段</label><select id="of-stage">${['初步接触','需求确认','方案报价','商务谈判','成交签约'].map(s=>`<option ${s===(v.stage||'初步接触')?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div class="fi"><label>预计成交日期</label><input id="of-expect" type="date" value="${v.expect||''}"></div>
+   <div class="fi"><label>负责人</label><select id="of-ow">${OWNERS.map(o=>`<option ${o===(v.ow||'唯安')?'selected':''}>${o}</option>`).join('')}</select></div>
+  </div>
+  <div class="fbtns"><button class="btn btn-o" onclick="A.oppCancel()">取 消</button><button class="btn btn-p" onclick="A.oppSave()">保 存</button></div>
+ </div></div>`;
+}
 function rFunnel(){return crumb([['销售漏斗','']])+`<div class="body"><div class="grid32">
  <div class="card"><div class="ct">商机漏斗<span class="sub">2026年 · 个 / 万元</span></div>${funnel([['全部线索',480,3600],['有效商机',186,2140],['方案报价',92,1480],['商务谈判',47,920],['成交签约',28,655]])}</div>
  <div class="card"><div class="ct">阶段转化</div><table><tr><th>阶段</th><th>数量</th><th>转化率</th></tr>${[['全部线索','—'],['有效商机','38.8%'],['方案报价','49.5%'],['商务谈判','51.1%'],['成交签约','59.6%']].map((x,i)=>`<tr><td>${x[0]}</td><td class="tnum">${[480,186,92,47,28][i]}</td><td class="tnum">${x[1]}</td></tr>`).join('')}</table></div>
 </div></div>`;}
-function rFollowRec(){return simplePage('跟进记录',['客户','方式','跟进摘要','跟进人','时间'],C.slice(0,7).map((c,i)=>[c.name,['上门拜访','电话','线上会议','微信'][i%4],['沟通二期方案细节，约定下周演示','确认预算范围与决策流程','同步实施计划，客户确认排期','发送产品资料，约下次沟通'][i%4],c.ow,dStr(c.fd)]));}
-function rContract(){return simplePage('合同列表',['合同编号','合同名称','客户','金额','签订日期','状态'],[
- ['HT-2026-0058','智能仓储系统采购合同','华卓智能装备','78万','2026-09-20','履行中'],['HT-2026-0051','客户管理平台服务合同','蓝湾生物科技','36万','2026-09-02','履行中'],
- ['HT-2026-0047','实验室信息管理系统合同','泰衡检测认证','52万','2026-08-18','已签订'],['HT-2026-0039','生产管理系统一期合同','星驰汽车零部件','45万','2026-07-30','已回款'],
- ['HT-2026-0031','设备维保服务合同','华卓智能装备','12万','2026-06-15','履行中'],['HT-2026-0026','营销系统年度服务合同','峰领体育用品','8万','2026-05-28','已签订']]);}
+function rFollowRec(){
+ const q=S.folQ||{};
+ let list=FOLLOWS.filter(f=>(!q.kw||f.cust.includes(q.kw))&&(!q.way||f.way===q.way)&&(!q.ow||f.ow===q.ow));
+ const ps=10;const pages=Math.max(1,Math.ceil(list.length/ps));if(S.folpage>pages)S.folpage=1;
+ const rows=list.slice((S.folpage-1)*ps,S.folpage*ps).map((f,i)=>`<tr>
+  <td>${f.cust}</td><td>${f.way}</td><td class="tcut" style="max-width:280px">${f.txt}</td><td>${f.ow}</td><td class="gray tnum">${f.time}</td>
+  <td style="width:80px"><button class="btn-t" onclick="A.folDrawer('${f.id}')">查看</button></td></tr>`).join('');
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return crumb([['跟进管理',''],['跟进记录','']])+`<div class="body">
+ <div class="qbar">
+  <div class="qi"><label>客户名称</label><input id="fol-kw" placeholder="请输入客户名称" value="${q.kw||''}" style="width:200px"></div>
+  <div class="qi"><label>跟进方式</label>${sel('fol-way',['上门拜访','电话','线上会议','微信'],q.way,'全部')}</div>
+  <div class="qi"><label>跟进人</label>${sel('fol-ow',OWNERS,q.ow,'全部')}</div>
+  <button class="btn btn-p" onclick="A.folQuery()">查询</button><button class="btn btn-o" onclick="A.folReset()">重置</button>
+ </div>
+ <div class="ops"><span class="gray" style="margin-right:auto;font-size:12.5px">共 <b class="tnum">${list.length}</b> 条跟进记录</span><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导出</button></div>
+ <div class="tblwrap"><table>
+  <tr><th>客户</th><th style="width:90px">方式</th><th>跟进摘要</th><th>跟进人</th><th style="width:100px">时间</th><th style="width:80px">操作</th></tr>
+  ${rows||'<tr><td colspan="6"><div class="empty"><div class="eicon">📭</div>暂无符合条件的跟进记录</div></td></tr>'}</table>
+  ${pgBar(list.length,pages,S.folpage,'A.folPageTo')}</div></div>`;
+}
+function folDrawerHtml(id){
+ const f=FOLLOWS.find(x=>x.id===id);if(!f)return '';
+ return `<div class="drawer-mask" onclick="A.ovlClose()"></div><div class="drawer" style="width:420px">
+ <div class="dh">跟进详情<button class="x" style="margin-left:auto;color:#8E99A6;font-size:16px;background:none;border:none;cursor:pointer" onclick="A.ovlClose()">×</button></div>
+ <div class="db"><div class="kv" style="grid-template-columns:1fr;gap:12px">
+  <div><div class="k">客户名称</div><div class="v">${f.cust}</div></div>
+  <div><div class="k">跟进方式</div><div class="v">${f.way}</div></div>
+  <div><div class="k">跟进时间</div><div class="v">${f.time}</div></div>
+  <div><div class="k">跟进人</div><div class="v">${f.ow}</div></div>
+  <div><div class="k">跟进摘要</div><div class="v">${f.txt}</div></div>
+  <div><div class="k">下一步计划</div><div class="v">${f.plan||'—'}</div></div>
+ </div></div>
+ <div class="df"><button class="btn btn-o" onclick="A.ovlClose()">关 闭</button></div></div>`;
+}
+function rContract(){
+ const q=S.conQ||{};
+ let list=CONTRACTS.filter(c=>(!q.kw||c.name.includes(q.kw)||c.cust.includes(q.kw))&&(!q.st||c.st===q.st));
+ const ps=10;const pages=Math.max(1,Math.ceil(list.length/ps));if(S.conpage>pages)S.conpage=1;
+ const rows=list.slice((S.conpage-1)*ps,S.conpage*ps).map(c=>`<tr>
+  <td class="gray tnum">${c.no}</td><td class="lk" onclick="A.openContract('${c.id}')">${c.name}</td><td>${c.cust}</td>
+  <td class="tnum">${c.amount}</td><td class="gray tnum">${c.sign}</td><td><span class="tag ${CSTcls[c.st]}">${c.st}</span></td><td>${c.ow}</td>
+  <td style="width:150px"><button class="btn-t" onclick="A.openContract('${c.id}')">查看</button><button class="btn-t" onclick="A.conEdit('${c.id}')">编辑</button><button class="btn-t red" onclick="A.conDel('${c.id}')">删除</button></td></tr>`).join('');
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return crumb([['合同与回款',''],['合同列表','']])+`<div class="body">
+ <div class="qbar">
+  <div class="qi"><label>关键词</label><input id="con-kw" placeholder="合同名称 / 客户名称" value="${q.kw||''}" style="width:200px"></div>
+  <div class="qi"><label>合同状态</label>${sel('con-st',['履行中','已签订','已回款','已逾期'],q.st,'全部')}</div>
+  <button class="btn btn-p" onclick="A.conQuery()">查询</button><button class="btn btn-o" onclick="A.conReset()">重置</button>
+ </div>
+ <div class="ops"><span class="gray" style="margin-right:auto;font-size:12.5px">共 <b class="tnum">${list.length}</b> 份合同</span><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导出</button><button class="btn btn-p" onclick="A.conNew()">+ 新增合同</button></div>
+ <div class="tblwrap"><table>
+  <tr><th>合同编号</th><th>合同名称</th><th>客户</th><th>金额</th><th>签订日期</th><th>状态</th><th>负责人</th><th style="width:150px">操作</th></tr>
+  ${rows||'<tr><td colspan="8"><div class="empty"><div class="eicon">📭</div>暂无符合条件的合同</div></td></tr>'}</table>
+  ${pgBar(list.length,pages,S.conpage,'A.conPageTo')}</div></div>`;
+}
+function rContractDetail(){
+ const c=CONTRACTS.find(x=>x.id===S.conId);if(!c)return rContract();
+ const tabs=['合同信息','回款记录','关联客户'];const T=S.cntab||'合同信息';
+ let body='';
+ if(T==='合同信息')body=`<div class="kv" style="grid-template-columns:1fr 1fr 1fr">${[['合同编号',c.no],['合同名称',c.name],['关联客户',`<span class="lk" onclick="A.toast('演示：客户详情可从客户列表进入')">${c.cust}</span>`],['合同金额',c.amount],['签订日期',c.sign],['合同状态','<span class="tag '+CSTcls[c.st]+'">'+c.st+'</span>'],['负责人',c.ow]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;
+ else if(T==='回款记录')body=c.pays.length?`<table><tr><th>期次</th><th>回款金额</th><th>约定日期</th><th>回款状态</th></tr>${c.pays.map(p=>`<tr><td>${p[0]}</td><td class="tnum">${p[1]}</td><td class="gray tnum">${p[2]}</td><td><span class="tag ${p[3]==='已回款'?'t-green':p[3]==='待回款'?'t-orange':'t-gray'}">${p[3]}</span></td></tr>`).join('')}</table>`:emptyBox('暂无回款记录');
+ else body=`<div class="kv" style="grid-template-columns:1fr 1fr">${[['客户名称',c.cust],['合作合同数',CONTRACTS.filter(x=>x.cust===c.cust).length+' 份'],['累计合同金额',CONTRACTS.filter(x=>x.cust===c.cust).reduce((a,x)=>a+parseFloat(x.amount),0)+'万']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;
+ return crumb([['合同与回款',"A.navCrm('contract','合同列表')"],['合同详情','']])+`<div class="body">
+ <div class="dtabs"><span class="cT" style="font-size:15px">${c.name}</span><span class="gray tnum" style="font-size:12px">${c.no}</span><span class="tag ${CSTcls[c.st]}">${c.st}</span><span style="flex:1"></span><button class="btn btn-o" onclick="A.conBack()">返回列表</button><button class="btn btn-p" onclick="A.conEdit('${c.id}')">编 辑</button></div>
+ <div class="dtabs" style="border-top:none;padding-top:0">${tabs.map(t=>`<div class="dtab ${T===t?'on':''}" onclick="A.cntab('${t}')">${t}</div>`).join('')}</div>
+ <div class="card">${body}</div></div>`;
+}
+function rContractForm(){
+ const f=S.conForm;const v=S.conVals||{};
+ return crumb([['合同与回款',"A.navCrm('contract','合同列表')"],[f&&f.editId?'编辑合同':'新增合同','']])+`<div class="body"><div class="card">
+  <div class="fgrid">
+   <div class="fi"><label><span class="req">*</span>合同名称</label><input id="cf-name" value="${v.name||''}" placeholder="请输入合同名称"></div>
+   <div class="fi"><label><span class="req">*</span>关联客户</label><select id="cf-cust">${C.map(c=>`<option ${c.name===v.cust?'selected':''}>${c.name}</option>`).join('')}</select></div>
+   <div class="fi"><label><span class="req">*</span>合同金额</label><input id="cf-amount" value="${v.amount||''}" placeholder="如：78万"></div>
+   <div class="fi"><label><span class="req">*</span>签订日期</label><input id="cf-sign" type="date" value="${v.sign||TODAY}"></div>
+   <div class="fi"><label><span class="req">*</span>合同状态</label><select id="cf-st">${['履行中','已签订','已回款','已逾期'].map(s=>`<option ${s===(v.st||'已签订')?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div class="fi"><label>负责人</label><select id="cf-ow">${OWNERS.map(o=>`<option ${o===(v.ow||'唯安')?'selected':''}>${o}</option>`).join('')}</select></div>
+  </div>
+  <div class="fbtns"><button class="btn btn-o" onclick="A.conCancel()">取 消</button><button class="btn btn-p" onclick="A.conSave()">保 存</button></div>
+ </div></div>`;
+}
+function rService(){
+ const q=S.svcQ||{};
+ let list=SERVICES.filter(s=>(!q.kw||s.cust.includes(q.kw)||s.no.includes(q.kw))&&(!q.st||s.st===q.st));
+ const ps=10;const pages=Math.max(1,Math.ceil(list.length/ps));if(S.svcpage>pages)S.svcpage=1;
+ const rows=list.slice((S.svcpage-1)*ps,S.svcpage*ps).map(s=>`<tr>
+  <td class="gray tnum">${s.no}</td><td>${s.cust}</td><td>${s.type}</td><td>${s.desc.length>18?s.desc.slice(0,18)+'…':s.desc}</td>
+  <td><span class="tag ${SVCcls[s.st]}">${s.st}</span></td><td>${s.ow}</td><td class="gray tnum">${s.cr}</td>
+  <td style="width:80px"><button class="btn-t" onclick="A.openService('${s.id}')">查看</button></td></tr>`).join('');
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return crumb([['服务管理',''],['服务工单','']])+`<div class="body">
+ <div class="qbar">
+  <div class="qi"><label>关键词</label><input id="svc-kw" placeholder="工单号 / 客户名称" value="${q.kw||''}" style="width:200px"></div>
+  <div class="qi"><label>工单状态</label>${sel('svc-st',['待受理','处理中','已完成','已关闭'],q.st,'全部')}</div>
+  <button class="btn btn-p" onclick="A.svcQuery()">查询</button><button class="btn btn-o" onclick="A.svcReset()">重置</button>
+ </div>
+ <div class="ops"><span class="gray" style="margin-right:auto;font-size:12.5px">共 <b class="tnum">${list.length}</b> 个服务工单</span><button class="btn btn-o" onclick="A.toast('演示版本暂未开放')">导出</button></div>
+ <div class="tblwrap"><table>
+  <tr><th>工单编号</th><th>客户</th><th style="width:90px">类型</th><th>服务内容</th><th style="width:80px">状态</th><th>负责人</th><th style="width:100px">创建时间</th><th style="width:80px">操作</th></tr>
+  ${rows||'<tr><td colspan="8"><div class="empty"><div class="eicon">📭</div>暂无服务工单</div></td></tr>'}</table>
+  ${pgBar(list.length,pages,S.svcpage,'A.svcPageTo')}</div></div>`;
+}
+function rServiceDetail(){
+ const s=SERVICES.find(x=>x.id===S.svcId);if(!s)return rService();
+ const flow=s.st==='待受理'?['开始处理']:s.st==='处理中'?['标记完成','关闭工单']:s.st==='已完成'?['关闭工单']:[];
+ return crumb([['服务管理',''],['服务工单详情','']])+`<div class="body">
+ <div class="dtabs"><span class="cT" style="font-size:15px">${s.no} · ${s.type}</span><span class="tag ${SVCcls[s.st]}">${s.st}</span><span style="flex:1"></span>
+  ${flow.map(b=>`<button class="btn btn-p" style="margin-left:8px" onclick="A.svcFlow('${s.id}','${b==='开始处理'?'处理中':b==='标记完成'?'已完成':'已关闭'}')">${b}</button>`).join('')}
+  <button class="btn btn-o" onclick="A.navCrm('service','服务工单')">返回列表</button></div>
+ <div class="card"><div class="kv" style="grid-template-columns:1fr 1fr 1fr">${[['工单编号',s.no],['客户名称',s.cust],['服务类型',s.type],['服务内容',s.desc],['负责人',s.ow],['创建时间',s.cr]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div></div>
+ <div class="card"><div class="ct">处理记录</div><table><tr><th style="width:110px">时间</th><th style="width:90px">操作人</th><th>处理内容</th></tr>${s.logs.map(l=>`<tr><td class="gray tnum">${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join('')}</table></div></div>`;
+}
 function rAnalysis(){return crumb([['销售分析','']])+`<div class="body"><div class="grid2">
  <div class="card" style="margin:0"><div class="ct">销售额趋势<span class="sub">近6个月 · 万元</span></div>${lineChart([62,71,68,75,82,86.5],['7月','8月','9月','10月','11月','12月'],480,180,'万')}</div>
  <div class="card" style="margin:0"><div class="ct">客户来源分布<span class="sub">全年 · 新增客户数</span></div>${barChart([['官网',38],['转介绍',31],['展会',26],['400电话',19],['其他',12]],'户')}</div>
@@ -1048,6 +1274,15 @@ function appContent(app,draft){
   <table><tr><th>客户</th><th>签单额</th><th>商机阶段</th></tr>${[['华卓智能装备','90万','商务谈判'],['泰衡检测认证','52万','商务谈判'],['星驰汽车零部件','45万','需求确认']].map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table>
   <div class="ct" style="font-weight:600;margin-top:12px">销售人员业绩（本月）</div>
   <table><tr><th>销售人员</th><th>签单额</th><th>目标达成</th></tr>${sellers.map(x=>`<tr><td>${x[0]}</td><td class="tnum">${x[1]}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="meter" style="width:90px;flex-shrink:0"><i style="width:${x[2]}%"></i></div><span class="tnum">${x[2]}%</span></div></td></tr>`).join('')}</table></div>`;}
+ if(app.id==='opps')return `<div class="card" style="margin:0"><div class="ct">商机漏斗分析<span class="sub">2026 · 个 / 万元</span></div>
+  <div class="statgrid" style="margin-bottom:8px">${[['商机总数','12','个'],['商机总金额','462','万'],['成交转化率','59.6','%']].map(x=>`<div style="background:#F5F7FA;border-radius:6px;padding:8px 12px"><div class="gray" style="font-size:11px">${x[0]}</div><div class="tnum" style="font-size:19px;font-weight:700;color:#263445">${x[1]}<small style="font-size:11px;color:#8E99A6"> ${x[2]}</small></div></div>`).join('')}</div>
+  ${funnel([['全部线索',480,3600],['有效商机',186,2140],['方案报价',92,1480],['商务谈判',47,920],['成交签约',28,655]])}
+  <div style="height:8px"></div>
+  <div class="ct" style="padding:8px 0 4px">阶段金额分布<span class="sub">万元</span></div>
+  ${barChart([['全部线索',3600],['有效商机',2140],['方案报价',1480],['商务谈判',920],['成交签约',655]],'万')}
+  <div class="ct" style="padding:10px 0 4px">商机明细</div>
+  <table><tr><th>商机名称</th><th>客户</th><th>金额</th><th>阶段</th></tr>${OPPS.slice(0,5).map(o=>`<tr><td>${o.name}</td><td>${o.cust}</td><td class="tnum">${o.amount}</td><td><span class="tag ${OSTcls[o.stage]||'t-gray'}" style="font-size:11px">${o.stage}</span></td></tr>`).join('')}</table>
+ </div>`;
  if(app.id==='follow')return followApp(appP(app,draft).threshold||S.threshold);
  if(app.id==='funnel')return `<div class="card" style="margin:0"><div class="ct">商机漏斗看板<span class="sub">2026年 · 个 / 万元</span></div>
   ${funnel([['全部线索',480,3600],['有效商机',186,2140],['方案报价',92,1480],['商务谈判',47,920],['成交签约',28,655]])}
@@ -1105,6 +1340,59 @@ function tcar(a,body){
  <span class="tarr l" onclick="event.stopPropagation();A.thumbPage('${a.id}',-1)">‹</span><span class="tarr r" onclick="event.stopPropagation();A.thumbPage('${a.id}',1)">›</span>
  <div class="tdots">${pages.map((_,i)=>`<i class="${i===pg%2?'on':''}" onclick="event.stopPropagation();A.thumbPage('${a.id}',${i-(pg%2)})"></i>`).join('')}</div></div>`;
 }
+function rMyApp(){
+ if(S.myappView){
+  const a=APPS.find(x=>x.id===S.myappView);
+  if(a)return crumb([['我的应用',"A.myBack()"],[a.name,'']],"A.myBack()")+`<div class="body" style="padding-top:12px">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+    <button class="backic" title="返回我的应用" onclick="A.myBack()">←</button>
+    <b style="font-size:15px;color:#263445">${a.name}</b>
+    <span style="flex:1"></span><span class="tag t-blue" style="font-size:11px">使用模式</span></div>
+   ${appContent(a,false)}</div>`;
+  S.myappView=null;
+ }
+ const mine=APPS.filter(a=>a.inMy);
+ const mq=(S.appQ||'').trim();
+ const fmine=mine.filter(a=>!mq||a.name.includes(mq));
+ const cards=fmine.map(a=>{
+  return `<div class="appcard">
+   <div class="athumb" onclick="A.myUse('${a.id}')" title="打开应用">${thumbSlide(a)}</div>
+   <div class="ameta" onclick="A.myUse('${a.id}')">
+    <div style="min-width:0"><div class="anm">${a.name}</div><div class="atime">更新时间：${a.updated}</div></div>
+   </div>
+  </div>`;}).join('');
+ return crumb([['我的应用','']],"A.navCrm('myapp')")+`<div class="body" style="padding-bottom:14px">
+  <div class="appsearch"><input id="appq" placeholder="搜索应用名称" value="${S.appQ||''}" oninput="A.appQSet(this.value)"><button class="btn btn-o" onclick="A.appQSet('')">清空</button></div>
+  <div class="appgrid">${cards||`<div class="empty" style="grid-column:1/-1;padding:60px 0"><div class="eicon">🧩</div>${mine.length?'没有找到「'+mq+'」相关的应用':'还没有应用，去「新建任务」创建一个'}${mine.length?'':`<div style="margin-top:12px"><button class="btn btn-o" onclick="A.navAi('newtask')">去新建任务</button></div>`}</div>`}</div>
+ </div>`;
+}
+function mPanel(){
+ const t=S.tasks.find(x=>x.id===S.mtask);
+ return `<div class="mpanel" style="${S.mmax?'flex:1;width:auto':'width:'+(S.mw||480)+'px'}">
+  ${S.mmax?'':`<span class="grip" title="拖拽调整宽度" onmousedown="A.mDrag(event)" style="position:absolute;left:-3px;top:0;bottom:0;width:7px;cursor:col-resize;z-index:6"></span>`}
+  <div class="mph" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #E8ECF1">
+   <span style="font-weight:600;font-size:13.5px;color:#263445;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t?t.name:'新对话'}</span>
+   <span class="tag t-blue">对话中</span><span style="flex:1"></span>
+   <button class="btn-t" style="height:24px" title="${S.mmax?'还原面板尺寸':'放大对话区域'}" onclick="A.mMax()">${S.mmax?'⤡':'⤢'}</button>
+   <button class="btn-t" style="height:24px;font-size:15px" title="收起面板" onclick="A.mClose()">×</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;background:#F5F7FA"><div class="cmsgs" id="mmsgs" style="height:100%"></div></div>
+  <div style="position:relative;border-top:1px solid #E8ECF1;background:#fff;padding:8px 10px 10px">
+   <textarea id="minp2" rows="1" placeholder="输入任务描述，或直接提问…" style="width:100%;height:52px;border:1px solid #D8DEE6;border-radius:7px;padding:9px 70px 26px 10px;resize:none;font-size:12.5px;line-height:1.5" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();A.mPanelSend()}" oninput="S.inputDraft=this.value">${S.inputDraft||''}</textarea>
+   <div style="position:absolute;left:10px;bottom:10px;display:flex;gap:5px;align-items:center">
+    <button class="pick" title="上传文件" onclick="A.myPick()">${ic('up',13)}</button>
+    <button class="pick" title="使用技能" onclick="A.popToggle('skill')">${ic('sparkles',13)}</button>
+   </div>
+   <div style="position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center">
+    <button class="mbtn" style="height:26px;font-size:11.5px" onclick="A.popToggle('model')">${S.model} ▾</button>
+    <button class="send" title="发送" onclick="A.mPanelSend()" style="width:30px;height:30px">${ic('send',14)}</button>
+   </div>
+   ${S.chatFile?`<div style="margin-top:6px">${fileChip(S.chatFile,'done')}</div>`:''}
+   ${S.pop==='skill'?skillPop().replace('style="left:6px;right:auto;width:250px"','style="left:4px;right:auto;width:250px;bottom:calc(100% + 6px)"'):''}
+   ${S.pop==='model'?modelPop().replace('style="left:auto;right:64px;width:190px"','style="left:auto;right:10px;width:190px;bottom:calc(100% + 6px)"'):''}
+  </div>
+ </div>`;
+}
 function rApps(){
  if(S.appView){const a=APPS.find(x=>x.id===S.appView);
   if(a){
@@ -1114,10 +1402,9 @@ function rApps(){
     :`<div class="crumb" style="display:flex;align-items:center;gap:8px">
    <button class="backic" title="返回我的应用" onclick="A.appBack()">←</button>
    <a onclick="A.navAi('apps')">首页</a><span> / </span><a onclick="A.navAi('apps')">我的应用</a><span> / </span><b>${a.name}</b>
-   <button class="btn-t" style="height:24px" title="重命名" onclick="A.appRename('${a.id}')">✎</button>
-   <span class="gray" style="font-size:12px;margin-left:4px">更新时间：${a.updated}</span><span style="flex:1"></span>
+   <button class="btn-t" style="height:24px" title="重命名" onclick="A.appRename('${a.id}')">✎</button><span style="flex:1"></span>
    ${a.inMy?'':`<button class="btn btn-p" onclick="A.joinApp('${a.id}')">添加到我的应用</button>`}
-   <button class="btn ${a.inMy?'btn-p':'btn-o'}" onclick="A.editApp('${a.id}')">编 辑</button></div>`;
+   <button class="btn btn-o" onclick="A.editApp('${a.id}')">编 辑</button><button class="btn btn-o" style="color:#D94B4B" onclick="A.appRemoveConfirm('${a.id}')">删 除</button></div>`;
    return `<div class="body" style="padding-top:12px">${head}
   ${appContent(a,false)}</div>`;
   }
@@ -1131,19 +1418,33 @@ function rApps(){
    <div class="athumb" onclick="A.appOpen('${a.id}')" title="打开应用">${thumbSlide(a)}</div>
    <div class="ameta" onclick="A.appOpen('${a.id}')">
     <div style="min-width:0"><div class="anm">${a.name}</div><div class="atime">更新时间：${a.updated}</div></div>
-    <button class="adots" title="更多" onclick="event.stopPropagation();A.appMenu('${a.id}')">⋯</button>
    </div>
-   ${S.menuApp===a.id?`<div class="menuwrap" onclick="A.menuClose()"></div><div class="mpop" style="bottom:46px;right:10px"><div class="mi" onclick="A.menuClose();A.editApp('${a.id}')">编辑</div><div class="mi danger" onclick="A.menuClose();A.appRemoveConfirm('${a.id}')">移除</div></div>`:''}
   </div>`;}).join('');
  return crumb([['我的应用','']],"A.navAi('apps')")+`<div class="body">
  <div class="appsearch"><input id="appq" placeholder="搜索应用名称" value="${S.appQ||''}" oninput="A.appQSet(this.value)"><button class="btn btn-o" onclick="A.appQSet('')">清空</button></div>
- <div class="appgrid">${cards||`<div class="empty" style="grid-column:1/-1;padding:60px 0"><div class="eicon">🔍</div>没有找到「${mq}」相关的应用<div style="margin-top:12px"><button class="btn btn-o" onclick="A.appQSet('')">清空搜索</button></div></div>`}</div>${S.menuApp?'<div class="menuwrap" onclick="A.menuClose()"></div>':''}</div>`;
+ <div class="appgrid">${cards||`<div class="empty" style="grid-column:1/-1;padding:60px 0"><div class="eicon">🔍</div>没有找到「${mq}」相关的应用<div style="margin-top:12px"><button class="btn btn-o" onclick="A.appQSet('')">清空搜索</button></div></div>`}</div></div>`;
 }
 /* ================= 智能体：新建任务 ================= */
 function prevPanel(app){
- return `<div class="aprev" style="width:${S.prevW||560}px"><span class="grip" title="拖拽调整宽度" onmousedown="A.prevDrag(event)"></span><div class="ph"><b style="font-size:13px;color:#263445">${app.name}</b><span class="tag t-green">已生成</span><span style="flex:1"></span><button class="foldbtn" title="收起预览" onclick="A.prevToggle()">${ic('chevR',13)}</button></div>
- <div class="pb">${appContent(app,true)}</div>
- <div class="pf" style="display:flex;gap:8px">${app.inMy?`<button class="btn btn-o" style="flex:1;justify-content:center" onclick="A.appOpen('${app.id}','chat')">打开应用</button><button class="btn btn-o" style="flex:1;justify-content:center" disabled>已添加到我的应用</button>`:`<button class="btn btn-p" style="flex:1;justify-content:center" onclick="A.joinApp('${app.id}')">添加到我的应用</button>`}</div></div>`;
+ const fls=chatFiles();
+ const act=S.activeTab||'list';
+ const tabH=`<div class="ph"><div style="display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none"><div class="ptabi ${act==='list'?'on':''}" style="flex-shrink:0" onclick="A.prevTabClick('list')">文件</div>${S.openTabs.map(n=>`<div class="ptabi ${act===n?'on':''}" style="flex-shrink:0;max-width:150px;overflow:hidden;text-overflow:ellipsis" title="${n}" onclick="A.prevTabClick('${n.replace(/'/g,"\'")}')">${n}</div>`).join('')}</div><span style="flex:1"></span><button class="foldbtn" title="收起面板" onclick="A.prevToggle()">${ic('chevR',13)}</button></div>`;
+ let body='';
+ if(act==='list'){
+  body=fls.length?`<div style="flex:1;overflow-y:auto;padding:10px 12px">${fls.map((f,i)=>{
+   const ext=(f.name.split('.').pop()||'').toUpperCase().slice(0,4);
+   return `<div class="frow2" style="cursor:pointer;padding:9px 10px;margin-bottom:6px" onclick="A.prevFileOpen(${i})"><div class="ftag-ico" style="${f.app?'background:#EAF3FF;color:#2878D0':'background:#F0F3F7;color:#5A6A80'};font-size:10px;width:34px;height:26px;border-radius:5px">${f.app?'HTML':ext}</div><div style="flex:1;text-align:left;min-width:0"><div class="fname">${f.name}</div></div><span style="color:#C0C9D4">›</span></div>`;
+  }).join('')}</div>`:`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9AA3AF;font-size:12.5px;gap:6px"><div style="font-size:26px">📁</div>对话中还没有文件<br><span style="font-size:11.5px">上传文件或生成应用后会出现在这里</span></div>`;
+ }else{
+  const i=fls.findIndex(f=>f.name===act);const f=i>-1?fls[i]:null;
+  if(f&&f.appId){
+   const a=APPS.find(x=>x.id===f.appId);
+   body=a?`<div class="pb">${appContent(a,true)}</div><div class="pf" style="display:flex;gap:8px">${a.inMy?`<button class="btn btn-o" style="flex:1;justify-content:center" onclick="A.appOpen('${a.id}','chat')">打开应用</button><button class="btn btn-o" style="flex:1;justify-content:center" disabled>已添加</button>`:`<button class="btn btn-p" style="flex:1;justify-content:center" onclick="A.joinApp('${a.id}')">添加到我的应用</button>`}</div>`:'';
+  }else if(f){
+   body=`<div class="pb" style="background:#f0f3f7;display:flex;align-items:center;justify-content:center">${asPreviewBody(f)}</div>`;
+  }else{body='';}
+ }
+ return `<div class="aprev" style="width:${S.prevW||560}px"><span class="grip" title="拖拽调整宽度" onmousedown="A.prevDrag(event)"></span>${tabH}${body}</div>`;
 }
 function skillPop(){
  return `<div class="ipop" style="left:6px;right:auto;width:250px"><div class="ih">企业技能</div>${SKILLS.map(s=>`<div class="ii" onclick="A.popSkill('${s.n}')">${s.n}</div>`).join('')}
@@ -1161,34 +1462,38 @@ function rNewTask(){
  const app=S.genApp?APPS.find(x=>x.id===S.genApp):null;
  const editing=app&&S.editCtx===app.id;
  return `<div class="chatpage">
- <div class="chead">${S.renChat?`<input id="chtin" value="${t?t.name:(S.pendingName||'新对话')}" style="height:30px;border:1px solid #2878D0;border-radius:5px;padding:0 10px;width:300px;font-weight:600;font-size:14px" onkeydown="if(event.key==='Enter')A.renChatSave();if(event.key==='Escape')A.renChatCancel()"><button class="btn btn-p" style="height:28px" onclick="A.renChatSave()">保存</button><button class="btn btn-o" style="height:28px" onclick="A.renChatCancel()">取消</button>`:`<span class="cT">${editing?`编辑：${app.name}`:(t?t.name:(S.pendingName||'新对话'))}</span>${editing?'':`<button class="btn-t" style="height:22px" title="重命名对话" onclick="A.renChatTitle()">✎</button>`}${editing?'':(t?`<span class="cTsub">${t.type} · ${t.time}</span>`:'')}`}
-  <span style="flex:1"></span><button class="btn btn-o" style="height:28px" ${S.msgs.length&&!editing?'':'disabled'} title="将当前对话中的可复用流程总结为技能" onclick="A.qaSkill()">总结为技能</button></div>
+ <div class="chead">${S.renChat?`<input id="chtin" value="${t?t.name:(S.pendingName||'新对话')}" style="height:30px;border:1px solid #2878D0;border-radius:5px;padding:0 10px;width:300px;font-weight:600;font-size:14px" onkeydown="if(event.key==='Enter')A.renChatSave();if(event.key==='Escape')A.renChatCancel()"><button class="btn btn-p" style="height:28px;flex-shrink:0;white-space:nowrap" onclick="A.renChatSave()">保存</button><button class="btn btn-o" style="height:28px;flex-shrink:0;white-space:nowrap" onclick="A.renChatCancel()">取消</button>`:`<span class="cT">${editing?`编辑：${app.name}`:(t?t.name:(S.pendingName||'新对话'))}</span>${editing?'':`<button class="btn-t" style="height:22px" title="重命名对话" onclick="A.renChatTitle()">✎</button>`}${editing?'':(t?`<span class="cTsub">${t.type} · ${t.time}</span>`:'')}`}
+  <span style="flex:1"></span><button class="btn btn-o" style="height:28px" ${S.msgs.length?'':'disabled'} title="将当前对话中的可复用流程总结为技能" onclick="A.qaSkill()">总结为技能</button></div>
  <div class="chatcols">
  <div class="chatmain">
  <div class="cmsgs" id="cmsgs"></div>
  <div class="cinput" style="position:relative">
+  <div style="max-width:1100px;margin:0 auto">
+  <div class="chips" style="margin-bottom:8px">
+   <button class="chipq ${S.chipOn==='stat'?'on':''}" onclick="A.qaStatQ()">数据查询</button>
+   <button class="chipq ${S.chipOn==='biz'?'on':''}" onclick="A.qaBiz()">业务操作</button>
+  </div>
   <div class="cbox">
   <textarea id="cin" rows="1" placeholder="输入任务描述，或直接提问…" onkeydown="A.chatKey(event)" oninput="A.cinInput(this)">${S.inputDraft||''}</textarea>
   <div class="cbox-b">
    <button class="qentry" onmouseenter="A.tip(event,'上传文件')" onmousemove="A.tipMove(event)" onmouseleave="A.tipHide()" onclick="A.chatPick();A.tipHide()">${ic('up',14)}</button>
-   <button class="qentry" onmouseenter="A.tip(event,'使用技能')" onmousemove="A.tipMove(event)" onmouseleave="A.tipHide()" onclick="A.popToggle('skill');A.tipHide()">${ic('book2',14)}</button>
-   <button class="qentry" onmouseenter="A.tip(event,'引用资源')" onmousemove="A.tipMove(event)" onmouseleave="A.tipHide()" onclick="A.popToggle('res');A.tipHide()"><span style="font-size:12px;font-weight:600">@</span></button>
+   <button class="qentry" onmouseenter="A.tip(event,'使用技能')" onmousemove="A.tipMove(event)" onmouseleave="A.tipHide()" onclick="A.popToggle('skill');A.tipHide()">${ic('sparkles',14)}</button>
    <span class="cdiv"></span>
    <button class="qa-btn" title="将需求转化为可长期使用的应用" onclick="A.qaCreate()">${ic('grid',12)} 创建应用</button>
    <span style="flex:1"></span>
    <button class="mbtn" onclick="A.popToggle('model')">${S.model} <span style="font-size:9px">▾</span></button>
-   <button class="btn btn-p" style="height:28px" ${S.genBusy?'disabled style="opacity:.5"':''} onclick="A.chatSend()">发送</button>
+   <button class="btn btn-p" id="sendbtn" style="height:30px" ${S.genBusy||!S.inputDraft?'disabled':''} onclick="A.chatSend()">发送</button>
+  </div>
   </div>
   </div>
   ${S.chatFile?`<div class="aattach" style="padding:6px 2px 0">${fileChip(S.chatFile,'done')}</div>`:''}
-  ${S.qres?`<div class="aattach" style="padding:6px 2px 0"><div class="ftag" style="border-color:#C9E2F6;background:#F3F8FE"><div class="ftag-ico" style="background:#EAF3FF;color:#2878D0">APP</div><div style="flex:1;text-align:left;min-width:0"><div class="fname">引用应用：${S.qres}</div><div class="fmeta">发送后将结合该应用上下文处理</div></div><span class="xfile" title="移除引用" onclick="A.qresDel()">×</span></div></div>`:''}
-  ${S.pop==='skill'?skillPop():''}${S.pop==='res'?resPop():''}${S.pop==='model'?modelPop():''}
+  ${S.pop==='skill'?skillPop():''}${S.pop==='model'?modelPop():''}
   ${S.pop?'<div class="menuwrap" onclick="A.popClose()"></div>':''}
  </div>
  </div>
- ${app&&!S.prevFold?prevPanel(app):''}
+ ${!S.prevFold?prevPanel(app):''}
  </div>
- ${app&&S.prevFold?`<div class=\"ptab\" onclick="A.prevToggle()" title="展开应用预览"><span style="writing-mode:vertical-rl;letter-spacing:3px;font-size:12px">预览</span></div>`:''}
+ ${S.prevFold?`<div class="ptab" onclick="A.prevTabOpen('files')" title="展开文件面板">${ic('chevL',14)}${S.newFiles?'<span style="position:absolute;top:6px;right:6px;width:7px;height:7px;background:#D94B4B;border-radius:50%"></span>':''}</div>`:''}
  <input type="file" id="chatfile" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="A.chatFileChosen(this)">
  </div>`;
 }
@@ -1200,20 +1505,103 @@ function aiMeta(m){
 function msgHtml(m){
  if(m.role==='u')return `<div class="msg u"><div class="mico">唯</div><div class="mbody"><div class="mbub">${m.text}</div></div></div>`;
  if(m.trace){const allDone=m.trace.every(n=>n.st==='ok');
+  const cur=m.trace.find(n=>n.st==='run')||m.trace.find(n=>n.st==='waituser');
   const lines=m.trace.map(n=>`<div class="tn ${n.st}"><span class="tic">${n.st==='ok'?'✓':n.st==='run'?'<span class="sp"></span>':''}</span><span>${n.n}</span>${n.out?`<span class="tout" style="margin-left:6px">${n.out}</span>`:''}</div>`).join('');
-  const open=!allDone||!!m.tfold;
+  const open=!!m.tfold;
   const dur=m.dur?` · 用时 ${m.dur}`:'';
-  const su=allDone?`<div class="tsu" onclick="A.traceFold('${m.mid}')">${open?'▾ 收起执行过程':'▸ 展开执行过程'}（${m.trace.length} 步 · 已完成${dur}）</div>`:'';
-  return `<div class="msg a"><div class="mico">AI</div><div class="mbody">${aiMeta(m)}<div class="trace">${su}${open?lines:''}</div></div></div>`;}
+  const spin='<span style="width:11px;height:11px;border:2px solid #C9E2F6;border-top-color:#2878D0;border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:-2px;margin-right:7px"></span>';
+  const head=!allDone
+   ?`<div class="tsu" onclick="A.traceFold('${m.mid}')">${cur&&cur.st==='waituser'?'⏳ 等待用户操作：'+cur.n:spin+'正在执行：'+(cur?cur.n:'准备中')}<span style="color:#B9C4CF;margin-left:8px">${open?'点击收起执行详情':'点击查看执行详情'}</span></div>`
+   :`<div class="tsu" onclick="A.traceFold('${m.mid}')">✓ ${m.sum||('完成 '+m.trace.length+' 个步骤'+dur)}<span style="color:#B9C4CF;margin-left:8px">${open?'点击收起执行详情':'点击查看执行详情'}</span></div>`;
+  return `<div class="msg a"><div class="mico">AI</div><div class="mbody">${aiMeta(m)}<div class="trace">${head}${open?lines:''}</div></div></div>`;}
  let h=`<div class="msg a"><div class="mico">AI</div><div class="mbody">${aiMeta(m)}`;
- if(m.steps){h+=`<div class="mbub" style="background:#f5f7fa"><div class="aisteps">`+m.steps.map(s=>`<div class="srow ${s.st}" id="st-${m.mid}-${s.n}"><span class="sic">${s.st==='ok'?'✓':s.st==='run'?'<span class="sp"></span>':''}</span><span>${s.n}</span></div>`).join('')+`</div></div>`;}
- if(m.text)h+=`<div class="mbub" style="background:#f5f7fa">${m.text}</div>`;
+ if(m.steps){h+=`<div class="mbub"><div class="aisteps">`+m.steps.map(s=>`<div class="srow ${s.st}" id="st-${m.mid}-${s.n}"><span class="sic">${s.st==='ok'?'✓':s.st==='run'?'<span class="sp"></span>':''}</span><span>${s.n}</span></div>`).join('')+`</div></div>`;}
+ if(m.text)h+=`<div class="mbub">${m.text}</div>`;
  if(m.card)h+=cardHtml(m.card,m);
  if(m.opts)h+=`<div class="optrow">`+m.opts.map((o,i)=>`<button class="optbtn" onclick="A.optPick(${i})">${o}</button>`).join('')+`</div>`;
  h+=`</div></div>`;
  return h;
 }
+function parseCustText(t){
+ const v={};const pick=re=>{const m=t.match(re);return m?m[1].trim():''};
+ const opt=k=>{const f=FORM.flatMap(g=>g[1]).find(f=>f[0]===k);return (f&&f[5])||[]};
+ v.name=pick(/客户名称为([^，,。]+)/);
+ v.credit=pick(/统一社会信用代码为([A-Za-z0-9]+)/);
+ v.ind=pick(/所属行业为([^，,。]+)/);
+ const sc=pick(/企业规模为([^，,。]+)/);if(sc)v.scale=opt('scale').find(o=>o===sc)||opt('scale').find(o=>o.startsWith(sc))||sc;
+ v.capital=pick(/注册资本([\d.]+万元)/);
+ const fd=pick(/成立于(\d{4})年/)||pick(/成立年份为?(\d{4})年?/);if(fd)v.founded=fd+'年';
+ v.rg=pick(/所属地区为?([^，,。为]+)/);
+ v.cn=pick(/联系人([^，,。为]{2,6}?)(?=，|。|$)/);
+ v.ct=pick(/职务([^，,。为]{2,10}?)(?=，|。|$)/);
+ v.cp=pick(/联系电话(\d{7,12})/);
+ v.ce=pick(/邮箱([A-Za-z0-9@._-]+@[A-Za-z0-9.-]+)/);
+ v.src=pick(/客户来源为([^，,。]+)/);
+ const lv=pick(/客户等级为([^，,。]+)/);if(lv){const L=lv.match(/[ABC]/);if(L)v.lv=L[0]}
+ v.dept=pick(/所属部门为([^，,。]+)/);
+ v.ow=pick(/客户负责人为([^，,。]+)/);
+ Object.keys(v).forEach(k=>{if(!v[k])delete v[k]});
+ return v;
+}
 function cardHtml(k,m){
+ if(k==='custInfo'){
+  const c=S.clist.find(x=>x.name===m.name)||S.clist.find(x=>x.name==='华卓智能装备有限公司');
+  if(!c)return '';
+  const exp=m.exp;
+  const dt=detailOf(c);
+  const ct0=(c.cn&&c.cn!=='—')?[c.cn,c.ct||'',c.cp||'',c.ce||'']:((dt.contacts&&dt.contacts[0])||['—','','','']);
+  const fu=(c.fus&&c.fus.length)?c.fus[c.fus.length-1]:null;
+  const fws=FOLLOWS.filter(f=>f.cust===c.name);const fw=fws.length?fws[fws.length-1]:null;
+  const fway=fu?fu[0]:(fw?fw.way:'—'),ftime=fu?fu[2]:(fw?fw.time:'—'),ftxt=fu?fu[1]:(fw?fw.txt:'—'),fplan=fu?(fu[5]||fu[4]||'—'):(fw?fw.plan:'—'),fow=fu?fu[3]:(fw?fw.ow:c.ow);
+  const row=(k2,v)=>`<div class="gs-row"><span>${k2}</span><b>${v||'—'}</b></div>`;
+  const more=exp?`<div style="border-top:1px solid #EEF1F5;margin-top:10px;padding-top:4px">
+   <div class="cig-t">全部联系人</div><div class="gsum">${(dt.contacts||[]).map(x=>`<div class="gs-row"><span>${x[0]} · ${x[1]}</span><b>${x[2]}</b></div>`).join('')||'<div class="gs-row"><span>暂无</span><b>—</b></div>'}</div>
+   <div class="cig-t">关联商机</div><div class="gsum">${(dt.opps||[]).map(x=>`<div class="gs-row"><span>${x[1]}</span><b>${x[2]} · ${x[3]}</b></div>`).join('')||'<div class="gs-row"><span>暂无关联商机</span><b>—</b></div>'}</div>
+   <div class="cig-t">合同与回款</div><div class="gsum">${(dt.cons||[]).map(x=>`<div class="gs-row"><span>${x[0]} · ${x[1]}</span><b>${x[2]} · ${x[3]}</b></div>`).join('')||'<div class="gs-row"><span>暂无关联合同</span><b>—</b></div>'}</div>
+  </div>`:'';
+  return `<div class="incard"><div class="icht">👥 客户信息<span class="tag" style="margin-left:auto;background:#E8F6EF;color:#16A36A">查询成功</span></div><div class="icbd">
+  <div class="cig-t">企业基本信息</div><div class="gsum">${row('客户名称',c.name)}${row('客户编号',c.code)}${row('统一社会信用代码',c.credit)}${row('所属行业',c.ind)}${row('企业规模',c.scale)}${row('注册资本',c.capital)}${row('成立年份',c.founded)}${row('企业官网',c.site)}${row('所属地区',c.rg)}${row('详细地址',c.addr)}</div>
+  <div class="cig-t">客户分类信息</div><div class="gsum">${row('客户等级',c.lv?c.lv+'类客户':'')}${row('客户来源',c.src)}${row('客户状态',c.st)}</div>
+  <div class="cig-t">业务归属信息</div><div class="gsum">${row('所属部门',c.dept)}${row('客户负责人',c.ow)}</div>
+  <div class="cig-t">联系人信息</div><div class="gsum">${row('联系人姓名',ct0[0])}${row('职务',ct0[1])}${row('联系电话',ct0[2])}${row('电子邮箱',ct0[3])}</div>
+  <div class="cig-t">最近跟进情况</div><div class="gsum">${row('最近跟进时间',ftime)}${row('跟进方式',fway)}${row('跟进摘要',ftxt)}${row('下一步计划',fplan)}</div>
+  <div class="gray" style="font-size:11px;margin-top:6px">跟进人：${fow}</div>
+  ${more}
+  </div><div class="icft"><button class="btn btn-o" style="flex:1;justify-content:center" onclick="A.custExp('${m.mid}')">${exp?'收起详细信息':'查看更多信息'}</button></div></div>`;
+ }
+ if(k==='custOpps'){
+  return `<div class="incard"><div class="icht">🎯 关联商机<span class="tag t-blue" style="margin-left:auto">2 条</span></div><div class="icbd">
+  <div class="gsum"><div class="gs-row"><span>智能仓储管理系统 · 华卓智能装备</span><b>86万 · 商务谈判</b></div><div class="gs-row"><span>设备数据采集平台 · 华卓智能装备</span><b>45万 · 方案报价</b></div></div>
+  <div class="gray" style="font-size:11.5px;margin-top:8px">可继续追问客户跟进、合同回款等信息，或提出其他需求。</div></div></div>`;
+ }
+ if(k==='custAdd'){
+  const vals=m.vals||{};
+  const filled=Object.keys(vals).length;
+  const secs=FORM.map(([gt,fields])=>`<div class="cig-t">${gt}</div><div class="lf2" style="margin-bottom:10px">`+fields.map(f=>{
+    const [key,lab,req,tp,ph,opts]=f;
+    const raw=vals[key]||'';
+    let ctl;
+    if(tp==='sel'){
+      const ov=opts.find(o=>o===raw)||(raw?opts.find(o=>o.startsWith(raw)):'')||'';
+      ctl=`<select id="cf-${key}"><option value="">${ph||'请选择'}</option>${opts.map(o=>`<option ${o===ov?'selected':''}>${o}</option>`).join('')}</select>`;
+    }else if(tp==='ta')ctl=`<textarea id="cf-${key}" style="height:56px" placeholder="${ph}">${raw}</textarea>`;
+    else ctl=`<input id="cf-${key}" placeholder="${ph}" value="${raw}">`;
+    const wide=(key==='name'||key==='credit'||key==='rm');
+    return `<div class="${wide?'full':''}"><label><span class="req">${req?'*':' '}</span>${lab}</label>${ctl}</div>`;
+  }).join('')+'</div>').join('');
+  const errBox=m.errFields?`<div style="padding:8px 10px;background:#FDF0F0;border:1px solid #F0D4D4;border-radius:6px;color:#D94B4B;font-size:12px;margin-bottom:8px">请补充必填字段：${m.errFields.join('、')}，补充后可继续保存。</div>`
+   :(m.err?`<div style="padding:8px 10px;background:#FDF6E8;border:1px solid #EAD9B8;border-radius:6px;color:#D99024;font-size:12px;margin-bottom:8px">${m.err}</div>`:'');
+  return `<div class="incard"><div class="icht">📝 新增客户<span class="tag" style="margin-left:auto;background:#FDF6E8;color:#D99024">AI 自动填报</span></div><div class="icbd">
+  <div class="gray" style="font-size:12px;margin-bottom:4px">已识别并填写 <b class="tnum" style="color:#263445">${filled}</b> 项客户信息，待确认。<span class="gray">以下内容可直接修改，确认后保存到 CRM。</span><span style="margin-left:6px"><span class="req">*</span> 为必填</span></div>
+  ${errBox}${secs}
+  </div><div class="icft"><button class="btn btn-p" style="width:100%;justify-content:center" ${m.submitting?'disabled style="opacity:.5"':''} onclick="A.custAddSave('${m.mid}')">${m.submitting?'正在保存…':'确认保存客户'}</button></div></div>`;
+ }
+ if(k==='custDone'){
+  return `<div class="incard"><div class="icht">🎉 客户创建成功<span class="tag" style="margin-left:auto;background:#E8F6EF;color:#16A36A">已同步 CRM</span></div><div class="icbd">
+  <div class="gsum"><div class="gs-row"><span>客户名称</span><b>${m.name}</b></div><div class="gs-row"><span>客户编号</span><b class="tnum">${m.code}</b></div><div class="gs-row"><span>客户等级</span><b>${m.lv?m.lv+'类客户':'—'}</b></div><div class="gs-row"><span>所属行业</span><b>${m.ind||'—'}</b></div><div class="gs-row"><span>客户负责人</span><b>${m.ow}</b></div><div class="gs-row"><span>联系人</span><b>${m.cn||'—'}</b></div><div class="gs-row"><span>联系电话</span><b>${m.cp||'—'}</b></div><div class="gs-row"><span>创建状态</span><b><span class="tag" style="font-size:11px;background:#E8F6EF;color:#16A36A">创建成功</span></b></div></div>
+  <div class="gray" style="font-size:11.5px;margin-top:8px">客户信息已保存，后续可以继续查询该客户的相关业务信息。</div>
+  </div></div>`;
+ }
  if(k==='srcstat')return `<div class="incard"><div class="icht">📊 本月新增客户统计</div><div class="icbd">
   <div class="stat" style="border:none;padding:0;margin-bottom:8px"><div class="l">本月新增客户（按客户来源）</div><div class="v tnum">32<small>户</small></div></div>
   ${barChart([['官网',9],['转介绍',8],['展会',6],['400电话',5],['其他',4]],'户')}</div></div>`;
@@ -1235,35 +1623,27 @@ function cardHtml(k,m){
   const st=m.mode==='draft'?'草稿':m.mode==='pub'?'已发布':'审核中';
   const cls=m.mode==='draft'?'t-gray':m.mode==='pub'?'t-green':'t-orange';
   const body=m.mode==='draft'?`「${m.name}」已保存到个人技能库（状态：草稿），可继续编辑后发布。`:m.mode==='pub'?`「${m.name}」已发布成功（状态：已发布），当前用户可以直接调用。`:`「${m.name}」已提交企业审核（状态：审核中），审核通过并设置适用范围后向对应部门开放。`;
-  const ft=m.mode==='corp'?`<button class="btn btn-o" onclick="A.apvGo()">查看审批任务</button>`:`<button class="btn btn-o" onclick="A.sklGo('${m.name}')">查看技能</button><button class="btn btn-p" onclick="A.sklGo('${m.name}')">前往技能库</button>`;
+  const ft=m.mode==='corp'?`<button class="btn btn-o" onclick="A.apvGo()">查看审批进度</button>`:`<button class="btn btn-o" onclick="A.sklGo('${m.name}')">查看技能</button><button class="btn btn-p" onclick="A.sklGo('${m.name}')">前往技能库</button>`;
   return `<div class="incard"><div class="icht">🧩 Skill 生成结果<span class="tag ${cls}" style="margin-left:auto">${st}</span></div><div class="icbd">
   <div style="line-height:1.7;color:#263445">${body}</div></div>
   <div class="icft">${ft}</div></div>`;}
  if(k==='appResult'){const a=APPS.find(x=>x.id===(m.appId||''))||{};const r=m.res||[];
   return `<div class="incard"><div class="icht">🧩 ${a.name||'应用'}<span class="tag t-green" style="margin-left:auto">已生成</span></div><div class="icbd">
   <div class="gsum"><div class="gs-row"><span>包含组件</span><b>${r[0]||''}</b></div><div class="gs-row"><span>数据来源</span><b>${r[1]||''}</b></div><div class="gs-row"><span>生成用时</span><b>2.8 秒</b></div></div></div>
-  <div class="icft"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="A.openGenApp('${m.appId}')">打 开</button></div></div>`;}else if(st==='run'){
-  body=`${S.asstText?`<div class="areply" style="margin:0 0 10px">${S.asstText}</div>`:''}
-  <div class="aisteps">${['正在解析文件','正在识别企业信息','正在匹配 CRM 字段'].map((n,i)=>`<div class="srow" id="as-s${i}"><span class="sic"></span><span>${n}</span></div>`).join('')}</div>
-  <div class="gray" style="font-size:12px;padding-top:6px">正在处理，请稍候…</div>`;
- }else if(st==='fill'){
-  body=`<div style="padding:4px 2px"><div style="font-weight:600">正在自动填写客户信息</div><div class="gray" style="font-size:12px;margin-top:4px">${S.fillDone?'填写完成，正在保存…':`已完成 <b class="tnum">${S.fillIdx}</b> / 14 项`}</div></div>`;
- }else if(st==='done'){
-  body=`<div class="ares">
-   <div class="rhead">资料识别完成 <span class="tag t-green">成功</span></div>
-   <div class="rtxt">已从《${(S.asstFile&&S.asstFile.name)||'企业资料.pdf'}》提取 <b>14</b> 项字段信息。</div>
-   <button class="btn btn-p" style="width:100%;justify-content:center" onclick="A.asstFill()">开始自动填写</button>
-  </div>`;
+  <div class="icft"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="A.openGenApp('${m.appId}')">打 开</button></div></div>`;
  }
- const ph=st==='idle'&&!f?'描述需要处理的工作，或上传资料':'可以补充说明需要处理的内容…';
- return `<div class="asst"><div class="ah"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2878D0" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.4" fill="#2878D0"/><circle cx="15" cy="13" r="1.4" fill="#2878D0"/><path d="M12 7V4M8 4h8"/></svg>AI 助手<button class="x" onclick="A.asstClose()">×</button></div>
- <div class="abody">${body}</div>
- <div class="af"><button class="pick" title="上传文件" onclick="A.asstPick()">${ic('up',15)}</button>
- <input id="asin" placeholder="${ph}" onkeydown="if(event.key==='Enter')A.asstSend()">
- <button class="send" title="发送" onclick="A.asstSend()">${ic('send',15)}</button></div>
- ${f?`<div class="aattach">${fileChip(f,st)}</div>`:''}
- <input type="file" id="asfile" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="A.asstFileChosen(this)">
- </div>`;
+ return '';}
+function fmtSize(n){if(n==null)return '';if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1024/1024).toFixed(1)+' MB';}
+function fileChip(f,st){
+ if(!f)return '';
+ const ext=(f.name.split('.').pop()||'file').toUpperCase().slice(0,4);
+ const running=st==='run';
+ return `<div class="ftag"><div class="ftag-ico">${ext}</div><div style="flex:1;text-align:left;min-width:0"><div class="fname">${f.name}</div><div class="fmeta">${fmtSize(f.size||0)}${running?' · 识别中':''}</div></div>${running?'':'<span class="xfile" title="移除文件" onclick="A.chatFileDel()">×</span>'}</div>`;
+}
+function chatFiles(){
+ const ups=(S.msgs||[]).filter(m=>m.file).map(m=>Object.assign({},m.file,{up:true}));
+ const apps=(S.msgs||[]).filter(m=>m.card==='appResult'&&m.appId).map(m=>APPS.find(x=>x.id===m.appId)).filter(Boolean).map(a=>({name:a.name+'.html',appId:a.id,app:true,size:0}));
+ return [...ups,...apps];
 }
 const AS_PRESET='帮我根据上传的资料，自动识别并填写 CRM 客户信息。';
 const AS_STEPS=['正在读取上传资料','正在解析文件内容','正在识别客户信息','正在匹配 CRM 字段','识别完成'];
@@ -1276,22 +1656,33 @@ function asFileCount(name){
  return 8;
 }
 function asstHtml(){
- const st=S.asstStep;const files=S.asstFiles||[];
+ const st=S.asstStep;const files=S.asstFiles||[];const msgs=S.asstMsgs||[];
  const aiSvg=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2878D0" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.4" fill="#2878D0"/><circle cx="15" cy="13" r="1.4" fill="#2878D0"/><path d="M12 7V4M8 4h8"/></svg>`;
  const ai=inner=>`<div class="mrow"><div class="mav ai">${aiSvg}</div><div class="bub">${inner}</div></div>`;
  const usr=inner=>`<div class="mrow u"><div class="mav us">唯</div><div class="bub">${inner}</div></div>`;
- let body=ai(`<div class="asgreet">您好，可以上传客户资料，我来协助您快速完成客户信息录入。</div>`);
- if(S.asstReply)body+=ai(`<div>${S.asstReply}</div>`);
- if(S.asstText)body+=usr(S.asstText);
- if(st==='run')body+=ai(`<div class="aisteps" style="margin:0">${AS_STEPS.map((n,i)=>`<div class="srow" id="as-s${i}"><span class="sic"></span><span>${n}</span></div>`).join('')}</div><div class="gray" style="font-size:12px;padding-top:4px">正在处理，请稍候…</div>`);
- if(st==='done'){
-  const lines=files.map(f=>`<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:12.5px"><span style="color:#5A6A80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px" title="${f.name}">${f.name}</span><b style="color:#263445;flex-shrink:0">识别 ${asFileCount(f.name)} 个字段</b></div>`).join('');
-  const total=files.reduce((a,f)=>a+asFileCount(f.name),0);
-  body+=ai(`<div class="ares"><div class="rhead">已完成资料识别 <span class="tag t-green">成功</span></div><div style="margin:6px 0 2px">${lines}</div><div style="border-top:1px solid #EEF1F5;margin-top:6px;padding-top:8px;font-size:12.5px">累计识别 <b class="tnum">${total}</b> 个字段，已完成 CRM 字段匹配，准备自动填写。</div><div class="gray" style="font-size:11.5px;margin-top:4px">1 项信息存在冲突，已标记待核实（注册资本）</div></div>`);
- }
+ const lightBar=(n,tot)=>`<div style="height:4px;background:#EEF1F5;border-radius:2px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.max(6,Math.round(n/tot*100))}%;background:#2878D0;border-radius:2px;transition:width .3s"></div></div>`;
+ let body='';
+ if(!msgs.length)body=ai(`<div class="asgreet">您好，可以上传客户资料，我来协助您快速完成客户信息录入。</div>`);
+ msgs.forEach(m=>{
+  if(m.kind==='files')body+=usr(`<div style="font-size:12.5px">上传了 <b class="tnum">${m.files.length}</b> 个文件：${m.files.map(f=>`<span style="color:#2878D0" title="${f}">${f}</span>`).join('、')}</div>`);
+  else if(m.kind==='progress')body+=ai(`<div style="font-size:12.5px;color:#3D4D61">${AS_STEPS[Math.min(m.idx,4)]}…</div>${lightBar(m.idx+1,5)}`);
+  else if(m.kind==='done'){
+   const lines=m.files.map(f=>`<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:12.5px"><span style="color:#5A6A80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px" title="${f}">${f}</span><b style="color:#263445;flex-shrink:0">识别 ${asFileCount(f)} 个字段</b></div>`).join('');
+   const total=m.files.reduce((a,f)=>a+asFileCount(f),0);
+   body+=ai(`<div class="ares"><div class="rhead">已完成资料识别 <span class="tag t-green">成功</span></div><div style="margin:6px 0 2px">${lines}</div><div style="border-top:1px solid #EEF1F5;margin-top:6px;padding-top:8px;font-size:12.5px">累计识别 <b class="tnum">${total}</b> 个字段，已完成 CRM 字段匹配，准备自动填写。</div><div class="gray" style="font-size:11.5px;margin-top:4px">1 项信息存在冲突，已标记待核实（注册资本）</div></div>`);
+  }
+  else if(m.kind==='filling'){
+   const inFill=S.aiFill&&S.crm==='custnew'&&!S.fillDone;
+   body+=inFill?ai(`<div style="font-size:12.5px;color:#3D4D61">正在填写客户信息 <b class="tnum">${S.fillIdx||0}</b>/14…</div>${lightBar(S.fillIdx||0,14)}`)
+              :ai(`<div style="font-size:12.5px;color:#3D4D61">已开始自动填写客户信息（14 个字段）</div>`);
+  }
+  else if(m.kind==='saved')body+=ai(`<div class="ares"><div class="rhead">客户信息已保存 <span class="tag t-green">完成</span></div><div style="font-size:12.5px;margin-top:4px">已根据 <b class="tnum">${m.n}</b> 个文件完成录入，累计填写 <b class="tnum">${m.total}</b> 个字段，已保存为客户「<span style="color:#2878D0">${m.cust}</span>」。</div></div>`);
+  else if(m.kind==='text')body+=usr(`<div>${m.txt}</div>`);
+  else if(m.kind==='reply')body+=ai(`<div>${m.txt}</div>`);
+ });
  const ph=st==='idle'&&!files.length?'描述需要处理的工作，或上传资料':'可以补充说明需要处理的内容…';
- const rows=(files.length&&(st==='idle'))?`<div class="aattach" style="flex-direction:column;align-items:stretch;gap:2px">${files.map((f,i)=>`<div class="afrow"><span class="afn" title="${f.name}" onclick="A.asstFilePrev(${i})">${f.name}</span><span class="xfile" title="删除" onclick="A.asstFileDel(${i})">×</span></div>`).join('')}</div>`:'';
- return `<div class="asst-mask" onclick="A.asstClose()"></div><div class="asst"><div class="ah">AI 助手<button class="x" onclick="A.asstClose()">×</button></div>
+ const rows=(files.length&&st!=='run')?`<div class="aattach" style="flex-direction:column;align-items:stretch;gap:2px">${files.map((f,i)=>`<div class="afrow"><span class="afn" title="${f.name}" onclick="A.asstFilePrev(${i})">${f.name}</span><span class="xfile" title="删除" onclick="A.asstFileDel(${i})">×</span></div>`).join('')}</div>`:'';
+ return `<div class="asst-mask" onclick="A.asstClose()"></div><div class="asst"><div class="ah">AI 助手<button class="ahx" title="清空会话记录" onclick="A.asstClear()">清空</button><button class="x" onclick="A.asstClose()">×</button></div>
  <div class="abody">${body}</div>
  <div class="af"><button class="pick" title="上传文件" onclick="A.asstPick()">${ic('up',15)}</button>
  <input id="asin" placeholder="${ph}" onkeydown="if(event.key==='Enter')A.asstSend()">
@@ -1301,7 +1692,7 @@ function asstHtml(){
  </div>`;
 }
 function paintAsst(){const d=document.getElementById('asst');if(S.asstOpen){d.innerHTML=asstHtml();const b=d.querySelector('.abody');if(b)b.scrollTop=b.scrollHeight;}else d.innerHTML='';}
-function asstReset(){S.asstStep='idle';S.asstFiles=[];S.asstPrevIdx=0;S.asstReply=null;S.asstText=null;clearTimeout(S.asstTimer);}
+function asstReset(){S.asstStep='idle';S.asstPrevIdx=0;S.asstReply=null;S.asstText=null;clearTimeout(S.asstTimer);}
 function asPreviewBody(f){
  const ext=(f.name.split('.').pop()||'').toLowerCase();
  if(ext==='xlsx'||ext==='xls')return `<table style="border-collapse:collapse;width:100%;font-size:11.5px">${['客户名称|联系人|职务|手机号|邮箱','青禾科技有限公司|王莉|市场部经理|138****2341|wangli@qh.com','周正物流|周正|总经理|137****8890|zz@wl.com','泰衡检测|李源|采购专员|136****5567|liyuan@thjc.com'].map((r,i)=>`<tr>${r.split('|').map(c=>`<td style="border:1px solid #D8DEE6;padding:5px 9px;${i===0?'background:#F5F7FA;font-weight:600;color:#5A6A80':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -1383,23 +1774,53 @@ function zipStore(files){
  return new Blob([...parts,...cen,eocd],{type:'application/zip'});
 }
 
-function apvDetailHtml(id){
- const a=APPROVALS.find(x=>x.id===id);if(!a)return '';
- const rej=S.apvRej===id;
+function rApvDetail(){
+ const a=APPROVALS.find(x=>x.id===S.apvDet);
+ if(!a){S.apvDet=null;return rSkills()}
  const stTag=`<span class="tag ${a.st==='待审批'?'t-orange':a.st==='已通过'?'t-green':'t-red'}">${a.st}</span>`;
- return `<div class="drawer-mask" onclick="A.ovlClose()"></div><div class="drawer">
- <div class="dh">审批详情 ${stTag}<button class="x" style="margin-left:auto;color:#8E99A6;font-size:16px;background:none;border:none;cursor:pointer" onclick="A.ovlClose()">×</button></div>
- <div class="db"><div class="kv" style="grid-template-columns:1fr;gap:12px">
+ const scopeV=a.st==='已通过'?((a.scope||[]).map(s=>`<span class="tag t-blue" style="margin:0 4px 4px 0">${s}</span>`).join('')||'—'):'—';
+ const foot=a.st==='待审批'
+  ?`<div style="display:flex;align-items:center;gap:8px;margin-top:2px"><span style="flex:1"></span><button class="btn btn-p" style="background:#D94B4B" onclick="A.apvRejectInput('${a.id}')">驳 回</button><button class="btn btn-p" onclick="A.apvPass('${a.id}')">通 过</button></div>`
+  :'';
+ return crumb([['智能体',''],['技能库',"A.navAi('skills')"],['审批列表',"A.apvBack()"],['审批详情','']],"A.navAi('skills')")+`<div class="body">
+ <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="font-size:15px;font-weight:600;color:#263445">${a.name}</span>${stTag}<span style="flex:1"></span><button class="btn btn-o" onclick="A.apvBack()">返回审批列表</button></div>
+ <div class="card"><div class="ct">申请信息</div><div class="kv" style="grid-template-columns:repeat(3,1fr);gap:12px 20px">
+  <div><div class="k">提交人</div><div class="v">${a.by}</div></div>
+  <div><div class="k">提交时间</div><div class="v tnum">${a.createdAt||TODAY}</div></div>
+  <div><div class="k">适用范围</div><div class="v">${scopeV}</div></div>
+  <div><div class="k">审批状态</div><div class="v">${stTag}</div></div>
+  <div><div class="k">审批人</div><div class="v">${a.appr}</div></div>
+  <div><div class="k">审批时间</div><div class="v tnum">${a.apvAt||'—'}</div></div>
+  ${a.st==='已驳回'&&a.reason?`<div style="grid-column:1/-1"><div class="k">驳回原因</div><div class="v" style="color:#c53030">${a.reason}</div></div>`:''}
+ </div></div>
+ <div class="card"><div class="ct">技能信息</div><div class="kv" style="grid-template-columns:1fr;gap:12px">
   <div><div class="k">技能名称</div><div class="v">${a.name}</div></div>
-  <div><div class="k">技能简介</div><div class="v">${a.d}</div></div>
+  <div><div class="k">技能说明</div><div class="v">${a.d||'—'}</div></div>
   <div><div class="k">输入要求</div><div class="v">${a.inp||'—'}</div></div>
   <div><div class="k">技能内容</div><div class="v" style="white-space:pre-wrap">${a.content||a.act||'—'}</div></div>
-  <div><div class="k">提交人</div><div class="v">${a.by}</div></div>
-  ${a.st==='已通过'&&a.scope?`<div><div class="k">适用范围</div><div class="v">${(a.scope||[]).map(s=>`<span class="tag t-blue" style="margin:0 4px 4px 0">${s}</span>`).join('')}</div></div>`:''}
-  ${a.st==='已驳回'&&a.reason?`<div><div class="k">驳回原因</div><div class="v">${a.reason}</div></div>`:''}
-  ${rej?`<div><div class="k" style="color:#D94B4B">驳回原因</div><textarea id="apv-reason" style="width:100%;height:80px;border:1px solid #D8DEE6;border-radius:6px;padding:8px 10px;resize:none" placeholder="请填写驳回原因">${a.reason||''}</textarea></div>`:''}
  </div></div>
- <div class="df">${a.st==='待审批'?(rej?`<button class="btn btn-o" onclick="A.apvRejToggle('${a.id}')">取 消</button><button class="btn btn-p" style="background:#D94B4B" onclick="A.apvRejectOk('${a.id}')">确认驳回</button>`:`<button class="btn btn-o" onclick="A.apvRejToggle('${a.id}')">驳 回</button><button class="btn btn-p" onclick="A.apvPass('${a.id}');A.ovlClose()">通 过</button>`):a.st==='已驳回'?`<button class="btn btn-o" onclick="A.apvResubmit('${a.id}')">重新提交</button><button class="btn btn-o" onclick="A.ovlClose()">关 闭</button>`:`<button class="btn btn-o" onclick="A.ovlClose()">关 闭</button>`}</div></div>`;
+ ${foot}</div>`;
+}
+function rApvList(){
+ const q=S.apvQ||{};
+ const list=APPROVALS.filter(a=>(!q.k||a.name.includes(q.k))&&(!q.by||a.by===q.by)&&(!q.st||a.st===q.st));
+ const subs=[...new Set(APPROVALS.map(a=>a.by))];
+ const rows=list.map(a=>{
+  const tag=`<span class="tag ${a.st==='待审批'?'t-orange':a.st==='已通过'?'t-green':'t-red'}">${a.st}</span>`;
+  const ops=a.st==='待审批'
+   ?`<button class="btn-t" onclick="A.apvOpen('${a.id}')">查看</button><button class="btn-t" onclick="A.apvPass('${a.id}')">通过</button><button class="btn-t" style="color:#D94B4B" onclick="A.apvRejectInput('${a.id}')">驳回</button>`
+   :`<button class="btn-t" onclick="A.apvOpen('${a.id}')">查看</button>`;
+  return `<tr><td class="lk" onclick="A.apvOpen('${a.id}')">${a.name}</td><td>${a.by}</td><td>${tag}</td><td>${a.appr}</td><td>${ops}</td></tr>`}).join('');
+ const sel=(id,opts,cur,all)=>`<select id="${id}"><option value="">${all}</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select>`;
+ return `<div class="qbar">
+  <div class="qi"><label>审批名称</label><input id="apq-k" placeholder="请输入审批名称" value="${q.k||''}" style="width:180px"></div>
+  <div class="qi"><label>提交人</label>${sel('apq-by',subs,q.by,'全部')}</div>
+  <div class="qi"><label>审批状态</label>${sel('apq-st',['待审批','已通过','已驳回'],q.st,'全部')}</div>
+  <button class="btn btn-p" onclick="A.apvQuery()">查 询</button>
+  <button class="btn btn-o" onclick="A.apvReset()">重 置</button>
+ </div>
+ <div class="tblwrap"><table><tr><th>审批名称</th><th>提交人</th><th>审批状态</th><th>审批人</th><th style="width:170px">操作</th></tr>
+ ${rows||'<tr><td colspan="5"><div class="empty"><div class="eicon">📭</div>暂无审批记录</div></td></tr>'}</table></div>`;
 }
 function scopeHtml(id){
  const a=APPROVALS.find(x=>x.id===id);if(!a)return '';
@@ -1422,22 +1843,8 @@ function rRules(){
  <textarea id="ruletext" style="width:100%;height:220px;border:1px solid #D8DEE6;border-radius:6px;padding:12px 14px;line-height:1.9;resize:none;font-size:13px" placeholder="请输入希望智能体在执行任务时遵循的规则，例如数据来源、输出格式、业务处理要求等。">${S.rulesText}</textarea>
  <div style="padding-top:10px"><span class="gray" style="font-size:12px">最近保存：${S.rulesUpdated}</span></div></div></div>`;
 }
-function rApprove(){
- const t=S.apvTab||'待我审批';
- let list=APPROVALS.slice();
- if(t==='待我审批')list=list.filter(a=>a.st==='待审批');
- else if(t==='我已审批')list=list.filter(a=>a.st!=='待审批');
- else if(t==='我提交的')list=list.filter(a=>a.by==='唯安');
- const rows=list.map(a=>`<tr><td class="lk" onclick="A.apvDetail('${a.id}')">${a.name}</td><td>${a.by}</td>
- <td><span class="tag ${a.st==='待审批'?'t-orange':a.st==='已通过'?'t-green':'t-red'}">${a.st}</span></td><td>${a.appr}</td>
- <td>${a.st==='待审批'?`<button class="btn-t" onclick="A.apvPass('${a.id}')">通过</button><button class="btn-t" style="color:#D94B4B" onclick="A.apvDetail('${a.id}');setTimeout(()=>A.apvRejToggle('${a.id}'),0)">驳回</button>`:`<button class="btn-t" onclick="A.apvDetail('${a.id}')">查看</button>`}</td></tr>`).join('');
- return crumb([['智能体',''],['审批任务','']])+`<div class="body">
- <div class="inl-tabs" style="margin-bottom:12px"><div class="inl-tab ${t==='待我审批'?'on':''}" onclick="A.apvTabSet('待我审批')">待我审批</div><div class="inl-tab ${t==='我已审批'?'on':''}" onclick="A.apvTabSet('我已审批')">我已审批</div><div class="inl-tab ${t==='我提交的'?'on':''}" onclick="A.apvTabSet('我提交的')">我提交的</div></div>
- <div class="tblwrap"><table><tr><th>审批名称</th><th>提交人</th><th>审批状态</th><th>审批人</th><th style="width:150px">操作</th></tr>
- ${rows||'<tr><td colspan="5"><div class="empty"><div class="eicon">📭</div>暂无审批记录</div></td></tr>'}</table></div></div>`;
-}
 const MY_DEPTS=['销售一部'];
-const STcls2={'草稿':'t-gray','已发布':'t-green','审核中':'t-orange'};
+const STcls2={'草稿':'t-gray','已发布':'t-green','审核中':'t-orange','已驳回':'t-red'};
 function skFind(id){return SKILLS.concat(MY_SKILLS).find(x=>(x.id||x.n)===id||x.n===id);}
 function entVisible(s){return !s.depts||s.depts.includes('全公司')||s.depts.some(d=>MY_DEPTS.includes(d));}
 function skillDetailHtml(s){
@@ -1449,7 +1856,8 @@ function skillDetailHtml(s){
  if(ent){acts+=`<button class="btn btn-o" onclick="A.skillDownload('${s.id||s.n}')">下 载</button><button class="btn btn-p" onclick="A.skillUse('${s.n}')">使 用</button>`;}
  else if(st==='草稿'){acts+=`<button class="btn btn-o" onclick="A.skillDel('${s.id||s.n}')">删 除</button><button class="btn btn-o" onclick="A.skillDownload('${s.id||s.n}')">下 载</button><button class="btn btn-o" onclick="A.skillEdit('${s.id||s.n}')">编 辑</button><button class="btn btn-p" onclick="A.skillPublish('${s.id||s.n}')">发 布</button>`;}
  else if(st==='已发布'){acts+=`<button class="btn btn-o" onclick="A.skillDel('${s.id||s.n}')">删 除</button><button class="btn btn-o" onclick="A.skillDownload('${s.id||s.n}')">下 载</button><button class="btn btn-o" onclick="A.skillEdit('${s.id||s.n}')">编 辑</button><button class="btn btn-p" onclick="A.skillUse('${s.n}')">使 用</button>`;}
- else if(st==='审核中'){acts+=`<button class="btn btn-o" onclick="A.skillDownload('${s.id||s.n}')">下 载</button>${s.apprId?`<button class="btn btn-o" onclick="A.apvGo()">查看审批进度</button>`:''}`;}
+ else if(st==='审核中'){acts+=`<button class="btn btn-o" onclick="A.skillDownload('${s.id||s.n}')">下 载</button>${s.apprId?`<button class="btn btn-o" onclick="A.apvOpen('${s.apprId}')">查看审批进度</button>`:''}`;}
+ else if(st==='已驳回'){acts+=`<button class="btn btn-o" onclick="A.skillDownload('${s.id||s.n}')">下 载</button><button class="btn btn-o" onclick="A.skillEdit('${s.id||s.n}')">编 辑</button><button class="btn btn-p" onclick="A.skillResubmit('${s.id||s.n}')">重新提交企业审核</button>`;}
  const rej=s.rejectReason?`<div style="margin:0 0 12px;padding:9px 12px;background:#fdf3f3;border:1px solid #f0d4d4;border-radius:5px;color:#c53030;font-size:12.5px"><b>上次审核未通过：</b>${s.rejectReason}（修改后可重新提交企业审核）</div>`:'';
  return crumb([['技能库',"A.navAi('skills')"],['技能详情','']],"A.navAi('skills')")+`<div class="body">
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
@@ -1468,23 +1876,24 @@ function skillDetailHtml(s){
   <textarea readonly style="width:100%;height:230px;border:1px solid #D8DEE6;border-radius:6px;padding:10px 12px;line-height:1.7;resize:none;background:${ent?'#fafbfc':'#fff'};font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px">${s.content||s.prompt||s.act}</textarea></div></div>`;
 }
 function rSkills(){
+ if(S.apvDet){if(APPROVALS.find(x=>x.id===S.apvDet))return rApvDetail();S.apvDet=null;}
  if(S.skillDet){const s=skFind(S.skillDet);
   if(s)return skillDetailHtml(s);
   S.skillDet=null;}
  const q=(S.skillQ||'').trim();
- const ent=S.sklTab==='企业技能';
+ const ent=S.sklTab==='企业技能',apv=S.sklTab==='审批列表',personal=!ent&&!apv;
  let list=ent?SKILLS.filter(entVisible):MY_SKILLS.filter(s=>!S.sklSt||S.sklSt==='全部'||s.st===S.sklSt);
  list=list.filter(s=>!q||s.n.includes(q)||s.d.includes(q));
  const ps=8,pages=Math.max(1,Math.ceil(list.length/ps));if(S.skPage>pages)S.skPage=1;
  const rows=list.slice((S.skPage-1)*ps,S.skPage*ps);
  const cards=rows.map(s=>{
-  const personal=!!MY_SKILLS.find(x=>x===s||(x.id&&x.id===s.id));
+  const isMine=!!MY_SKILLS.find(x=>x===s||(x.id&&x.id===s.id));
   const st=s.st||'已发布';
-  const foot=personal
+  const foot=isMine
    ?`<div class="skf"><span class="tag ${STcls2[st]||'t-blue'}">${st}</span><span style="flex:1"></span><span class="gray tnum" style="font-size:11.5px">${s.updatedAt||s.time}</span></div>`
    :`<div class="skf"><span style="flex:1"></span><button class="btn-t" onclick="event.stopPropagation();A.skillUse('${s.n}')">使用</button></div>`;
   return `<div class="skcard" onclick="A.skillDetail('${s.id||s.n}')">
-   <div class="skh"><span class="skico">${s.n[0]}</span><div style="min-width:0"><div class="skn">${s.n}</div>${personal?`<div class="skt">${s.source||'手动创建'} · ${s.updatedAt||s.time}</div>`:`<div class="skt">企业技能</div>`}</div></div>
+   <div class="skh"><span class="skico">${s.n[0]}</span><div style="min-width:0"><div class="skn">${s.n}</div>${isMine?`<div class="skt">${s.source||'手动创建'} · ${s.updatedAt||s.time}</div>`:`<div class="skt">企业技能</div>`}</div></div>
    <div class="skd">${s.d}</div>${foot}</div>`;}).join('');
  const menu=`<div style="position:relative;display:inline-block"><button class="btn btn-p" onclick="A.skMenuToggle()">+ 新增技能 ▾</button>
   ${S.skAddMenu?`<div class="mpop" style="top:36px;right:0;min-width:120px"><div class="mi" onclick="A.skMenuClose();A.skillCreate()">手动创建</div><div class="mi" onclick="A.skMenuClose();A.skillImport()">导入技能包</div></div>`:''}</div>`;
@@ -1492,22 +1901,23 @@ function rSkills(){
  return crumb([['智能体',''],['技能库','']])+`<div class="body">
  ${S.skAddMenu?'<div class="menuwrap" onclick="A.skMenuClose()"></div>':''}
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-  <div class="inl-tabs" style="margin:0;border:none"><div class="inl-tab ${ent?'on':''}" onclick="A.sklTabSet('企业技能')">企业技能</div><div class="inl-tab ${!ent?'on':''}" onclick="A.sklTabSet('个人技能')">个人技能</div></div>
+  <div class="inl-tabs" style="margin:0;border:none"><div class="inl-tab ${ent?'on':''}" onclick="A.sklTabSet('企业技能')">企业技能</div><div class="inl-tab ${personal?'on':''}" onclick="A.sklTabSet('个人技能')">个人技能</div><div class="inl-tab ${apv?'on':''}" onclick="A.sklTabSet('审批列表')">审批列表</div></div>
   <span style="flex:1"></span>
-  <div class="qi"><input id="skq" placeholder="搜索技能" style="width:180px" value="${q}" oninput="A.skillQSet(this.value)"></div>
-  ${ent?'':`<select style="height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 6px" onchange="A.sklStSet(this.value)"><option ${S.sklSt==='全部'?'selected':''}>全部</option><option ${S.sklSt==='草稿'?'selected':''}>草稿</option><option ${S.sklSt==='已发布'?'selected':''}>已发布</option><option ${S.sklSt==='审核中'?'selected':''}>审核中</option></select>`}
-  ${ent?'':menu}
+  ${apv?'':`<div class="qi"><input id="skq" placeholder="搜索技能" style="width:180px" value="${q}" oninput="A.skillQSet(this.value)"></div>`}
+  ${personal?`<select style="height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 6px" onchange="A.sklStSet(this.value)"><option ${S.sklSt==='全部'?'selected':''}>全部</option><option ${S.sklSt==='草稿'?'selected':''}>草稿</option><option ${S.sklSt==='已发布'?'selected':''}>已发布</option><option ${S.sklSt==='审核中'?'selected':''}>审核中</option><option ${S.sklSt==='已驳回'?'selected':''}>已驳回</option></select>`:''}
+  ${personal?menu:''}
  </div>
- <div class="skgrid">${cards||`<div class="empty" style="grid-column:1/-1"><div class="eicon">🧩</div>暂无技能${q?'，换个关键词试试':''}</div>`}</div>
- ${pager}</div>`;
+ ${apv?rApvList():`<div class="skgrid">${cards||`<div class="empty" style="grid-column:1/-1"><div class="eicon">🧩</div>暂无技能${q?'，换个关键词试试':''}</div>`}</div>${pager}`}</div>`;
 }
 function renderChat(){
- const box=document.getElementById('cmsgs');if(!box)return;
+ const box=document.getElementById('cmsgs');
+ const mbox=document.getElementById('mmsgs');
+ if(!box&&!mbox)return;
  let h='';
- if(!S.msgs.length)h=`<div class="welcome" style="padding-top:130px"><div class="wt">你好，唯安</div><div class="ws">您可以直接告诉我您的需求，例如查询数据、提交申请、填写记录、查看进度或生成统计结果。</div></div>`;
- else h=`<div class="cinner">`+S.msgs.map(m=>msgHtml(m)).join('')+`</div>`;
- box.innerHTML=h;box.scrollTop=box.scrollHeight;
- if(S.skillFill){const i=document.getElementById('cin');i.value=S.skillFill;i.classList.add('preset');S.skillFill='';i.focus();}
+ if(!S.msgs.length)h=`<div class="welcome" style="padding-top:60px"><div class="wt">你好，唯安</div><div class="ws">您可以直接告诉我您的需求，例如查询数据、提交申请、填写记录、查看进度或生成统计结果。</div></div>`;
+ else h=`<div class="cinner" style="padding:14px 14px 6px">`+S.msgs.map(m=>msgHtml(m)).join('')+`</div>`;
+ [box,mbox].forEach(b=>{if(b){b.innerHTML=h;b.scrollTop=b.scrollHeight;}});
+ if(S.skillFill){const i=document.getElementById('cin')||document.getElementById('minp2');if(i){i.value=S.skillFill;i.classList.add('preset');i.focus();}S.skillFill='';}
 }
 function createTask(text,type){
  let nm=S.pendingName||text.replace(/^帮我/,'').replace(/^创建一个?/,'').trim();
@@ -1523,11 +1933,11 @@ function finishCreate(appId,mid){
  const m=S.msgs.find(x=>x.mid===mid);if(m&&m.steps)m.steps.forEach(s=>s.st='ok');
  const a=APPS.find(x=>x.id===appId);
  if(!a){S.genBusy=false;return}
- a.created=true;a.taskId=S.curTask;S.genApp=appId;S.prevFold=false;
+ a.created=true;a.taskId=S.curTask;S.genApp=appId;S.newFiles=true;
  S.msgs.push({role:'a',card:'appResult',appId,res:RES_MAP[appId]||['应用卡片','CRM 数据']});
  S.genBusy=false;completeTask();render();
 }
-function openGenApp(appId){S.genApp=appId;S.prevFold=false;render();}
+function openGenApp(appId){S.genApp=appId;S.prevFold=false;const a=APPS.find(x=>x.id===appId);const nm=a?a.name+'.html':null;if(nm){if(!S.openTabs.includes(nm))S.openTabs.push(nm);S.activeTab=nm;}render();}
 // ===== 恢复块结束 =====
 const A={
  tab(t){S.tab=t;S.asstOpen=false;S.asstStep='idle';render();},
@@ -1541,6 +1951,118 @@ const A={
  toggleGroup(g){if(S.mini)return;S.gOpen[g]=!S.gOpen[g];render();},
  toggleMini(){S.mini=!S.mini;render();},
  navCrm2(){A.navCrm('cust','客户列表');},
+ mySend(){
+  const i=document.getElementById('minp');const text=i?i.value.trim():'';
+  if(!text&&!S.chatFile){toast('请描述你希望 AI 完成的任务，或上传文件');return}
+  const t0=text||'帮我处理上传的文件';
+  S.mpanel=true;S.mtask=null;S.curTask=null;S.msgs=[];S.pendingCreate=false;
+  S.openTabs=[];S.activeTab='list';S.newFiles=false;
+  render();
+  A.chatSend(t0);
+  if(i)i.value='';
+  renderChat();
+  const t=S.tasks[0];if(t)S.mtask=t.id;
+ },
+ mPanelSend(){
+  const i=document.getElementById('minp2');const text=i?i.value.trim():'';
+  if(!text&&!S.chatFile){toast('请输入内容');return}
+  A.chatSend(text||'帮我处理上传的文件');
+  if(i)i.value='';
+  S.inputDraft='';
+  renderChat();
+ },
+ mClose(){S.mpanel=false;render();toast('对话已收起，可在「最近任务」中继续');},
+ mMax(){S.mmax=!S.mmax;render();renderChat();},
+ myBack(){S.myappView=null;render();},
+ myUse(id){S.myappView=id;render();},
+ mDrag(e){e.preventDefault();document.body.style.cursor='col-resize';
+  const move=ev=>{S.mw=Math.min(Math.floor(window.innerWidth*0.7),Math.max(380,window.innerWidth-ev.clientX-260));const p=document.querySelector('.mpanel');if(p)p.style.width=S.mw+'px';};
+  const up=()=>{document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);document.body.style.cursor='';};
+  document.addEventListener('mousemove',move);document.addEventListener('mouseup',up);},
+ myPick(){const el=document.getElementById('mfile');if(el)el.click();},
+ custExp(mid){const m=S.msgs.find(x=>x.mid===mid);if(m){m.exp=!m.exp;renderChat();}},
+ custAddSave(mid){
+  const m=S.msgs.find(x=>x.mid===mid);if(!m||m.submitting)return;
+  const g=k=>{const el=document.getElementById('cf-'+k);return el?el.value.trim():''};
+  const all=FORM.flatMap(gg=>gg[1]);
+  const v={};all.forEach(f=>{v[f[0]]=g(f[0])});
+  const miss=all.filter(f=>f[2]&&!v[f[0]]).map(f=>f[1]);
+  if(miss.length){m.errFields=miss;m.err=null;renderChat();toast('请补充必填字段：'+miss.join('、'));return}
+  if(S.clist.some(c=>c.name===v.name)){m.errFields=null;m.err=`CRM 中已存在同名客户「${v.name}」，请核对信息，避免重复创建`;renderChat();return}
+  m.errFields=null;m.err=null;m.submitting=true;renderChat();
+  const tm=S.msgs.find(x=>x.mid===m.fillMid)||{trace:[]};
+  const dn=(i,out)=>{tm.trace[i].st='ok';if(out)tm.trace[i].out=out;if(tm.trace[i+1]&&tm.trace[i+1].st==='')tm.trace[i+1].st='run';renderChat();};
+  let code='';
+  tm.trace[5].st='ok';tm.trace[5].out='用户已核对并确认保存';tm.trace[6].st='run';renderChat();
+  setTimeout(()=>{dn(6,'字段校验通过 · 客户编号已生成');
+   const cid=nextCustId++;code='KH-2026-0'+(custSeq++);
+   S.clist.unshift({id:cid,code,name:v.name,credit:v.credit,ind:v.ind,scale:v.scale,capital:v.capital,founded:v.founded,site:v.site,rg:v.rg,addr:v.addr,lv:v.lv,src:v.src,st:v.st||'跟进中',cn:v.cn,ct:v.ct,cp:v.cp,ce:v.ce,dept:v.dept,ow:v.ow,rm:v.rm,fd:0,cr:TODAY,fus:[]});
+  },1500);
+  setTimeout(()=>dn(7,'客户「'+v.name+'」创建成功 · 结果已同步 CRM'),2200);
+  setTimeout(()=>{tm.sum='新增客户 · 完成 8 个步骤 · 已同步 CRM';renderChat();},2350);
+  setTimeout(()=>{m.submitting=false;
+   S.msgs.push({role:'a',text:'客户信息已核对完成，已成功创建客户并同步到 CRM 客户列表。'});
+   S.msgs.push({role:'a',card:'custDone',name:v.name,code,lv:v.lv,ind:v.ind,ow:v.ow,cn:v.cn,cp:v.cp});
+   render();renderChat();toast('客户已同步到 CRM');
+  },2700);
+ },
+ oppQuery(){S.oppQ={kw:document.getElementById('opp-kw').value.trim(),st:document.getElementById('opp-st').value,ow:document.getElementById('opp-ow').value};S.oppage=1;render();},
+ oppReset(){S.oppQ=null;S.oppage=1;render();},
+ oppPageTo(i){S.oppage=i;render();},
+ openOpp(id){S.oppId=id;S.odtab='基本信息';S.crm='oppdetail';render();},
+ odtab(t){S.odtab=t;render();},
+ oppBack(){A.navCrm('opp','商机列表');},
+ oppNew(){S.tab='crm';S.oppForm={};S.oppVals={};S.oppFrom='list';S.crm='oppform';render();},
+ oppEdit(id){const o=OPPS.find(x=>x.id===id);if(!o)return;S.tab='crm';S.oppForm={editId:id};S.oppVals={name:o.name,cust:o.cust,amount:o.amount,stage:o.stage,expect:o.expect,ow:o.ow};S.oppFrom=S.crm==='oppdetail'?'detail':'list';S.crm='oppform';render();},
+ oppSave(){
+  const get=k=>{const el=document.getElementById('of-'+k);return el?el.value.trim():''};
+  const miss=[];if(!get('name'))miss.push('商机名称');if(!get('amount'))miss.push('预计金额');
+  if(miss.length){toast('请完善必填项：'+miss.join('、'));return}
+  const f=S.oppForm||{};
+  if(f.editId){const o=OPPS.find(x=>x.id===f.editId);if(o)Object.assign(o,{name:get('name'),cust:get('cust'),amount:get('amount'),stage:get('stage'),expect:get('expect'),ow:get('ow')});
+   S.oppForm=null;S.oppVals={};
+   if(S.oppFrom==='detail'){S.oppId=f.editId;S.crm='oppdetail';render()}else A.navCrm('opp','商机列表');
+   toast('商机已更新');return}
+  OPPS.unshift({id:'o'+Date.now(),no:'OP-2026-0'+(++S.oppUid+40),name:get('name'),cust:get('cust'),amount:get('amount'),stage:get('stage'),ow:get('ow'),cr:TODAY,expect:get('expect'),fus:[]});
+  S.oppForm=null;S.oppVals={};
+  A.navCrm('opp','商机列表');toast(`商机「${get('name')}」已创建`);
+ },
+ oppCancel(){S.oppForm=null;S.oppVals={};if(S.oppFrom==='detail'&&S.oppId){S.crm='oppdetail';render()}else A.navCrm('opp','商机列表');},
+ oppDel(id){const o=OPPS.find(x=>x.id===id);if(!o)return;confirmBox(`确定删除商机「${o.name}」吗？删除后该商机数据将无法恢复。`,'A.oppDelOk(\''+id+'\')');},
+ oppDelOk(id){const i=OPPS.findIndex(x=>x.id===id);if(i>-1)OPPS.splice(i,1);S.oppForm=null;A.ovlClose();render();toast('商机已删除');},
+ conQuery(){S.conQ={kw:document.getElementById('con-kw').value.trim(),st:document.getElementById('con-st').value};S.conpage=1;render();},
+ conReset(){S.conQ=null;S.conpage=1;render();},
+ conPageTo(i){S.conpage=i;render();},
+ openContract(id){S.conId=id;S.cntab='合同信息';S.crm='contractdetail';render();},
+ cntab(t){S.cntab=t;render();},
+ conBack(){A.navCrm('contract','合同列表');},
+ conNew(){S.tab='crm';S.conForm={};S.conVals={};S.conFrom='list';S.crm='contractform';render();},
+ conEdit(id){const c=CONTRACTS.find(x=>x.id===id);if(!c)return;S.tab='crm';S.conForm={editId:id};S.conVals={name:c.name,cust:c.cust,amount:c.amount,sign:c.sign,st:c.st,ow:c.ow};S.conFrom=S.crm==='contractdetail'?'detail':'list';S.crm='contractform';render();},
+ conSave(){
+  const get=k=>{const el=document.getElementById('cf-'+k);return el?el.value.trim():''};
+  const miss=[];if(!get('name'))miss.push('合同名称');if(!get('amount'))miss.push('合同金额');
+  if(miss.length){toast('请完善必填项：'+miss.join('、'));return}
+  const f=S.conForm||{};
+  if(f.editId){const c=CONTRACTS.find(x=>x.id===f.editId);if(c)Object.assign(c,{name:get('name'),cust:get('cust'),amount:get('amount'),sign:get('sign'),st:get('st'),ow:get('ow')});
+   S.conForm=null;S.conVals={};
+   if(S.conFrom==='detail'){S.conId=f.editId;S.crm='contractdetail';render()}else A.navCrm('contract','合同列表');
+   toast('合同已更新');return}
+  CONTRACTS.unshift({id:'c'+Date.now(),no:'HT-2026-0'+(++S.oppUid+70),name:get('name'),cust:get('cust'),amount:get('amount'),sign:get('sign'),st:get('st'),ow:get('ow'),pays:[]});
+  S.conForm=null;S.conVals={};
+  A.navCrm('contract','合同列表');toast(`合同「${get('name')}」已创建`);
+ },
+ conCancel(){S.conForm=null;S.conVals={};if(S.conFrom==='detail'&&S.conId){S.crm='contractdetail';render()}else A.navCrm('contract','合同列表');},
+ conDel(id){const c=CONTRACTS.find(x=>x.id===id);if(!c)return;confirmBox(`确定删除合同「${c.name}」吗？删除后该合同数据将无法恢复。`,'A.conDelOk(\''+id+'\')');},
+ conDelOk(id){const i=CONTRACTS.findIndex(x=>x.id===id);if(i>-1)CONTRACTS.splice(i,1);S.conForm=null;A.ovlClose();render();toast('合同已删除');},
+ folQuery(){S.folQ={kw:document.getElementById('fol-kw').value.trim(),way:document.getElementById('fol-way').value,ow:document.getElementById('fol-ow').value};S.folpage=1;render();},
+ folReset(){S.folQ=null;S.folpage=1;render();},
+ folPageTo(i){S.folpage=i;render();},
+ folDrawer(id){document.getElementById('ovl').innerHTML=folDrawerHtml(id);},
+ svcQuery(){S.svcQ={kw:document.getElementById('svc-kw').value.trim(),st:document.getElementById('svc-st').value};S.svcpage=1;render();},
+ svcReset(){S.svcQ=null;S.svcpage=1;render();},
+ svcPageTo(i){S.svcpage=i;render();},
+ openService(id){S.svcId=id;S.crm='servicedetail';render();},
+ svcFlow(id,st){const s=SERVICES.find(x=>x.id===id);if(!s)return;s.st=st;s.logs.push([TODAY,s.ow,'状态流转：'+st]);render();toast('工单状态已更新为「'+st+'」');},
  navAi(k){S.tab='ai';S.ai=k;if(k==='apps'){S.appView=null;S.menuApp=null;}if(k==='skills'){S.skillDet=null;}if(k==='newtask'&&S.editing){S.editing=false;S.genApp=null;S.prevFold=true;}if(k==='newtask'){S.msgs=[];S.curTask=null;TID=null;S.genBusy=false;S.pendingCreate=false;S.genApp=null;S.prevFold=true;S.editing=false;}render();},
  openCustomer(id){S.custId=id;S.dtab='客户信息';S.crm='custdetail';render();},
  dtab(t){S.dtab=t;render();},
@@ -1548,7 +2070,7 @@ const A={
  custEdit(id,from){
   const c=[NEWC,...S.clist].find(x=>x&&x.id===id);if(!c)return;
   S.editId=id;S.formMode='edit';S.editFrom=from||'list';
-  const fv={name:c.name,ind:c.ind,rg:c.rg,lv:c.lv,src:c.src,st:c.st,ow:c.ow,dept:c.dept||'销售一部'};
+  const fv={name:c.name,ind:c.ind,rg:c.rg,lv:c.lv,src:c.src,st:c.st,ow:c.ow,dept:c.dept||'销售一部',addr:c.addr||''};
   const ct=detailOf(c).contacts[0]||[];
   if(ct.length===4){fv.cn=ct[0];fv.ct=ct[1];fv.cp=ct[2];fv.ce=ct[3];}
   S.formVals=fv;S.tab='crm';S.aiFill=false;S.fillDone=false;clearTimeout(S.autoSaveT);S.crm='custnew';render();
@@ -1572,9 +2094,11 @@ const A={
    <div style="background:#F5F7FA;border-radius:6px;padding:10px 14px;margin-bottom:14px;display:flex;gap:26px;font-size:12.5px">
     <span>客户名称：<b style="color:#263445">${c.name}</b></span><span>客户编号：<b style="color:#263445">${c.code}</b></span><span>负责人：<b style="color:#263445">${c.ow}</b></span>
    </div>
-   <div class="fi"><label><span class="req">*</span>跟进方式</label><select id="fu-way"><option>电话</option><option>微信</option><option>上门拜访</option><option>线上会议</option></select></div>
-   <div style="display:flex;gap:16px"><div class="fi" style="flex:1"><label><span class="req">*</span>跟进时间</label><input id="fu-time" type="date" value="${TODAY}"></div>
-   <div class="fi" style="flex:1"><label><span class="req">*</span>跟进人</label><select id="fu-ow">${owSel}</select></div></div>
+   <div style="display:flex;gap:14px">
+    <div class="fi" style="flex:1"><label style="width:62px"><span class="req">*</span>跟进方式</label><select id="fu-way"><option>电话</option><option>微信</option><option>上门拜访</option><option>线上会议</option></select></div>
+    <div class="fi" style="flex:1.2"><label style="width:62px"><span class="req">*</span>跟进时间</label><input id="fu-time" type="date" value="${TODAY}"></div>
+    <div class="fi" style="flex:1"><label style="width:62px"><span class="req">*</span>跟进人</label><select id="fu-ow">${owSel}</select></div>
+   </div>
    <div class="fi" style="align-items:flex-start"><label style="line-height:30px"><span class="req">*</span>跟进摘要</label><textarea id="fu-txt" style="height:84px" placeholder="请输入本次跟进内容，如沟通要点、客户反馈等"></textarea></div>
    <div class="fi" style="align-items:flex-start"><label style="line-height:30px">下一步计划</label><textarea id="fu-plan" style="height:60px" placeholder="选填，如：下周发送报价单"></textarea></div>
    <div class="fi"><label>下次跟进时间</label><input id="fu-next" type="date"></div>
@@ -1606,14 +2130,18 @@ const A={
   if(miss.length){toast('请完善必填项：'+miss.join('、'));miss.forEach(k=>{const el=document.getElementById('f-'+k);if(el){el.classList.add('flash-req');setTimeout(()=>el.classList.remove('flash-req'),1500)}});return}
   if(S.formMode==='edit'){
    const c=[NEWC,...S.clist].find(x=>x&&x.id===S.editId);
-   if(c)Object.assign(c,{name:get('name'),ind:get('ind'),rg:get('rg'),lv:get('lv'),src:get('src'),st:get('st')||'跟进中',ow:get('ow')||'唯安'});
+   if(c)Object.assign(c,{name:get('name'),ind:get('ind'),rg:get('rg'),lv:get('lv'),src:get('src'),st:get('st')||'跟进中',ow:get('ow')||'唯安',addr:get('addr')});
    const from=S.editFrom,cid=S.editId;
    S.formMode='new';S.editId=null;S.editFrom=null;S.formVals={};S.aiFill=false;
    if(from==='detail'&&cid!=null){S.custId=cid;S.crm='custdetail';render()}else A.navCrm('cust','客户列表');
    toast('客户信息已更新');return;
   }
   const src={name:get('name'),credit:get('credit'),ind:get('ind'),scale:get('scale'),capital:get('capital'),founded:get('founded'),site:get('site'),rg:get('rg'),addr:get('addr'),lv:get('lv'),src:get('src'),st:get('st')||'跟进中',cn:get('cn'),ct:get('ct'),cp:get('cp'),ce:get('ce'),dept:get('dept')||'销售一部',ow:get('ow')||'唯安',rm:get('rm')};
-  NEWC={id:999,name:src.name,code:'KH-2026-0198',ind:src.ind,lv:src.lv,src:src.src,rg:src.rg,ow:src.ow,st:src.st,fd:0,cr:TODAY,isNew:true};
+  NEWC={id:999,name:src.name,code:'KH-2026-0198',ind:src.ind,lv:src.lv,src:src.src,rg:src.rg,addr:src.addr,ow:src.ow,st:src.st,fd:0,cr:TODAY,isNew:true};
+  const dm=[...(S.asstMsgs||[])].reverse().find(m=>m.kind==='done');
+  const dn=dm?dm.files.length:1,dtotal=dm?dm.files.reduce((a,f)=>a+asFileCount(f),0):14;
+  const fm=[...(S.asstMsgs||[])].reverse().find(m=>m.kind==='filling');
+  if(fm){fm.kind='saved';fm.n=dn;fm.total=dtotal;fm.cust=src.name;}else if(S.wasAiFill)S.asstMsgs.push({kind:'saved',n:dn,total:dtotal,cust:src.name});
   S.query=null;S.page=1;S.aiFill=false;S.asstOpen=false;S.formVals={};S.asstFiles=[];S.asstStep='idle';
   A.navCrm('cust','客户列表');toast(S.wasAiFill?'客户信息已自动录入成功':`客户「${src.name}」已创建`);S.wasAiFill=false;
  },
@@ -1624,7 +2152,7 @@ const A={
  lpageTo(i){S.lpage=i;render();},
  navLeadList(){A.navCrm('lead','线索列表');},
  leadNew(){S.tab='crm';S.leadVals={};S.leadEditId=null;S.crm='leadnew';render();},
- leadEdit(id){const l=LEADS.find(x=>x.id===id);if(!l)return;S.tab='crm';S.leadEditId=id;
+ leadEdit(id,from){const l=LEADS.find(x=>x.id===id);if(!l)return;S.tab='crm';S.leadEditId=id;S.leadFrom=from||'list';
   S.leadVals={name:l.name,contact:l.contact,ct:l.ct||'',phone:l.phone,ce:l.ce||'',src:l.src,ind:l.ind||'',rg:l.rg||'',addr:l.addr||'',ow:l.ow,intent:l.intent||''};S.crm='leadnew';render();},
  saveLead(){
   const get=k=>{const el=document.getElementById('lf-'+k);return el?el.value.trim():''};
@@ -1633,8 +2161,9 @@ const A={
   if(S.leadEditId){
    const l=LEADS.find(x=>x.id===S.leadEditId);
    if(l){Object.assign(l,{name:get('name'),contact:get('contact'),ct:get('ct'),phone:get('phone'),ce:get('ce'),src:get('src'),ind:get('ind'),rg:get('rg'),addr:get('addr'),ow:get('ow')||'唯安',intent:get('intent')});}
-   S.leadVals={};S.leadEditId=null;
-   A.navLeadList();toast('线索已更新');return;
+   const lfrom=S.leadFrom,lid=S.leadEditId;S.leadVals={};S.leadEditId=null;S.leadFrom=null;
+   if(lfrom==='detail'&&lid){S.leadId=lid;S.crm='leaddetail';render()}else A.navLeadList();
+   toast('线索已更新');return;
   }
   const id='u'+(++S.leadUid);
   LEADS.unshift({id,no:'XS-2026-0'+(leadSeq++),name:get('name'),contact:get('contact'),ct:get('ct'),phone:get('phone'),ce:get('ce'),src:get('src'),ind:get('ind'),rg:get('rg'),addr:get('addr'),ow:get('ow')||'唯安',st:'未跟进',cr:TODAY,intent:get('intent'),fus:[]});
@@ -1666,11 +2195,14 @@ const A={
  pageTo(p){S.page=p;render();},
  fab(){S.asstOpen=!S.asstOpen;if(S.asstOpen&&!S.aiFill)asstReset();paintAsst();},
  asstClose(){S.asstOpen=false;if(!S.aiFill)asstReset();paintAsst();},
+ asstClear(){confirmBox('确定清空会话记录吗？清空后不可恢复。','A.asstClearDo()');},
+ asstClearDo(){S.asstMsgs=[];S.asstFiles=[];S.asstStep='idle';clearTimeout(S.asstTimer);S.asstPrevIdx=0;A.ovlClose();paintAsst();toast('会话记录已清空');},
  asstPick(){const el=document.getElementById('asfile');if(el)el.click();},
  asstFileChosen(inp){
   const list=Array.from(inp.files||[]).map(f=>({name:f.name,size:f.size}));
   const cur=S.asstFiles||(S.asstFiles=[]);
   list.forEach(f=>{if(!cur.find(x=>x.name===f.name))cur.push(f);});
+  if(S.asstStep==='done'||S.asstStep==='fill')S.asstStep='idle';
   inp.value='';
   const inpEl=document.getElementById('asin');const was=inpEl?inpEl.value:'';
   paintAsst();
@@ -1684,29 +2216,33 @@ const A={
   if(S.asstStep==='run')return;
   const inp=document.getElementById('asin');const txt=inp?inp.value.trim():'';
   const files=S.asstFiles||[];
+  const M=()=>S.asstMsgs;
   if(!files.length){
    if(!txt)return;
-   S.asstText=txt;
-   if(/你好|您好|hello|hi/i.test(txt))S.asstReply='您好，唯安。上传营业执照或企业资料，我可以自动识别并填写到客户信息中。';
-   else if(/谢谢|感谢/ .test(txt))S.asstReply='不客气，有新的客户资料随时发给我。';
-   else if(/能做|怎么用|帮助|是什么/.test(txt))S.asstReply='我可以识别企业资料并自动填写客户信息：点左下角回形针上传文件，或直接发我一句需求。';
-   else S.asstReply='已收到。上传企业资料或营业执照后，我可以识别内容并直接填写到客户信息中。';
+   let rep;
+   if(/你好|您好|hello|hi/i.test(txt))rep='您好，唯安。上传营业执照或企业资料，我可以自动识别并填写到客户信息中。';
+   else if(/谢谢|感谢/ .test(txt))rep='不客气，有新的客户资料随时发给我。';
+   else if(/能做|怎么用|帮助|是什么/.test(txt))rep='我可以识别企业资料并自动填写客户信息：点左下角回形针上传文件，或直接发我一句需求。';
+   else rep='已收到。上传企业资料或营业执照后，我可以识别内容并直接填写到客户信息中。';
+   M().push({kind:'text',txt});M().push({kind:'reply',txt:rep});
    if(inp)inp.value='';paintAsst();return;
   }
-  S.asstText=txt||AS_PRESET;if(inp)inp.value='';
-  S.asstStep='run';S.asstReply=null;paintAsst();
+  if(inp)inp.value='';
+  M().push({kind:'files',files:files.map(f=>f.name)});
+  const pm={kind:'progress',idx:0};M().push(pm);
+  S.asstStep='run';paintAsst();
   let i=0;
   const tick=()=>{
    if(!S.asstOpen||S.asstStep!=='run')return;
-   const el=document.getElementById('as-s'+i);
-   if(i>0){const p=document.getElementById('as-s'+(i-1));if(!p)return;p.className='srow ok';p.querySelector('.sic').textContent='✓';}
-   if(el){el.className='srow run';el.querySelector('.sic').innerHTML='<span class="sp"></span>';}
+   pm.idx=Math.min(i,4);paintAsst();
    i++;
    if(i<5)setTimeout(tick,700);
-   else setTimeout(()=>{if(!S.asstOpen||S.asstStep!=='run')return;S.asstStep='done';paintAsst();
+   else setTimeout(()=>{if(!S.asstOpen||S.asstStep!=='run')return;pm.kind='done';pm.files=files.map(f=>f.name);S.asstStep='done';paintAsst();
     S.asstTimer=setTimeout(()=>{if(S.asstStep!=='done')return;
      S.asstStep='fill';S.asstOpen=false;
-     S.fillFile=(S.asstFiles||[]).map(f=>f.name).join('、');
+     S.fillFile=files.map(f=>f.name).join('、');
+     S.asstFiles=[];
+     M().push({kind:'filling'});
      S.tab='crm';S.aiFill=true;S.wasAiFill=true;S.fillDone=false;S.formVals={};S.crm='custnew';render();startAIFill();
     },1100);},650);
   };
@@ -1720,17 +2256,18 @@ const A={
  },
  appOpen(id,from){S.appFrom=from||'grid';S.appView=id;S.menuApp=null;S.ai='apps';S.tab='ai';render();},
  appSync(id){const a=APPS.find(x=>x.id===id);if(a){a.updated='2026-12-02 '+new Date().toTimeString().slice(0,5)}render();toast('应用已同步对话中的最新调整');},
- appBack(){if(S.appFrom==='chat'){S.tab='ai';S.ai='newtask';const t=S.curTask?S.tasks.find(x=>x.id===S.curTask):null;if(t)S.msgs=t.msgs;S.genApp=S.appView;S.prevFold=false;render();renderChat();}else{S.ai='apps';S.appView=null;render();}},
+ appBack(){if(S.appFrom==='chat'){S.tab='ai';S.ai='newtask';const t=S.curTask?S.tasks.find(x=>x.id===S.curTask):null;if(t)S.msgs=t.msgs;S.genApp=S.appView;render();renderChat();}else{S.ai='apps';S.appView=null;render();}},
  appMenu(id){S.menuApp=S.menuApp===id?null:id;render();},
  menuClose(){S.menuApp=null;render();},
  appRemoveConfirm(id){const a=APPS.find(x=>x.id===id);if(!a)return;
   document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox" style="width:380px"><div class="oht">移除应用</div><div class="obd" style="line-height:1.7">确定将「${a.name}」从我的应用中移除吗？移除后不会删除原始创建记录和历史对话。</div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" style="background:#D94B4B" onclick="A.appRemove('${a.id}')">确认移除</button></div></div></div>`;},
  appRemove(id){const a=APPS.find(x=>x.id===id);if(a){a.inMy=false;S.myApps=S.myApps.filter(x=>x!==id);}
   if(S.appView===id){S.appView=null;S.tab='ai';S.ai='apps';}
+  if(S.myappView===id)S.myappView=null;
   A.ovlClose();render();toast('已移除');},
  joinApp(id){const a=APPS.find(x=>x.id===id);if(!a)return;if(a.inMy){toast('已在我的应用中');return}a.inMy=true;render();toast('已添加到我的应用');},
  editApp(id){const a=APPS.find(x=>x.id===id);if(!a)return;
-  S.tab='ai';S.ai='newtask';S.editing=true;S.genBusy=false;S.genApp=id;S.editCtx=id;S.prevFold=false;S.appView=null;S.menuApp=null;
+  S.tab='ai';S.ai='newtask';S.editing=true;S.genBusy=false;S.genApp=id;S.editCtx=id;S.appView=null;S.menuApp=null;
   if(a.taskId){const t=S.tasks.find(x=>x.id===a.taskId);
    if(t){TID=t.id;S.curTask=t.id;S.msgs=t.msgs;render();return}}
   toast('未找到该应用关联的原始对话，无法进入编辑');
@@ -1748,6 +2285,33 @@ const A={
   const m=S.msgs[S.msgs.length-1];if(!m||!m.opts)return;const pick=m.opts[i]||'';delete m.opts;
   const q=S.pendingQ;S.pendingQ=null;
   S.msgs.push({role:'u',text:pick});S.genBusy=true;renderChat();
+  if(q==='deliver'){
+   if(i===0){
+    const mid='dc'+Date.now();
+    S.msgs.push({role:'a',mid,trace:[{n:'匹配业务数据',st:'run',out:'客户来源数据已就绪'},{n:'生成数据卡片',st:''}]});renderChat();
+    setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[1].st='ok';m.trace[1].out='卡片已生成';m.sum='数据卡片 · 完成 2 个步骤';
+     S.msgs.push({role:'a',text:'已在当前对话中生成交互数据卡片：',card:'srcstat'});S.genBusy=false;completeTask();renderChat();},1400);
+    return;
+   }
+   const autoJoin=i===1;
+   const mid='da'+Date.now();
+   S.msgs.push({role:'a',trace:[{n:'分析应用需求',st:'run',out:'按所选交付方式创建应用'},{n:'检查 CRM 可用数据集',st:''},{n:'确认数据字段及数据来源',st:''},{n:'规划页面结构',st:''},{n:'生成页面组件',st:''},{n:'配置图表及交互功能',st:''},{n:'完成数据绑定',st:''},{n:'执行页面校验',st:''},{n:'生成应用预览',st:''}],mid});renderChat();
+   const dn=(i2,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i2].st='ok';if(out&&i2>0)m.trace[i2].out=out;if(m.trace[i2+1])m.trace[i2+1].st='run';renderChat();};
+   setTimeout(()=>dn(1,'客户跟进数据集已就绪'),600);
+   setTimeout(()=>dn(2,'字段与来源确认'),1200);
+   setTimeout(()=>dn(3,'提醒列表 + 负责人筛选器'),1800);
+   setTimeout(()=>dn(4,'列表 1 个 · 筛选器 1 个'),2400);
+   setTimeout(()=>dn(5,'交互配置完成'),3000);
+   setTimeout(()=>dn(6,'数据绑定完成'),3600);
+   setTimeout(()=>dn(7,'校验通过 · 无布局冲突'),4200);
+   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(8,'预览已生成');m.dur='5.4 秒';m.sum='应用创建 · 完成 9 个步骤 · 预览已生成';
+    finishCreate('follow',mid);
+    if(autoJoin){const a=APPS.find(x=>x.id==='follow');if(a&&!a.inMy)a.inMy=true;
+     S.msgs.push({role:'a',text:'应用已生成并添加到我的应用，可在左侧「我的应用」和顶部 Tab 中快速访问。'});}
+    else S.msgs.push({role:'a',text:'应用已生成，可在右侧预览查看效果。需要长期使用时，可通过预览区「添加到我的应用」保存。'});
+    render();renderChat();},4800);
+   return;
+  }
   if(q==='skillMode'){
    if(i===3){S.msgs.push({role:'a',text:'已取消本次 Skill 总结：不生成、不保存、不提交审核，当前对话保留。'});S.genBusy=false;completeTask();renderChat();return}
    const mid='sk'+Date.now();
@@ -1765,28 +2329,32 @@ const A={
      S.msgs.push({role:'a',card:'skillResult',mode:'draft',name});}
     else if(i===1){MY_SKILLS.unshift({n:name,d:'由对话总结生成的个人技能',sc:'业务流程复用',act:'按对话流程执行',owner:'唯安',time:TODAY,st:'已发布',prompt:'角色：个人技能\n输入：按对话上下文\n\n输出：按总结后的流程执行'});
      S.msgs.push({role:'a',card:'skillResult',mode:'pub',name});}
-    else{APPROVALS.unshift({id:'ap'+Date.now()+Math.random(),name,by:'唯安',st:'待审批',appr:'系统管理员',d:'由对话总结生成的企业技能，等待审批',sc:'业务流程复用',act:'按对话流程执行'});
+    else{APPROVALS.unshift(apvSync({id:'ap'+Date.now()+Math.random(),skillId:'',name,by:'唯安',st:'待审批',appr:'系统管理员',d:'由对话总结生成的企业技能，等待审批',sc:'业务流程复用',act:'按对话流程执行',createdAt:TODAY,updatedAt:TODAY}));
      S.msgs.push({role:'a',card:'skillResult',mode:'corp',name});}
     S.genBusy=false;completeTask();renderChat();},3900);
    return;
   }
   if(q==='salesFocus'){
    const mid='c'+Date.now();
-   S.msgs.push({role:'a',trace:[{n:'整理应用需求',st:'run',out:'重点展示：'+pick},{n:'匹配 CRM 数据字段',st:''},{n:'设计应用页面结构',st:''},{n:'生成图表和业务组件',st:''},{n:'完成页面校验',st:''}],mid});renderChat();
+   S.msgs.push({role:'a',trace:[{n:'需求分析',st:'run',out:'重点展示：'+pick},{n:'数据源匹配',st:''},{n:'页面规划',st:''},{n:'组件生成',st:''},{n:'交互配置',st:''},{n:'页面校验',st:''},{n:'生成预览',st:''}],mid});renderChat();
    const dn=(i2,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i2].st='ok';if(out&&i2>0)m.trace[i2].out=out;if(m.trace[i2+1])m.trace[i2+1].st='run';renderChat();};
    setTimeout(()=>dn(1,'命中 8 个指标 · 近 6 个月数据'),600);
    setTimeout(()=>dn(2,'1 组 KPI + 趋势图 + 排名表'),1300);
    setTimeout(()=>dn(3,'图表 2 个 · 明细表 1 张'),2000);
-   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(4,'校验通过');m.dur='3.2 秒';finishCreate('salesapp',mid);},2600);
+   setTimeout(()=>dn(4,'筛选器与卡片联动已配置'),2600);
+   setTimeout(()=>dn(5,'校验通过 · 无布局冲突'),3200);
+   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(6,'预览已生成');m.dur='4.1 秒';finishCreate('salesapp',mid);},3800);
    return;
   }
   const mid='c'+Date.now();
-  S.msgs.push({role:'a',trace:[{n:'整理应用需求',st:'run',out:'筛选方式：'+pick},{n:'匹配 CRM 数据字段',st:''},{n:'设计应用页面结构',st:''},{n:'生成图表和业务组件',st:''},{n:'完成页面校验',st:''}],mid});renderChat();
+  S.msgs.push({role:'a',trace:[{n:'需求分析',st:'run',out:'筛选方式：'+pick},{n:'数据源匹配',st:''},{n:'页面规划',st:''},{n:'组件生成',st:''},{n:'交互配置',st:''},{n:'页面校验',st:''},{n:'生成预览',st:''}],mid});renderChat();
   const dn=(i2,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i2].st='ok';if(out&&i2>0)m.trace[i2].out=out;if(m.trace[i2+1])m.trace[i2+1].st='run';renderChat();};
   setTimeout(()=>dn(1,'命中客户表 12 个字段 · 跟进记录 6 条'),600);
   setTimeout(()=>dn(2,'提醒列表 + 负责人筛选器'),1300);
   setTimeout(()=>dn(3,'列表 1 个 · 筛选器 1 个'),2000);
-  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(4,'校验通过');m.dur='3.2 秒';finishCreate('follow',mid);},2600);
+  setTimeout(()=>dn(4,'负责人联动筛选已配置'),2600);
+  setTimeout(()=>dn(5,'校验通过 · 无布局冲突'),3200);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(6,'预览已生成');m.dur='4.1 秒';finishCreate('follow',mid);},3800);
  },
  skillSearchFocus(){},
  hMenu(id){S.hMenu=S.hMenu===id?null:id;render();},
@@ -1796,11 +2364,20 @@ const A={
  renCancel(){S.renTask=null;render();},
  taskDelConfirm(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;confirmBox(`确定删除该任务记录吗？删除后将无法从最近任务中继续查看该对话。`,`A.taskDel('${id}')`);},
  taskDel(id){S.tasks=S.tasks.filter(x=>x.id!==id);if(S.curTask===id){S.curTask=null;TID=null;S.msgs=[];S.genApp=null;S.editCtx=null;S.editing=false;S.editDraft=null;S.prevFold=true;}A.ovlClose();render();toast('已删除');},
- qaCreate(){const i=document.getElementById('cin');if(i){i.value='帮我创建一个销售业绩分析应用，展示销售目标完成情况、销售人员业绩排名及月度趋势。';i.style.height='auto';i.style.height=Math.min(i.scrollHeight,120)+'px';i.focus()}},
- cinInput(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';el.classList.remove('preset');},
+ qaStatQ(){A.chipPreset('帮我查询华卓智能装备有限公司的客户信息，包括客户等级、所属行业、负责人、联系方式及最近跟进情况。','stat');},
+ qaBiz(){A.chipPreset('帮我新增一个客户，客户名称为青禾科技有限公司，统一社会信用代码为91330106MA2H0F8X7K，所属行业为软件和信息技术服务业，企业规模为中型企业，注册资本5000万元，成立于2018年，所属地区杭州，联系人王莉，职务市场总监，联系电话13857661234，邮箱wangli@qinghe-tech.com，客户来源为展会，客户等级为A类，所属部门为销售一部，客户负责人为张明。','biz');},
+ qaModApp(){
+  if(S.genApp){A.chipPreset('请根据我的要求修改当前应用，保留原有功能和数据，在此基础上进行调整。','mod');return}
+  const mine=APPS.filter(a=>a.inMy);
+  document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox" style="width:420px"><div class="oht">选择要修改的应用</div><div class="obd" style="max-height:320px;overflow-y:auto;padding:6px">${mine.map(a=>`<div class="mdi" style="padding:10px 12px;border-radius:6px" onclick="A.modAppPick('${a.id}')"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.name}</span><span class="gray" style="margin-left:auto;font-size:11px;flex-shrink:0">${a.updated}</span></div>`).join('')||'<div class="gray" style="padding:20px;text-align:center">暂无已添加的应用</div>'}</div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button></div></div></div>`;
+ },
+ modAppPick(id){A.ovlClose();A.editApp(id);A.chipPreset('请根据我的要求修改当前应用，保留原有功能和数据，在此基础上进行调整。','mod');},
+ chipPreset(t,key){S.inputDraft=t;const i=document.getElementById('cin');if(i){i.value=t;i.focus()}S.chipOn=key;render();},
+ qaCreate(){const i=document.getElementById('cin');if(i){i.value='帮我创建一个销售业绩分析应用，展示销售目标完成情况、销售人员业绩排名及月度趋势。';A.cinInput(i);i.focus()}},
+ cinInput(el){S.inputDraft=el.value;el.style.height='auto';el.style.height=Math.min(el.scrollHeight,160)+'px';el.classList.remove('preset');const b=document.getElementById('sendbtn');if(b)b.disabled=!el.value.trim();},
  qaSkill(){
   const i=document.getElementById('cin');
-  if(i){i.value='将当前对话总结为 Skill，提取其中可复用的业务流程、操作步骤和执行规范。';i.style.height='auto';i.style.height=Math.min(i.scrollHeight,120)+'px';i.focus()}
+  if(i){i.value='将当前对话总结为 Skill，提取其中可复用的业务流程、操作步骤和执行规范。';A.cinInput(i);i.focus()}
  },
  tip(e,txt){const t=document.getElementById('gtip');if(!t)return;t.textContent=txt;t.style.display='block';A.tipMove(e);},
  tipMove(e){const t=document.getElementById('gtip');if(!t||t.style.display==='none')return;t.style.left=Math.min(e.clientX+14,window.innerWidth-100)+'px';t.style.top=(e.clientY+16)+'px';},
@@ -1839,8 +2416,13 @@ const A={
  skillPubPersonal(){const s=skFind(S.pubId);if(!s)return;s.st='已发布';s.scope='个人';s.updatedAt=TODAY;S.skillDet=s.id||s.n;A.ovlClose();render();toast('已发布到个人技能库');},
  skillPubEnterprise(){const s=skFind(S.pubId);if(!s)return;s.st='审核中';s.scope='企业';s.updatedAt=TODAY;
   const apid='ap'+Date.now();
-  APPROVALS.unshift({id:apid,skillId:s.id||s.n,name:s.n,by:'唯安',st:'待审批',appr:'张明',d:s.d,inp:s.inp||'按对话上下文提供输入',content:s.content||s.prompt||s.act});
+  APPROVALS.unshift(apvSync({id:apid,skillId:s.id||s.n,name:s.n,by:'唯安',st:'待审批',appr:'张明',d:s.d,inp:s.inp||'按对话上下文提供输入',content:s.content||s.prompt||s.act,createdAt:TODAY,updatedAt:TODAY}));
   s.apprId=apid;S.skillDet=s.id||s.n;A.ovlClose();render();toast('已提交企业审核，等待审批人处理');},
+ skillResubmit(id){const s=MY_SKILLS.find(x=>(x.id||x.n)===id);if(!s||s.st!=='已驳回')return;
+  const apid='ap'+Date.now();
+  APPROVALS.unshift(apvSync({id:apid,skillId:s.id||s.n,name:s.n,by:'唯安',st:'待审批',appr:'张明',d:s.d,inp:s.inp||'按对话上下文提供输入',content:s.content||s.prompt||s.act,createdAt:TODAY,updatedAt:TODAY}));
+  s.st='审核中';s.scope='企业';s.apprId=apid;s.rejectReason=null;s.updatedAt=TODAY;
+  render();toast('已重新提交企业审核，生成新的审批记录');},
  skillImport(){S.skImp={phase:'upload'};document.getElementById('ovl').innerHTML=skImpHtml();},
  skImpReset(){clearTimeout(S.skImpTimer);S.skImp=null;},
  skImpRedo(){clearTimeout(S.skImpTimer);S.skImp={phase:'upload'};document.getElementById('ovl').innerHTML=skImpHtml();},
@@ -1884,7 +2466,11 @@ const A={
  setModel(m){S.model=m;S.pop=null;render();},
  chatPick(){const el=document.getElementById('chatfile');if(el)el.click();},
  chatFileChosen(inp){const f=inp.files&&inp.files[0];if(!f)return;S.chatFile={name:f.name,size:f.size};render();inp.value='';},
+ chatFileDel(){S.chatFile=null;render();},
  prevToggle(){S.prevFold=!S.prevFold;render();},
+ prevTabClick(n){S.activeTab=n;render();},
+ prevTabOpen(t){S.prevFold=false;S.activeTab='list';S.newFiles=false;render();},
+ prevFileOpen(i){const f=chatFiles()[i];if(!f)return;if(!S.openTabs.includes(f.name))S.openTabs.push(f.name);S.activeTab=f.name;render();},
  traceFold(mid){const m=S.msgs.find(x=>x.mid===mid);if(m)m.tfold=!m.tfold;renderChat();},
  appCommitUpdate(appId,mid){const a=APPS.find(x=>x.id===appId);if(!a)return;
   if(S.editDraft&&S.editDraft.id===appId)a.p=Object.assign({},a.p,S.editDraft.p);
@@ -1893,34 +2479,35 @@ const A={
   S.editDraft=null;render();renderChat();toast('已更新到我的应用');},
  appSkipUpdate(){toast('暂不更新，修改结果保留在当前对话中，可继续调整');},
  sklGo(n){S.tab='ai';S.ai='skills';S.sklTab='个人技能';S.skillDet=null;S.skillQ=n||'';render();},
- apvGo(){S.apvTab='我提交的';S.tab='ai';S.ai='approve';render();},
+ apvGo(){S.tab='ai';S.ai='skills';S.sklTab='审批列表';S.apvDet=null;S.skillDet=null;render();},
  qresDel(){S.qres=null;render();},
  dashDept(v){S.dashDept=v;render();},
  thumbPage(id,d){S.tidx=S.tidx||{};const n=(S.tidx[id]||0)+d;S.tidx[id]=((n%2)+2)%2;render();},
- openGenApp(appId){S.genApp=appId;S.prevFold=false;render();},
- sklTabSet(t){S.sklTab=t;S.skillDet=null;S.skPage=1;S.skAddMenu=null;render();},
- apvTabSet(t){S.apvTab=t;render();},
- apvResubmit(id){const a=APPROVALS.find(x=>x.id===id);if(!a)return;a.st='待审批';a.reason=null;A.ovlClose();render();toast('已重新提交审批');},
+ openGenApp(appId){S.genApp=appId;S.prevFold=false;const a=APPS.find(x=>x.id===appId);const nm=a?a.name+'.html':null;if(nm){if(!S.openTabs.includes(nm))S.openTabs.push(nm);S.activeTab=nm;}render();},
+ sklTabSet(t){S.sklTab=t;S.skillDet=null;S.apvDet=null;S.skPage=1;S.skAddMenu=null;render();},
  skillDetail(n){S.skillDet=n;S.tab='ai';S.ai='skills';render();},
- apvDetail(id){S.apvRej=null;const h=apvDetailHtml(id);if(h)document.getElementById('ovl').innerHTML=h;},
- apvRejToggle(id){S.apvRej=S.apvRej===id?null:id;document.getElementById('ovl').innerHTML=apvDetailHtml(id);},
- apvPass(id){const a=APPROVALS.find(x=>x.id===id);if(!a||a.st!=='待审批')return;
-  if(!SKILLS.find(x=>x.n===a.name))SKILLS.unshift({n:a.name,d:a.d,sc:a.sc||'业务流程复用',inp:a.inp||'按对话上下文',act:a.act||a.content||'按技能规范执行',owner:a.by||'唯安',time:TODAY,prompt:a.content||a.act||'按技能规范执行',scope:a.scope||['全公司']});
-  A.scopeSet(id);},
- apvRejectInput(id){S.apvId=id;const a=APPROVALS.find(x=>x.id===id);document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox"><div class="oht">驳回原因</div><div class="obd"><textarea id="apv-reason" style="width:100%;height:90px;border:1px solid #D8DEE6;border-radius:6px;padding:8px 10px;resize:none" placeholder="请填写驳回原因">${a&&a.reason||''}</textarea></div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" style="background:#D94B4B" onclick="A.apvRejectOk()">确认驳回</button></div></div></div>`;},
+ apvOpen(id){const a=APPROVALS.find(x=>x.id===id);if(!a)return;S.apvDet=id;S.tab='ai';S.ai='skills';S.sklTab='审批列表';S.skillDet=null;render();},
+ apvBack(){S.apvDet=null;render();},
+ apvQuery(){const g=k=>{const el=document.getElementById(k);return el?el.value.trim():''};S.apvQ={k:g('apq-k'),by:g('apq-by'),st:g('apq-st')};render();},
+ apvReset(){S.apvQ={k:'',by:'',st:''};render();},
+ apvPass(id){const a=APPROVALS.find(x=>x.id===id);if(!a||a.st!=='待审批')return;A.scopeSet(id);},
+ apvRejectInput(id){const a=APPROVALS.find(x=>x.id===id);if(!a||a.st!=='待审批')return;S.apvId=id;document.getElementById('ovl').innerHTML=`<div class="ovl" onclick="if(event.target===this)A.ovlClose()"><div class="obox"><div class="oht">驳回原因</div><div class="obd"><div class="gray" style="font-size:12px;margin-bottom:8px">请填写驳回原因，方便申请人了解问题并修改技能内容。</div><textarea id="apv-reason" style="width:100%;height:90px;border:1px solid #D8DEE6;border-radius:6px;padding:8px 10px;resize:none" placeholder="请填写驳回原因"></textarea></div><div class="of"><button class="btn btn-o" onclick="A.ovlClose()">取 消</button><button class="btn btn-p" style="background:#D94B4B" onclick="A.apvRejectOk()">确认驳回</button></div></div></div>`;setTimeout(()=>{const el=document.getElementById('apv-reason');if(el)el.focus();},0);},
  scopeSet(id){const a=APPROVALS.find(x=>x.id===id);if(!a)return;S.scopeId=id;S.orgSel=new Set(a.st==='待审批'?[]:(a.scope||['全公司']));document.getElementById('ovl').innerHTML=scopeHtml(id);},
  orgAll(on){const s=S.orgSel||new Set();if(on){s.add(ORG.root);ORG.depts.forEach(d=>s.add(d))}else{ORG.depts.forEach(d=>s.delete(d));s.delete(ORG.root)}S.orgSel=s;document.getElementById('ovl').innerHTML=scopeHtml(S.scopeId);},
  orgToggle(d,on){const s=S.orgSel||new Set();if(on){s.add(d);s.delete(ORG.root)}else s.delete(d);S.orgSel=s;document.getElementById('ovl').innerHTML=scopeHtml(S.scopeId);},
- scopeSave(id){const a=APPROVALS.find(x=>x.id===id);if(!a)return;const s=[...(S.orgSel||[])];
+ scopeSave(id){const a=APPROVALS.find(x=>x.id===id);if(!a||a.st!=='待审批')return;const s=[...(S.orgSel||[])];
   if(!s.includes(ORG.root)&&!ORG.depts.some(d=>s.includes(d))){toast('请至少选择一种适用范围');return}
-  a.st='已通过';a.scope=s.includes(ORG.root)?[ORG.root]:s;a.depts=a.scope;
+  a.st='已通过';a.scope=s.includes(ORG.root)?[ORG.root]:s;a.depts=a.scope;a.apvAt=TODAY;apvSync(a);
+  if(!SKILLS.find(x=>x.n===a.name))SKILLS.unshift({id:'sk'+Date.now(),n:a.name,d:a.d||'企业审核通过的技能',inp:a.inp||'按对话上下文提供输入',owner:a.by||'唯安',source:'技能审批',depts:a.scope,sc:a.sc||'业务流程复用',act:a.act||a.content||'按技能规范执行',content:a.content||a.act||'按技能规范执行',prompt:a.content||a.act||'按技能规范执行',time:TODAY,createdAt:TODAY,updatedAt:TODAY});
   const m=MY_SKILLS.find(x=>x.id===a.skillId);
   if(m){m.st='已发布';m.scope='企业';m.rejectReason=null;m.depts=a.scope;m.updatedAt=TODAY;}
   A.ovlClose();render();toast('审批通过，技能已发布到对应部门');},
- apvRejectOk(id){const a=APPROVALS.find(x=>x.id===(id||S.apvId));const el=document.getElementById('apv-reason');if(a&&el){a.reason=el.value.trim()||'不符合当前发布要求';a.st='已驳回';
+ apvRejectOk(id){const a=APPROVALS.find(x=>x.id===(id||S.apvId));const el=document.getElementById('apv-reason');if(!a||!el)return;
+  const r=el.value.trim();if(!r){toast('请填写驳回原因');return}
+  a.reason=r;a.st='已驳回';a.apvAt=TODAY;apvSync(a);
   const m=MY_SKILLS.find(x=>x.id===a.skillId);
-  if(m){m.st='草稿';m.scope='个人';m.rejectReason=a.reason;m.updatedAt=TODAY;}}
-  S.apvRej=null;A.ovlClose();render();toast('已驳回');},
+  if(m){m.st='已驳回';m.scope='个人';m.rejectReason=r;m.updatedAt=TODAY;}
+  A.ovlClose();render();toast('已驳回');},
  uMenuToggle(){S.uMenu=!S.uMenu;render();},
  uCenter(){S.uMenu=null;S.tab='crm';S.crm='ucenter';render();},
  logout(){S.uMenu=null;render();confirmBox('确定退出当前账号吗？','A.logoutDo()');},
@@ -1941,18 +2528,22 @@ function mark(mid,idx){const m=S.msgs.find(x=>x.mid===mid);if(!m||!m.steps||!m.s
 /* 原生 chatSend 修正：create 分支的步进动画 */
 A.chatSend=function(forced){
  if(S.genBusy)return;const inp=document.getElementById('cin');const text=(forced!==undefined?forced:inp?inp.value:'').trim();
- if(!text)return;if(!forced&&inp)inp.value='';
+ if(!text)return;if(!forced&&inp){inp.value='';inp.style.height='auto';S.inputDraft='';const sb=document.getElementById('sendbtn');if(sb)sb.disabled=true;}S.chipOn=null;
  if(!S.curTask)S.msgs=[];
- S.msgs.push({role:'u',text});
+ S.msgs.push({role:'u',text,file:S.chatFile?{name:S.chatFile.name,size:S.chatFile.size}:null});
  render();
  const hasFile=S.chatFile;if(hasFile)S.chatFile=null;
  const qres=S.qres;if(qres)S.qres=null;
  const willCreate=S.pendingCreate||/(创建|生成|做个|做一个)[^。]{0,22}(应用|工具|看板|面板)/.test(text);
  const skillIntent=!willCreate&&/总结.{0,8}(为|成)\s*skill|总结为技能/i.test(text);
- const isStat=!willCreate&&!skillIntent&&/统计|查询|多少|新增/.test(text);
+ const isCustQ=!willCreate&&!skillIntent&&/查询.{0,26}客户信息|客户信息，?包括/.test(text);
+ const isCustOpp=!willCreate&&!skillIntent&&S.lastCust&&/商机/.test(text)&&text.length<=40;
+ const isCustAdd=!willCreate&&!skillIntent&&/新增\s*(一个|一条|一家)?\s*客户(?![数统趋情])/.test(text);
+ const isDeliver=!willCreate&&!skillIntent&&!isCustQ&&!isCustOpp&&!isCustAdd&&!hasFile&&/做一个|做个|搭建|需要一个|想要一个|管理.{0,4}(客户|商机|数据)/.test(text);
+ const isStat=!willCreate&&!skillIntent&&!isCustQ&&!isCustOpp&&!isCustAdd&&/统计|查询|多少|新增/.test(text);
  const isAna=!willCreate&&!skillIntent&&!isStat&&/分析|目标完成|业绩/.test(text);
  let taskType='对话';
- if(willCreate)taskType='应用创建';else if(skillIntent)taskType='Skill 总结';else if(isAna)taskType='数据分析';else if(isStat)taskType='数据查询';else if(hasFile)taskType='文件处理';
+ if(willCreate)taskType='应用创建';else if(skillIntent)taskType='Skill 总结';else if(isAna)taskType='数据分析';else if(isCustQ)taskType='客户查询';else if(isCustOpp)taskType='商机查询';else if(isCustAdd)taskType='新增客户';else if(isDeliver)taskType='需求引导';else if(isStat)taskType='数据查询';else if(hasFile)taskType='文件处理';
  if(!S.curTask)createTask(text,taskType);
  S.pendingCreate=false;
  S.genBusy=true;
@@ -1973,7 +2564,86 @@ A.chatSend=function(forced){
   S.msgs.push({role:'a',mid:'q'+Date.now(),text:'准备将当前对话总结为 Skill，请先选择保存或发布方式。',opts:['保存为草稿','发布到个人技能库','发布到企业技能库','取消']});
   S.pendingQ='skillMode';S.genBusy=false;completeTask();renderChat();return;
  }
- if(S.editing&&S.editCtx&&/改成|调整|阈值|天数|部门|筛选|逾期|统计|增加|添加|换/.test(text)){
+ if(isCustQ){
+  const qnm=(text.match(/查询(.{2,24}?)的客户信息/)||[])[1]||'';
+  const cust=qnm?(S.clist.find(x=>x.name===qnm)||S.clist.find(x=>x.name.includes(qnm))):null;
+  if(!cust){S.msgs.push({role:'a',text:`未在 CRM 中找到「${qnm||'该客户'}」，请确认客户名称后重试，或通过业务操作先新增该客户。`});S.genBusy=false;completeTask();renderChat();return}
+  S.lastCust=cust.name;
+  S.msgs.push({role:'a',text:'好的，我来帮你查询该客户的信息，同时整理客户基本资料、联系人及近期跟进情况。'});
+  const mid='q'+Date.now();
+  S.msgs.push({role:'a',mid,trace:[
+   {n:'分析查询需求',st:'run',out:'识别目标客户 · 提取需要查询的信息字段'},
+   {n:'匹配 CRM 客户数据源',st:''},
+   {n:'执行客户数据查询',st:''},
+   {n:'整理关联业务信息',st:''},
+   {n:'生成客户信息卡片',st:''}]});
+  renderChat();
+  const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';if(out)m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>dn(0,'目标客户：'+cust.name+' · 等级 / 行业 / 负责人 / 联系方式 / 跟进记录'),500);
+  setTimeout(()=>dn(1,'客户基本信息 · 联系人及负责人信息 · 关联业务记录均已匹配'),1100);
+  setTimeout(()=>dn(2,'命中 1 条记录 · 确认客户编号 '+cust.code),1700);
+  setTimeout(()=>dn(3,'客户等级、所属行业、负责人已整理 · 最近跟进时间及摘要已获取'),2300);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(4,'查询结果已整理 · 生成可交互客户信息卡片');m.dur='2.9 秒';m.sum='客户信息查询 · 完成 5 个步骤 · 返回 1 条客户记录';
+   S.msgs.push({role:'a',text:`已找到${cust.name}，以下是该客户的基本信息及近期业务情况。`});
+   S.msgs.push({role:'a',mid:'ci'+Date.now(),card:'custInfo',name:cust.name});
+   S.genBusy=false;completeTask();renderChat();},2900);
+  return;
+ }
+ if(isCustOpp){
+  const mid='q'+Date.now();
+  S.msgs.push({role:'a',mid,trace:[
+   {n:'确认查询上下文',st:'run',out:'继续查询「'+S.lastCust+'」关联商机'},
+   {n:'匹配商机数据',st:''},{n:'整理商机列表',st:''}]});
+  renderChat();
+  const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';if(out)m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>dn(0,'沿用上次查询的客户'),600);
+  setTimeout(()=>dn(1,'命中 2 条关联商机'),1300);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(2,'商机列表已生成');m.dur='1.6 秒';m.sum='商机查询 · 完成 3 个步骤 · 返回 2 条关联商机';
+   S.msgs.push({role:'a',text:'「'+S.lastCust+'」目前有以下关联商机：'});
+   S.msgs.push({role:'a',card:'custOpps'});
+   S.genBusy=false;completeTask();renderChat();},1900);
+  return;
+ }
+ if(isDeliver){
+  const mid='d'+Date.now();
+  S.msgs.push({role:'a',mid,trace:[
+   {n:'分析需求目标',st:'run',out:'识别为业务管理类需求'},
+   {n:'检查可用数据和业务能力',st:''},{n:'说明可提供的结果',st:''}]});
+  renderChat();
+  const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';if(out)m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>dn(0,'业务管理类需求 · 可支持多种交付方式'),600);
+  setTimeout(()=>dn(1,'CRM 客户/商机/跟进数据可用 · 支持卡片与应用两种形态'),1300);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(2,'请选择交付方式');m.sum='需求分析 · 完成 3 个步骤 · 等待选择交付方式';
+   S.msgs.push({role:'a',text:'你希望以哪种方式使用这个结果？',opts:['仅在当前对话中生成交互卡片（推荐）','创建应用并添加到我的应用','创建应用，暂不添加']});
+   S.pendingQ='deliver';S.genBusy=false;completeTask();renderChat();},1900);
+  return;
+ }
+ if(isCustAdd){
+  const vals=parseCustText(text);
+  const filled=Object.keys(vals).length;
+  S.msgs.push({role:'a',text:'好的，我来帮你整理客户信息，并按照 CRM 客户新增规则自动填写相关字段。完成后你可以核对信息，再确认保存。'});
+  const mid='q'+Date.now();
+  S.msgs.push({role:'a',mid,trace:[
+   {n:'理解业务需求',st:'run',out:'识别为创建 CRM 客户记录 · 提取企业及联系人信息'},
+   {n:'匹配 CRM 表单字段',st:''},
+   {n:'识别并提取客户信息',st:''},
+   {n:'自动填充客户表单',st:''},
+   {n:'校验必填信息',st:''},
+   {n:'等待用户确认',st:'waituser',out:'请在下方卡片中核对或修改'},
+   {n:'提交客户数据',st:''},
+   {n:'返回创建结果',st:''}]});
+  renderChat();
+  const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';if(out)m.trace[i].out=out;if(m.trace[i+1]&&m.trace[i+1].st==='')m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>dn(0,'客户名称：'+(vals.name||'未识别')+' · 企业及联系人信息已提取'),500);
+  setTimeout(()=>dn(1,`已识别 ${filled} 项信息 · 名称 / 信用代码 / 行业规模 / 联系人等`),1150);
+  setTimeout(()=>dn(2,'命中客户表单 5 个分组 · 18 个字段 · 其中必填 9 项'),1800);
+  setTimeout(()=>dn(3,`已自动填入 ${filled} 项 · 自动匹配下拉选项 · 未识别的非必填项保留为空`),2450);
+  setTimeout(()=>{dn(4,'必填项完整 · 字段格式正确 · 未发现信息冲突');
+   S.msgs.push({role:'a',mid:'ca'+Date.now(),card:'custAdd',vals,fillMid:mid});
+   S.genBusy=false;completeTask();renderChat();},3100);
+  return;
+ }
+ if(S.editing&&S.editCtx&&/改成|调整|阈值|天数|部门|筛选|逾期|统计|增加|添加|换|修改当前应用|在此基础上进行调整/.test(text)){
   const a=APPS.find(x=>x.id===S.editCtx);
   if(!a){S.msgs.push({role:'a',text:'未找到对应的应用。'});S.genBusy=false;completeTask();renderChat();return}
   const P=Object.assign({},a.p||{},(S.editDraft&&S.editDraft.id===a.id)?S.editDraft.p:{});
@@ -1985,13 +2655,17 @@ A.chatSend=function(forced){
   S.editDraft={id:a.id,p:P,change};
   S.prevFold=false;
   const mid='e'+Date.now();
-  S.msgs.push({role:'a',trace:[{n:'解析修改需求',st:'run'},{n:'生成应用调整',st:''},{n:'渲染应用预览',st:''}],mid});renderChat();
+  S.msgs.push({role:'a',trace:[{n:'解析修改需求',st:'run',out:change||'识别应用调整要求'},{n:'读取当前应用结构',st:''},{n:'定位需要修改的组件',st:''},{n:'调整页面及组件',st:''},{n:'更新数据和交互逻辑',st:''},{n:'执行页面校验',st:''},{n:'生成修改后预览',st:''}],mid});renderChat();
   const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
-  setTimeout(()=>dn(0,change),600);
-  setTimeout(()=>dn(1,'已生成调整后的版本'),1300);
-  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(2,'右侧预览已更新');
+  setTimeout(()=>dn(0,change||'识别应用调整要求'),400);
+  setTimeout(()=>dn(1,'页面结构已读取 · 调整版本已生成'),900);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(2,'已定位需调整的组件');
+   setTimeout(()=>{const m2=S.msgs.find(x=>x.mid===mid);if(!m2)return;dn(3,'组件与页面已调整');
+    setTimeout(()=>{const m3=S.msgs.find(x=>x.mid===mid);if(!m3)return;dn(4,'数据和交互逻辑已更新');
+     setTimeout(()=>{const m4=S.msgs.find(x=>x.mid===mid);if(!m4)return;dn(5,'校验通过 · 交互正常');
+      setTimeout(()=>{const m5=S.msgs.find(x=>x.mid===mid);if(!m5)return;dn(6,'右侧预览已更新');m5.dur='3.4 秒';m5.sum='应用修改 · 完成 7 个步骤 · 预览已更新';
    S.msgs.push({role:'a',card:'modResult',appId:a.id,change,mid:'r'+mid});
-   S.genBusy=false;completeTask();renderChat();render();},1900);
+   S.genBusy=false;completeTask();renderChat();render();},500);},500);},500);},500);},900);
   return;
  }
  const linked=S.genApp?APPS.find(x=>x.id===S.genApp):APPS.find(x=>x.taskId&&S.curTask&&x.taskId===S.curTask);
@@ -2007,20 +2681,24 @@ A.chatSend=function(forced){
   const mid='m'+Date.now();
   const draft=a.inMy;
   if(draft)S.editDraft={id:a.id,p:P,change};else{a.p=Object.assign({},a.p,P);S.editDraft=null;}
-  S.msgs.push({role:'a',trace:[{n:'分析修改要求',st:'run'},{n:'生成调整版本',st:''},{n:'更新预览',st:''}],mid});renderChat();
+  S.msgs.push({role:'a',trace:[{n:'分析修改需求',st:'run',out:change||'识别应用调整要求'},{n:'读取当前应用结构',st:''},{n:'定位需要修改的组件',st:''},{n:'调整页面及组件',st:''},{n:'更新数据和交互逻辑',st:''},{n:'执行页面校验',st:''},{n:'生成修改后预览',st:''}],mid});renderChat();
   const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
-  setTimeout(()=>dn(0,change),600);
-  setTimeout(()=>dn(1,draft?'基于已保存版本生成修改结果':'基于当前生成结果调整'),1300);
-  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(2,'右侧预览已更新');m.dur='1.9 秒';
+  setTimeout(()=>dn(0,change||'识别应用调整要求'),400);
+  setTimeout(()=>dn(1,'页面结构已读取 · '+(draft?'基于已保存版本生成修改结果':'基于当前生成结果调整')),900);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(2,'已定位需调整的组件');
+   setTimeout(()=>{const m2=S.msgs.find(x=>x.mid===mid);if(!m2)return;dn(3,'组件与页面已调整');
+    setTimeout(()=>{const m3=S.msgs.find(x=>x.mid===mid);if(!m3)return;dn(4,'数据和交互逻辑已更新');
+     setTimeout(()=>{const m4=S.msgs.find(x=>x.mid===mid);if(!m4)return;dn(5,'校验通过 · 交互正常');
+      setTimeout(()=>{const m5=S.msgs.find(x=>x.mid===mid);if(!m5)return;dn(6,'右侧预览已更新');m5.dur='3.4 秒';m5.sum='应用修改 · 完成 7 个步骤 · 预览已更新';
    if(draft){S.msgs.push({role:'a',card:'modResult',appId:a.id,change,mid:'r'+mid});}
    else{S.msgs.push({role:'a',text:`已完成调整（${change}），右侧预览已更新。确认效果后可点击「添加到我的应用」保存。`});}
-   S.genBusy=false;completeTask();renderChat();render();},1900);
+   S.genBusy=false;completeTask();renderChat();render();},500);},500);},500);},500);},900);
   return;
  }
  if(willCreate){
   const isF=/跟进|提醒/.test(text);
   const mid='g'+Date.now();
-  S.msgs.push({role:'a',trace:[{n:'分析应用需求',st:'run'},{n:'识别使用场景',st:''},{n:'匹配 CRM 数据',st:''},{n:'准备生成应用',st:''}],mid});renderChat();
+  S.msgs.push({role:'a',trace:[{n:'分析应用需求',st:'run'},{n:'检查 CRM 可用数据集',st:''},{n:'确认数据字段及数据来源',st:''},{n:'规划页面结构',st:''},{n:'生成页面组件',st:''},{n:'配置图表及交互功能',st:''},{n:'完成数据绑定',st:''},{n:'执行页面校验',st:''},{n:'生成应用预览',st:''}],mid});renderChat();
   const done=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
   setTimeout(()=>done(0,isF?'识别为列表提醒类工具 · 数据源：客户跟进记录':'识别为数据看板类应用 · 数据源：销售目标与签单数据'),600);
   setTimeout(()=>done(1,isF?'使用场景：日常客户跟进提醒 · 负责人维度':'使用场景：销售业绩分析 · 团队维度'),1300);
@@ -2040,9 +2718,20 @@ A.chatSend=function(forced){
    S.msgs.push({role:'a',card:'analyze'});S.genBusy=false;completeTask();renderChat();},1900);
  }else if(isStat){
   const mid='s'+Date.now();
-  S.msgs.push({role:'a',steps:[{n:'查询 CRM 数据',st:'run'},{n:'统计分析',st:''}],mid});renderChat();
-  setTimeout(()=>mark(mid,0),800);
-  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;mark(mid,1);S.msgs.push({role:'a',text:'已按客户来源统计本月新增客户：',card:'srcstat'});S.genBusy=false;completeTask();renderChat();},1600);
+  S.msgs.push({role:'a',mid,trace:[
+   {n:'分析用户需求',st:'run',out:'统计本月新增客户 · 按客户来源分类'},
+   {n:'匹配 CRM 数据源',st:''},
+   {n:'执行数据查询',st:''},
+   {n:'整理关联信息',st:''},
+   {n:'生成查询结果',st:''}]});
+  renderChat();
+  const dn=(i,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i].st='ok';if(out)m.trace[i].out=out;if(m.trace[i+1])m.trace[i+1].st='run';renderChat();};
+  setTimeout(()=>dn(0,'识别统计维度：客户来源'),500);
+  setTimeout(()=>dn(1,'客户表 · 来源标签字段已就绪'),1100);
+  setTimeout(()=>dn(2,'命中本月新增客户 32 条记录'),1700);
+  setTimeout(()=>dn(3,'按 5 类来源汇总完成'),2200);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(4,'统计卡片已生成');m.dur='2.7 秒';m.sum='本月新增客户统计 · 完成 5 个步骤 · 共 32 户';
+   S.msgs.push({role:'a',text:'已按客户来源统计本月新增客户：',card:'srcstat'});S.genBusy=false;completeTask();renderChat();},2600);
  }else{
   let reply='已收到你的需求。可以补充更具体的描述，或上传相关文件，我会按步骤处理并给出结果。';
   if(/你好|您好|hello|hi/i.test(text))reply='你好，唯安。可以直接描述任务，例如「查询本月新增客户数量」「分析本月销售业绩」，或上传文件让我提取信息。';
@@ -2053,8 +2742,44 @@ A.chatSend=function(forced){
   S.msgs.push({role:'a',text:reply});S.genBusy=false;completeTask();renderChat();
  }
 };
-window.A = A;
+window.A = A;window.S = S;console.log("%c智慧CRM 智能应用原型 · 2026-12-04","color:#2878D0;font-weight:bold");if(!window.__v16){window.__v16=1}else{console.warn("检测到页面重复加载或新旧版本混跑——请完全关闭标签页后重新打开文件")}
 render();
+</script>
+<script>
+if(/debug/.test(location.search)){
+(function(){
+ var panel=document.createElement('div');
+ panel.style.cssText='position:fixed;right:12px;bottom:80px;width:340px;max-height:46vh;overflow:auto;background:#fff;border:1px solid #2878D0;border-radius:8px;box-shadow:0 8px 28px rgba(10,30,60,.25);z-index:99999;font-size:12px;color:#263445';
+ var head='<div style="padding:8px 12px;background:#2878D0;color:#fff;font-weight:600">诊断面板 DEBUG<button style="float:right;background:none;border:none;color:#fff;cursor:pointer" onclick="this.parentNode.parentNode.style.display=\'none\'">×</button></div>';
+ panel.innerHTML=head+'<div id="dbgbody" style="padding:10px 12px;line-height:1.7"></div>';
+ document.body.appendChild(panel);
+ var logs=[];
+ document.addEventListener('click',function(e){
+   var el=e.target, info=[];
+   while(el&&info.length<2){var oc=el.getAttribute&&el.getAttribute('onclick');if(oc)info.push('<b>'+el.tagName+'.'+String(el.className).slice(0,24)+'</b> onclick='+oc.slice(0,40));el=el.parentNode}
+   var fnName=info.length?(info[0].match(/onclick=A\.(\w+)/)||[])[1]:null;
+   var fnOk=fnName?(typeof window.A!=='undefined'&&typeof window.A[fnName]==='function'):'-';
+   logs.push('点击 '+(info[0]||e.target.tagName)+'</br>→ A.'+(fnName||'?')+' 存在: '+(fnOk==='-'?'非A调用':(fnOk?'<span style="color:#16A36A">✓</span>':'<span style="color:#D94B4B">✗ 不存在!</span>')));
+   if(logs.length>6)logs.shift();
+   render();
+ },true);
+ function render(){
+   var aok=(typeof window.A!=='undefined');
+   var acount=aok?Object.keys(window.A).length:0;
+   var st='';
+   try{st='tab='+(aok?window.S.tab:'?')+' · crm='+(aok?window.S.crm:'?')+' · ai='+(aok?window.S.ai:'?');}catch(e){st='S 不可读'}
+   document.getElementById('dbgbody').innerHTML=
+    '<div>当前时间: '+new Date().toLocaleTimeString()+'</div>'+
+    '<div>A 对象: '+(aok?'<span style="color:#16A36A">正常 · '+acount+' 个方法</span>':'<span style="color:#D94B4B;font-weight:700">✗ 不存在（脚本未执行！）</span>')+'</div>'+
+    '<div>'+st+'</div>'+
+    '<div style="margin-top:6px;color:#D94B4B;font-weight:600">JS 错误 ('+(window.__errs||[]).length+'):</div>'+
+    '<div style="background:#FDF0F0;border-radius:4px;padding:4px 8px;white-space:pre-wrap">'+((window.__errs||[]).slice(-3).join('\n')||'无')+'</div>'+
+    '<div style="margin-top:6px;color:#2878D0;font-weight:600">点击日志（最新在上不适用，显示最近 6 条）:</div>'+
+    '<div style="background:#F5F7FA;border-radius:4px;padding:4px 8px">'+(logs.join('<hr style="border:none;border-top:1px solid #EEF1F5;margin:4px 0">')||'（尚未点击）')+'</div>';
+ }
+ setInterval(render,1500);render();
+})();
+}
 </script>
 </body>
 </html>
