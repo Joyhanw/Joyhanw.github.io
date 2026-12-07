@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -232,7 +231,9 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .frow{display:flex;margin-bottom:20px;align-items:flex-start}
 .flabel{width:110px;text-align:right;padding-right:14px;font-size:13.5px;color:var(--text-1);line-height:36px;flex-shrink:0}
 .flabel .req{color:var(--danger);margin-right:2px}
-.help-ic{display:inline-flex;width:14px;height:14px;border:1px solid var(--text-3);border-radius:50%;font-size:10px;color:var(--text-3);align-items:center;justify-content:center;margin-left:5px;vertical-align:1px;cursor:help}
+.help-ic{display:inline-flex;position:relative;width:14px;height:14px;border:1px solid var(--text-3);border-radius:50%;font-size:10px;color:var(--text-3);align-items:center;justify-content:center;margin-left:5px;vertical-align:1px;cursor:help}
+.help-ic:hover::after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);background:#1D2939;color:#fff;padding:8px 11px;border-radius:6px;font-size:12px;line-height:1.7;white-space:normal;width:max-content;max-width:280px;z-index:300;box-shadow:0 6px 18px rgba(15,23,42,.25);font-weight:400;text-align:left}
+.help-ic:hover::before{content:'';position:absolute;left:50%;top:18px;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:#1D2939;z-index:301}
 .fctrl{flex:1;min-width:0}
 .fin{width:100%;height:36px;border:1px solid var(--border);border-radius:6px;padding:0 11px;background:#fff;transition:.15s}
 .fin:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(65,99,245,.10)}
@@ -272,11 +273,6 @@ textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
 .mded-b{display:flex;min-height:230px}
 .mded-gut{width:36px;background:var(--bg-light);color:var(--text-3);font-size:12px;text-align:right;padding:10px 8px 10px 0;border-right:1px solid var(--border);line-height:20px;user-select:none}
 .mded textarea{flex:1;border:none;resize:vertical;padding:10px 12px;font-size:13px;line-height:20px;min-height:230px;background:#fff}
-.md-view{font-size:13px;line-height:1.8;color:var(--text-1)}
-.md-view h4{font-size:13.5px;margin:12px 0 6px}
-.md-view pre{background:var(--bg-light);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin:8px 0;overflow-x:auto}
-.md-view code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg-light);border-radius:3px;padding:1px 5px;font-size:12px}
-.md-view ul{padding-left:18px;list-style:disc}
 
 /* ============ 弹窗 ============ */
 .mask{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:500;display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
@@ -1289,8 +1285,8 @@ function renderFenceForm(){
       <div class="frow"><div class="flabel"><span class="req">*</span>名称：</div><div class="fctrl"><input class="fin" id="ffName" value="${esc(d.name)}" placeholder="请输入围栏名称" oninput="ST.fenceDraft.name=this.value"></div></div>
       <div class="frow"><div class="flabel"><span class="req">*</span>应用类型：</div><div class="fctrl"><div class="seg${d.mode==='edit'?' disabled':''}">
         ${['PC','小程序','H5'].map(t=>`<div class="seg-i${d.type===t?' on':''}" onclick="setFenceType('${t}')">${I(t==='PC'?'monitor':t==='H5'?'globe':'phone','width:14px;height:14px')}${t}</div>`).join('')}</div></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>依赖库<span class="help-ic" title="该围栏下应用生成时可使用的依赖范围">?</span>：</div><div class="fctrl"><div class="dt-list" id="fenceDeps">${depTagList(d.deps,true)}<button class="add-dep" onclick="openDepPicker()" style="height:28px">${I('plus','width:13px;height:13px')} 添加依赖</button></div></div></div>
-      <div class="frow"><div class="flabel">设为默认<span class="help-ic" title="同类型新建应用默认使用该围栏">?</span>：</div><div class="fctrl" style="line-height:36px"><span class="sw${d.isDefault?' on':''}" onclick="toggleFenceDefault()"><i></i></span></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>依赖库<span class="help-ic" data-tip="该围栏下应用生成时可使用的依赖范围">?</span>：</div><div class="fctrl"><div class="dt-list" id="fenceDeps">${depTagList(d.deps,true)}<button class="add-dep" onclick="openDepPicker()" style="height:28px">${I('plus','width:13px;height:13px')} 添加依赖</button></div></div></div>
+      <div class="frow"><div class="flabel">设为默认<span class="help-ic" data-tip="同类型新建应用默认使用该围栏">?</span>：</div><div class="fctrl" style="line-height:36px"><span class="sw${d.isDefault?' on':''}" onclick="toggleFenceDefault()"><i></i></span></div></div>
       <div class="frow"><div class="flabel">简介：</div><div class="fctrl"><textarea class="fin" id="ffIntro" placeholder="请输入简介" oninput="ST.fenceDraft.intro=this.value;$('#taCnt').textContent=this.value.length">${esc(d.intro)}</textarea><div class="ta-counter" id="taCnt">${d.intro.length}</div></div></div>
       <div class="save-row"><button class="btn btn-pri" style="min-width:118px" onclick="saveFence()">保 存</button></div>
     </div>
@@ -1418,24 +1414,6 @@ function delDep(name){
   confirmDlg({title:'删除依赖',html:`确定要删除依赖「${esc(x.name)}@${esc(x.ver)}」吗？删除后不可恢复。`,okText:'删 除',danger:true,
     onOk:()=>{DEPS.splice(DEPS.findIndex(y=>y.name===name),1);addLog('删除依赖',1,`删除依赖 ${x.name}@${x.ver}`);toast('依赖已删除','success');if(ST.page!=='deps')go('deps');else render()}});
 }
-function inlineMd(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>')}
-function renderMd(t){
-  if(!t||!t.trim())return '<span style="color:var(--text-3)">—</span>';
-  const lines=t.split('\n');let html='',inCode=false,codeBuf=[],inUl=false,ulBuf=[];
-  const endUl=()=>{if(inUl){html+='<ul>'+ulBuf.map(x=>'<li>'+inlineMd(x)+'</li>').join('')+'</ul>';inUl=false;ulBuf=[]}};
-  for(const ln of lines){
-    if(/^```/.test(ln.trim())){if(inCode){html+='<pre>'+esc(codeBuf.join('\n'))+'</pre>';inCode=false;codeBuf=[]}else{endUl();inCode=true}continue}
-    if(inCode){codeBuf.push(ln);continue}
-    if(/^- /.test(ln)){if(!inUl){endUl();inUl=true}ulBuf.push(ln.slice(2));continue}
-    endUl();
-    if(/^#{1,4} /.test(ln))html+='<h4>'+inlineMd(ln.replace(/^#{1,4} /,''))+'</h4>';
-    else if(ln.trim()==='')html+='<div style="height:6px"></div>';
-    else html+='<div>'+inlineMd(ln)+'</div>';
-  }
-  if(inCode)html+='<pre>'+esc(codeBuf.join('\n'))+'</pre>';
-  endUl();
-  return html;
-}
 function renderDepForm(){
   const d=ST.depDraft;
   const isNew=d.mode==='new';
@@ -1445,9 +1423,9 @@ function renderDepForm(){
     ${backHead(isNew?'新建依赖':'编辑依赖')}
     <div class="form-wrap">
       ${isNew?`<div class="sec">构建配置</div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>库名<span class="help-ic" title="npm 包名">?</span>：</div><div class="fctrl"><input class="fin" id="dfName" value="${esc(d.name)}" placeholder="例如: antd" ${building?'readonly':''} oninput="ST.depDraft.name=this.value"></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>版本<span class="help-ic" title="依赖版本号">?</span>：</div><div class="fctrl"><input class="fin" id="dfVer" value="${esc(d.ver)}" placeholder="例如: 5.21.4" ${building?'readonly':''} oninput="ST.depDraft.ver=this.value"></div></div>
-      <div class="frow"><div class="flabel">补充依赖<span class="help-ic" title="构建时额外打包的依赖">?</span>：</div><div class="fctrl"><input class="fin" id="dfSup" value="${esc(d.sup)}" placeholder="可选，如 @babel/runtime（多个用逗号分隔）" ${building?'readonly':''} oninput="ST.depDraft.sup=this.value"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>库名<span class="help-ic" data-tip="npm 包名，如 antd（支持 @scope/pkg）">?</span>：</div><div class="fctrl"><input class="fin" id="dfName" value="${esc(d.name)}" placeholder="例如: antd" ${building?'readonly':''} oninput="ST.depDraft.name=this.value"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>版本<span class="help-ic" data-tip="精确 semver，如 5.21.4（不接受 latest / range）">?</span>：</div><div class="fctrl"><input class="fin" id="dfVer" value="${esc(d.ver)}" placeholder="例如: 5.21.4" ${building?'readonly':''} oninput="ST.depDraft.ver=this.value"></div></div>
+      <div class="frow"><div class="flabel">补充依赖<span class="help-ic" data-tip="打包容漏声明的运行时依赖：构建报错「漏声明运行时依赖 X」时把 X 填进来重新构建；多个用逗号分隔，可不填版本（自动取最高版）">?</span>：</div><div class="fctrl"><input class="fin" id="dfSup" value="${esc(d.sup)}" placeholder="可选，如 @babel/runtime（多个用逗号分隔）" ${building?'readonly':''} oninput="ST.depDraft.sup=this.value"></div></div>
       <div class="ibar">依赖仅支持浏览器平台使用，不支持依赖 Node.js 服务端能力的包<br>构建约需 10–35 秒；完成后方可填写并保存其他信息</div>
       <div class="save-row" style="margin-top:18px">${building
         ?'<button class="btn btn-pri" disabled><span class="spin"></span> 构建中…</button>'
@@ -1498,11 +1476,28 @@ function saveDep(){
   }
   toast('依赖已保存','success');go('deps');
 }
+function docFullRef(){
+  if(ST.page==='depDetail'){const x=DEPS.find(y=>y.name===ST.depDetailKey);return{get:()=>x.doc||'',set:v=>x.doc=v}}
+  return{get:()=>ST.depDraft.doc||'',set:v=>ST.depDraft.doc=v};
+}
 function openDocFull(){
-  const d=ST.depDraft;
+  const r=docFullRef();
   openModal(`${mHead('使用说明 · 全屏编辑')}
-    <div class="mbody"><textarea class="fin" id="fDocFull" style="height:400px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7" oninput="ST.depDraft.doc=this.value">${esc(d.doc)}</textarea></div>
-    <div class="mfoot"><button class="btn btn-pri" onclick="closeModal();if(ST.page==='depForm')renderDepForm()">完 成</button></div>`,true);
+    <div class="mbody"><textarea class="fin" id="fDocFull" style="height:400px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7" oninput="docFullRef().set(this.value)">${esc(r.get())}</textarea></div>
+    <div class="mfoot"><button class="btn btn-pri" onclick="closeModal();if(ST.page==='depForm')renderDepForm();if(ST.page==='depDetail')renderDepDetail()">完 成</button></div>`,true);
+}
+function depDetailInput(field,ta){
+  const x=DEPS.find(y=>y.name===ST.depDetailKey);
+  x[field]=ta.value;
+  if(field==='intro')$('#ddCnt').textContent=ta.value.length;
+  else ta.closest('.mded-b').querySelector('.mded-gut').innerHTML=Array.from({length:Math.max(1,ta.value.split('\n').length)},(_,i)=>i+1).join('<br>');
+}
+function saveDepDetail(){
+  const x=DEPS.find(y=>y.name===ST.depDetailKey);
+  x.intro=$('#ddIntro').value;x.doc=$('#ddDoc').value;
+  addLog('编辑依赖',1,`编辑依赖 ${x.name}@${x.ver}`);
+  toast('依赖已保存','success');
+  render();
 }
 function renderDepDetail(){
   const x=DEPS.find(y=>y.name===ST.depDetailKey);
@@ -1511,7 +1506,6 @@ function renderDepDetail(){
     <div class="detail-head">
       <div class="form-head"><button class="back-btn" onclick="go('deps')">${I('left')}</button><h1>依赖详情</h1></div>
       <div class="head-tools">
-        <button class="btn btn-ghost" onclick="openDepEdit('${esc(x.name)}')">${I('edit')} 编辑依赖</button>
         <button class="btn btn-dang" onclick="delDep('${esc(x.name)}')">${I('trash')} 删除依赖</button>
       </div>
     </div>
@@ -1521,15 +1515,16 @@ function renderDepDetail(){
         <div class="kvr"><dt>库名</dt><dd class="cell-strong">${esc(x.name)}</dd></div>
         <div class="kvr"><dt>版本</dt><dd>${esc(x.ver)}</dd></div>
         <div class="kvr"><dt>内容 hash</dt><dd><span class="idcode">${esc(x.hash)}</span><span class="id-copy" onclick="copyText('${esc(x.hash)}')">${I('copy')}</span></dd></div>
-        <div class="kvr"><dt>登记时间</dt><dd>${esc(x.created)}</dd></div>
       </div>
     </div>
     <div class="info-card">
       <div class="sec-card-t">其他信息</div>
-      <div class="kv">
-        <div class="kvr"><dt>简介</dt><dd>${esc(x.intro)||'—'}</dd></div>
-        <div class="kvr" style="display:block"><dt style="margin-bottom:8px">使用说明</dt><dd><div class="md-view">${renderMd(x.doc)}</div></dd></div>
-      </div>
+      <div class="frow"><div class="flabel">简介：</div><div class="fctrl"><textarea class="fin" id="ddIntro" style="height:74px" placeholder="一句话说明这个依赖库" oninput="depDetailInput('intro',this)">${esc(x.intro)}</textarea><div class="ta-counter" id="ddCnt">${(x.intro||'').length}</div></div></div>
+      <div class="frow"><div class="flabel">使用说明：</div><div class="fctrl"><div class="mded">
+        <div class="mded-h"><span class="mded-h-t">${I('doc')} 使用说明</span><button class="btn btn-ghost btn-sm" onclick="openDocFull()">${I('search','width:12px;height:12px')} 全屏</button></div>
+        <div class="mded-b"><div class="mded-gut" id="ddGut">${Array.from({length:Math.max(1,(x.doc||'').split('\n').length)},(_,i)=>i+1).join('<br>')}</div><textarea id="ddDoc" placeholder="用 markdown 记录引入说明、使用示例等" oninput="depDetailInput('doc',this)">${esc(x.doc)}</textarea></div>
+      </div></div></div>
+      <div class="save-row"><button class="btn btn-pri" style="min-width:118px" onclick="saveDepDetail()">保 存</button></div>
     </div>
   </div>`;
 }
