@@ -1,1 +1,1818 @@
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泰隆银行 AI 应用创新平台管理后台</title>
+<style>
+/* ============ 全局变量 ============ */
+:root{
+  --primary:#4163F5;--primary-dark:#3450D6;--primary-light:#E6EBFC;
+  --success:#16A36A;--warning:#E9A23B;--danger:#E05252;
+  --text-1:#26354A;--text-2:#64748B;--text-3:#94A3B8;
+  --page-bg:#FFFFFF;--card:#FFFFFF;--border:#E5EAF1;--bg-light:#F8FAFC;
+  --shadow:0 2px 8px rgba(38,53,74,.06);--shadow-lg:0 12px 40px rgba(15,23,42,.18);
+  --radius:10px;--radius-sm:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:var(--page-bg);color:var(--text-1);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+input,textarea,select{font-family:inherit;font-size:13px;outline:none;color:var(--text-1)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#C9D3E0;border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+.ic{width:16px;height:16px;flex-shrink:0}
+
+/* ============ 登录页 ============ */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#EEF2FB 0%,#F5F7FB 45%,#E8EEF9 100%);position:relative;overflow:hidden}
+.login-page::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(65,99,245,.10) 0%,transparent 70%);top:-160px;right:-120px}
+.login-page::after{content:'';position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(65,99,245,.08) 0%,transparent 70%);bottom:-120px;left:-100px}
+.login-card{width:400px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:40px 36px;box-shadow:0 16px 48px rgba(38,53,74,.10);position:relative;z-index:1}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.login-logo-icon{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#4163F5,#6E8BFD);display:flex;align-items:center;justify-content:center;color:#fff}
+.login-logo-icon .ic{width:22px;height:22px}
+.login-logo-text{font-size:19px;font-weight:700}
+.login-logo-sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.login-hint{font-size:12px;color:var(--text-3);text-align:center;margin:22px 0;padding:9px;background:var(--bg-light);border-radius:8px}
+.login-hint strong{color:var(--text-2)}
+.login-field{margin-bottom:18px}
+.login-label{font-size:13px;color:var(--text-2);margin-bottom:6px;display:block}
+.login-input{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-size:14px;transition:.15s;background:#fff}
+.login-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(65,99,245,.12)}
+.login-btn{width:100%;padding:12px;border-radius:8px;background:var(--primary);color:#fff;font-size:15px;font-weight:600;transition:.15s;margin-top:6px}
+.login-btn:hover{background:var(--primary-dark)}
+.login-error{color:var(--danger);font-size:12px;text-align:center;margin-top:12px;display:none}
+.login-foot{text-align:center;font-size:12px;color:var(--text-3);margin-top:20px}
+
+/* ============ 主布局 ============ */
+.app{display:none;min-height:100vh}
+.app.logged-in{display:block}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:196px;background:#F5F7FB;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:width .2s}
+.side-logo{height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--border-light,#EEF1F6)}
+.side-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#4163F5,#6E8BFD);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.side-logo-icon .ic{width:16px;height:16px}
+.side-logo-text{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-logo-badge{font-size:10px;color:var(--primary);background:var(--primary-light);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.side-toggle{margin-left:auto;flex-shrink:0;width:24px;height:24px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center}
+.side-toggle:hover{background:#E9EDF6;color:var(--text-1)}
+.side-nav{flex:1;overflow-y:auto;padding-bottom:12px}
+.side-group{font-size:11px;color:var(--text-3);padding:16px 16px 6px;white-space:nowrap}
+.side-item{display:flex;align-items:center;gap:9px;height:38px;margin:2px 8px;padding:0 10px;border-radius:8px;color:var(--text-2);cursor:pointer;white-space:nowrap;transition:.12s}
+.side-item .ic{width:16px;height:16px}
+.side-item:hover{background:#E9EDF6;color:var(--text-1)}
+.side-item.on{background:var(--primary-light);color:var(--primary);font-weight:600}
+.side-foot{border-top:1px solid var(--border-light,#EEF1F6);padding:12px 14px;display:flex;align-items:center;gap:9px}
+.side-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4163F5,#6E8BFD);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.side-foot-name{font-size:13px;font-weight:600;white-space:nowrap;flex:1}
+.side-logout{width:28px;height:28px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center}
+.side-logout:hover{background:#FDF0F0;color:var(--danger)}
+.app.side-mini .sidebar{width:60px}
+.app.side-mini .side-logo{padding:0;justify-content:center}
+.app.side-mini .side-logo-text,.app.side-mini .side-logo-badge{display:none}
+.app.side-mini .side-group{display:none}
+.app.side-mini .side-item{justify-content:center;padding:0}
+.app.side-mini .side-item .side-item-text{display:none}
+.app.side-mini .side-foot{justify-content:center;padding:12px 6px}
+.app.side-mini .side-foot-name{display:none}
+.app.side-mini .side-toggle{display:flex;position:fixed;left:47px;top:16px;width:26px;height:26px;background:#fff;border:1px solid var(--border);border-radius:50%;z-index:120;box-shadow:0 2px 8px rgba(38,53,74,.18)}
+.main{margin-left:196px;min-height:100vh;transition:margin .2s}
+.app.side-mini .main{margin-left:60px}
+.page{padding:24px;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ============ 页头 ============ */
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.page-head h1{font-size:20px;font-weight:600;display:flex;align-items:baseline;gap:10px}
+.page-count{font-size:13px;color:var(--text-3);font-weight:400}
+.page-desc{font-size:12.5px;color:var(--text-2);margin-top:5px}
+.page-head-icon{width:38px;height:38px;border-radius:9px;background:#E9EEFD;color:var(--primary);display:flex;align-items:center;justify-content:center;margin-right:12px}
+.page-head-l{display:flex;align-items:center}
+.page-head-icon .ic{width:19px;height:19px}
+.head-tools{display:flex;gap:10px;align-items:center}
+
+/* ============ 按钮 ============ */
+.btn{height:34px;padding:0 14px;border-radius:6px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;white-space:nowrap}
+.btn .ic{width:15px;height:15px}
+.btn-pri{background:var(--primary);color:#fff}
+.btn-pri:hover{background:var(--primary-dark)}
+.btn-ghost{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-dang{background:#fff;border:1px solid #F0B9B9;color:var(--danger)}
+.btn-dang:hover{background:#FDF0F0}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:5px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn .spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.op{color:var(--primary);cursor:pointer;white-space:nowrap}
+.op:hover{text-decoration:underline}
+.op.red{color:var(--danger)}
+
+/* ============ 查询区 ============ */
+.qbar{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.qf{display:flex;align-items:center;gap:7px}
+.qf>label{font-size:13px;color:var(--text-2);white-space:nowrap}
+.qi{height:34px;border:1px solid var(--border);border-radius:6px;padding:0 10px;background:#fff;transition:.15s}
+.qi:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(65,99,245,.10)}
+input.qi{width:170px}
+select.qi{width:140px;cursor:pointer}
+input.qi-date{width:140px}
+.q-tools{display:flex;gap:10px;margin-left:auto}
+
+.list-tools{display:flex;justify-content:flex-end;margin-top:16px}
+.detail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.detail-head .form-head{margin-bottom:0}
+
+/* ============ 表格 ============ */
+.tcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-top:16px;overflow:hidden}
+.twrap{overflow-x:auto}
+table.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{background:var(--bg-light);color:var(--text-2);font-weight:500;text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tb th.sortable{cursor:pointer;user-select:none}
+.tb th.sortable:hover{color:var(--primary)}
+.tb td{padding:11px 14px;border-bottom:1px solid #F0F3F8;vertical-align:middle;color:var(--text-1)}
+.tb tbody tr:last-child td{border-bottom:none}
+.tb tbody tr.row-click{cursor:pointer}
+.tb tbody tr.row-click:hover td{background:#F8FAFD}
+.u-cell{display:flex;align-items:center;gap:9px}
+.avatar{width:28px;height:28px;border-radius:50%;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.u-sub{font-size:12px;color:var(--text-3);margin-top:1px}
+.td-sub{font-size:12px;color:var(--text-3)}
+.cell-strong{font-weight:600}
+.cell-name-link{font-weight:600;color:var(--text-1);cursor:pointer}
+.cell-name-link:hover{color:var(--primary)}
+.ops-cell{white-space:nowrap}
+.ops-cell .op{margin-right:12px}
+.ops-cell .op:last-child{margin-right:0}
+
+/* ============ 标签 ============ */
+.tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.tg-blue{background:#E9EEFD;color:#3D5CE5}
+.tg-green{background:#E6F6EE;color:#14A05F}
+.tg-orange{background:#FBF1E4;color:#C77F1A}
+.tg-gray{background:#F1F3F7;color:#64748B}
+.tg-red{background:#FCECEC;color:#CC4B4B}
+.tg-purple{background:#F1EDFD;color:#7050E0}
+.tg-teal{background:#E4F5F3;color:#149A94}
+.tag .ic{width:12px;height:12px}
+
+/* ============ 进度条 ============ */
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog{width:110px;height:6px;background:#EDF1F7;border-radius:3px;position:relative;overflow:hidden;flex-shrink:0}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--primary)}
+.prog i.warn{background:var(--warning)}
+.prog i.dang{background:var(--danger)}
+.prog-t{font-size:12px;color:var(--text-2);white-space:nowrap}
+
+/* ============ 分页 ============ */
+.pager{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:12.5px;color:var(--text-3)}
+.pg-btns{display:flex;gap:6px}
+.pg{min-width:28px;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text-2);font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}
+.pg:hover{border-color:var(--primary);color:var(--primary)}
+.pg.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.pg[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ============ 统计卡 ============ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.stats-7{grid-template-columns:repeat(7,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.stat .lb{font-size:13px;color:var(--text-2)}
+.stat .vl{font-size:26px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+.stat .vl .unit{font-size:13px;font-weight:400;color:var(--text-3);margin-left:3px;letter-spacing:0}
+.stat .sub{font-size:12px;color:var(--text-3);margin-top:4px}
+.stat.sm{padding:14px 16px}
+.stat.sm .vl{font-size:20px}
+.stat .vl.v-red{color:var(--danger)}
+.stat .vl.v-orange{color:var(--warning)}
+
+/* ============ 状态筛选 chips ============ */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{height:30px;padding:0 13px;border-radius:15px;border:1px solid var(--border);background:#fff;font-size:12.5px;color:var(--text-2);display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.12s}
+.chip .cdot{width:8px;height:8px;border-radius:50%}
+.chip b{font-weight:600;color:var(--text-1)}
+.chip:hover{border-color:#B9C6F5}
+.chip.on{background:#F5F8FF;border-color:var(--primary)}
+.c-blue .cdot{background:#3B82F6}.c-blue b{color:#3B82F6}
+.c-green .cdot{background:var(--success)}.c-green b{color:var(--success)}
+.c-red .cdot{background:var(--danger)}.c-red b{color:var(--danger)}
+.c-orange .cdot{background:var(--warning)}.c-orange b{color:var(--warning)}
+.c-gray .cdot{background:var(--text-3)}.c-gray b{color:var(--text-2)}
+
+/* ============ 卡片流（围栏/依赖） ============ */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.cgrid-5{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.fcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:.15s;position:relative}
+.fcard:hover{border-color:#AEC0F8;box-shadow:var(--shadow)}
+.fcard-head{display:flex;align-items:center;gap:10px}
+.fcard-icon{width:38px;height:38px;border-radius:9px;background:#E9EDFD;color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fcard-icon .ic{width:18px;height:18px}
+.dep-icon{background:#E4F5F3;color:#149A94}
+.fcard-name{font-size:15px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard-tags{display:flex;gap:6px;align-items:center}
+.fcard-meta{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;color:var(--text-3);overflow:hidden}
+.fcard-meta .mi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fcard-meta .ic{width:13px;height:13px}
+.more-btn{width:26px;height:26px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.more-btn:hover{background:var(--bg-light);color:var(--text-1)}
+.vmenu{position:fixed;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.12);padding:4px;z-index:800;min-width:112px}
+.vmenu-item{padding:7px 12px;font-size:13px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.vmenu-item:hover{background:var(--bg-light)}
+.vmenu-item.red{color:var(--danger)}
+.vmenu-item.red:hover{background:#FDF0F0}
+
+/* ============ 表单页 ============ */
+.form-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.back-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text-2);display:flex;align-items:center;justify-content:center}
+.back-btn:hover{border-color:var(--primary);color:var(--primary)}
+.form-head h1{font-size:19px;font-weight:600}
+.form-wrap{max-width:900px;margin:24px auto 0;background:transparent;border:none;border-radius:0;padding:4px 0 24px}
+.frow{display:flex;margin-bottom:20px;align-items:flex-start}
+.flabel{width:110px;text-align:right;padding-right:14px;font-size:13.5px;color:var(--text-1);line-height:36px;flex-shrink:0}
+.flabel .req{color:var(--danger);margin-right:2px}
+.help-ic{display:inline-flex;width:14px;height:14px;border:1px solid var(--text-3);border-radius:50%;font-size:10px;color:var(--text-3);align-items:center;justify-content:center;margin-left:5px;vertical-align:1px;cursor:help}
+.fctrl{flex:1;min-width:0}
+.fin{width:100%;height:36px;border:1px solid var(--border);border-radius:6px;padding:0 11px;background:#fff;transition:.15s}
+.fin:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(65,99,245,.10)}
+.fin[readonly]{background:var(--bg-light);color:var(--text-2)}
+textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
+.ta-counter{text-align:right;font-size:12px;color:var(--text-3);margin-top:4px}
+.seg{display:inline-flex;background:#F1F3F7;border-radius:8px;padding:2px}
+.seg-i{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:6px;font-size:13px;color:var(--text-2);cursor:pointer;transition:.12s;border:1px solid transparent}
+.seg-i:hover{color:var(--text-1)}
+.seg-i.on{background:#fff;border-color:var(--border);color:var(--text-1);font-weight:500;box-shadow:0 1px 3px rgba(38,53,74,.08)}
+.seg.disabled{opacity:.55;pointer-events:none}
+.seg-i .ic{width:14px;height:14px}
+.dt-list{display:flex;flex-wrap:wrap;gap:8px}
+.dt{display:inline-flex;align-items:center;gap:6px;background:#E9EEFD;color:#3D5CE5;border-radius:5px;padding:4px 9px;font-size:12.5px;height:28px}
+.dt .dt-x{cursor:pointer;display:flex;opacity:.75}
+.dt .dt-x:hover{opacity:1}
+.add-dep{height:30px;padding:0 13px;border:1px dashed #B9C4D8;border-radius:6px;color:var(--text-2);font-size:12.5px;background:#fff;display:inline-flex;align-items:center;gap:5px}
+.add-dep:hover{color:var(--primary);border-color:var(--primary)}
+.sw{width:42px;height:23px;border-radius:12px;background:#CBD5E1;position:relative;cursor:pointer;transition:.15s;flex-shrink:0}
+.sw i{position:absolute;left:2.5px;top:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--primary)}
+.sw.on i{left:21.5px}
+.save-row{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.sec{font-size:14.5px;font-weight:600;margin:28px 0 18px}
+.sec:first-child{margin-top:0}
+.ibar{background:#E9EEFD;color:#3D5CE5;border-radius:6px;padding:10px 14px;font-size:12.5px;line-height:1.8}
+.bline{margin-top:12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.bline.ok{color:var(--success)}
+.bline.fail{color:var(--danger)}
+.bline .ic{width:14px;height:14px}
+
+/* ============ Markdown 编辑器（依赖使用说明） ============ */
+.mded{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.mded-h{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-light);border-bottom:1px solid var(--border)}
+.mded-h-t{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2)}
+.mded-h .ic{width:14px;height:14px}
+.mded-b{display:flex;min-height:230px}
+.mded-gut{width:36px;background:var(--bg-light);color:var(--text-3);font-size:12px;text-align:right;padding:10px 8px 10px 0;border-right:1px solid var(--border);line-height:20px;user-select:none}
+.mded textarea{flex:1;border:none;resize:vertical;padding:10px 12px;font-size:13px;line-height:20px;min-height:230px;background:#fff}
+.md-view{font-size:13px;line-height:1.8;color:var(--text-1)}
+.md-view h4{font-size:13.5px;margin:12px 0 6px}
+.md-view pre{background:var(--bg-light);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin:8px 0;overflow-x:auto}
+.md-view code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg-light);border-radius:3px;padding:1px 5px;font-size:12px}
+.md-view ul{padding-left:18px;list-style:disc}
+
+/* ============ 弹窗 ============ */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:500;display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
+.mask.open{display:flex;animation:fade .15s}
+.mbox{background:#fff;border-radius:12px;width:460px;max-width:92vw;max-height:78vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:mIn .2s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(-8px)}to{opacity:1;transform:none}}
+.mbox.wide{width:560px}
+.mhead{padding:18px 20px 0;display:flex;align-items:center;gap:10px}
+.mic{width:22px;height:22px;border-radius:50%;background:var(--warning);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mic.info{background:var(--primary)}
+.mtitle{font-size:15.5px;font-weight:600;flex:1}
+.mclose{font-size:18px;color:var(--text-3);cursor:pointer;line-height:1;padding:2px}
+.mclose:hover{color:var(--text-1)}
+.mbody{padding:16px 20px 4px;overflow-y:auto}
+.mfoot{padding:14px 20px 18px;display:flex;justify-content:flex-end;gap:10px}
+.mrow{margin-bottom:15px}
+.mlabel{display:block;font-size:13px;color:var(--text-1);margin-bottom:6px}
+.mlabel .req{color:var(--danger);margin-right:2px}
+.merr{color:var(--danger);font-size:12px;margin-top:4px;display:none}
+.mtip{background:#FDF6EC;color:#B4741A;border-radius:6px;padding:9px 12px;font-size:12.5px;line-height:1.7;margin-bottom:15px}
+.mtip b{color:#9A5D0B}
+
+/* ============ 右侧抽屉 ============ */
+.dmask{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:600;display:none}
+.dmask.open{display:block;animation:fade .15s}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:440px;background:#fff;box-shadow:-12px 0 40px rgba(15,23,42,.14);display:none;flex-direction:column;animation:dIn .2s ease}
+.drawer.open{display:flex}
+.drawer-wide{width:520px}
+@keyframes dIn{from{transform:translateX(40px);opacity:.5}to{transform:none;opacity:1}}
+.dhead{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.dtitle{font-size:14.5px;font-weight:600;flex:1}
+.dclose{width:26px;height:26px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:16px}
+.dclose:hover{background:var(--bg-light);color:var(--text-1)}
+.dbody{flex:1;overflow-y:auto;padding:16px 18px}
+.dsearch{position:relative;margin-bottom:14px}
+.dsearch .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text-3)}
+.dsearch input{width:100%;height:34px;border:1px solid var(--border);border-radius:6px;padding:0 10px 0 32px}
+.dsearch input:focus{border-color:var(--primary)}
+.ditem{border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin-bottom:10px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.12s}
+.ditem:hover{border-color:#B9C6F5}
+.ditem.sel{border-color:var(--primary);background:#F5F8FF}
+.ditem-n{font-size:13px;font-weight:600}
+.ditem-s{font-size:12px;color:var(--text-3);margin-top:2px}
+.ditem-plus{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ditem-plus:hover{border-color:var(--primary);color:var(--primary)}
+.ditem-check{color:var(--primary);flex-shrink:0}
+
+/* ============ 日志详情抽屉内容 ============ */
+.kv{font-size:13px}
+.kv .kvr{display:flex;padding:9px 0;border-bottom:1px dashed #EDF1F7}
+.kv .kvr:last-child{border-bottom:none}
+.kv dt{width:88px;color:var(--text-3);flex-shrink:0}
+.kv dd{flex:1;color:var(--text-1)}
+
+/* ============ Tabs ============ */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-top:18px}
+.tab{padding:10px 18px;font-size:13.5px;color:var(--text-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--text-1)}
+.tab.on{color:var(--primary);border-color:var(--primary);font-weight:600}
+.tab .tbadge{font-size:12px;color:var(--text-3);margin-left:4px;font-weight:400}
+
+/* ============ 信息组（详情页基本信息） ============ */
+.info-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:16px}
+.info-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 24px}
+.ig label{display:block;font-size:12.5px;color:var(--text-3);margin-bottom:4px}
+.ig .v{font-size:13.5px;color:var(--text-1);font-weight:500}
+.ig .v.normal{font-weight:400}
+.sec-card-t{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.sec-card-t .sub-r{display:flex;gap:10px;align-items:center}
+.space-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.space-stats .ss{background:var(--bg-light);border-radius:8px;padding:14px 16px}
+.space-stats .ss label{font-size:12px;color:var(--text-3);display:block}
+.space-stats .ss .v{font-size:19px;font-weight:700;margin-top:4px}
+.space-stats .ss .v .unit{font-size:12px;font-weight:400;color:var(--text-3)}
+
+.idcode{background:#F1F3F7;border-radius:4px;padding:2px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--text-1)}
+.id-copy{cursor:pointer;display:inline-flex;margin-left:4px;color:var(--text-3)}
+.id-copy:hover{color:var(--primary)}
+.id-copy .ic{width:13px;height:13px}
+/* ============ Trace 观测 ============ */
+.trace-tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.tp{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;font-size:12px;background:#F1F3F7;color:var(--text-2)}
+.tp .cdot{width:7px;height:7px;border-radius:50%}
+.tp.st-OK{background:#E6F6EE;color:#14A05F}
+.tp.st-RUN{background:#E9EEFD;color:#3D5CE5}
+.tp.st-ERROR{background:#FCECEC;color:#CC4B4B}
+.tp.st-TIMEOUT{background:#FBF1E4;color:#C77F1A}
+.tp.st-STOP{background:#F1F3F7;color:#64748B}
+.tp.src{background:#fff;border:1px solid var(--border)}
+.ids-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--text-2)}
+.wf-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-top:14px}
+.wf-title{font-size:13.5px;font-weight:600;margin-bottom:14px}
+.wf-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer;border-radius:6px;padding:2px 6px}
+.wf-row:hover{background:#F8FAFD}
+.wf-row.sel{background:#EAF0FE}
+.wf-label{width:64px;font-size:11.5px;color:var(--text-2);display:flex;align-items:center;gap:5px;flex-shrink:0}
+.wf-k{font-size:10px;font-weight:700;padding:1px 4px;border-radius:3px;background:#F1F3F7;color:var(--text-2)}
+.wf-k.k-LLM{background:#E9EEFD;color:#3D5CE5}
+.wf-k.k-TOOL{background:#E6F6EE;color:#14A05F}
+.wf-k.k-USER,.wf-k.k-ASST{background:#F1F3F7;color:#64748B}
+.wf-track{flex:1;position:relative;height:20px}
+.wf-bar{position:absolute;top:4px;height:12px;border-radius:3px;min-width:3px}
+.wf-tick{position:absolute;top:2px;width:3px;height:16px;border-radius:2px;background:#94A3B8}
+.wf-row.sel .wf-track{background:#DDE7FD;border-radius:4px}
+.wf-axis{display:flex;margin-left:74px;font-size:10.5px;color:var(--text-3);margin-top:-2px}
+.wf-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--text-3);align-items:center}
+.wf-legend .li{display:inline-flex;align-items:center;gap:5px}
+.wf-legend .sq{width:10px;height:10px;border-radius:2px}
+.span-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-top:14px}
+.span-tag{display:inline-flex;align-items:center;gap:6px}
+.span-io h4{font-size:12.5px;color:var(--text-3);font-weight:500;margin:14px 0 6px}
+.span-io .io-box{position:relative;background:var(--bg-light);border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.8;color:var(--text-1);white-space:pre-wrap;word-break:break-all}
+.io-copy{position:absolute;right:8px;top:8px;background:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:11.5px;color:var(--text-2);display:inline-flex;gap:4px;align-items:center}
+.io-copy:hover{color:var(--primary);border-color:var(--primary)}
+.tdw{position:absolute;right:0;top:0;bottom:0;width:min(1060px,94vw);background:#F3F6FB;display:none;flex-direction:column;animation:dIn .2s ease;box-shadow:-16px 0 48px rgba(15,23,42,.2)}
+.tdw.open{display:flex}
+.tmask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:700;display:none}
+.tmask.open{display:block;animation:fade .15s}
+.tdw-h{background:#fff;border-bottom:1px solid var(--border);padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.tdw-input-text{flex:1;font-size:13px;line-height:1.75;color:var(--text-1);max-height:96px;overflow-y:auto;word-break:break-all}
+.tdw-b{flex:1;overflow-y:auto;padding:16px 18px}
+.tdw-search{position:relative;margin-top:14px}
+.tdw-search .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text-3)}
+.tdw-search input{width:100%;height:34px;border:1px solid var(--border);border-radius:6px;padding:0 10px 0 32px;background:#fff}
+.tdw-search input:focus{border-color:var(--primary)}
+
+/* ============ 访问链接弹窗 ============ */
+.link-group{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;height:38px;padding:0 8px 0 10px;background:#fff}
+.link-group input{flex:1;border:none;height:100%;font-size:13px;color:var(--text-1);min-width:0;background:transparent}
+.link-copy{width:28px;height:28px;border-radius:5px;color:var(--text-2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.link-copy:hover{background:var(--bg-light);color:var(--primary)}
+.back-btn-txt{width:auto;padding:0 12px;gap:6px;font-size:13px}
+
+/* ============ 其他 ============ */
+.empty{padding:64px 0;text-align:center;color:var(--text-3);font-size:13px}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#1D2939;color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;align-items:center;gap:8px}
+.toast.show{display:flex;animation:tIn .2s}
+@keyframes tIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast.success{background:var(--success)}
+.toast.error{background:var(--danger)}
+.tstat-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.d-OK{background:var(--success)}.d-RUN{background:#3B82F6}.d-ERROR{background:var(--danger)}.d-TIMEOUT{background:var(--warning)}.d-STOP{background:#CBD5E1}
+.mini-bar{display:inline-block;width:46px;height:5px;background:#EDF1F7;border-radius:3px;position:relative;vertical-align:middle;margin-right:7px;overflow:hidden}
+.mini-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ============ 登录页 ============ -->
+<div class="login-page" id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon" id="loginBolt"></div>
+      <div>
+        <div class="login-logo-text">泰隆 AI 管理后台</div>
+        <div class="login-logo-sub">泰隆银行 AI 应用创新平台</div>
+      </div>
+    </div>
+    <div class="login-hint">演示账号：<strong>admin</strong> / <strong>admin123</strong></div>
+    <div class="login-field">
+      <label class="login-label">账号</label>
+      <input class="login-input" id="loginUser" value="admin" placeholder="请输入管理员账号">
+    </div>
+    <div class="login-field">
+      <label class="login-label">密码</label>
+      <input class="login-input" id="loginPass" type="password" value="admin123" placeholder="请输入密码" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" onclick="doLogin()">登 录</button>
+    <div class="login-error" id="loginError">账号或密码错误，请重试</div>
+    
+  </div>
+</div>
+
+<!-- ============ 主应用 ============ -->
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="side-logo">
+      <div class="side-logo-icon" id="sideBolt"></div>
+      <span class="side-logo-text">泰隆 AI 管理后台</span>
+      <button class="side-toggle" id="sideToggle" title="收起/展开菜单"></button>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="side-avatar" title="超级管理员">超</div>
+      <span class="side-foot-name">超级管理员</span>
+      <button class="side-logout" id="btnLogout" title="退出登录"></button>
+    </div>
+  </aside>
+  <main class="main" id="mainHost"></main>
+</div>
+
+<!-- ============ 弹窗 ============ -->
+<div class="mask" id="modalMask">
+  <div class="mbox" id="modalBox"></div>
+</div>
+
+<!-- ============ 右侧抽屉（依赖选择 / 日志详情） ============ -->
+<div class="dmask" id="drawerMask">
+  <div class="drawer" id="drawerA"></div>
+  <div class="drawer drawer-wide" id="drawerB"></div>
+</div>
+
+<!-- ============ Trace 详情抽屉 ============ -->
+<div class="tmask" id="traceMask">
+  <div class="tdw" id="traceDrawer"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   AI应用创新平台 管理后台原型
+   ===================================================== */
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmtGB=n=>(Math.round(n*10)/10).toLocaleString('zh-CN');
+const pad=n=>String(n).padStart(2,'0');
+const fmtDT=d=>`${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmtLogDT=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+/* ============ 图标 ============ */
+const IC={
+  bolt:'<path fill="currentColor" stroke="none" d="M13 2 3.8 13.2h6L8.6 22l9.6-11.2h-6.2z"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+  layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  fence:'<path d="M6 4v16M12 4v16M18 4v16"/><path d="M3 8.5h18M3 14.5h18"/>',
+  comp:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8.5 13h7M8.5 17h4.5"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M6 16l4.5-5 3.5 3.5L19 8"/>',
+  monitor:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+  download:'<path d="M12 3v12M6 11l6 6 6-6M4 21h16"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10.5v5.5M14 10.5v5.5"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  eye:'<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2 21 2M15 7l3.5 3.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  dots:'<circle fill="currentColor" stroke="none" cx="12" cy="5" r="1.7"/><circle fill="currentColor" stroke="none" cx="12" cy="12" r="1.7"/><circle fill="currentColor" stroke="none" cx="12" cy="19" r="1.7"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+  briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+  file:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7"/>'
+};
+const I=(n,st)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${st?` style="${st}"`:''}>${IC[n]||''}</svg>`;
+
+/* ============ Toast / 弹窗 ============ */
+let toastTimer=null;
+function toast(msg,type){const t=$('#toast');t.textContent='';t.className='toast show'+(type?' '+type:'');t.innerHTML=(type==='success'?I('check'):'')+esc(msg);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className='toast'},2200)}
+function openModal(html,wide){$('#modalBox').className='mbox'+(wide?' wide':'');$('#modalBox').innerHTML=html;$('#modalMask').classList.add('open')}
+function closeModal(){$('#modalMask').classList.remove('open')}
+function mHead(title,icon){return `<div class="mhead">${icon?`<span class="mic ${icon==='info'?'info':''}">${icon==='info'?'i':'!'}</span>`:''}<div class="mtitle">${esc(title)}</div><span class="mclose" onclick="closeModal()">×</span></div>`}
+function confirmDlg(opt){
+  openModal(`${mHead(opt.title,'warn')}
+    <div class="mbody"><div style="font-size:13.5px;line-height:1.7;color:var(--text-1)">${opt.html}</div>${opt.tip?`<div class="mtip" style="margin:12px 0 0">${opt.tip}</div>`:''}</div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn ${opt.danger?'btn-dang':'btn-pri'}" id="cfBtn">${esc(opt.okText||'确 定')}</button></div>`);
+  $('#cfBtn').onclick=()=>{closeModal();opt.onOk&&opt.onOk()};
+}
+const hexid=n=>{let s='';const c='0123456789abcdef';for(let i=0;i<n;i++)s+=c[Math.floor(Math.random()*16)];return s};
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function userFormErr(m){const e=$('#uFormErr');if(!e)return toast(m,'error');e.style.display='block';e.textContent=m}
+function copyText(t){try{navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast('已复制到剪贴板','success')}
+
+/* ============ 通用小构件 ============ */
+function avatarHtml(name){const cs=['#4163F5','#16A36A','#E9A23B','#7050E0','#17A09A','#E05252','#3B82F6','#D46B08'];let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="avatar" style="background:${cs[h%cs.length]}">${esc(name.slice(0,1))}</span>`}
+function progHtml(used,total){const p=total>0?Math.min(100,used/total*100):0;const cls=p>90?'dang':(p>=75?'warn':'');return `<div class="prog-wrap"><div class="prog"><i class="${cls}" style="width:${p}%"></i></div><span class="prog-t">${fmtGB(used)} / ${fmtGB(total)} GB</span></div>`}
+function typeTag(t){const m={PC:['monitor','tg-blue'],H5:['globe','tg-green'],'小程序':['phone','tg-purple']};return `<span class="tag ${m[t][1]}">${I(m[t][0])}${t}</span>`}
+function statusTag(s){const m={'已发布':'tg-green','草稿':'tg-gray','已停用':'tg-orange','生成中':'tg-blue','生成失败':'tg-red'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`}
+function pager(total,page,key){
+  const pages=Math.max(1,Math.ceil(total/10));const btns=[];
+  const push=(p,lbl,dis,on)=>btns.push(`<button class="pg${on?' on':''}"${dis?' disabled':''} onclick="setPage('${key}',${p})">${lbl}</button>`);
+  push(page-1,'‹',page<=1);
+  let list=[];for(let i=1;i<=pages;i++){if(pages<=7||i<=2||i>pages-2||Math.abs(i-page)<=1)list.push(i)}
+  let last=0;for(const i of list){if(i-last>1)btns.push('<span class="pg" style="border:none;background:none">…</span>');push(i,i,false,i===page);last=i}
+  push(page+1,'›',page>=pages);
+  return `<div class="pager"><span>共 ${total} 条</span><div class="pg-btns">${btns.join('')}</div></div>`;
+}
+function setPage(key,p){ST.pager[key]=p;render()}
+
+/* =====================================================
+   业务数据
+   ===================================================== */
+const DEPTS=['公司金融部','零售金融部','普惠金融部','风险管理部','科技管理部','运营管理部','计划财务部'];
+const USERS=[
+  {id:1,name:'张明',acc:'TL009821',phone:'13901012233',dept:'公司金融部',quota:10,status:'正常',created:'2026-08-12',last:'2026-12-07 09:42'},
+  {id:2,name:'李婷',acc:'TL010433',phone:'13812348765',dept:'零售金融部',quota:10,status:'正常',created:'2026-08-15',last:'2026-12-07 10:12'},
+  {id:3,name:'王浩',acc:'TL007856',phone:'13755446621',dept:'普惠金融部',quota:10,status:'正常',created:'2026-07-28',last:'2026-12-07 09:35'},
+  {id:4,name:'陈静',acc:'TL012207',phone:'15022331144',dept:'公司金融部',quota:10,status:'正常',created:'2026-09-02',last:'2026-12-06 17:48'},
+  {id:5,name:'刘洋',acc:'TL006512',phone:'18677665533',dept:'零售金融部',quota:5,status:'正常',created:'2026-07-05',last:'2026-12-06 15:20'},
+  {id:6,name:'赵磊',acc:'TL013980',phone:'13144556677',dept:'风险管理部',quota:5,status:'正常',created:'2026-09-18',last:'2026-12-06 18:30'},
+  {id:7,name:'孙洁',acc:'TL009144',phone:'13599887711',dept:'普惠金融部',quota:10,status:'正常',created:'2026-08-20',last:'2026-12-06 16:44'},
+  {id:8,name:'周敏',acc:'TL011568',phone:'18922334455',dept:'运营管理部',quota:10,status:'禁用',created:'2026-08-28',last:'2026-12-03 14:15'},
+  {id:9,name:'吴强',acc:'TL008271',phone:'13666778899',dept:'科技管理部',quota:10,status:'正常',created:'2026-08-05',last:'2026-12-06 10:50'},
+  {id:10,name:'郑雪',acc:'TL014502',phone:'17788990011',dept:'计划财务部',quota:10,status:'正常',created:'2026-10-11',last:'2026-12-05 16:10'},
+  {id:11,name:'何伟',acc:'TL010889',phone:'15800112222',dept:'公司金融部',quota:10,status:'正常',created:'2026-12-06',last:''},
+  {id:12,name:'林芳',acc:'TL012760',phone:'18844556677',dept:'零售金融部',quota:10,status:'正常',created:'2026-09-08',last:'2026-12-06 14:30'},
+  {id:13,name:'徐磊',acc:'TL005437',phone:'13999887766',dept:'风险管理部',quota:10,status:'禁用',created:'2026-06-30',last:'2026-12-05 17:32'}
+];
+const APPS=[
+  {name:'客户经理拜访记录',type:'PC',owner:'张明',created:'2026-12-01',updated:'2026-12-06',status:'已发布',size:1.8},
+  {name:'营销活动登记',type:'小程序',owner:'张明',created:'2026-11-24',updated:'2026-12-05',status:'已发布',size:2.1},
+  {name:'业务事项台账',type:'H5',owner:'张明',created:'2026-11-18',updated:'2026-12-02',status:'已发布',size:1.6},
+  {name:'活动签到二维码',type:'小程序',owner:'张明',created:'2026-12-03',updated:'2026-12-04',status:'已发布',size:1.3},
+  {name:'产品问答知识库',type:'H5',owner:'李婷',created:'2026-11-20',updated:'2026-11-28',status:'已发布',size:1.2},
+  {name:'客户回访计划',type:'小程序',owner:'李婷',created:'2026-12-02',updated:'2026-12-02',status:'草稿',size:0.9},
+  {name:'营销话术助手',type:'H5',owner:'李婷',created:'2026-11-12',updated:'2026-11-25',status:'已发布',size:1.1},
+  {name:'理财到期提醒工具',type:'PC',owner:'王浩',created:'2026-11-10',updated:'2026-12-04',status:'已发布',size:3.4},
+  {name:'网点晨会看板',type:'PC',owner:'王浩',created:'2026-10-28',updated:'2026-11-30',status:'已发布',size:2.8},
+  {name:'存量客户筛查',type:'PC',owner:'王浩',created:'2026-12-05',updated:'2026-12-06',status:'草稿',size:3.2},
+  {name:'客户满意度调查',type:'H5',owner:'陈静',created:'2026-11-15',updated:'2026-11-22',status:'已发布',size:1.5},
+  {name:'投诉处理跟踪',type:'H5',owner:'陈静',created:'2026-11-26',updated:'2026-12-03',status:'已发布',size:1.7},
+  {name:'大堂活动登记',type:'小程序',owner:'陈静',created:'2026-12-01',updated:'2026-12-01',status:'已发布',size:1.3},
+  {name:'网点排班登记',type:'小程序',owner:'刘洋',created:'2026-11-22',updated:'2026-11-30',status:'已发布',size:1.1},
+  {name:'会议纪要整理',type:'H5',owner:'刘洋',created:'2026-12-06',updated:'2026-12-06',status:'草稿',size:1.0},
+  {name:'信贷材料核对助手',type:'PC',owner:'赵磊',created:'2026-11-08',updated:'2026-11-26',status:'已发布',size:2.6},
+  {name:'反洗钱台账',type:'H5',owner:'赵磊',created:'2026-11-19',updated:'2026-12-06',status:'已发布',size:2.3},
+  {name:'对公业务资料清单',type:'H5',owner:'孙洁',created:'2026-10-30',updated:'2026-11-10',status:'已发布',size:0.9},
+  {name:'贷后回访提醒',type:'小程序',owner:'孙洁',created:'2026-12-04',updated:'2026-12-05',status:'草稿',size:0.7},
+  {name:'员工费用自查',type:'PC',owner:'周敏',created:'2026-09-14',updated:'2026-10-20',status:'已停用',size:0.8},
+  {name:'监管报表核对',type:'PC',owner:'吴强',created:'2026-10-15',updated:'2026-11-21',status:'已发布',size:2.1},
+  {name:'系统操作指引',type:'H5',owner:'吴强',created:'2026-11-05',updated:'2026-11-18',status:'已发布',size:1.8},
+  {name:'营业厅排队看板',type:'PC',owner:'郑雪',created:'2026-12-05',updated:'2026-12-06',status:'已发布',size:1.2},
+  {name:'培训考试答题',type:'H5',owner:'林芳',created:'2026-11-02',updated:'2026-11-20',status:'已发布',size:3.0},
+  {name:'新员工学习打卡',type:'小程序',owner:'林芳',created:'2026-09-25',updated:'2026-10-12',status:'已停用',size:2.5},
+  {name:'授权书在线填写',type:'小程序',owner:'吴强',created:'2026-12-07',updated:'2026-12-07',status:'生成中',size:0.5},
+  {name:'网点活动问卷',type:'H5',owner:'陈静',created:'2026-12-06',updated:'2026-12-07',status:'生成失败',size:0.4},
+  {name:'资产盘点台账',type:'PC',owner:'徐磊',created:'2026-10-08',updated:'2026-12-01',status:'已发布',size:8.9}
+];
+const userUsed=name=>+APPS.filter(a=>a.owner===name).reduce((s,a)=>s+a.size,0).toFixed(1);
+const userApps=name=>APPS.filter(a=>a.owner===name);
+
+/* ============ 依赖 ============ */
+const DEPS=[
+  {name:'antd',ver:'5.21.4',intro:'UI组件库',hash:'f50c0da849226c46',created:'2026-11-20',doc:"## 引入方式\n```js\nimport { Button, Table, Form } from 'antd';\n```\n## 使用说明\n- 组件按需引入，避免全量打包\n- 表格分页统一使用受控模式"},
+  {name:'echarts',ver:'5.6.0',intro:'图表组件库',hash:'3b7e21c04ad95f18',created:'2026-11-20',doc:"## 引入方式\n```js\nimport * as echarts from 'echarts';\n```\n## 使用说明\n- 容器需指定高度后再初始化"},
+  {name:'dayjs',ver:'1.11.13',intro:'格式化时间库',hash:'9a2cf0581de4b730',created:'2026-11-20',doc:''},
+  {name:'@visactor/taro-vchart',ver:'2.2.2',intro:'小程序 taro 图表组件库',hash:'5c81da92f0e36b74',created:'2026-11-22',doc:''},
+  {name:'antd-mobile',ver:'5.43.0',intro:'H5 UI组件库',hash:'e04b7f39a2c8d561',created:'2026-11-22',doc:"## 引入方式\n```js\nimport { Button, DatePicker } from 'antd-mobile';\n```"},
+  {name:'three',ver:'0.187.0',intro:'3D 依赖库',hash:'71f9c2ea50d8b943',created:'2026-11-25',doc:''},
+  {name:'@ant-design/icons',ver:'5.6.1',intro:'PC的antd UI组件库的图标组件库',hash:'c25d09e8f14a3b67',created:'2026-11-25',doc:''},
+  {name:'@nutui/icons-react-taro',ver:'3.0.2-cpp.3.beta.9',intro:'小程序taro组件库',hash:'8d3a57c091ef2b40',created:'2026-11-28',doc:''},
+  {name:'ahooks',ver:'3.9.7',intro:'',hash:'a94e0f26dcb83157',created:'2026-11-28',doc:''},
+  {name:'@videojs/react',ver:'10.8.0',intro:'视频能力',hash:'f18c6b049da75e23',created:'2026-12-01',doc:''},
+  {name:'@uiw/react-amap',ver:'7.1.6',intro:'',hash:'460be8a17cd2f905',created:'2026-12-03',doc:''},
+  {name:'@taroify/core',ver:'1.0.6',intro:'',hash:'b75d4c0892fa16e3',created:'2026-12-03',doc:''}
+];
+
+/* ============ 围栏 ============ */
+const FENCES=[
+  {no:32,name:'H5',type:'H5',isDefault:true,deps:['antd-mobile@5.43.0','echarts@5.6.0','dayjs@1.11.13'],intro:'H5 应用默认围栏，覆盖移动端页面与基础图表能力',created:'2026-12-04',creator:'yangfei'},
+  {no:31,name:'小程序',type:'小程序',isDefault:true,deps:['@taroify/core@1.0.6','@visactor/taro-vchart@2.2.2','@nutui/icons-react-taro@3.0.2-cpp.3.beta.9','dayjs@1.11.13'],intro:'小程序应用默认围栏，基于 Taro 体系',created:'2026-12-07',creator:'yangfei'},
+  {no:30,name:'PC 3D',type:'PC',isDefault:false,deps:['three@0.187.0','antd@5.21.4','echarts@5.6.0'],intro:'含 3D 渲染能力的 PC 围栏，用于可视化大屏类应用',created:'2026-12-03',creator:'yangfei'},
+  {no:29,name:'PC',type:'PC',isDefault:true,deps:['antd@5.21.4','echarts@5.6.0','dayjs@1.11.13','@ant-design/icons@5.6.1','ahooks@3.9.7','@uiw/react-amap@7.1.6','@videojs/react@10.8.0','three@0.187.0'],intro:'PC 应用默认围栏，覆盖管理类应用常用组件',created:'2026-12-05',creator:'yangfei'}
+];
+
+/* ============ 平台使用日志 ============ */
+const LOGS=[
+  {time:'2026-12-07 10:58:00',user:'张明',dept:'公司金融部',end:'前台',action:'编辑应用',ok:1,note:'修改「客户经理拜访记录」列表页字段'},
+  {time:'2026-12-07 11:20:00',user:'张明',dept:'公司金融部',end:'前台',action:'访问应用',ok:1,note:'打开应用「客户经理拜访记录」'},
+  {time:'2026-12-07 10:52:00',user:'管理员',dept:'科技管理部',end:'后台',action:'调整存储配额',ok:1,note:'将李婷存储配额由 5 GB 调整为 10 GB'},
+  {time:'2026-12-07 10:46:00',user:'王浩',dept:'普惠金融部',end:'前台',action:'新建应用',ok:0,note:'应用生成失败：依赖构建超时，请重试'},
+  {time:'2026-12-07 10:30:00',user:'张明',dept:'公司金融部',end:'前台',action:'编辑应用',ok:1,note:'修改「营销活动登记」报名表单'},
+  {time:'2026-12-07 10:12:00',user:'李婷',dept:'零售金融部',end:'前台',action:'新建应用',ok:1,note:'新建应用「客户回访计划」'},
+  {time:'2026-12-07 09:42:00',user:'张明',dept:'公司金融部',end:'前台',action:'登录平台',ok:1,note:'账号 TL009821 登录成功'},
+  {time:'2026-12-07 09:35:00',user:'陈静',dept:'公司金融部',end:'前台',action:'登录平台',ok:0,note:'账号或密码错误，连续失败 2 次'},
+  {time:'2026-12-07 09:20:00',user:'管理员',dept:'科技管理部',end:'后台',action:'禁用用户',ok:1,note:'禁用「周敏」：离职交接，账号停用'},
+  {time:'2026-12-06 18:24:00',user:'赵磊',dept:'风险管理部',end:'前台',action:'发布应用',ok:1,note:'发布「反洗钱台账」'},
+  {time:'2026-12-06 17:05:00',user:'管理员',dept:'科技管理部',end:'后台',action:'删除应用',ok:1,note:'删除违规应用「理财收益测算器」：未经审批展示收益测算数据'},
+  {time:'2026-12-06 16:40:00',user:'孙洁',dept:'普惠金融部',end:'前台',action:'编辑应用',ok:1,note:'修改「对公业务资料清单」资料分类'},
+  {time:'2026-12-06 15:12:00',user:'刘洋',dept:'零售金融部',end:'前台',action:'新建应用',ok:1,note:'新建应用「会议纪要整理」'},
+  {time:'2026-12-06 14:30:00',user:'林芳',dept:'零售金融部',end:'前台',action:'登录平台',ok:1,note:'账号 TL012760 登录成功'},
+  {time:'2026-12-06 11:18:00',user:'管理员',dept:'科技管理部',end:'后台',action:'新增用户',ok:1,note:'新增用户「何伟」，初始配额 10 GB'},
+  {time:'2026-12-05 17:30:00',user:'徐磊',dept:'风险管理部',end:'前台',action:'编辑应用',ok:0,note:'内容审核未通过：应用简介包含外部联系方式'},
+  {time:'2026-12-05 16:02:00',user:'郑雪',dept:'计划财务部',end:'前台',action:'新建应用',ok:1,note:'新建应用「营业厅排队看板」'},
+  {time:'2026-12-05 15:47:00',user:'管理员',dept:'科技管理部',end:'后台',action:'重置密码',ok:1,note:'重置「周敏」登录密码'},
+  {time:'2026-12-05 14:20:00',user:'王浩',dept:'普惠金融部',end:'前台',action:'登录平台',ok:1,note:'账号 TL007856 登录成功'},
+  {time:'2026-12-04 16:48:00',user:'管理员',dept:'科技管理部',end:'后台',action:'新建围栏',ok:1,note:'新建围栏「小程序」并设为默认'},
+  {time:'2026-12-04 15:33:00',user:'李婷',dept:'零售金融部',end:'前台',action:'编辑应用',ok:1,note:'修改「产品问答知识库」问答对'},
+  {time:'2026-12-03 14:15:00',user:'周敏',dept:'运营管理部',end:'前台',action:'登录平台',ok:1,note:'账号 TL011568 登录成功'},
+  {time:'2026-12-03 09:40:00',user:'管理员',dept:'科技管理部',end:'后台',action:'启用用户',ok:1,note:'启用「徐磊」：停用期满恢复使用'}
+];
+function addLog(action,ok,note){
+  const now=new Date();
+  LOGS.unshift({time:fmtLogDT(now),user:'管理员',dept:'科技管理部',end:'后台',action,ok:ok?1:0,note});
+}
+
+/* =====================================================
+   Trace 观测数据
+   ===================================================== */
+const rfloat=(a,b,d)=>+(a+Math.random()*(b-a)).toFixed(d);
+const uuid=()=>`${hexid(8)}-${hexid(4)}-${hexid(4)}-${hexid(4)}-${hexid(12)}`;
+const AGENT_LIST=['tailong_coding_leader','tailong_architect','tailong_coding_pc','tailong_coding_h5','tailong_coding_miniapp','tailong_spec','tailong_review'];
+const MODEL_LIST=['glm-5.3-flash','deepseek-v4-flash'];
+const DEMO_APPS=['客户经理拜访记录','网点晨会看板','客户满意度调查','反洗钱台账','营业厅排队看板','理财到期提醒工具','培训考试答题'];
+const DEMO_FEATS=['数据导出','分页查询','拍照上传','扫码签到','图表统计'];
+const TOOLS=['read_file','write_file','run_build','browser_read','db_query','search_docs'];
+function pickAgent(){const r=Math.random();return r<.25?'tailong_coding_leader':r<.40?'tailong_architect':r<.58?'tailong_coding_pc':r<.70?'tailong_coding_h5':r<.82?'tailong_coding_miniapp':r<.92?'tailong_spec':'tailong_review'}
+function isParentAgent(a){return a==='tailong_coding_leader'||a==='tailong_architect'}
+const IN_T=[
+ '[TEAM_WAKE]系统提示(不是用户本人说的话):应用生成有新进展(见上文最近的团队事件块;本轮若没有新的团队事件块,就处理上一轮还没处理完的事项,平台替你开了这一轮)。请以队长身份推进不依赖用户决定的工作;该转交转交、该派活派活,冻结需求、改既有对象这类要用户拍板的事不要自己定,写成待决项、挂起依赖它的任务。不需要向用户寒暄;用户回来时会看到你这轮的回复。',
+ '[TEAM_MESSAGES] 你（{agent}）收到 1 条团队消息: — 来自 tailong_coding_leader:「{app}」列表页需要补充{feat}能力,请继续编码,完成后落盘并回报构建结果。',
+ '用户输入:帮我做一个{app},支持{feat},界面简洁一点,整体参考行内系统风格,移动端也要能用。',
+ '[TOOL_RESULT] 读取文件 /apps/{aid}/src/pages/list.jsx 完成,共 {n} 行,未发现阻塞问题,可继续修改。',
+ '继续本次交付:恢复构建已落盘 preview/build-{bid}/report.json,检查两条关键路径后给出结论,不要重复执行已完成步骤。',
+ '[TEAM_MESSAGES] 你（tailong_architect）收到 1 条团队消息: — 来自 tailong_coding_leader:请输出「{app}」的页面结构方案,重点说明列表、详情与{feat}三块的拆分和接口边界。'
+];
+const OUT_T=[
+ '本轮已完成列表页分页与导出改造:分页采用游标方案,导出走异步任务,文件落盘后通过团队消息回传下载地址。两条关键路径已复测通过,详情见构建报告。',
+ '前端精度校验已完成并通过审核:金额与利率字段均已增加 4 位小数校验,超限只做拦截提示,不改值、不静默舍入,「>0 即通过」保留;编译与运行时检查通过。',
+ '已完成「{app}」第 {r} 轮修改:调整列表列宽与排序默认值,修复日期筛选跨天问题,构建通过,预览链接已同步到会话。',
+ '本轮未产生代码变更:确认需求边界后冻结,等待用户补充字段口径;待决项已挂在任务组里,用户回来时会看到本轮回复。',
+ '已生成页面结构方案:列表页(筛选+表格+分页)、详情页(基本信息+附件)、导出弹窗(参数+进度),工作量约 2 轮生成,已派发 coding 岗位开始编码。'
+];
+function genSpans(lat,status,model){
+  const spans=[{k:'USER',label:'user',s:0,e:+(lat*0.004).toFixed(2)}];
+  let t=lat*0.004;const steps=rint(2,4);
+  for(let i=0;i<steps;i++){
+    const d=lat*(0.18+Math.random()*0.22);
+    spans.push({k:'LLM',label:model,s:+t.toFixed(2),e:+Math.min(t+d,lat*0.97).toFixed(2)});t+=d;
+    if(i<steps-1&&Math.random()<0.7){
+      const td=lat*(0.04+Math.random()*0.1);
+      const fail=status==='ERROR'&&Math.random()<0.55;
+      spans.push({k:fail?'TOOLFAIL':'TOOL',label:TOOLS[rint(0,TOOLS.length-1)],s:+t.toFixed(2),e:+Math.min(t+td,lat*0.98).toFixed(2)});t+=td;
+    }
+  }
+  spans.push({k:'ASST',label:'assistant',s:+t.toFixed(2),e:+lat.toFixed(2)});
+  return spans;
+}
+function mkInput(agent){const t=IN_T[rint(0,IN_T.length-1)];const app=DEMO_APPS[rint(0,DEMO_APPS.length-1)];
+  return t.replace('{agent}',agent).replace(/\{app\}/g,app).replace(/\{feat\}/g,DEMO_FEATS[rint(0,DEMO_FEATS.length-1)]).replace('{aid}',rint(1000,1100)).replace('{n}',rint(120,480)).replace('{bid}',rint(2000,2100))}
+function mkOutput(status){if(status==='RUN')return '进行中:本轮正在执行列表页改造,已完成筛选组件编码,构建与回归将在完成后回报。';
+  let t=OUT_T[rint(0,OUT_T.length-1)];return t.replace(/\{app\}/g,DEMO_APPS[rint(0,DEMO_APPS.length-1)]).replace('{r}',rint(1,4))}
+function genTraces(){
+  const rows=[];const sessGroups=[];
+  const now=new Date(2026,11,7,17,30,0);
+  let cur=null,curSize=0;
+  const newSess=()=>{cur={sid:uuid(),start:null,agent:null,rounds:0,tok:0,status:'OK'};sessGroups.push(cur);curSize=0};
+  const mkRow=(status,agoMin,srcForce)=>{
+    if(!cur||curSize>=cur.cap){newSess();cur.cap=rint(1,8)}
+    if(curSize===0){cur.agent=pickAgent()}
+    curSize++;cur.rounds++;
+    const agent=Math.random()<0.55?cur.agent:pickAgent();
+    const model=Math.random()<0.8?MODEL_LIST[0]:MODEL_LIST[1];
+    const src=srcForce||(Math.random()<0.95?'PROD':'EVAL');
+    let lat;const u=Math.random();
+    if(status==='OK')lat=u<0.6?rfloat(6,25,1):u<0.9?rfloat(25,80,1):rfloat(80,200,1);
+    else if(status==='ERROR')lat=rfloat(5,60,1);
+    else if(status==='STOP')lat=rfloat(300,700,1);
+    else if(status==='TIMEOUT')lat=rfloat(90,300,1);
+    else lat=rfloat(400,900,1);
+    let ftb=(status==='STOP'||status==='TIMEOUT'||Math.random()<0.15)?null:rfloat(0.8,5,2);
+    let tin=Math.round(3000*Math.pow(5,Math.random()*3)*(isParentAgent(agent)?1.4:1));
+    let tout=rint(80,5200);
+    if(status==='RUN'){if(Math.random()<0.5){tin=0;tout=0}else{tin=rint(8000,60000);tout=rint(50,300)}}
+    const t=new Date(now.getTime()-agoMin*60000);
+    const row={id:uuid(),agent,ver:'v'+rint(8,13),model,src,status,tools:status==='RUN'?rint(0,25):status==='STOP'?rint(2,18):Math.random()<0.4?0:rint(1,12),tin,tout,ftb,lat,t,sess:cur.sid,round:cur.rounds,input:mkInput(agent),output:mkOutput(status),spans:genSpans(lat,status,model),parent:isParentAgent(agent)};
+    cur.tok+=tin+tout;
+    if(status==='ERROR'||(cur.status==='OK'&&status==='TIMEOUT'))cur.status=status==='ERROR'?'ERROR':'TIMEOUT';
+    else if(status==='RUN'&&cur.status==='OK')cur.status='RUN';
+    if(!cur.start)cur.start=t;
+    rows.push(row);
+  };
+  // 今日：OK 186 / ERROR 9 / STOP 15 / RUN 3
+  const todays=[];
+  for(let i=0;i<186;i++)todays.push('OK');
+  for(let i=0;i<9;i++)todays.push('ERROR');
+  for(let i=0;i<15;i++)todays.push('STOP');
+  for(let i=0;i<3;i++)todays.push('RUN');
+  todays.forEach(st=>mkRow(st,rint(2,510)));
+  // 最近三条压到刚刚
+  rows.slice().sort((a,b)=>b.t-a.t).slice(0,3).forEach((r,k)=>{r.t=new Date(now.getTime()-(20+k*25)*1000)});
+  // 近7天（不含今日）
+  for(let i=0;i<38;i++)mkRow('OK',rint(1440,10080),'PROD');
+  for(let i=0;i<4;i++)mkRow('ERROR',rint(1440,10080),'PROD');
+  for(let i=0;i<2;i++)mkRow('TIMEOUT',rint(1440,10080),'PROD');
+  for(let i=0;i<2;i++)mkRow('STOP',rint(1440,10080),'PROD');
+  // 近30天
+  for(let i=0;i<46;i++)mkRow('OK',rint(11520,40320),'PROD');
+  for(let i=0;i<3;i++)mkRow('ERROR',rint(11520,40320),'PROD');
+  for(let i=0;i<2;i++)mkRow('STOP',rint(11520,40320),'PROD');
+  const sessions=sessGroups.map(g=>({sid:g.sid,agent:g.agent,start:g.start,rounds:g.rounds,tok:g.tok,status:g.status==='ERROR'?'ERROR':g.status==='TIMEOUT'?'TIMEOUT':g.status==='RUN'?'RUN':'OK',traces:rows.filter(r=>r.sess===g.sid)}));
+  rows.sort((a,b)=>b.t-a.t);
+  return {rows,sessions,now};
+}
+const TRACE=genTraces();
+TRACE.rows.forEach(r=>{if(r.parent)r.subTok=TRACE.rows.filter(x=>x.sess===r.sess&&!x.parent).reduce((s,x)=>s+x.tin+x.tout,0)});
+
+/* ============ 全局状态 ============ */
+const ST={
+  page:'users',pager:{users:1,apps:1,storage:1,logs:1,trace:1,sess:1},
+  userQ:{kw:'',dept:'',status:''},appQ:{kw:'',owner:'',dept:'',type:'',status:'',date:''},
+  stoQ:{kw:'',dept:'',usage:''},logQ:{d1:'',d2:'',kw:'',action:'',end:''},
+  userTab:0,userDetail:null,appDetail:null,userEditId:null,userFrom:'users',
+  fenceDraft:null,depDraft:null,
+  trace:{time:'today',src:'all',agent:'all',model:'all',q:'',chips:new Set(),tab:'trace',sortKey:'',sortDir:1},
+  traceCur:null,spanCur:null
+};
+
+/* =====================================================
+   路由 / 登录 / 用户管理
+   ===================================================== */
+const MENUS=[
+  {group:'平台管理',items:[['users','用户管理','user'],['apps','应用管理','layout'],['storage','存储空间管理','db']]},
+  {group:'开发配置',items:[['fences','围栏管理','fence'],['deps','依赖管理','comp']]},
+  {group:'日志管理',items:[['logs','平台使用日志','doc'],['trace','智能体 Trace 日志','chart']]}
+];
+const PARENT={userDetail:'users',userAdd:'users',userEdit:'users',appDetail:'apps',fenceForm:'fences',fenceDetail:'fences',depForm:'deps',depDetail:'deps'};
+function renderNav(){
+  const act=PARENT[ST.page]||ST.page;
+  $('#sideNav').innerHTML=MENUS.map(g=>`<div class="side-group">${g.group}</div>`+g.items.map(it=>`<div class="side-item${it[0]===act?' on':''}" title="${it[1]}" onclick="go('${it[0]}')">${I(it[2])}<span class="side-item-text">${it[1]}</span></div>`).join('')).join('');
+}
+function go(p){ST.page=p;render();window.scrollTo(0,0)}
+function render(){
+  renderNav();
+  const h=$('#mainHost');
+  ({users:renderUsers,userAdd:renderUserAdd,userEdit:renderUserEdit,userDetail:renderUserDetail,apps:renderApps,appDetail:renderAppDetail,storage:renderStorage,fences:renderFences,fenceForm:renderFenceForm,fenceDetail:renderFenceDetail,deps:renderDeps,depForm:renderDepForm,depDetail:renderDepDetail,logs:renderLogs,trace:renderTrace}[ST.page]||renderUsers)();
+}
+function opts(arr,cur){return arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('')}
+function backHead(title){return `<div class="form-head"><button class="back-btn" onclick="go('${PARENT[ST.page]}')">${I('left')}</button><h1>${esc(title)}</h1></div>`}
+
+/* ============ 登录 ============ */
+function doLogin(){
+  const u=$('#loginUser').value.trim(),p=$('#loginPass').value;
+  if(u==='admin'&&p==='admin123'){$('#loginPage').style.display='none';$('#app').classList.add('logged-in');go('users')}
+  else $('#loginError').style.display='block';
+}
+function doLogout(){
+  confirmDlg({title:'退出登录',html:'确定要退出管理后台吗？',okText:'退出登录',onOk:()=>{addLog('退出登录',1,'管理员退出管理后台');$('#app').classList.remove('logged-in');$('#loginPage').style.display='flex'}});
+}
+
+/* ============ 用户管理 ============ */
+function queryUsers(){
+  ST.userQ={kw:$('#qUKw').value.trim(),dept:$('#qUDept').value,status:$('#qUStatus').value};
+  ST.pager.users=1;render();
+}
+function resetUsers(){ST.userQ={kw:'',dept:'',status:''};ST.pager.users=1;render()}
+function userFilter(list){const q=ST.userQ;
+  return list.filter(u=>(!q.kw||u.name.includes(q.kw)||u.phone.includes(q.kw))&&(!q.dept||u.dept===q.dept)&&(!q.status||u.status===q.status));}
+function renderUsers(){
+  const all=userFilter(USERS);
+  const total=all.length,pg=Math.min(ST.pager.users,Math.max(1,Math.ceil(total/10)));
+  const list=all.slice((pg-1)*10,pg*10);
+  const q=ST.userQ;
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>用户管理</h1></div></div>
+    <div class="qbar">
+      <div class="qf"><label>用户信息</label><input class="qi" id="qUKw" value="${esc(q.kw)}" placeholder="姓名 / 手机号" onkeydown="if(event.key==='Enter')queryUsers()"></div>
+      <div class="qf"><label>所属部门</label><select class="qi" id="qUDept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
+      <div class="qf"><label>用户状态</label><select class="qi" id="qUStatus"><option value="">全部</option>${opts(['正常','禁用'],q.status)}</select></div>
+      <div class="q-tools"><button class="btn btn-pri" onclick="queryUsers()">查 询</button><button class="btn btn-ghost" onclick="resetUsers()">重 置</button></div>
+    </div>
+    <div class="list-tools"><button class="btn btn-pri" onclick="go('userAdd')">${I('plus')} 新增用户</button></div>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:980px"><thead><tr>
+      <th>用户姓名</th><th>手机号</th><th>所属部门</th><th>应用数量</th><th>存储空间</th><th>最近登录时间</th><th>用户状态</th><th>操作</th></tr></thead><tbody>
+      ${list.map(u=>{
+        const used=userUsed(u.name);
+        return `<tr class="row-click" onclick="goUser(${u.id},0,'users')">
+        <td><div class="u-cell">${avatarHtml(u.name)}<span class="cell-strong">${esc(u.name)}</span></div></td>
+        <td>${esc(u.phone)}</td><td>${esc(u.dept)}</td>
+        <td>${userApps(u.name).length} 个</td>
+        <td>${progHtml(used,u.quota)}</td>
+        <td class="td-sub">${esc(u.last||'—')}</td>
+        <td><span class="tag ${u.status==='正常'?'tg-green':'tg-gray'}">${u.status}</span></td>
+        <td class="ops-cell" onclick="event.stopPropagation()"><span class="op" onclick="goUserEdit(${u.id})">编辑</span><span class="op" onclick="openResetPwd(${u.id})">重置密码</span><span class="op ${u.status==='正常'?'red':''}" onclick="toggleUser(${u.id})">${u.status==='正常'?'禁用':'启用'}</span></td>
+      </tr>`}).join('')}
+      ${list.length===0?'<tr><td colspan="8"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'users')}</div></div>`;
+}
+function goUser(id,tab,from){ST.userDetail=id;ST.userTab=tab||0;ST.userFrom=from||'users';go('userDetail')}
+function goUserEdit(id){ST.userEditId=id;go('userEdit')}
+
+/* ============ 新增用户（独立页面） ============ */
+function renderUserAdd(){
+  $('#mainHost').innerHTML=`<div class="page">
+    ${backHead('新增用户')}
+    <div class="form-wrap">
+      <div class="frow"><div class="flabel"><span class="req">*</span>用户姓名：</div><div class="fctrl"><input class="fin" id="fName" placeholder="请输入真实姓名"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>登录账号：</div><div class="fctrl"><input class="fin" id="fAcc" placeholder="请输入唯一登录账号，如 TL009821"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>手机号：</div><div class="fctrl"><input class="fin" id="fPhone" placeholder="请输入 11 位手机号" maxlength="11"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>所属部门：</div><div class="fctrl"><select class="fin" id="fDept"><option value="">请选择部门</option>${opts(DEPTS)}</select></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>存储空间配额：</div><div class="fctrl"><input class="fin" id="fQuota" type="number" min="1" value="10" placeholder="单位 GB"></div></div>
+      <div class="ibar">初始密码默认为手机号后六位，用户首次登录后建议修改密码。</div>
+      <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="go('users')">取 消</button><button class="btn btn-pri" style="min-width:118px" onclick="saveUserAdd()">保 存</button></div>
+    </div>
+  </div>`;
+}
+function saveUserAdd(){
+  const name=$('#fName').value.trim(),acc=$('#fAcc').value.trim(),phone=$('#fPhone').value.trim();
+  const dept=$('#fDept').value,quota=+$('#fQuota').value;
+  if(!name)return toast('请输入用户姓名','error');
+  if(!acc)return toast('请输入登录账号','error');
+  if(USERS.some(u=>u.acc===acc))return toast('登录账号已存在','error');
+  if(!/^1\d{10}$/.test(phone))return toast('请输入正确的 11 位手机号','error');
+  if(!dept)return toast('请选择所属部门','error');
+  if(!(quota>0))return toast('存储空间配额必须大于 0','error');
+  const now=new Date();
+  USERS.push({id:Math.max(...USERS.map(u=>u.id))+1,name,acc,phone,dept,quota,status:'正常',created:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,last:''});
+  addLog('新增用户',1,`新增用户「${name}」，初始密码为手机号后六位`);
+  toast('用户创建成功，初始密码为手机号后六位','success');
+  go('users');
+}
+
+/* ============ 编辑用户（独立页面） ============ */
+function renderUserEdit(){
+  const u=USERS.find(x=>x.id===ST.userEditId);
+  if(!u){go('users');return}
+  $('#mainHost').innerHTML=`<div class="page">
+    ${backHead('编辑用户')}
+    <div class="form-wrap">
+      <div class="frow"><div class="flabel"><span class="req">*</span>用户姓名：</div><div class="fctrl"><input class="fin" id="fName" value="${esc(u.name)}"></div></div>
+      <div class="frow"><div class="flabel">登录账号：</div><div class="fctrl"><input class="fin" value="${esc(u.acc)}" readonly></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>手机号：</div><div class="fctrl"><input class="fin" id="fPhone" value="${esc(u.phone)}" maxlength="11"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>所属部门：</div><div class="fctrl"><select class="fin" id="fDept">${opts(DEPTS,u.dept)}</select></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>存储空间配额：</div><div class="fctrl"><input class="fin" id="fQuota" type="number" min="1" value="${u.quota}" placeholder="单位 GB"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>用户状态：</div><div class="fctrl"><select class="fin" id="fStatus">${opts(['正常','禁用'],u.status)}</select></div></div>
+      <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="go('users')">取 消</button><button class="btn btn-pri" style="min-width:118px" onclick="saveUserEdit()">保 存</button></div>
+    </div>
+  </div>`;
+}
+function saveUserEdit(){
+  const u=USERS.find(x=>x.id===ST.userEditId);
+  const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),dept=$('#fDept').value,quota=+$('#fQuota').value,status=$('#fStatus').value;
+  if(!name)return toast('请输入用户姓名','error');
+  if(!/^1\d{10}$/.test(phone))return toast('请输入正确的 11 位手机号','error');
+  const used=userUsed(name);
+  if(!(quota>0))return toast('存储空间配额必须大于 0','error');
+  if(quota<used)return toast(`配额不能低于已用空间 ${fmtGB(used)} GB`,'error');
+  const oldQ=u.quota,oldS=u.status;
+  u.name=name;u.phone=phone;u.dept=dept;u.quota=quota;u.status=status;
+  const notes=[];
+  if(quota!==oldQ)notes.push(`配额由 ${oldQ} GB 调整为 ${quota} GB`);
+  if(status!==oldS)notes.push(`状态由${oldS}改为${status}`);
+  addLog('编辑用户',1,`编辑用户「${name}」${notes.length?'：'+notes.join('，'):''}`);
+  toast('用户信息已更新','success');
+  go('users');
+}
+
+/* ============ 重置密码（居中弹窗） ============ */
+function openResetPwd(id){
+  const u=USERS.find(x=>x.id===id);
+  const pwd=u.phone.slice(-6);
+  openModal(`${mHead('重置密码')}
+    <div class="mbody">
+      <div class="mtip" style="margin:0 0 14px">重置后，初始密码默认为用户手机号后六位。</div>
+      <div class="mrow"><label class="mlabel">重置后的初始密码</label><div style="background:var(--bg-light);border-radius:6px;padding:10px 14px;font-size:18px;font-weight:700;letter-spacing:3px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--primary)">${esc(pwd)}</div></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="doResetPwd(${u.id})">确认重置</button></div>`);
+}
+function doResetPwd(id){
+  const u=USERS.find(x=>x.id===id);
+  const pwd=u.phone.slice(-6);
+  addLog('重置密码',1,`重置「${u.name}」登录密码，初始密码为手机号后六位`);
+  closeModal();toast(`密码已重置，初始密码为 ${pwd}`,'success');
+}
+function toggleUser(id){
+  const u=USERS.find(x=>x.id===id);
+  if(u.status==='正常'){
+    confirmDlg({title:'禁用用户',html:`确定要禁用用户「${esc(u.name)}」吗？禁用后该用户将无法登录前台平台。`,okText:'禁 用',danger:true,
+      onOk:()=>{u.status='禁用';addLog('禁用用户',1,`禁用「${u.name}」`);toast('用户已禁用','success');render()}});
+  }else{
+    confirmDlg({title:'启用用户',html:`确定要启用用户「${esc(u.name)}」吗？启用后恢复前台使用资格。`,okText:'启 用',
+      onOk:()=>{u.status='正常';addLog('启用用户',1,`启用「${u.name}」`);toast('用户已启用','success');render()}});
+  }
+}
+function openQuota(id){
+  const u=USERS.find(x=>x.id===id);ST.userEditId=id;
+  const used=userUsed(u.name);
+  openModal(`${mHead('调整配额')}
+    <div class="mbody">
+      <div class="kv" style="margin-bottom:16px">
+        <div class="kvr"><dt>用户姓名</dt><dd>${esc(u.name)}</dd></div>
+        <div class="kvr"><dt>当前配额</dt><dd>${fmtGB(u.quota)} GB</dd></div>
+        <div class="kvr"><dt>已使用空间</dt><dd>${fmtGB(used)} GB</dd></div>
+        <div class="kvr"><dt>调整后剩余</dt><dd id="qPreview">${fmtGB(Math.max(0,u.quota-used))} GB</dd></div>
+      </div>
+      <div class="mrow"><label class="mlabel"><span class="req">*</span>调整后配额（GB）</label><input class="fin" id="fQuota" type="number" min="1" value="${u.quota}" oninput="$('#qPreview').textContent=fmtGB(Math.max(0,(+this.value||0)-${used}))+' GB'"></div>
+      <div class="merr" id="uFormErr"></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="saveQuota()">确 定</button></div>`);
+}
+function saveQuota(){
+  const u=USERS.find(x=>x.id===ST.userEditId);const used=userUsed(u.name);const v=+$('#fQuota').value;
+  if(!(v>0))return userFormErr('配额必须大于 0');
+  if(v<used)return userFormErr(`配额不能低于已用空间 ${fmtGB(used)} GB`);
+  const old=u.quota;u.quota=v;
+  if(v!==old)addLog('调整存储配额',1,`将${u.name}存储配额由 ${old} GB 调整为 ${v} GB`);
+  closeModal();toast('配额已调整','success');render();
+}
+
+/* ============ 用户详情 ============ */
+function renderUserDetail(){
+  const u=USERS.find(x=>x.id===ST.userDetail);
+  if(!u){go('users');return}
+  const used=userUsed(u.name);const apps=userApps(u.name);
+  const tabs=['应用列表','存储空间'];
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="detail-head">
+      <div class="form-head"><button class="back-btn" onclick="go('${ST.userFrom||'users'}')">${I('left')}</button><h1>用户详情</h1></div>
+      <div class="head-tools">
+        <button class="btn btn-ghost" onclick="goUserEdit(${u.id})">${I('edit')} 编辑</button>
+        <button class="btn btn-ghost" onclick="openResetPwd(${u.id})">${I('key')} 重置密码</button>
+        <button class="btn btn-ghost" onclick="toggleUser(${u.id})">${u.status==='正常'?'禁用':'启用'}</button>
+      </div>
+    </div>
+    <div class="info-card"><div class="sec-card-t">基本信息</div>
+      <div class="info-g">
+        <div class="ig"><label>用户姓名</label><div class="v">${esc(u.name)}</div></div>
+        <div class="ig"><label>登录账号</label><div class="v">${esc(u.acc)}</div></div>
+        <div class="ig"><label>手机号</label><div class="v">${esc(u.phone)}</div></div>
+        <div class="ig"><label>所属部门</label><div class="v">${esc(u.dept)}</div></div>
+        <div class="ig"><label>用户状态</label><div class="v"><span class="tag ${u.status==='正常'?'tg-green':'tg-gray'}">${u.status}</span></div></div>
+        <div class="ig"><label>创建时间</label><div class="v">${esc(u.created)}</div></div>
+        <div class="ig"><label>最近登录时间</label><div class="v">${esc(u.last||'—')}</div></div>
+      </div>
+    </div>
+    <div class="tabs">${tabs.map((t,i)=>`<div class="tab${ST.userTab===i?' on':''}" onclick="ST.userTab=${i};render()">${t}<span class="tbadge">${i===0?apps.length:''}</span></div>`).join('')}</div>
+    ${ST.userTab===0?`
+    <div class="tcard"><div class="twrap"><table class="tb"><thead><tr><th>应用名称</th><th>应用类型</th><th>创建时间</th><th>最近更新时间</th><th>应用状态</th></tr></thead><tbody>
+      ${apps.map(a=>`<tr><td class="cell-name-link" onclick="goApp('${esc(a.name)}')">${esc(a.name)}</td><td>${typeTag(a.type)}</td><td class="td-sub">${esc(a.created)}</td><td class="td-sub">${esc(a.updated)}</td><td>${statusTag(a.status)}</td></tr>`).join('')}
+      ${apps.length===0?'<tr><td colspan="5"><div class="empty">该用户尚未创建应用</div></td></tr>':''}
+    </tbody></table></div></div>`:`
+    <div class="info-card"><div class="sec-card-t">空间使用<div class="sub-r"><button class="btn btn-pri btn-sm" onclick="openQuota(${u.id})">调整配额</button></div></div>
+      <div class="space-stats">
+        <div class="ss"><label>总配额</label><div class="v">${fmtGB(u.quota)}<span class="unit"> GB</span></div></div>
+        <div class="ss"><label>已使用空间</label><div class="v">${fmtGB(used)}<span class="unit"> GB</span></div></div>
+        <div class="ss"><label>剩余空间</label><div class="v">${fmtGB(Math.max(0,u.quota-used))}<span class="unit"> GB</span></div></div>
+        <div class="ss"><label>使用率</label><div class="v">${u.quota?Math.round(used/u.quota*100):0}<span class="unit"> %</span></div></div>
+      </div>
+      <table class="tb"><thead><tr><th>应用名称</th><th>应用类型</th><th>占用空间</th><th>最近更新时间</th></tr></thead><tbody>
+        ${apps.map(a=>`<tr><td class="cell-strong">${esc(a.name)}</td><td>${typeTag(a.type)}</td><td>${fmtGB(a.size)} GB</td><td class="td-sub">${esc(a.updated)}</td></tr>`).join('')}
+        ${apps.length===0?'<tr><td colspan="4"><div class="empty">暂无占用明细</div></td></tr>':''}
+      </tbody></table>
+    </div>`}
+  </div>`;
+}
+
+/* =====================================================
+   应用管理
+   ===================================================== */
+function ownerId(name){const u=USERS.find(x=>x.name===name);return u?u.id:null}
+function queryApps(){
+  ST.appQ={kw:$('#qAKw').value.trim(),owner:$('#qAOwner').value.trim(),dept:$('#qADept').value,type:$('#qAType').value,status:$('#qAStatus').value,d1:$('#qAD1').value,d2:$('#qAD2').value};
+  ST.pager.apps=1;render();
+}
+function resetApps(){ST.appQ={kw:'',owner:'',dept:'',type:'',status:'',d1:'',d2:''};ST.pager.apps=1;render()}
+function renderApps(){
+  const q=ST.appQ;
+  const all=APPS.map(a=>({...a,ownerDept:(USERS.find(u=>u.name===a.owner)||{}).dept||'—'})).filter(a=>
+    (!q.kw||a.name.includes(q.kw))&&(!q.owner||a.owner.includes(q.owner))&&(!q.dept||a.ownerDept===q.dept)&&(!q.type||a.type===q.type)&&(!q.status||a.status===q.status)&&
+    (!q.d1||a.created>=q.d1)&&(!q.d2||a.created<=q.d2));
+  const total=all.length,pg=Math.min(ST.pager.apps,Math.max(1,Math.ceil(total/10)));
+  const list=all.slice((pg-1)*10,pg*10);
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>应用管理</h1></div></div>
+    <div class="qbar">
+      <div class="qf"><label>应用名称</label><input class="qi" id="qAKw" value="${esc(q.kw)}" placeholder="请输入应用名称" onkeydown="if(event.key==='Enter')queryApps()"></div>
+      <div class="qf"><label>创建人</label><input class="qi" id="qAOwner" value="${esc(q.owner)}" placeholder="请输入创建人姓名" onkeydown="if(event.key==='Enter')queryApps()"></div>
+      <div class="qf"><label>所属部门</label><select class="qi" id="qADept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
+      <div class="qf"><label>应用类型</label><select class="qi" id="qAType"><option value="">全部</option>${opts(['PC','H5','小程序'],q.type)}</select></div>
+      <div class="qf"><label>应用状态</label><select class="qi" id="qAStatus"><option value="">全部</option>${opts(['草稿','已发布','已停用','生成中','生成失败'],q.status)}</select></div>
+      <div class="qf"><label>创建时间</label><input type="date" class="qi qi-date" id="qAD1" value="${esc(q.d1)}"><span class="td-sub">至</span><input type="date" class="qi qi-date" id="qAD2" value="${esc(q.d2)}"></div>
+      <div class="q-tools"><button class="btn btn-pri" onclick="queryApps()">查 询</button><button class="btn btn-ghost" onclick="resetApps()">重 置</button></div>
+    </div>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:1080px"><thead><tr>
+      <th>应用名称</th><th>应用类型</th><th>创建人</th><th>所属部门</th><th>创建时间</th><th>最近更新时间</th><th>应用状态</th><th>存储占用</th><th>操作</th></tr></thead><tbody>
+      ${list.map(a=>`<tr class="row-click" onclick="goApp('${esc(a.name)}')">
+        <td class="cell-strong">${esc(a.name)}</td>
+        <td>${typeTag(a.type)}</td>
+        <td><div class="u-cell">${avatarHtml(a.owner)}<span class="cell-name-link" onclick="event.stopPropagation();goUser(${ownerId(a.owner)},0,'apps')">${esc(a.owner)}</span></div></td>
+        <td>${esc(a.ownerDept)}</td>
+        <td class="td-sub">${esc(a.created)}</td><td class="td-sub">${esc(a.updated)}</td>
+        <td>${statusTag(a.status)}</td>
+        <td>${fmtGB(a.size)} GB</td>
+        <td class="ops-cell" onclick="event.stopPropagation()">${appOpsList(a)}</td>
+      </tr>`).join('')}
+      ${list.length===0?'<tr><td colspan="9"><div class="empty">暂无符合条件的应用</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'apps')}</div></div>`;
+}
+function goApp(name){ST.appDetail=name;go('appDetail')}
+/* ===== 访问应用（列表/详情共用弹窗） ===== */
+function appLink(a){if(!a.link)a.link='https://aiapp.tlbank.com.cn/app/'+hexid(8);return a.link}
+function openAccess(name){
+  const a=APPS.find(x=>x.name===name);if(!a)return;
+  openModal(`${mHead('访问应用','info')}
+    <div class="mbody">
+      <label class="mlabel">访问链接</label>
+      <div class="link-group"><input id="acLink" readonly value="${esc(appLink(a))}"><button class="link-copy" title="复制" onclick="copyAccessLink()">${I('copy')}</button></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">关 闭</button></div>`);
+}
+function copyAccessLink(){
+  const v=$('#acLink').value;
+  try{navigator.clipboard.writeText(v)}catch(e){const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}
+  toast('链接已复制','success');
+}
+/* ===== 停用 / 启用 ===== */
+let disAppName=null;
+function openAppDisable(name){
+  disAppName=name;
+  openModal(`${mHead('停用应用')}
+    <div class="mbody">
+      <div class="mtip">停用后应用访问链接将不可访问，应用数据及文件暂时保留。</div>
+      <div class="mrow"><label class="mlabel"><span class="req">*</span>停用原因</label><textarea class="fin" id="fReason" style="height:88px" placeholder="请填写停用原因"></textarea></div>
+      <div class="merr" id="uFormErr"></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="confirmAppDisable()">停 用</button></div>`);
+}
+function confirmAppDisable(){
+  const r=$('#fReason').value.trim();
+  if(!r)return userFormErr('请填写停用原因');
+  confirmDlg({title:'二次确认',html:`确认停用应用「${esc(disAppName)}」吗？停用后访问链接将不可访问。`,okText:'确认停用',onOk:()=>doAppDisable(r)});
+}
+function doAppDisable(reason){
+  const a=APPS.find(x=>x.name===disAppName);
+  a.status='已停用';
+  addLog('停用应用',1,`停用应用「${a.name}」：${reason}`);
+  closeModal();toast('应用已停用','success');
+  render();
+}
+function openAppEnable(name){
+  confirmDlg({title:'启用应用',html:`确定要启用应用「${esc(name)}」吗？启用后将恢复原访问链接的访问能力。`,okText:'启 用',
+    onOk:()=>{const a=APPS.find(x=>x.name===name);a.status='已发布';addLog('启用应用',1,`启用应用「${a.name}」`);toast('应用已启用','success');render()}});
+}
+/* ===== 按状态映射操作 ===== */
+function appOpsList(a){
+  const n=esc(a.name);
+  if(a.status==='已发布')return `<span class="op" onclick="openAccess('${n}')">访问应用</span><span class="op" onclick="openAppDisable('${n}')">停用</span>`;
+  if(a.status==='已停用')return `<span class="op" onclick="openAppEnable('${n}')">启用</span><span class="op red" onclick="openAppDel('${n}')">删除</span>`;
+  if(a.status==='草稿'||a.status==='生成失败')return `<span class="op red" onclick="openAppDel('${n}')">删除</span>`;
+  return '<span class="td-sub">—</span>';
+}
+let delAppName=null;
+function openAppDel(name){
+  delAppName=name;
+  openModal(`${mHead('删除应用')}
+    <div class="mbody">
+      <div class="mtip">删除后应用将不可恢复，删除原因将记录到平台使用日志。</div>
+      <div class="mrow"><label class="mlabel"><span class="req">*</span>删除原因</label><textarea class="fin" id="fReason" style="height:88px" placeholder="请填写删除原因，如：违规内容、测试数据清理等"></textarea></div>
+      <div class="merr" id="uFormErr"></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-dang" onclick="confirmAppDel()">删 除</button></div>`);
+}
+function confirmAppDel(){
+  const r=$('#fReason').value.trim();
+  if(!r)return userFormErr('请填写删除原因');
+  confirmDlg({title:'二次确认',html:`确认删除应用「${esc(delAppName)}」吗？删除后不可恢复。`,okText:'确认删除',danger:true,onOk:()=>doAppDel(r)});
+}
+function doAppDel(reason){
+  const i=APPS.findIndex(a=>a.name===delAppName);
+  const a=APPS[i];APPS.splice(i,1);
+  addLog('删除应用',1,`删除应用「${a.name}」：${reason}`);
+  closeModal();toast('应用已删除','success');
+  if(ST.page==='appDetail')go('apps');else render();
+}
+function renderAppDetail(){
+  const a=APPS.find(x=>x.name===ST.appDetail);
+  if(!a){go('apps');return}
+  const dept=(USERS.find(u=>u.name===a.owner)||{}).dept||'—';
+  const n=esc(a.name);
+  let tools='';
+  if(a.status==='已发布')tools=`<button class="btn btn-pri" onclick="openAccess('${n}')">${I('eye')} 访问应用</button><button class="btn btn-ghost" onclick="openAppDisable('${n}')">停 用</button>`;
+  else if(a.status==='已停用')tools=`<button class="btn btn-ghost" onclick="openAppEnable('${n}')">启 用</button><button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
+  else if(a.status==='草稿'||a.status==='生成失败')tools=`<button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="detail-head">
+      <div class="form-head"><button class="back-btn back-btn-txt" onclick="go('apps')">${I('left')} 应用管理</button><h1>应用详情</h1></div>
+      <div class="head-tools">${tools}</div>
+    </div>
+    <div class="info-card"><div class="sec-card-t">应用基本信息</div>
+      <div class="info-g">
+        <div class="ig"><label>应用名称</label><div class="v">${esc(a.name)}</div></div>
+        <div class="ig"><label>应用类型</label><div class="v">${typeTag(a.type)}</div></div>
+        <div class="ig"><label>应用状态</label><div class="v">${statusTag(a.status)}</div></div>
+        <div class="ig"><label>创建人</label><div class="v"><div class="u-cell">${avatarHtml(a.owner)}<span class="cell-name-link" onclick="goUser(${ownerId(a.owner)},0,'apps')">${esc(a.owner)}</span></div></div></div>
+        <div class="ig"><label>所属部门</label><div class="v">${esc(dept)}</div></div>
+        <div class="ig"><label>存储占用</label><div class="v">${fmtGB(a.size)} GB</div></div>
+        <div class="ig"><label>创建时间</label><div class="v normal">${esc(a.created)}</div></div>
+        <div class="ig"><label>最近更新时间</label><div class="v normal">${esc(a.updated)}</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =====================================================
+   存储空间管理
+   ===================================================== */
+function querySto(){
+  ST.stoQ={kw:$('#qSKw').value.trim(),dept:$('#qSDept').value,usage:$('#qSUsage').value};
+  ST.pager.storage=1;render();
+}
+function resetSto(){ST.stoQ={kw:'',dept:'',usage:''};ST.pager.storage=1;render()}
+function renderStorage(){
+  const q=ST.stoQ;
+  const rows=USERS.map(u=>({...u,used:userUsed(u.name)}));
+  const totalQuota=rows.reduce((s,u)=>s+u.quota,0);
+  const totalUsed=+rows.reduce((s,u)=>s+u.used,0).toFixed(1);
+  const filtered=rows.filter(u=>(!q.kw||u.name.includes(q.kw)||u.phone.includes(q.kw))&&(!q.dept||u.dept===q.dept)&&(q.usage!=='即将用满'||(u.quota&&u.used/u.quota>=0.75))&&(q.usage!=='正常'||(!u.quota||u.used/u.quota<0.75)));
+  const total=filtered.length,pg=Math.min(ST.pager.storage,Math.max(1,Math.ceil(total/10)));
+  const list=filtered.slice((pg-1)*10,pg*10);
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>存储空间管理</h1></div></div>
+    <div class="stats">
+      <div class="stat"><div class="lb">总分配空间</div><div class="vl">${totalQuota.toLocaleString('zh-CN')}<span class="unit">GB</span></div></div>
+      <div class="stat"><div class="lb">已使用空间</div><div class="vl">${totalUsed.toLocaleString('zh-CN')}<span class="unit">GB</span></div></div>
+      <div class="stat"><div class="lb">剩余空间</div><div class="vl">${(totalQuota-totalUsed).toLocaleString('zh-CN')}<span class="unit">GB</span></div></div>
+    </div>
+    <div class="qbar">
+      <div class="qf"><label>用户信息</label><input class="qi" id="qSKw" value="${esc(q.kw)}" placeholder="姓名 / 手机号" onkeydown="if(event.key==='Enter')querySto()"></div>
+      <div class="qf"><label>所属部门</label><select class="qi" id="qSDept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
+      <div class="qf"><label>使用情况</label><select class="qi" id="qSUsage"><option value="">全部</option>${opts(['正常','即将用满'],q.usage)}</select></div>
+      <div class="q-tools"><button class="btn btn-pri" onclick="querySto()">查 询</button><button class="btn btn-ghost" onclick="resetSto()">重 置</button></div>
+    </div>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:820px"><thead><tr>
+      <th>用户姓名</th><th>手机号</th><th>所属部门</th><th>剩余空间</th><th>存储空间</th><th>操作</th></tr></thead><tbody>
+      ${list.map(u=>`<tr class="row-click" onclick="goUser(${u.id},1,'storage')">
+        <td><div class="u-cell">${avatarHtml(u.name)}<span class="cell-strong">${esc(u.name)}</span></div></td>
+        <td>${esc(u.phone)}</td><td>${esc(u.dept)}</td>
+        <td>${fmtGB(Math.max(0,u.quota-u.used))} GB</td>
+        <td>${progHtml(u.used,u.quota)}</td>
+        <td class="ops-cell" onclick="event.stopPropagation()"><span class="op" onclick="openQuota(${u.id})">调整配额</span></td>
+      </tr>`).join('')}
+      ${list.length===0?'<tr><td colspan="6"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'storage')}</div></div>`;
+}
+
+/* =====================================================
+   围栏管理
+   ===================================================== */
+let menuEl=null;
+function closeMenu(){if(menuEl){menuEl.remove();menuEl=null}}
+document.addEventListener('click',closeMenu);
+function showMenu(e,kind,no){
+  e.stopPropagation();closeMenu();
+  const items=kind==='fence'
+    ?[['删除','red',`delFence(${no})`]]
+    :[['删除','red',`delDep('${no}')`]];
+  menuEl=document.createElement('div');menuEl.className='vmenu';
+  menuEl.innerHTML=items.map(i=>`<div class="vmenu-item ${i[1]}" onclick="event.stopPropagation();${i[2]}">${i[0]}</div>`).join('');
+  document.body.appendChild(menuEl);
+  const r=e.currentTarget.getBoundingClientRect();
+  menuEl.style.left=Math.max(8,Math.min(r.left-88,window.innerWidth-126))+'px';
+  menuEl.style.top=Math.min(r.bottom+4,window.innerHeight-40-items.length*34)+'px';
+}
+function renderFences(){
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>围栏管理<span class="page-count">共 ${FENCES.length} 个</span></h1></div>
+      <div class="head-tools"><button class="btn btn-pri" onclick="openFenceForm('new')">新建围栏</button></div></div>
+    <div class="cgrid">${FENCES.map(f=>`
+      <div class="fcard" onclick="openFenceDetail(${f.no})">
+        <div class="fcard-head">
+          <div class="fcard-icon">${I('fence')}</div>
+          <div class="fcard-name">${esc(f.name)}</div>
+          <div class="fcard-tags">${f.isDefault?'<span class="tag tg-orange">默认</span>':''}<span class="tag tg-green">${esc(f.type)}</span></div>
+          <button class="more-btn" onclick="showMenu(event,'fence',${f.no})">${I('dots')}</button>
+        </div>
+        <div class="fcard-meta">
+          <span class="mi"># ${f.no}</span><span>·</span>
+          <span class="mi">${I('comp')}依赖 x${f.deps.length}</span><span>·</span>
+          <span class="mi">${I('briefcase')}${esc(f.created)}</span><span>·</span>
+          <span class="mi" style="overflow:hidden;text-overflow:ellipsis">${I('user')}${esc(f.creator)}</span>
+        </div>
+      </div>`).join('')}</div>
+  </div>`;
+}
+function openFenceDetail(no){ST.fenceDetailNo=no;go('fenceDetail')}
+function delFence(no){
+  closeMenu();
+  const f=FENCES.find(x=>x.no===no);
+  const tip=f.isDefault?`该围栏为「${esc(f.type)}」类型的默认围栏，删除后该类型新建应用将暂无默认围栏。`:'';
+  confirmDlg({title:'删除围栏',html:`确定要删除「${esc(f.name)}」吗？删除后不可恢复。`,tip,okText:'删 除',danger:true,
+    onOk:()=>{FENCES.splice(FENCES.findIndex(x=>x.no===no),1);addLog('删除围栏',1,`删除围栏「${f.name}」`);toast('围栏已删除','success');if(ST.page!=='fences')go('fences');else render()}});
+}
+
+/* ============ 围栏新建 / 编辑 ============ */
+function openFenceForm(mode,no){
+  if(mode==='edit'){
+    const f=FENCES.find(x=>x.no===no);
+    ST.fenceDraft={mode,no:f.no,name:f.name,type:f.type,deps:[...f.deps],isDefault:f.isDefault,intro:f.intro||''};
+  }else ST.fenceDraft={mode:'new',no:null,name:'',type:'PC',deps:[],isDefault:false,intro:''};
+  go('fenceForm');
+}
+function setFenceType(t){ST.fenceDraft.type=t;render()}
+function toggleFenceDefault(){ST.fenceDraft.isDefault=!ST.fenceDraft.isDefault;render()}
+function depTagList(deps,removable){
+  return deps.map(t=>`<span class="dt">${esc(t)}${removable?`<span class="dt-x" onclick="removeFenceDep('${esc(t)}')">${I('x','width:12px;height:12px')}</span>`:''}</span>`).join('');
+}
+function removeFenceDep(k){
+  const a=ST.fenceDraft.deps;a.splice(a.indexOf(k),1);
+  refreshFenceDeps();
+  if($('#dpList'))renderDepPickerList();
+}
+function refreshFenceDeps(){
+  const el=$('#fenceDeps');
+  el.innerHTML=depTagList(ST.fenceDraft.deps,true)+`<button class="add-dep" onclick="openDepPicker()" style="height:28px">${I('plus','width:13px;height:13px')} 添加依赖</button>`;
+}
+function renderFenceForm(){
+  const d=ST.fenceDraft;
+  $('#mainHost').innerHTML=`<div class="page">
+    ${backHead(d.mode==='edit'?'编辑围栏':'新建围栏')}
+    <div class="form-wrap">
+      <div class="frow"><div class="flabel"><span class="req">*</span>名称：</div><div class="fctrl"><input class="fin" id="ffName" value="${esc(d.name)}" placeholder="请输入围栏名称" oninput="ST.fenceDraft.name=this.value"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>应用类型：</div><div class="fctrl"><div class="seg${d.mode==='edit'?' disabled':''}">
+        ${['PC','小程序','H5'].map(t=>`<div class="seg-i${d.type===t?' on':''}" onclick="setFenceType('${t}')">${I(t==='PC'?'monitor':t==='H5'?'globe':'phone','width:14px;height:14px')}${t}</div>`).join('')}</div></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>依赖库<span class="help-ic" title="该围栏下应用生成时可使用的依赖范围">?</span>：</div><div class="fctrl"><div class="dt-list" id="fenceDeps">${depTagList(d.deps,true)}<button class="add-dep" onclick="openDepPicker()" style="height:28px">${I('plus','width:13px;height:13px')} 添加依赖</button></div></div></div>
+      <div class="frow"><div class="flabel">设为默认<span class="help-ic" title="同类型新建应用默认使用该围栏">?</span>：</div><div class="fctrl" style="line-height:36px"><span class="sw${d.isDefault?' on':''}" onclick="toggleFenceDefault()"><i></i></span></div></div>
+      <div class="frow"><div class="flabel">简介：</div><div class="fctrl"><textarea class="fin" id="ffIntro" placeholder="请输入简介" oninput="ST.fenceDraft.intro=this.value;$('#taCnt').textContent=this.value.length">${esc(d.intro)}</textarea><div class="ta-counter" id="taCnt">${d.intro.length}</div></div></div>
+      <div class="save-row"><button class="btn btn-pri" style="min-width:118px" onclick="saveFence()">保 存</button></div>
+    </div>
+  </div>`;
+}
+function saveFence(){
+  const d=ST.fenceDraft;
+  if(!d.name.trim())return toast('请输入围栏名称','error');
+  if(d.deps.length===0)return toast('请至少添加一个依赖库','error');
+  if(d.isDefault)FENCES.forEach(f=>{if(f.type===d.type&&f.no!==d.no)f.isDefault=false});
+  if(d.mode==='edit'){
+    const f=FENCES.find(x=>x.no===d.no);
+    Object.assign(f,{name:d.name.trim(),type:d.type,deps:[...d.deps],isDefault:d.isDefault,intro:d.intro});
+    addLog('编辑围栏',1,`编辑围栏「${f.name}」`);
+  }else{
+    const no=Math.max(0,...FENCES.map(f=>f.no))+1;
+    const now=new Date();
+    FENCES.unshift({no,name:d.name.trim(),type:d.type,deps:[...d.deps],isDefault:d.isDefault,intro:d.intro,created:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,creator:'admin'});
+    addLog('新建围栏',1,`新建围栏「${d.name.trim()}」${d.isDefault?'并设为默认':''}`);
+  }
+  toast('围栏已保存','success');go('fences');
+}
+
+/* ============ 依赖选择抽屉 ============ */
+function openDepPicker(){
+  $('#drawerA').innerHTML=`<div class="dhead"><div class="dtitle" id="dpTitle"></div><button class="dclose" onclick="closeDrawer()">×</button></div>
+    <div class="dbody">
+      <div class="dsearch">${I('search')}<input id="dpSearch" placeholder="搜索名称 / 版本 / 简介" oninput="renderDepPickerList()"></div>
+      <div id="dpList"></div>
+    </div>`;
+  $('#drawerMask').classList.add('open');$('#drawerA').classList.add('open');
+  renderDepPickerList();
+}
+function renderDepPickerList(){
+  const kw=($('#dpSearch').value||'').trim().toLowerCase();
+  const list=DEPS.filter(d=>!kw||d.name.toLowerCase().includes(kw)||d.ver.toLowerCase().includes(kw)||(d.intro||'').toLowerCase().includes(kw));
+  $('#dpList').innerHTML=list.map(d=>{
+    const k=d.name+'@'+d.ver;const sel=ST.fenceDraft.deps.includes(k);
+    return `<div class="ditem${sel?' sel':''}" onclick="toggleFenceDep('${esc(k)}')">
+      <div style="flex:1;min-width:0"><div class="ditem-n">${esc(d.name)}@${esc(d.ver)}</div>${d.intro?`<div class="ditem-s">${esc(d.intro)}</div>`:''}</div>
+      ${sel?`<span class="ditem-check">${I('check')}</span>`:`<span class="ditem-plus">${I('plus','width:13px;height:13px')}</span>`}</div>`;
+  }).join('')||'<div class="empty">未找到匹配的依赖</div>';
+  $('#dpTitle').textContent=`选择依赖库（已选 ${ST.fenceDraft.deps.length}）`;
+}
+function toggleFenceDep(k){
+  const a=ST.fenceDraft.deps;const i=a.indexOf(k);
+  if(i>=0)a.splice(i,1);else a.push(k);
+  renderDepPickerList();refreshFenceDeps();
+}
+function closeDrawer(){
+  $('#drawerMask').classList.remove('open');
+  $('#drawerA').classList.remove('open');$('#drawerB').classList.remove('open');
+}
+function renderFenceDetail(){
+  const f=FENCES.find(x=>x.no===ST.fenceDetailNo);
+  if(!f){go('fences');return}
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="detail-head">
+      <div class="form-head"><button class="back-btn" onclick="go('fences')">${I('left')}</button><h1>围栏详情</h1></div>
+      <div class="head-tools">
+        <button class="btn btn-ghost" onclick="openFenceForm('edit',${f.no})">${I('edit')} 编辑围栏</button>
+        <button class="btn btn-dang" onclick="delFence(${f.no})">${I('trash')} 删除围栏</button>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="kv">
+        <div class="kvr"><dt>名称</dt><dd class="cell-strong">${esc(f.name)}${f.isDefault?'<span class="tag tg-orange" style="margin-left:8px">默认</span>':''}</dd></div>
+        <div class="kvr"><dt>应用类型</dt><dd>${typeTag(f.type)}</dd></div>
+        <div class="kvr"><dt>设为默认</dt><dd>${f.isDefault?'是':'否'}</dd></div>
+        <div class="kvr"><dt>简介</dt><dd class="normal">${esc(f.intro)||'—'}</dd></div>
+        <div class="kvr"><dt>依赖库</dt><dd><div class="dt-list">${f.deps.map(t=>`<span class="dt">${esc(t)}</span>`).join('')}</div></dd></div>
+        <div class="kvr"><dt>创建人</dt><dd>${esc(f.creator)}</dd></div>
+        <div class="kvr"><dt>创建时间</dt><dd>${esc(f.created)}</dd></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =====================================================
+   依赖管理
+   ===================================================== */
+function renderDeps(){
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>依赖管理<span class="page-count">共 ${DEPS.length} 个</span></h1></div>
+      <div class="head-tools"><button class="btn btn-pri" onclick="openDepForm('new')">新建依赖</button></div></div>
+    <div class="cgrid cgrid-5">${DEPS.map(d=>`
+      <div class="fcard" onclick="openDepDetail('${esc(d.name)}')">
+        <div class="fcard-head">
+          <div class="fcard-icon dep-icon">${I('comp')}</div>
+          <div class="fcard-name">${esc(d.name)}</div>
+          <span class="tag tg-blue">${esc(d.ver)}</span>
+          <button class="more-btn" onclick="showMenu(event,'dep','${esc(d.name)}')">${I('dots')}</button>
+        </div>
+        <div class="ditem-s" style="margin-top:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.intro)||'&nbsp;'}</div>
+      </div>`).join('')}</div>
+  </div>`;
+}
+function openDepDetail(name){ST.depDetailKey=name;go('depDetail')}
+function openDepEdit(name){
+  const x=DEPS.find(y=>y.name===name);
+  ST.depDraft={mode:'edit',orig:name,name:x.name,ver:x.ver,sup:'',intro:x.intro||'',doc:x.doc||'',hash:x.hash,build:'ok'};
+  go('depForm');
+}
+const MD_SAMPLE="## 引入方式\n```js\nimport { Button } from 'antd';\n```\n## 使用说明\n- 在入口文件一次性引入组件样式\n- 组件按需引入，避免全量打包";
+function openDepForm(mode){
+  ST.depDraft=mode==='new'
+    ?{mode,orig:null,name:'',ver:'',sup:'',intro:'',doc:MD_SAMPLE,hash:'',build:'idle'}
+    :{mode,orig:null,name:'',ver:'',sup:'',intro:'',doc:'',hash:'',build:'idle'};
+  go('depForm');
+}
+function delDep(name){
+  closeMenu();
+  const x=DEPS.find(y=>y.name===name);
+  const k=name+'@'+x.ver;
+  const refs=FENCES.filter(f=>f.deps.includes(k));
+  if(refs.length){
+    openModal(`${mHead('无法删除','info')}
+      <div class="mbody">
+        <div style="font-size:13.5px;line-height:1.7;color:var(--text-1)">依赖「${esc(k)}」仍被 ${refs.length} 个围栏引用：${refs.map(f=>esc(f.name)).join('、')}。</div>
+        <div class="mtip" style="margin:12px 0 0">请先在对应围栏中移除该依赖，再执行删除。</div>
+      </div>
+      <div class="mfoot"><button class="btn btn-pri" onclick="closeModal()">知道了</button></div>`);
+    return;
+  }
+  confirmDlg({title:'删除依赖',html:`确定要删除依赖「${esc(x.name)}@${esc(x.ver)}」吗？删除后不可恢复。`,okText:'删 除',danger:true,
+    onOk:()=>{DEPS.splice(DEPS.findIndex(y=>y.name===name),1);addLog('删除依赖',1,`删除依赖 ${x.name}@${x.ver}`);toast('依赖已删除','success');if(ST.page!=='deps')go('deps');else render()}});
+}
+function inlineMd(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>')}
+function renderMd(t){
+  if(!t||!t.trim())return '<span style="color:var(--text-3)">—</span>';
+  const lines=t.split('\n');let html='',inCode=false,codeBuf=[],inUl=false,ulBuf=[];
+  const endUl=()=>{if(inUl){html+='<ul>'+ulBuf.map(x=>'<li>'+inlineMd(x)+'</li>').join('')+'</ul>';inUl=false;ulBuf=[]}};
+  for(const ln of lines){
+    if(/^```/.test(ln.trim())){if(inCode){html+='<pre>'+esc(codeBuf.join('\n'))+'</pre>';inCode=false;codeBuf=[]}else{endUl();inCode=true}continue}
+    if(inCode){codeBuf.push(ln);continue}
+    if(/^- /.test(ln)){if(!inUl){endUl();inUl=true}ulBuf.push(ln.slice(2));continue}
+    endUl();
+    if(/^#{1,4} /.test(ln))html+='<h4>'+inlineMd(ln.replace(/^#{1,4} /,''))+'</h4>';
+    else if(ln.trim()==='')html+='<div style="height:6px"></div>';
+    else html+='<div>'+inlineMd(ln)+'</div>';
+  }
+  if(inCode)html+='<pre>'+esc(codeBuf.join('\n'))+'</pre>';
+  endUl();
+  return html;
+}
+function renderDepForm(){
+  const d=ST.depDraft;
+  const isNew=d.mode==='new';
+  const locked=isNew&&d.build!=='ok';
+  const building=isNew&&d.build==='building';
+  $('#mainHost').innerHTML=`<div class="page">
+    ${backHead(isNew?'新建依赖':'编辑依赖')}
+    <div class="form-wrap">
+      ${isNew?`<div class="sec">构建配置</div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>库名<span class="help-ic" title="npm 包名">?</span>：</div><div class="fctrl"><input class="fin" id="dfName" value="${esc(d.name)}" placeholder="例如: antd" ${building?'readonly':''} oninput="ST.depDraft.name=this.value"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>版本<span class="help-ic" title="依赖版本号">?</span>：</div><div class="fctrl"><input class="fin" id="dfVer" value="${esc(d.ver)}" placeholder="例如: 5.21.4" ${building?'readonly':''} oninput="ST.depDraft.ver=this.value"></div></div>
+      <div class="frow"><div class="flabel">补充依赖<span class="help-ic" title="构建时额外打包的依赖">?</span>：</div><div class="fctrl"><input class="fin" id="dfSup" value="${esc(d.sup)}" placeholder="可选，如 @babel/runtime（多个用逗号分隔）" ${building?'readonly':''} oninput="ST.depDraft.sup=this.value"></div></div>
+      <div class="ibar">依赖仅支持浏览器平台使用，不支持依赖 Node.js 服务端能力的包<br>构建约需 10–35 秒；完成后方可填写并保存其他信息</div>
+      <div class="save-row" style="margin-top:18px">${building
+        ?'<button class="btn btn-pri" disabled><span class="spin"></span> 构建中…</button>'
+        :'<button class="btn btn-pri" style="min-width:112px" onclick="startDepBuild()">开始构建</button>'}</div>
+      ${d.build==='ok'?`<div class="bline ok">${I('check')} 构建成功 · 用时 ${d.buildSec} 秒</div>`:''}
+      ${d.build==='fail'?`<div class="bline fail">${I('x')} 构建失败：${esc(d.failMsg||'构建过程异常，请检查库名与版本后重试')}</div>`:''}`:`
+      <div class="sec">登记信息</div>
+      <div class="kv" style="margin-bottom:8px">
+        <div class="kvr"><dt>库名</dt><dd class="cell-strong">${esc(d.name)}</dd></div>
+        <div class="kvr"><dt>版本</dt><dd>${esc(d.ver)}</dd></div>
+        <div class="kvr"><dt>内容 hash</dt><dd><span class="idcode">${esc(d.hash)}</span><span class="id-copy" onclick="copyText('${esc(d.hash)}')">${I('copy')}</span></dd></div>
+      </div>`}
+      <div class="sec">其他信息</div>
+      <div class="frow"><div class="flabel">简介：</div><div class="fctrl"><textarea class="fin" id="dfIntro" style="height:74px" placeholder="一句话说明这个依赖库" ${locked?'disabled':''} oninput="ST.depDraft.intro=this.value;$('#dfCnt').textContent=this.value.length">${esc(d.intro)}</textarea><div class="ta-counter" id="dfCnt">${d.intro.length}</div></div></div>
+      <div class="frow"><div class="flabel">使用说明：</div><div class="fctrl"><div class="mded" style="${locked?'opacity:.55;pointer-events:none':''}">
+        <div class="mded-h"><span class="mded-h-t">${I('doc')} 使用说明</span><button class="btn btn-ghost btn-sm" onclick="openDocFull()">${I('search','width:12px;height:12px')} 全屏</button></div>
+        <div class="mded-b"><div class="mded-gut" id="dfGut">${Array.from({length:Math.max(1,d.doc.split('\n').length)},(_,i)=>i+1).join('<br>')}</div><textarea id="dfDoc" placeholder="用 markdown 记录引入说明、使用示例等" oninput="ST.depDraft.doc=this.value;$('#dfGut').innerHTML=Array.from({length:Math.max(1,this.value.split('\\n').length)},(_,i)=>i+1).join('<br>')">${esc(d.doc)}</textarea></div>
+      </div></div></div>
+      <div class="ibar" style="margin-top:4px">保存将提交依赖的简介 / 使用说明</div>
+      <div class="save-row"><button class="btn btn-pri" style="min-width:118px" ${locked?'disabled':''} onclick="saveDep()">保 存</button></div>
+    </div>
+  </div>`;
+}
+function startDepBuild(){
+  const d=ST.depDraft;
+  d.name=$('#dfName').value.trim();d.ver=$('#dfVer').value.trim();d.sup=$('#dfSup').value.trim();
+  if(!d.name)return toast('请输入库名','error');
+  if(!d.ver)return toast('请输入版本号','error');
+  if(DEPS.some(x=>x.name===d.name&&x.ver===d.ver)){d.build='fail';d.failMsg=`依赖 ${d.name}@${d.ver} 已存在，不可重复登记`;renderDepForm();return}
+  d.build='building';renderDepForm();
+  setTimeout(()=>{
+    if(ST.depDraft&&ST.depDraft.build==='building'){
+      ST.depDraft.build='ok';ST.depDraft.hash=hexid(16);ST.depDraft.buildSec=rint(12,32);
+      renderDepForm();toast('依赖构建成功','success');
+    }
+  },2200);
+}
+function saveDep(){
+  const d=ST.depDraft;
+  const now=new Date();
+  if(d.mode==='new'){
+    DEPS.unshift({name:d.name,ver:d.ver,intro:d.intro||'',doc:d.doc||'',hash:d.hash,created:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`});
+    addLog('新建依赖',1,`登记依赖 ${d.name}@${d.ver}`);
+  }else{
+    const x=DEPS.find(y=>y.name===d.orig);
+    x.intro=d.intro||'';x.doc=d.doc||'';
+    addLog('编辑依赖',1,`编辑依赖 ${x.name}@${x.ver}`);
+  }
+  toast('依赖已保存','success');go('deps');
+}
+function openDocFull(){
+  const d=ST.depDraft;
+  openModal(`${mHead('使用说明 · 全屏编辑')}
+    <div class="mbody"><textarea class="fin" id="fDocFull" style="height:400px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7" oninput="ST.depDraft.doc=this.value">${esc(d.doc)}</textarea></div>
+    <div class="mfoot"><button class="btn btn-pri" onclick="closeModal();if(ST.page==='depForm')renderDepForm()">完 成</button></div>`,true);
+}
+function renderDepDetail(){
+  const x=DEPS.find(y=>y.name===ST.depDetailKey);
+  if(!x){go('deps');return}
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="detail-head">
+      <div class="form-head"><button class="back-btn" onclick="go('deps')">${I('left')}</button><h1>依赖详情</h1></div>
+      <div class="head-tools">
+        <button class="btn btn-ghost" onclick="openDepEdit('${esc(x.name)}')">${I('edit')} 编辑依赖</button>
+        <button class="btn btn-dang" onclick="delDep('${esc(x.name)}')">${I('trash')} 删除依赖</button>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="sec-card-t">登记信息</div>
+      <div class="kv">
+        <div class="kvr"><dt>库名</dt><dd class="cell-strong">${esc(x.name)}</dd></div>
+        <div class="kvr"><dt>版本</dt><dd>${esc(x.ver)}</dd></div>
+        <div class="kvr"><dt>内容 hash</dt><dd><span class="idcode">${esc(x.hash)}</span><span class="id-copy" onclick="copyText('${esc(x.hash)}')">${I('copy')}</span></dd></div>
+        <div class="kvr"><dt>登记时间</dt><dd>${esc(x.created)}</dd></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="sec-card-t">其他信息</div>
+      <div class="kv">
+        <div class="kvr"><dt>简介</dt><dd>${esc(x.intro)||'—'}</dd></div>
+        <div class="kvr" style="display:block"><dt style="margin-bottom:8px">使用说明</dt><dd><div class="md-view">${renderMd(x.doc)}</div></dd></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =====================================================
+   平台使用日志
+   ===================================================== */
+const LOG_ACTIONS=['登录平台','退出登录','新建应用','编辑应用','发布应用','访问应用','停用应用','启用应用','删除应用','新增用户','编辑用户','重置密码','禁用用户','启用用户','调整存储配额','新建围栏','编辑围栏','删除围栏','新建依赖','编辑依赖','删除依赖'];
+function queryLogs(){
+  ST.logQ={d1:$('#qL1').value,d2:$('#qL2').value,kw:$('#qLKw').value.trim(),action:$('#qLAction').value,end:$('#qLEnd').value};
+  ST.pager.logs=1;render();
+}
+function resetLogs(){ST.logQ={d1:'',d2:'',kw:'',action:'',end:''};ST.pager.logs=1;render()}
+function renderLogs(){
+  const q=ST.logQ;
+  const all=LOGS.map((l,i)=>({...l,idx:i,day:l.time.slice(0,10)})).filter(l=>
+    (!q.d1||l.day>=q.d1)&&(!q.d2||l.day<=q.d2)&&
+    (!q.kw||l.user.includes(q.kw)||(()=>{const u=USERS.find(x=>x.name===l.user);return !!(u&&u.phone.includes(q.kw))})())&&
+    (!q.action||l.action===q.action)&&(!q.end||l.end===q.end));
+  const total=all.length,pg=Math.min(ST.pager.logs,Math.max(1,Math.ceil(total/10)));
+  const list=all.slice((pg-1)*10,pg*10);
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>平台使用日志</h1></div></div>
+    <div class="qbar">
+      <div class="qf"><label>操作时间</label><input type="date" class="qi qi-date" id="qL1" value="${esc(q.d1)}"><span class="td-sub">至</span><input type="date" class="qi qi-date" id="qL2" value="${esc(q.d2)}"></div>
+      <div class="qf"><label>操作人</label><input class="qi" style="width:180px" id="qLKw" value="${esc(q.kw)}" placeholder="请输入操作人姓名" onkeydown="if(event.key==='Enter')queryLogs()"></div>
+      <div class="qf"><label>操作类型</label><select class="qi" id="qLAction"><option value="">全部</option>${opts(LOG_ACTIONS,q.action)}</select></div>
+      <div class="qf"><label>操作端</label><select class="qi" id="qLEnd"><option value="">全部</option>${opts(['前台','后台'],q.end)}</select></div>
+      <div class="q-tools"><button class="btn btn-pri" onclick="queryLogs()">查 询</button><button class="btn btn-ghost" onclick="resetLogs()">重 置</button></div>
+    </div>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:860px"><thead><tr>
+      <th>操作时间</th><th>操作人</th><th>所属部门</th><th>操作端</th><th>操作内容</th><th>操作结果</th></tr></thead><tbody>
+      ${list.map(l=>`<tr class="row-click" onclick="openLogDrawer(${l.idx})">
+        <td class="td-sub" style="white-space:nowrap">${esc(l.time)}</td>
+        <td><div class="u-cell">${avatarHtml(l.user)}<span>${esc(l.user)}</span></div></td>
+        <td>${esc(l.dept)}</td>
+        <td><span class="tag ${l.end==='前台'?'tg-blue':'tg-purple'}">${l.end}</span></td>
+        <td>${esc(l.action)}</td>
+        <td>${l.ok?'<span class="tstat-dot d-OK"></span>成功':'<span class="tstat-dot" style="background:var(--danger)"></span>失败'}</td>
+      </tr>`).join('')}
+      ${list.length===0?'<tr><td colspan="6"><div class="empty">暂无符合条件的日志</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'logs')}</div></div>`;
+}
+function openLogDrawer(i){
+  const l=LOGS[i];
+  $('#drawerB').innerHTML=`<div class="dhead"><div class="dtitle">操作详情</div><button class="dclose" onclick="closeDrawer()">×</button></div>
+    <div class="dbody">
+      <div class="kv">
+        <div class="kvr"><dt>操作时间</dt><dd>${esc(l.time)}</dd></div>
+        <div class="kvr"><dt>操作人</dt><dd>${esc(l.user)}</dd></div>
+        <div class="kvr"><dt>所属部门</dt><dd>${esc(l.dept)}</dd></div>
+        <div class="kvr"><dt>操作端</dt><dd><span class="tag ${l.end==='前台'?'tg-blue':'tg-purple'}">${l.end}</span></dd></div>
+        <div class="kvr"><dt>操作内容</dt><dd>${esc(l.action)}</dd></div>
+        <div class="kvr"><dt>操作结果</dt><dd>${l.ok?'<span class="tstat-dot d-OK"></span>成功':'<span class="tstat-dot" style="background:var(--danger)"></span>失败'}</dd></div>
+        <div class="kvr"><dt>操作说明</dt><dd>${esc(l.note)}</dd></div>
+      </div>
+    </div>`;
+  $('#drawerMask').classList.add('open');$('#drawerB').classList.add('open');
+}
+
+/* =====================================================
+   Trace 观测
+   ===================================================== */
+const STATUS_LABEL={RUN:'进行中',OK:'OK',ERROR:'ERROR',TIMEOUT:'TIMEOUT',STOP:'已停止'};
+function quantile(arr,q){if(!arr.length)return 0;const i=(arr.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return arr[lo]+(arr[hi]-arr[lo])*(i-lo)}
+function fmtSec(s){return s<1?Math.round(s*1000)+'ms':(Math.round(s*10)/10)+'s'}
+function fmtK(n){return n>=1000?((Math.round(n/100)/10).toFixed(1).replace(/\.0$/,''))+'k':String(n)}
+function relTime(t){
+  const diff=(TRACE.now.getTime()-t.getTime())/1000;
+  if(diff<60)return '刚刚';
+  if(diff<3600)return Math.floor(diff/60)+'分钟前';
+  if(diff<86400)return Math.floor(diff/3600)+'小时前';
+  const d=Math.floor(diff/86400);
+  if(d<2)return '昨天 '+pad(t.getHours())+':'+pad(t.getMinutes());
+  return `${pad(t.getMonth()+1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+}
+function traceBase(){
+  const t=ST.trace,now=TRACE.now.getTime();
+  const span=t.time==='today'?1:t.time==='7d'?7:30;
+  return TRACE.rows.filter(r=>{
+    if((now-r.t.getTime())/86400000>=span)return false;
+    if(t.src!=='all'&&r.src!==(t.src==='prod'?'PROD':'EVAL'))return false;
+    if(t.agent!=='all'&&r.agent!==t.agent)return false;
+    if(t.model!=='all'&&r.model!==t.model)return false;
+    if(t.q){const kw=t.q.toLowerCase();if(!r.input.toLowerCase().includes(kw)&&!r.output.toLowerCase().includes(kw)&&!r.agent.includes(kw))return false}
+    return true;
+  });
+}
+function setTraceF(k,v){ST.trace[k]=v;ST.pager.trace=1;ST.pager.sess=1;render()}
+function setTraceChip(k){const c=ST.trace.chips;if(c.has(k))c.delete(k);else c.add(k);ST.pager.trace=1;render()}
+function setTraceTab(v){ST.trace.tab=v;ST.pager.sess=1;render()}
+function setTraceSort(k){if(ST.trace.sortKey===k)ST.trace.sortDir*=-1;else{ST.trace.sortKey=k;ST.trace.sortDir=-1}render()}
+function renderTrace(){
+  const t=ST.trace;
+  const base=traceBase();
+  const counts={RUN:0,OK:0,ERROR:0,TIMEOUT:0,STOP:0};base.forEach(r=>counts[r.status]++);
+  const n=base.length;
+  const lats=base.map(r=>r.lat).sort((a,b)=>a-b);
+  const q50=quantile(lats,.5),q95=quantile(lats,.95);
+  const fts=base.filter(r=>r.ftb!=null).map(r=>r.ftb).sort((a,b)=>a-b);
+  const ftb50=fts.length?quantile(fts,.5):null;
+  const err=counts.ERROR+counts.TIMEOUT;
+  const tok=base.reduce((s,r)=>s+r.tin+r.tout,0);
+  const ptok=base.filter(r=>r.parent).reduce((s,r)=>s+r.tin+r.tout,0);
+  const stok=tok-ptok;
+  const timeLabel={today:'今天','7d':'近7天','30d':'近30天'}[t.time];
+  const chipDefs=[['RUN','c-blue'],['OK','c-green'],['ERROR','c-red'],['TIMEOUT','c-orange'],['STOP','c-gray']];
+  let html=`<div class="page">
+    <div class="page-head"><div class="page-head-l"><div class="page-head-icon">${I('chart')}</div><h1>Trace 观测</h1></div>
+      <div class="head-tools"><button class="btn btn-ghost" onclick="toast('数据已刷新','success')">${I('refresh')} 刷新</button></div></div>
+    <div class="qbar">
+      <div class="qf"><label>时间</label><select class="qi" style="width:110px" onchange="setTraceF('time',this.value)">
+        <option value="today"${t.time==='today'?' selected':''}>今天</option>
+        <option value="7d"${t.time==='7d'?' selected':''}>近7天</option>
+        <option value="30d"${t.time==='30d'?' selected':''}>近30天</option></select></div>
+      <div class="qf"><div class="seg">
+        <div class="seg-i${t.src==='all'?' on':''}" onclick="setTraceF('src','all')">全部</div>
+        <div class="seg-i${t.src==='prod'?' on':''}" onclick="setTraceF('src','prod')">生产</div>
+        <div class="seg-i${t.src==='eval'?' on':''}" onclick="setTraceF('src','eval')">评测</div></div></div>
+      <div class="qf"><select class="qi" style="width:190px" onchange="setTraceF('agent',this.value)">
+        <option value="all">全部智能体</option>${AGENT_LIST.map(a=>`<option value="${a}"${t.agent===a?' selected':''}>${a}</option>`).join('')}</select></div>
+      <div class="qf"><select class="qi" style="width:160px" onchange="setTraceF('model',this.value)">
+        <option value="all">全部模型</option>${MODEL_LIST.map(m=>`<option value="${m}"${t.model===m?' selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="qf"><div class="dsearch" style="margin:0;width:210px">${I('search')}<input id="trQ" placeholder="全文搜索" value="${esc(t.q)}" onkeydown="if(event.key==='Enter'){ST.trace.q=this.value;ST.pager.trace=1;render()}"></div></div>
+    </div>`;
+  // chips + 卡片
+  html+=`<div class="tabs"><div class="tab${t.tab==='trace'?' on':''}" onclick="setTraceTab('trace')">轨迹</div><div class="tab${t.tab==='sess'?' on':''}" onclick="setTraceTab('sess')">会话</div></div>`;
+  if(t.tab==='trace')html+=`<div class="chips">${chipDefs.map(([k,c])=>`<span class="chip ${c}${t.chips.has(k)?' on':''}" onclick="setTraceChip('${k}')"><span class="cdot"></span>${STATUS_LABEL[k]} <b>${counts[k]}</b></span>`).join('')}</div>`;
+  html+=`<div class="stats stats-7">
+    <div class="stat sm"><div class="lb">轨迹数</div><div class="vl">${n}</div><div class="sub">${timeLabel}</div></div>
+    <div class="stat sm"><div class="lb">错误率</div><div class="vl v-red">${n?(err/n*100).toFixed(1):'0.0'}%</div><div class="sub">${err} 条非 OK</div></div>
+    <div class="stat sm"><div class="lb">P50 延迟</div><div class="vl">${n?fmtSec(q50):'—'}</div><div class="sub">&nbsp;</div></div>
+    <div class="stat sm"><div class="lb">P95 延迟</div><div class="vl v-orange">${n?fmtSec(q95):'—'}</div><div class="sub">&nbsp;</div></div>
+    <div class="stat sm"><div class="lb">P50 首 token</div><div class="vl">${ftb50!=null?fmtSec(ftb50):'—'}</div><div class="sub">TTFT</div></div>
+    <div class="stat sm"><div class="lb">总 token</div><div class="vl">${Math.round(tok/1000).toLocaleString('zh-CN')}k</div><div class="sub">父 ${fmtK(ptok)} + 子 ${fmtK(stok)}</div></div>
+    <div class="stat sm"><div class="lb">已知成本</div><div class="vl">—</div><div class="sub">估算 · ${n} 轮未计入</div></div>
+  </div>`;
+  if(t.tab==='trace'){
+    let rows=base.filter(r=>t.chips.size===0||t.chips.has(r.status));
+    if(t.sortKey){const k=t.sortKey,d=t.sortDir;rows=rows.slice().sort((a,b)=>{const va=k==='t'?a.t.getTime():a[k],vb=k==='t'?b.t.getTime():b[k];return (va-vb)*d})}
+    const total=rows.length,pg=Math.min(ST.pager.trace,Math.max(1,Math.ceil(total/10)));
+    const list=rows.slice((pg-1)*10,pg*10);
+    const th=(lbl,key)=>`<th class="sortable" onclick="setTraceSort('${key}')">${lbl}${t.sortKey===key?(t.sortDir<0?' ▼':' ▲'):' ⇅'}</th>`;
+    html+=`<div class="tcard"><div class="twrap"><table class="tb" style="min-width:1180px"><thead><tr>
+      <th style="min-width:360px">输入预览</th><th>智能体</th><th>来源</th>${th('工具','tools')}${th('Tokens','tin')}<th>成本</th>${th('首 token','ftb')}${th('延迟','lat')}${th('时间','t')}</tr></thead><tbody>
+      ${list.map(r=>{
+        const tokStr=`${fmtK(r.tin)}→${fmtK(r.tout)}`;
+        const sub=r.parent&&r.subTok?` +子${fmtK(r.subTok)}`:'';
+        const latPct=Math.min(100,r.lat/900*100);
+        const latBar=r.status==='RUN'
+          ?`<span class="mini-bar"><i style="width:${latPct}%;background:#3B82F6"></i></span><span style="color:#3B82F6">进行中</span>`
+          :`<span class="mini-bar"><i style="width:${latPct}%;background:${r.status==='ERROR'?'var(--danger)':r.status==='TIMEOUT'?'var(--warning)':r.status==='STOP'?'#CBD5E1':'var(--success)'}"></i></span>${fmtSec(r.lat)}`;
+        return `<tr class="row-click" onclick="openTraceDrawer('${r.id}')">
+          <td><div style="max-width:430px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="tstat-dot d-${r.status}"></span>${esc(truncStr(r.input,72))}</div></td>
+          <td class="td-sub">${esc(r.agent)}</td>
+          <td><span class="tag tg-gray">${r.src}</span></td>
+          <td>${r.tools}</td>
+          <td style="white-space:nowrap">${tokStr}<span class="td-sub">${sub}</span></td>
+          <td class="td-sub">—</td>
+          <td>${r.ftb!=null?fmtSec(r.ftb):'—'}</td>
+          <td style="white-space:nowrap">${latBar}</td>
+          <td class="td-sub" style="white-space:nowrap">${relTime(r.t)}</td>
+        </tr>`}).join('')}
+      ${list.length===0?'<tr><td colspan="9"><div class="empty">暂无符合条件的轨迹</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'trace')}</div>`;
+  }else{
+    const ids=new Set(base.map(r=>r.sess));
+    const sess=TRACE.sessions.filter(s=>ids.has(s.sid)).sort((a,b)=>b.start-a.start);
+    const total=sess.length,pg=Math.min(ST.pager.sess,Math.max(1,Math.ceil(total/10)));
+    const list=sess.slice((pg-1)*10,pg*10);
+    html+=`<div class="tcard"><div class="twrap"><table class="tb" style="min-width:900px"><thead><tr>
+      <th>会话 ID</th><th>智能体</th><th>轮次</th><th>状态</th><th>Tokens</th><th>开始时间</th><th>操作</th></tr></thead><tbody>
+      ${list.map(s=>`<tr class="row-click" onclick="openTraceDrawer('${s.traces[0].id}')">
+        <td><span class="idcode">${s.sid.slice(0,24)}</span></td>
+        <td class="td-sub">${esc(s.agent)}</td>
+        <td>${s.rounds}</td>
+        <td><span class="tp st-${s.status}" style="height:22px">${STATUS_LABEL[s.status]}</span></td>
+        <td>${Math.round(s.tok/1000).toLocaleString('zh-CN')}k</td>
+        <td class="td-sub" style="white-space:nowrap">${relTime(s.start)}</td>
+        <td class="ops-cell"><span class="op">查看</span></td>
+      </tr>`).join('')}
+      ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的会话</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'sess')}</div>`;
+  }
+  $('#mainHost').innerHTML=html;
+}
+function truncStr(s,n){return s.length>n?s.slice(0,n)+'…':s}
+
+/* ============ Trace 详情抽屉 ============ */
+function openTraceDrawer(id){
+  const r=TRACE.rows.find(x=>x.id===id);
+  if(!r)return;
+  ST.traceCur=r;ST.spanCur=r.spans.length-1;
+  renderTraceDrawer();
+  $('#traceMask').classList.add('open');$('#traceDrawer').classList.add('open');
+}
+function closeTraceDrawer(){$('#traceMask').classList.remove('open');$('#traceDrawer').classList.remove('open')}
+function spanIO(r,s){
+  if(s.k==='USER')return{inp:r.input,out:'—'};
+  if(s.k==='LLM')return{inp:`系统提示与团队上下文，本轮输入 ${fmtK(r.tin)} tok`,out:`模型生成，输出 ${fmtK(r.tout)} tok，耗时 ${fmtSec(Math.max(.05,s.e-s.s))}`};
+  if(s.k==='TOOLFAIL')return{inp:`调用 ${s.label}，参数已省略`,out:'执行失败：依赖构建超时，已终止本轮工具调用'};
+  if(s.k==='TOOL')return{inp:`调用 ${s.label}，参数已省略`,out:`执行成功，耗时 ${fmtSec(Math.max(.05,s.e-s.s))}`};
+  return{inp:'—',out:r.output};
+}
+function renderTraceDrawer(){
+  const r=ST.traceCur;if(!r)return;
+  ST.spanCur=Math.min(ST.spanCur,r.spans.length-1);
+  const total=r.lat;
+  const rows=r.spans.map((s,i)=>{
+    const sel=ST.spanCur===i;
+    const left=Math.min(99,s.s/total*100).toFixed(2),w=Math.max(.6,(s.e-s.s)/total*100).toFixed(2);
+    const color=s.k==='LLM'?'var(--primary)':s.k==='TOOL'?'var(--success)':s.k==='TOOLFAIL'?'var(--danger)':'#94A3B8';
+    const bar=(s.k==='USER'||s.k==='ASST')
+      ?`<span class="wf-tick" style="left:${s.k==='USER'?left:'99'}%;background:${s.k==='ASST'?'var(--primary)':'#94A3B8'}"></span>`
+      :`<span class="wf-bar" style="left:${left}%;width:${w}%;background:${color}"></span>`;
+    const chip=s.k==='TOOLFAIL'?'<span class="wf-k" style="background:#FCECEC;color:#CC4B4B">TOOL</span>':`<span class="wf-k k-${s.k}">${s.k}</span>`;
+    return `<div class="wf-row${sel?' sel':''}" onclick="ST.spanCur=${i};renderTraceDrawer()">
+      <div class="wf-label">${chip}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.label)}</span></div>
+      <div class="wf-track">${bar}</div></div>`;
+  }).join('');
+  const selSpan=r.spans[ST.spanCur]||r.spans[r.spans.length-1];
+  const io=spanIO(r,selSpan);
+  $('#traceDrawer').innerHTML=`
+    <div class="tdw-h"><button class="back-btn" style="flex-shrink:0" onclick="closeTraceDrawer()">×</button><div class="tdw-input-text">${esc(r.input)}</div></div>
+    <div class="tdw-b">
+      <div class="tdw-search">${I('search')}<input id="tdwQ" placeholder="搜索 Span 名称、输入或输出" value="${esc(ST.tdQ||'')}" oninput="ST.tdQ=this.value;ST.keepQ=1;renderTraceDrawer()"></div>
+      <div class="trace-tags" style="margin-top:14px">
+        <span class="tp st-${r.status}"><span class="cdot" style="background:currentColor"></span>${STATUS_LABEL[r.status]}</span>
+        <span class="tp src">${r.src}</span>
+        <span class="tp">${esc(r.agent)} · ${r.ver}</span>
+        <span class="tp">${esc(r.model)}</span>
+        <span class="tp">${r.status==='RUN'?'—':fmtSec(r.lat)}</span>
+        <span class="tp">⚡ 首 token ${r.ftb!=null?fmtSec(r.ftb):'—'}</span>
+        <span class="tp">${r.tools} 工具</span>
+        <span class="tp">${fmtK(r.tin)}→${fmtK(r.tout)} tok</span>
+      </div>
+      <div class="ids-row">
+        <span>会话 <span class="idcode">${r.sess.slice(0,24)}</span><span class="id-copy" onclick="copyText('${r.sess}')">${I('copy')}</span></span>
+        <span>轨迹 <span class="idcode">${r.id.slice(0,24)}</span><span class="id-copy" onclick="copyText('${r.id}')">${I('copy')}</span></span>
+        <span>第 ${r.round} 轮</span>
+      </div>
+      <div class="wf-card">
+        <div class="wf-title">Span 瀑布图 · 共 ${r.spans.length} 步</div>
+        ${rows}
+        <div class="wf-axis"><span>0</span><span style="margin-left:auto">${fmtSec(total/2)}</span><span style="margin-left:auto">${fmtSec(total)}</span></div>
+        <div class="wf-legend">
+          <span class="li"><span class="sq" style="background:var(--primary)"></span>模型调用</span>
+          <span class="li"><span class="sq" style="background:var(--success)"></span>工具</span>
+          <span class="li"><span class="sq" style="background:var(--danger)"></span>工具失败</span>
+          <span class="li"><span class="sq" style="background:#EAF0FE;border:1px solid var(--primary)"></span>回答</span>
+          <span class="li"><span class="sq" style="background:#94A3B8;width:3px;border-radius:2px"></span>竖线 = 无耗时的时点</span>
+        </div>
+      </div>
+      <div class="span-card">
+        <div class="wf-title" style="margin-bottom:10px">选中 Span <span class="span-tag" style="margin-left:8px"><span class="wf-k k-${selSpan.k==='TOOLFAIL'?'TOOL':selSpan.k}">${selSpan.k==='TOOLFAIL'?'TOOL':selSpan.k}</span><b style="font-size:13px">${esc(selSpan.label)}</b></span></div>
+        <div class="span-io">
+          <h4>输入</h4><div class="io-box">${esc(io.inp)}</div>
+          <h4>输出</h4><div class="io-box"><span class="io-copy" onclick="copyText(${JSON.stringify(io.out).replace(/"/g,'&quot;')})">${I('copy','width:12px;height:12px')} 复制</span>${esc(io.out)}</div>
+        </div>
+      </div>
+    </div>`;
+  if(ST.keepQ){const qel=document.getElementById('tdwQ');if(qel){qel.focus();qel.setSelectionRange(qel.value.length,qel.value.length)}ST.keepQ=0}
+}
+
+/* =====================================================
+   初始化
+   ===================================================== */
+function init(){
+  $('#loginBolt').innerHTML=I('bolt');$('#sideBolt').innerHTML=I('bolt');
+  $('#sideToggle').innerHTML=I('panel');$('#btnLogout').innerHTML=I('logout');
+  $('#sideToggle').onclick=()=>$('#app').classList.toggle('side-mini');
+  $('#btnLogout').onclick=doLogout;
+  $('#modalMask').onclick=e=>{if(e.target.id==='modalMask')closeModal()};
+  $('#drawerMask').onclick=e=>{if(e.target.id==='drawerMask')closeDrawer()};
+  $('#traceMask').onclick=e=>{if(e.target.id==='traceMask')closeTraceDrawer()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer();closeTraceDrawer();closeMenu()}});
+  renderNav();
+  $('#app').classList.add('logged-in');
+  $('#loginPage').style.display='none';
+  go('users');
+}
+init();
+
+</script>
+</body>
+</html>
