@@ -31,7 +31,10 @@ input:focus,select:focus,textarea:focus{border-color:#2878D0!important;box-shado
 .navswitch .nv{flex:1;height:30px;border:none;background:none;color:#5A6A80;font-size:12.5px;border-radius:5px;cursor:pointer;font-family:inherit}
 .navswitch .nv.on{background:#fff;color:#2878D0;font-weight:600;box-shadow:0 1px 4px rgba(31,45,61,.14)}
 .nav.mini .navswitch{flex-direction:column;gap:3px;padding:3px 4px;margin:10px 6px 8px}
-.nav.mini .navswitch .nv{font-size:11px;height:26px;padding:0 2px}
+.nav.mini .navswitch .nv{font-size:13px;height:30px;padding:0;border-radius:6px}
+.navswitch .nvn{display:none}
+.nav.mini .navswitch .nvf{display:none}
+.nav.mini .navswitch .nvn{display:inline}
 .nscroll{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;padding:10px 0 12px}
 .nscroll::-webkit-scrollbar-thumb{background:#D8DEE6}
 .nav .g{padding:14px 16px 4px;font-size:11px;color:#9AA3AF;letter-spacing:.06em}
@@ -480,6 +483,38 @@ button.btn-p:disabled{opacity:.45;cursor:not-allowed}
 .lf2 textarea{width:100%;border:1px solid #D8DEE6;border-radius:5px;padding:6px 8px;font-size:12.5px;font-family:inherit;resize:none;line-height:1.5}
 .cig-t{font-weight:600;font-size:12px;color:#263445;margin:10px 0 6px}
 .cig-t:first-child{margin-top:2px}
+.custcard{max-width:760px;border-radius:10px}
+.custcard .icbd{padding:16px 20px 18px}
+.custcard .icht{padding:13px 20px}
+.custcard .icft{background:#fff;justify-content:center;padding:12px 14px}
+.morewrap{border-top:1px solid #EEF1F5;margin-top:18px;padding-top:2px}
+.custcard .cig-t{font-size:14px;color:#263445;margin:0 0 10px}
+.custcard .cgrid,.custcard .cfollow{margin-bottom:16px}
+.cust-core{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #EEF1F5}
+.cust-name{font-size:18px;font-weight:600;color:#263445}
+.cust-code{color:#8993A2;font-size:12.5px}
+.cdiv-line{height:1px;background:#EEF1F5;margin:0 0 14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px}
+.cfield .cl{font-size:12px;color:#8993A2;margin-bottom:3px}
+.cfield .cv{font-size:13px;color:#263445;line-height:1.5;word-break:break-word}
+.cempty{color:#B9C4CF}
+.cfull{grid-column:1/-1}
+.cfollow{display:flex;flex-direction:column;gap:10px}
+.cf-row{display:flex;align-items:center;gap:10px}
+.cf-block .cl{font-size:12px;color:#8993A2;margin-bottom:2px}
+.cf-block .cv{font-size:13px;color:#263445;line-height:1.6}
+.creclist{display:flex;flex-direction:column}
+.crec{padding:12px 0;border-bottom:1px solid #EEF1F5}
+.crec:last-child{border-bottom:none;padding-bottom:2px}
+.crec:first-child{padding-top:2px}
+.cr-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.cr-row+.cr-row{margin-top:3px}
+.cr-name{font-size:13px;color:#263445}
+.cr-amt{font-size:13px;font-weight:600;color:#263445;flex-shrink:0}
+.cr-phone{font-size:13px;color:#263445;flex-shrink:0}
+.cr-sub{font-size:12px;color:#8993A2}
+.cr-mail{word-break:break-all;text-align:right}
+.xempty{color:#B9C4CF;font-size:12.5px;padding:6px 0}
 .lf2 input,.lf2 select{width:100%;height:30px;border:1px solid #D8DEE6;border-radius:5px;padding:0 8px;font-size:12.5px;font-family:inherit}
 .hidden{display:none!important}
 .mt8{margin-top:8px}.mt12{margin-top:12px}.mb12{margin-bottom:12px}
@@ -704,7 +739,7 @@ function funnel(stages){
 /* ================= 渲染：框架 ================= */
 function itemOn(k,n){return k!=='p2'?S.crm===k:(S.crm==='p2'&&S.p2name===n)}
 function sfoot(){return `<div class="sfoot"><button onclick="A.toggleMini()">${S.mini?ic('chev'):ic('chevL')}<span${S.mini?' style="display:none"':''}>收起菜单</span></button></div>`}
-function navSwitch(){return `<div class="navswitch"><button class="nv ${S.tab==='ai'?'on':''}" onclick="A.tab('ai')">智能体</button><button class="nv ${S.tab==='crm'?'on':''}" onclick="A.tab('crm')">页面</button></div>`;}
+function navSwitch(){return `<div class="navswitch"><button class="nv ${S.tab==='ai'?'on':''}" onclick="A.tab('ai')" title="智能体"><span class="nvf">智能体</span><span class="nvn">智</span></button><button class="nv ${S.tab==='crm'?'on':''}" onclick="A.tab('crm')" title="页面"><span class="nvf">页面</span><span class="nvn">页</span></button></div>`;}
 function navCRM(){
  const myItem=`<div class="ngh ${S.crm==='myapp'?'on':''}" onclick="A.navCrm('myapp')" title="我的应用">${ic('grid')}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">我的应用</span></div>`;
  return navSwitch()+`<div class="nscroll">${myItem}`+CRM_NAV.map(([g,items])=>{
@@ -1455,7 +1490,7 @@ function resPop(){
  return `<div class="ipop" style="left:40px;right:auto;width:250px"><div class="ih">引用我的应用</div>${mine.map(a=>`<div class="ii" onclick="A.popRes('${a.name}')">${a.name}</div>`).join('')||'<div class="ii gray">暂无应用</div>'}</div>`;
 }
 function modelPop(){
- return `<div class="ipop" style="left:auto;right:64px;width:190px">${['标准模式','深度思考模式'].map(m=>`<div class="ii" onclick="A.setModel('${m}')">${m}${S.model===m?'<span style="margin-left:auto">✓</span>':''}</div>`).join('')}</div>`;
+ return `<div class="ipop" style="left:auto;right:0;width:190px">${['标准模式','深度思考模式'].map(m=>`<div class="ii" onclick="A.setModel('${m}')">${m}${S.model===m?'<span style="margin-left:auto">✓</span>':''}</div>`).join('')}</div>`;
 }
 function rNewTask(){
  const t=S.curTask?S.tasks.find(x=>x.id===S.curTask):null;
@@ -1481,13 +1516,13 @@ function rNewTask(){
    <span class="cdiv"></span>
    <button class="qa-btn" title="将需求转化为可长期使用的应用" onclick="A.qaCreate()">${ic('grid',12)} 创建应用</button>
    <span style="flex:1"></span>
-   <button class="mbtn" onclick="A.popToggle('model')">${S.model} <span style="font-size:9px">▾</span></button>
+   <span style="position:relative;display:inline-flex"><button class="mbtn" onclick="A.popToggle('model')">${S.model} <span style="font-size:9px">▾</span></button>${S.pop==='model'?modelPop():''}</span>
    <button class="btn btn-p" id="sendbtn" style="height:30px" ${S.genBusy||!S.inputDraft?'disabled':''} onclick="A.chatSend()">发送</button>
   </div>
   </div>
   </div>
   ${S.chatFile?`<div class="aattach" style="padding:6px 2px 0">${fileChip(S.chatFile,'done')}</div>`:''}
-  ${S.pop==='skill'?skillPop():''}${S.pop==='model'?modelPop():''}
+  ${S.pop==='skill'?skillPop():''}
   ${S.pop?'<div class="menuwrap" onclick="A.popClose()"></div>':''}
  </div>
  </div>
@@ -1519,6 +1554,7 @@ function msgHtml(m){
  if(m.text)h+=`<div class="mbub">${m.text}</div>`;
  if(m.card)h+=cardHtml(m.card,m);
  if(m.opts)h+=`<div class="optrow">`+m.opts.map((o,i)=>`<button class="optbtn" onclick="A.optPick(${i})">${o}</button>`).join('')+`</div>`;
+ else if(m.picked)h+=`<div style="margin-top:10px;display:flex;align-items:center;gap:6px"><span style="color:#16A36A;font-size:12.5px">✓</span><span style="color:#8993A2;font-size:12px">已选择</span><span style="color:#263445;font-size:12.5px;font-weight:500">${m.picked}</span></div>`;
  h+=`</div></div>`;
  return h;
 }
@@ -1553,21 +1589,50 @@ function cardHtml(k,m){
   const fu=(c.fus&&c.fus.length)?c.fus[c.fus.length-1]:null;
   const fws=FOLLOWS.filter(f=>f.cust===c.name);const fw=fws.length?fws[fws.length-1]:null;
   const fway=fu?fu[0]:(fw?fw.way:'—'),ftime=fu?fu[2]:(fw?fw.time:'—'),ftxt=fu?fu[1]:(fw?fw.txt:'—'),fplan=fu?(fu[5]||fu[4]||'—'):(fw?fw.plan:'—'),fow=fu?fu[3]:(fw?fw.ow:c.ow);
-  const row=(k2,v)=>`<div class="gs-row"><span>${k2}</span><b>${v||'—'}</b></div>`;
-  const more=exp?`<div style="border-top:1px solid #EEF1F5;margin-top:10px;padding-top:4px">
-   <div class="cig-t">全部联系人</div><div class="gsum">${(dt.contacts||[]).map(x=>`<div class="gs-row"><span>${x[0]} · ${x[1]}</span><b>${x[2]}</b></div>`).join('')||'<div class="gs-row"><span>暂无</span><b>—</b></div>'}</div>
-   <div class="cig-t">关联商机</div><div class="gsum">${(dt.opps||[]).map(x=>`<div class="gs-row"><span>${x[1]}</span><b>${x[2]} · ${x[3]}</b></div>`).join('')||'<div class="gs-row"><span>暂无关联商机</span><b>—</b></div>'}</div>
-   <div class="cig-t">合同与回款</div><div class="gsum">${(dt.cons||[]).map(x=>`<div class="gs-row"><span>${x[0]} · ${x[1]}</span><b>${x[2]} · ${x[3]}</b></div>`).join('')||'<div class="gs-row"><span>暂无关联合同</span><b>—</b></div>'}</div>
+  const stCls=STcls[c.st]||'t-gray';const lvCls=LVcls[c.lv]||'t-gray';
+  const fld=(k2,v,full)=>`<div class="cfield${full?' cfull':''}"><div class="cl">${k2}</div><div class="cv">${v||'<span class="cempty">—</span>'}</div></div>`;
+  const g1=`<div class="cgrid">${fld('统一社会信用代码',c.credit)}${fld('所属行业',c.ind)}${fld('企业规模',c.scale)}${fld('注册资本',c.capital)}${fld('成立年份',c.founded)}${fld('企业官网',c.site)}${fld('所属地区',c.rg)}${fld('详细地址',c.addr,1)}</div>`;
+  const g2=`<div class="cgrid">${fld('客户等级',c.lv?c.lv+'类客户':'')}${fld('客户来源',c.src)}${fld('客户状态',c.st)}</div>`;
+  const g3=`<div class="cgrid">${fld('所属部门',c.dept)}${fld('客户负责人',c.ow)}</div>`;
+  const g4=`<div class="cgrid">${fld('联系人姓名',ct0[0])}${fld('职务',ct0[1])}${fld('联系电话',ct0[2])}${fld('电子邮箱',ct0[3])}</div>`;
+  const g5=`<div class="cfollow">
+   <div class="cf-row"><span class="tag t-blue" style="font-size:11px">${fway}</span><span class="gray tnum" style="font-size:12px">${ftime&&ftime!=='—'?ftime:''}</span><span class="gray" style="margin-left:auto;font-size:11.5px">跟进人：${fow}</span></div>
+   <div class="cf-block"><div class="cl">跟进摘要</div><div class="cv">${ftxt&&ftxt!=='—'?ftxt:'<span class="cempty">—</span>'}</div></div>
+   <div class="cf-block"><div class="cl">下一步计划</div><div class="cv">${fplan&&fplan!=='—'?fplan:'<span class="cempty">—</span>'}</div></div>
+  </div>`;
+  const ctList=(c.cn&&!(dt.contacts&&dt.contacts.some(x=>x[0]===c.cn)))?[[c.cn,c.ct||'',c.cp||'',c.ce||'']]:((dt.contacts||[]));
+  const crecs=items=>items&&items.length?`<div class="creclist">${items.join('')}</div>`:'';
+  const crecContacts=(ctList.length?`<div class="creclist">${ctList.map(x=>`<div class="crec">
+   <div class="cr-row"><span class="cr-name" style="font-weight:600">${x[0]}</span><span class="cr-phone">${x[2]||'—'}</span></div>
+   <div class="cr-row"><span class="cr-sub">${x[1]||''}</span><span class="cr-sub cr-mail">${x[3]||''}</span></div>
+  </div>`).join('')}</div>`:'<div class="xempty">暂无联系人</div>');
+  const crecOpps=(dt.opps&&dt.opps.length?`<div class="creclist">${dt.opps.map(x=>`<div class="crec">
+   <div class="cr-row"><span class="cr-name">${x[1]}</span><span class="cr-amt">${x[2]}</span></div>
+   <div class="cr-row"><span class="cr-sub"></span><span class="tag ${OSTcls[x[3]]||'t-gray'}" style="font-size:11px">${x[3]}</span></div>
+  </div>`).join('')}</div>`:'<div class="xempty">暂无关联商机</div>');
+  const crecCons=(dt.cons&&dt.cons.length?`<div class="creclist">${dt.cons.map(x=>`<div class="crec">
+   <div class="cr-row"><span class="cr-name">${x[1]}</span><span class="cr-amt">${x[2]}</span></div>
+   <div class="cr-row"><span class="cr-sub"></span><span class="tag ${CSTcls[x[3]]||'t-gray'}" style="font-size:11px">${x[3]}</span></div>
+  </div>`).join('')}</div>`:'<div class="xempty">暂无关联合同</div>');
+  const more=exp?`<div class="morewrap">
+   <div class="cig-t">全部联系人</div>${crecContacts}
+   <div class="cdiv-line" style="margin:16px 0 14px"></div>
+   <div class="cig-t">关联商机</div>${crecOpps}
+   <div class="cdiv-line" style="margin:16px 0 14px"></div>
+   <div class="cig-t">合同与回款</div>${crecCons}
   </div>`:'';
-  return `<div class="incard"><div class="icht">👥 客户信息<span class="tag" style="margin-left:auto;background:#E8F6EF;color:#16A36A">查询成功</span></div><div class="icbd">
-  <div class="cig-t">企业基本信息</div><div class="gsum">${row('客户名称',c.name)}${row('客户编号',c.code)}${row('统一社会信用代码',c.credit)}${row('所属行业',c.ind)}${row('企业规模',c.scale)}${row('注册资本',c.capital)}${row('成立年份',c.founded)}${row('企业官网',c.site)}${row('所属地区',c.rg)}${row('详细地址',c.addr)}</div>
-  <div class="cig-t">客户分类信息</div><div class="gsum">${row('客户等级',c.lv?c.lv+'类客户':'')}${row('客户来源',c.src)}${row('客户状态',c.st)}</div>
-  <div class="cig-t">业务归属信息</div><div class="gsum">${row('所属部门',c.dept)}${row('客户负责人',c.ow)}</div>
-  <div class="cig-t">联系人信息</div><div class="gsum">${row('联系人姓名',ct0[0])}${row('职务',ct0[1])}${row('联系电话',ct0[2])}${row('电子邮箱',ct0[3])}</div>
-  <div class="cig-t">最近跟进情况</div><div class="gsum">${row('最近跟进时间',ftime)}${row('跟进方式',fway)}${row('跟进摘要',ftxt)}${row('下一步计划',fplan)}</div>
-  <div class="gray" style="font-size:11px;margin-top:6px">跟进人：${fow}</div>
+  return `<div class="incard custcard"><div class="icht"><span style="color:#2878D0;display:inline-flex;align-items:center">${ic('users',16)}</span><span>客户信息</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#16A36A;font-size:12px;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:#16A36A"></span>查询成功</span></div><div class="icbd">
+  <div class="cust-core"><span class="cust-name">${c.name}</span>${c.lv?`<span class="tag ${lvCls}" style="font-size:11px">${c.lv}类客户</span>`:''}${c.st?`<span class="tag ${stCls}" style="font-size:11px">${c.st}</span>`:''}</div>
+  <div class="cig-t">企业基本信息</div>${g1}
+  <div class="cdiv-line"></div>
+  <div class="cig-t">客户分类信息</div>${g2}
+  <div class="cig-t" style="margin-top:14px">业务归属信息</div>${g3}
+  <div class="cdiv-line"></div>
+  <div class="cig-t">联系人信息</div>${g4}
+  <div class="cdiv-line"></div>
+  <div class="cig-t">最近跟进情况</div>${g5}
   ${more}
-  </div><div class="icft"><button class="btn btn-o" style="flex:1;justify-content:center" onclick="A.custExp('${m.mid}')">${exp?'收起详细信息':'查看更多信息'}</button></div></div>`;
+  </div><div class="icft"><button class="btn-t" style="color:#2878D0;font-size:12.5px" onclick="A.custExp('${m.mid}')">${exp?'收起详细信息 ↑':'查看更多信息 ↓'}</button></div></div>`;
  }
  if(k==='custOpps'){
   return `<div class="incard"><div class="icht">🎯 关联商机<span class="tag t-blue" style="margin-left:auto">2 条</span></div><div class="icbd">
@@ -2282,7 +2347,7 @@ const A={
  followOwner(o){S.fow=o;render();if(S.tab==='ai'&&S.ai==='newtask')renderChat();},
  chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();A.chatSend();}},
  optPick(i){
-  const m=S.msgs[S.msgs.length-1];if(!m||!m.opts)return;const pick=m.opts[i]||'';delete m.opts;
+  const m=S.msgs[S.msgs.length-1];if(!m||!m.opts)return;const pick=m.opts[i]||'';m.picked=pick;delete m.opts;
   const q=S.pendingQ;S.pendingQ=null;
   S.msgs.push({role:'u',text:pick});S.genBusy=true;renderChat();
   if(q==='deliver'){
@@ -2295,7 +2360,7 @@ const A={
    }
    const autoJoin=i===1;
    const mid='da'+Date.now();
-   S.msgs.push({role:'a',trace:[{n:'分析应用需求',st:'run',out:'按所选交付方式创建应用'},{n:'检查 CRM 可用数据集',st:''},{n:'确认数据字段及数据来源',st:''},{n:'规划页面结构',st:''},{n:'生成页面组件',st:''},{n:'配置图表及交互功能',st:''},{n:'完成数据绑定',st:''},{n:'执行页面校验',st:''},{n:'生成应用预览',st:''}],mid});renderChat();
+   S.msgs.push({role:'a',trace:[{n:'分析应用需求',st:'ok',out:'按所选交付方式创建应用'},{n:'检查 CRM 可用数据集',st:'run'},{n:'确认数据字段及数据来源',st:''},{n:'规划页面结构',st:''},{n:'生成页面组件',st:''},{n:'配置图表及交互功能',st:''},{n:'完成数据绑定',st:''},{n:'执行页面校验',st:''},{n:'生成应用预览',st:''}],mid});renderChat();
    const dn=(i2,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i2].st='ok';if(out&&i2>0)m.trace[i2].out=out;if(m.trace[i2+1])m.trace[i2+1].st='run';renderChat();};
    setTimeout(()=>dn(1,'客户跟进数据集已就绪'),600);
    setTimeout(()=>dn(2,'字段与来源确认'),1200);
@@ -2336,25 +2401,25 @@ const A={
   }
   if(q==='salesFocus'){
    const mid='c'+Date.now();
-   S.msgs.push({role:'a',trace:[{n:'需求分析',st:'run',out:'重点展示：'+pick},{n:'数据源匹配',st:''},{n:'页面规划',st:''},{n:'组件生成',st:''},{n:'交互配置',st:''},{n:'页面校验',st:''},{n:'生成预览',st:''}],mid});renderChat();
+   S.msgs.push({role:'a',trace:[{n:'需求分析',st:'ok',out:'重点展示：'+pick},{n:'数据源匹配',st:'run'},{n:'页面规划',st:''},{n:'组件生成',st:''},{n:'交互配置',st:''},{n:'页面校验',st:''},{n:'生成预览',st:''}],mid});renderChat();
    const dn=(i2,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i2].st='ok';if(out&&i2>0)m.trace[i2].out=out;if(m.trace[i2+1])m.trace[i2+1].st='run';renderChat();};
    setTimeout(()=>dn(1,'命中 8 个指标 · 近 6 个月数据'),600);
    setTimeout(()=>dn(2,'1 组 KPI + 趋势图 + 排名表'),1300);
    setTimeout(()=>dn(3,'图表 2 个 · 明细表 1 张'),2000);
    setTimeout(()=>dn(4,'筛选器与卡片联动已配置'),2600);
    setTimeout(()=>dn(5,'校验通过 · 无布局冲突'),3200);
-   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(6,'预览已生成');m.dur='4.1 秒';finishCreate('salesapp',mid);},3800);
+   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(6,'预览已生成');m.dur='4.1 秒';m.sum='应用创建 · 完成 7 个步骤 · 预览已生成';finishCreate('salesapp',mid);},3800);
    return;
   }
   const mid='c'+Date.now();
-  S.msgs.push({role:'a',trace:[{n:'需求分析',st:'run',out:'筛选方式：'+pick},{n:'数据源匹配',st:''},{n:'页面规划',st:''},{n:'组件生成',st:''},{n:'交互配置',st:''},{n:'页面校验',st:''},{n:'生成预览',st:''}],mid});renderChat();
+  S.msgs.push({role:'a',trace:[{n:'需求分析',st:'ok',out:'筛选方式：'+pick},{n:'数据源匹配',st:'run'},{n:'页面规划',st:''},{n:'组件生成',st:''},{n:'交互配置',st:''},{n:'页面校验',st:''},{n:'生成预览',st:''}],mid});renderChat();
   const dn=(i2,out)=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;m.trace[i2].st='ok';if(out&&i2>0)m.trace[i2].out=out;if(m.trace[i2+1])m.trace[i2+1].st='run';renderChat();};
   setTimeout(()=>dn(1,'命中客户表 12 个字段 · 跟进记录 6 条'),600);
   setTimeout(()=>dn(2,'提醒列表 + 负责人筛选器'),1300);
   setTimeout(()=>dn(3,'列表 1 个 · 筛选器 1 个'),2000);
   setTimeout(()=>dn(4,'负责人联动筛选已配置'),2600);
   setTimeout(()=>dn(5,'校验通过 · 无布局冲突'),3200);
-  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(6,'预览已生成');m.dur='4.1 秒';finishCreate('follow',mid);},3800);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;dn(6,'预览已生成');m.dur='4.1 秒';m.sum='应用创建 · 完成 7 个步骤 · 预览已生成';finishCreate('follow',mid);},3800);
  },
  skillSearchFocus(){},
  hMenu(id){S.hMenu=S.hMenu===id?null:id;render();},
@@ -2704,6 +2769,11 @@ A.chatSend=function(forced){
   setTimeout(()=>done(1,isF?'使用场景：日常客户跟进提醒 · 负责人维度':'使用场景：销售业绩分析 · 团队维度'),1300);
   setTimeout(()=>done(2,isF?'命中客户表 12 个字段 · 跟进记录 6 条':'命中 8 个指标 · 近 6 个月数据'),2000);
   setTimeout(()=>done(3,'就绪'),2600);
+  setTimeout(()=>done(4,'组件清单已生成'),3200);
+  setTimeout(()=>done(5,'图表与筛选交互已配置'),3800);
+  setTimeout(()=>done(6,'数据绑定完成'),4400);
+  setTimeout(()=>done(7,'校验通过 · 无布局冲突'),5000);
+  setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;done(8,'应用预览已生成');m.dur='5.4 秒';m.sum='应用需求分析 · 完成 9 个步骤 · 请选择重点展示内容';renderChat();},5500);
   setTimeout(()=>{const m=S.msgs.find(x=>x.mid===mid);if(!m)return;
    if(isF){S.pendingQ='followFilter';S.msgs.push({role:'a',mid:'q'+Date.now(),text:'为了更贴合你的使用场景，请选择应用的筛选方式：',opts:['按负责人筛选','仅提醒我的客户']});}
    else{S.pendingQ='salesFocus';S.msgs.push({role:'a',mid:'q'+Date.now(),text:'你希望销售业绩分析应用重点展示哪些内容？',opts:['销售目标完成情况','销售人员业绩排名','商机阶段分布','客户新增趋势']});}
