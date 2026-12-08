@@ -51,10 +51,10 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none;color:var(
 .app{display:none;min-height:100vh}
 .app.logged-in{display:block}
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:196px;background:#F5F7FB;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:width .2s}
-.side-logo{height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--border-light,#EEF1F6)}
-.side-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#4163F5,#6E8BFD);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.side-logo{height:56px;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid var(--border-light,#EEF1F6)}
+.side-logo-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4163F5,#6E8BFD);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
 .side-logo-icon .ic{width:16px;height:16px}
-.side-logo-text{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-logo-text{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
 .side-logo-badge{font-size:10px;color:var(--primary);background:var(--primary-light);border-radius:4px;padding:1px 5px;white-space:nowrap}
 .side-toggle{margin-left:auto;flex-shrink:0;width:24px;height:24px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center}
 .side-toggle:hover{background:#E9EDF6;color:var(--text-1)}
@@ -229,7 +229,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .form-head h1{font-size:19px;font-weight:600}
 .form-wrap{max-width:900px;margin:24px 24px 0 0;background:transparent;border:none;border-radius:0;padding:4px 0 24px}
 .frow{display:flex;margin-bottom:20px;align-items:flex-start}
-.flabel{width:110px;text-align:right;padding-right:14px;font-size:13.5px;color:var(--text-1);line-height:36px;flex-shrink:0}
+.flabel{width:126px;text-align:right;padding-right:14px;font-size:13.5px;color:var(--text-1);line-height:36px;flex-shrink:0}
 .flabel .req{color:var(--danger);margin-right:2px}
 .help-ic{display:inline-flex;position:relative;width:14px;height:14px;border:1px solid var(--text-3);border-radius:50%;font-size:10px;color:var(--text-3);align-items:center;justify-content:center;margin-left:5px;vertical-align:1px;cursor:help}
 .help-ic:hover::after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);background:#1D2939;color:#fff;padding:8px 11px;border-radius:6px;font-size:12px;line-height:1.7;white-space:normal;width:max-content;max-width:280px;z-index:300;box-shadow:0 6px 18px rgba(15,23,42,.25);font-weight:400;text-align:left}
@@ -549,7 +549,7 @@ function copyText(t){try{navigator.clipboard.writeText(t)}catch(e){const ta=docu
 function avatarHtml(name){const cs=['#4163F5','#16A36A','#E9A23B','#7050E0','#17A09A','#E05252','#3B82F6','#D46B08'];let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="avatar" style="background:${cs[h%cs.length]}">${esc(name.slice(0,1))}</span>`}
 function progHtml(used,total){const p=total>0?Math.min(100,used/total*100):0;const cls=p>90?'dang':(p>=75?'warn':'');return `<div class="prog-wrap"><div class="prog"><i class="${cls}" style="width:${p}%"></i></div><span class="prog-t">${fmtGB(used)} / ${fmtGB(total)} GB</span></div>`}
 function typeTag(t){const m={PC:['monitor','tg-blue'],H5:['globe','tg-green'],'小程序':['phone','tg-purple']};return `<span class="tag ${m[t][1]}">${I(m[t][0])}${t}</span>`}
-function statusTag(s){const m={'已发布':'tg-green','草稿':'tg-gray','已停用':'tg-orange','生成中':'tg-blue','生成失败':'tg-red'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`}
+function statusTag(s){const m={'已发布':'tg-green','草稿':'tg-gray','已停用':'tg-orange'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`}
 function pager(total,page,key){
   const pages=Math.max(1,Math.ceil(total/10));const btns=[];
   const push=(p,lbl,dis,on)=>btns.push(`<button class="pg${on?' on':''}"${dis?' disabled':''} onclick="setPage('${key}',${p})">${lbl}</button>`);
@@ -606,8 +606,6 @@ const APPS=[
   {name:'营业厅排队看板',type:'PC',owner:'郑雪',created:'2026-12-05',updated:'2026-12-06',status:'已发布',size:1.2},
   {name:'培训考试答题',type:'H5',owner:'林芳',created:'2026-11-02',updated:'2026-11-20',status:'已发布',size:3.0},
   {name:'新员工学习打卡',type:'小程序',owner:'林芳',created:'2026-09-25',updated:'2026-10-12',status:'已停用',size:2.5},
-  {name:'授权书在线填写',type:'小程序',owner:'吴强',created:'2026-12-07',updated:'2026-12-07',status:'生成中',size:0.5},
-  {name:'网点活动问卷',type:'H5',owner:'陈静',created:'2026-12-06',updated:'2026-12-07',status:'生成失败',size:0.4},
   {name:'资产盘点台账',type:'PC',owner:'徐磊',created:'2026-10-08',updated:'2026-12-01',status:'已发布',size:8.9}
 ];
 const userUsed=name=>+APPS.filter(a=>a.owner===name).reduce((s,a)=>s+a.size,0).toFixed(1);
@@ -771,9 +769,9 @@ TRACE.rows.forEach(r=>{if(r.parent)r.subTok=TRACE.rows.filter(x=>x.sess===r.sess
 
 /* ============ 全局状态 ============ */
 const ST={
-  page:'users',pager:{users:1,apps:1,storage:1,logs:1,trace:1,sess:1},
+  page:'users',pager:{users:1,apps:1,logs:1,trace:1,sess:1},
   userQ:{kw:'',dept:'',status:''},appQ:{kw:'',owner:'',dept:'',type:'',status:'',date:''},
-  stoQ:{kw:'',dept:'',usage:''},logQ:{d1:'',d2:'',kw:'',action:'',end:''},
+  logQ:{d1:'',d2:'',kw:'',action:'',end:''},
   userTab:0,userDetail:null,appDetail:null,userEditId:null,userFrom:'users',
   fenceDraft:null,depDraft:null,
   trace:{time:'today',src:'all',agent:'all',model:'all',q:'',chips:new Set(),tab:'trace',sortKey:'',sortDir:1},
@@ -784,7 +782,7 @@ const ST={
    路由 / 登录 / 用户管理
    ===================================================== */
 const MENUS=[
-  {group:'平台管理',items:[['users','用户管理','user'],['apps','应用管理','layout'],['storage','存储空间管理','db']]},
+  {group:'平台管理',items:[['users','用户管理','user'],['apps','应用管理','layout']]},
   {group:'开发配置',items:[['fences','围栏管理','fence'],['deps','依赖管理','comp']]},
   {group:'日志管理',items:[['logs','平台使用日志','doc'],['trace','智能体日志','chart']]}
 ];
@@ -797,7 +795,7 @@ function go(p){ST.page=p;render();window.scrollTo(0,0)}
 function render(){
   renderNav();
   const h=$('#mainHost');
-  ({users:renderUsers,userAdd:renderUserAdd,userEdit:renderUserEdit,userDetail:renderUserDetail,apps:renderApps,appDetail:renderAppDetail,storage:renderStorage,fences:renderFences,fenceForm:renderFenceForm,fenceDetail:renderFenceDetail,deps:renderDeps,depForm:renderDepForm,depDetail:renderDepDetail,logs:renderLogs,trace:renderTrace}[ST.page]||renderUsers)();
+  ({users:renderUsers,userAdd:renderUserAdd,userEdit:renderUserEdit,userDetail:renderUserDetail,apps:renderApps,appDetail:renderAppDetail,fences:renderFences,fenceForm:renderFenceForm,fenceDetail:renderFenceDetail,deps:renderDeps,depForm:renderDepForm,depDetail:renderDepDetail,logs:renderLogs,trace:renderTrace}[ST.page]||renderUsers)();
 }
 function opts(arr,cur){return arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('')}
 function backHead(title){return `<div class="form-head"><button class="back-btn" onclick="go('${PARENT[ST.page]}')">${I('left')}</button><h1>${esc(title)}</h1></div>`}
@@ -834,18 +832,18 @@ function renderUsers(){
       <div class="q-tools"><button class="btn btn-pri" onclick="queryUsers()">查 询</button><button class="btn btn-ghost" onclick="resetUsers()">重 置</button></div>
     </div>
     <div class="list-tools"><button class="btn btn-pri" onclick="go('userAdd')">${I('plus')} 新增用户</button></div>
-    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:980px"><thead><tr>
-      <th>用户姓名</th><th>手机号</th><th>所属部门</th><th>应用数量</th><th>存储空间</th><th>最近登录时间</th><th>用户状态</th><th>操作</th></tr></thead><tbody>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:900px"><thead><tr>
+      <th>用户姓名</th><th>所属部门</th><th>应用数量</th><th>存储空间</th><th>最近登录时间</th><th>用户状态</th><th>操作</th></tr></thead><tbody>
       ${list.map(u=>{
         const used=userUsed(u.name);
-        return `<tr class="row-click" onclick="goUser(${u.id},0,'users')">
+        return `<tr>
         <td><div class="u-cell">${avatarHtml(u.name)}<span class="cell-strong">${esc(u.name)}</span></div></td>
-        <td>${esc(u.phone)}</td><td>${esc(u.dept)}</td>
+        <td>${esc(u.dept)}</td>
         <td>${userApps(u.name).length} 个</td>
         <td>${progHtml(used,u.quota)}</td>
         <td class="td-sub">${esc(u.last||'—')}</td>
         <td><span class="tag ${u.status==='正常'?'tg-green':'tg-gray'}">${u.status}</span></td>
-        <td class="ops-cell" onclick="event.stopPropagation()"><span class="op" onclick="goUserEdit(${u.id})">编辑</span><span class="op" onclick="openResetPwd(${u.id})">重置密码</span><span class="op ${u.status==='正常'?'red':''}" onclick="toggleUser(${u.id})">${u.status==='正常'?'禁用':'启用'}</span></td>
+        <td class="ops-cell"><span class="op" onclick="goUser(${u.id},0,'users')">查看</span><span class="op" onclick="goUserEdit(${u.id})">编辑</span><span class="op" onclick="openResetPwd(${u.id})">重置密码</span><span class="op ${u.status==='正常'?'red':''}" onclick="toggleUser(${u.id})">${u.status==='正常'?'禁用':'启用'}</span></td>
       </tr>`}).join('')}
       ${list.length===0?'<tr><td colspan="8"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'users')}</div></div>`;
@@ -859,28 +857,23 @@ function renderUserAdd(){
     ${backHead('新增用户')}
     <div class="form-wrap">
       <div class="frow"><div class="flabel"><span class="req">*</span>用户姓名：</div><div class="fctrl"><input class="fin" id="fName" placeholder="请输入真实姓名"></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>登录账号：</div><div class="fctrl"><input class="fin" id="fAcc" placeholder="请输入唯一登录账号，如 TL009821"></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>手机号：</div><div class="fctrl"><input class="fin" id="fPhone" placeholder="请输入 11 位手机号" maxlength="11"></div></div>
       <div class="frow"><div class="flabel"><span class="req">*</span>所属部门：</div><div class="fctrl"><select class="fin" id="fDept"><option value="">请选择部门</option>${opts(DEPTS)}</select></div></div>
       <div class="frow"><div class="flabel"><span class="req">*</span>存储空间配额：</div><div class="fctrl"><input class="fin" id="fQuota" type="number" min="1" value="10" placeholder="单位 GB"></div></div>
-      <div class="ibar">初始密码默认为手机号后六位，用户首次登录后建议修改密码。</div>
       <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="go('users')">取 消</button><button class="btn btn-pri" style="min-width:118px" onclick="saveUserAdd()">保 存</button></div>
     </div>
   </div>`;
 }
 function saveUserAdd(){
-  const name=$('#fName').value.trim(),acc=$('#fAcc').value.trim(),phone=$('#fPhone').value.trim();
-  const dept=$('#fDept').value,quota=+$('#fQuota').value;
+  const name=$('#fName').value.trim(),dept=$('#fDept').value,quota=+$('#fQuota').value;
   if(!name)return toast('请输入用户姓名','error');
-  if(!acc)return toast('请输入登录账号','error');
-  if(USERS.some(u=>u.acc===acc))return toast('登录账号已存在','error');
-  if(!/^1\d{10}$/.test(phone))return toast('请输入正确的 11 位手机号','error');
   if(!dept)return toast('请选择所属部门','error');
   if(!(quota>0))return toast('存储空间配额必须大于 0','error');
   const now=new Date();
+  const acc='TL'+String(Math.max(0,...USERS.map(u=>parseInt(u.acc.slice(2),10)||0))+1).padStart(6,'0');
+  const phone='1'+rint(3,9)+String(Math.floor(Math.random()*1e9)).padStart(9,'0');
   USERS.push({id:Math.max(...USERS.map(u=>u.id))+1,name,acc,phone,dept,quota,status:'正常',created:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,last:''});
-  addLog('新增用户',1,`新增用户「${name}」，初始密码为手机号后六位`);
-  toast('用户创建成功，初始密码为手机号后六位','success');
+  addLog('新增用户',1,`新增用户「${name}」，初始配额 ${quota} GB`);
+  toast('用户创建成功','success');
   go('users');
 }
 
@@ -989,8 +982,6 @@ function renderUserDetail(){
     <div class="info-card"><div class="sec-card-t">基本信息</div>
       <div class="info-g">
         <div class="ig"><label>用户姓名</label><div class="v">${esc(u.name)}</div></div>
-        <div class="ig"><label>登录账号</label><div class="v">${esc(u.acc)}</div></div>
-        <div class="ig"><label>手机号</label><div class="v">${esc(u.phone)}</div></div>
         <div class="ig"><label>所属部门</label><div class="v">${esc(u.dept)}</div></div>
         <div class="ig"><label>用户状态</label><div class="v"><span class="tag ${u.status==='正常'?'tg-green':'tg-gray'}">${u.status}</span></div></div>
         <div class="ig"><label>创建时间</label><div class="v">${esc(u.created)}</div></div>
@@ -1041,13 +1032,13 @@ function renderApps(){
       <div class="qf"><label>创建人</label><input class="qi" id="qAOwner" value="${esc(q.owner)}" placeholder="请输入创建人姓名" onkeydown="if(event.key==='Enter')queryApps()"></div>
       <div class="qf"><label>所属部门</label><select class="qi" id="qADept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
       <div class="qf"><label>应用类型</label><select class="qi" id="qAType"><option value="">全部</option>${opts(['PC','H5','小程序'],q.type)}</select></div>
-      <div class="qf"><label>应用状态</label><select class="qi" id="qAStatus"><option value="">全部</option>${opts(['草稿','已发布','已停用','生成中','生成失败'],q.status)}</select></div>
+      <div class="qf"><label>应用状态</label><select class="qi" id="qAStatus"><option value="">全部</option>${opts(['草稿','已发布','已停用'],q.status)}</select></div>
       <div class="qf"><label>创建时间</label><input type="date" class="qi qi-date" id="qAD1" value="${esc(q.d1)}"><span class="td-sub">至</span><input type="date" class="qi qi-date" id="qAD2" value="${esc(q.d2)}"></div>
       <div class="q-tools"><button class="btn btn-pri" onclick="queryApps()">查 询</button><button class="btn btn-ghost" onclick="resetApps()">重 置</button></div>
     </div>
     <div class="tcard"><div class="twrap"><table class="tb" style="min-width:1080px"><thead><tr>
       <th>应用名称</th><th>应用类型</th><th>创建人</th><th>所属部门</th><th>创建时间</th><th>最近更新时间</th><th>应用状态</th><th>存储占用</th><th>操作</th></tr></thead><tbody>
-      ${list.map(a=>`<tr class="row-click" onclick="goApp('${esc(a.name)}')">
+      ${list.map(a=>`<tr>
         <td class="cell-strong">${esc(a.name)}</td>
         <td>${typeTag(a.type)}</td>
         <td><div class="u-cell">${avatarHtml(a.owner)}<span class="cell-name-link" onclick="event.stopPropagation();goUser(${ownerId(a.owner)},0,'apps')">${esc(a.owner)}</span></div></td>
@@ -1055,7 +1046,7 @@ function renderApps(){
         <td class="td-sub">${esc(a.created)}</td><td class="td-sub">${esc(a.updated)}</td>
         <td>${statusTag(a.status)}</td>
         <td>${fmtGB(a.size)} GB</td>
-        <td class="ops-cell" onclick="event.stopPropagation()">${appOpsList(a)}</td>
+        <td class="ops-cell">${appOpsList(a)}</td>
       </tr>`).join('')}
       ${list.length===0?'<tr><td colspan="9"><div class="empty">暂无符合条件的应用</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'apps')}</div></div>`;
@@ -1108,9 +1099,9 @@ function openAppEnable(name){
 /* ===== 按状态映射操作 ===== */
 function appOpsList(a){
   const n=esc(a.name);
-  if(a.status==='已发布')return `<span class="op" onclick="openAccess('${n}')">访问应用</span><span class="op" onclick="openAppDisable('${n}')">停用</span>`;
-  if(a.status==='已停用')return `<span class="op" onclick="openAppEnable('${n}')">启用</span><span class="op red" onclick="openAppDel('${n}')">删除</span>`;
-  if(a.status==='草稿'||a.status==='生成失败')return `<span class="op red" onclick="openAppDel('${n}')">删除</span>`;
+  if(a.status==='已发布')return `<span class="op" onclick="goApp('${n}')">查看</span><span class="op" onclick="openAccess('${n}')">访问应用</span><span class="op" onclick="openAppDisable('${n}')">停用</span>`;
+  if(a.status==='已停用')return `<span class="op" onclick="goApp('${n}')">查看</span><span class="op" onclick="openAppEnable('${n}')">启用</span><span class="op red" onclick="openAppDel('${n}')">删除</span>`;
+  if(a.status==='草稿')return `<span class="op" onclick="goApp('${n}')">查看</span><span class="op red" onclick="openAppDel('${n}')">删除</span>`;
   return '<span class="td-sub">—</span>';
 }
 let delAppName=null;
@@ -1144,7 +1135,7 @@ function renderAppDetail(){
   let tools='';
   if(a.status==='已发布')tools=`<button class="btn btn-pri" onclick="openAccess('${n}')">${I('eye')} 访问应用</button><button class="btn btn-ghost" onclick="openAppDisable('${n}')">停 用</button>`;
   else if(a.status==='已停用')tools=`<button class="btn btn-ghost" onclick="openAppEnable('${n}')">启 用</button><button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
-  else if(a.status==='草稿'||a.status==='生成失败')tools=`<button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
+  else if(a.status==='草稿')tools=`<button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
   $('#mainHost').innerHTML=`<div class="page">
     <div class="detail-head">
       <div class="form-head"><button class="back-btn back-btn-txt" onclick="go('apps')">${I('left')} 应用管理</button><h1>应用详情</h1></div>
@@ -1163,48 +1154,6 @@ function renderAppDetail(){
       </div>
     </div>
   </div>`;
-}
-
-/* =====================================================
-   存储空间管理
-   ===================================================== */
-function querySto(){
-  ST.stoQ={kw:$('#qSKw').value.trim(),dept:$('#qSDept').value,usage:$('#qSUsage').value};
-  ST.pager.storage=1;render();
-}
-function resetSto(){ST.stoQ={kw:'',dept:'',usage:''};ST.pager.storage=1;render()}
-function renderStorage(){
-  const q=ST.stoQ;
-  const rows=USERS.map(u=>({...u,used:userUsed(u.name)}));
-  const totalQuota=rows.reduce((s,u)=>s+u.quota,0);
-  const totalUsed=+rows.reduce((s,u)=>s+u.used,0).toFixed(1);
-  const filtered=rows.filter(u=>(!q.kw||u.name.includes(q.kw)||u.phone.includes(q.kw))&&(!q.dept||u.dept===q.dept)&&(q.usage!=='即将用满'||(u.quota&&u.used/u.quota>=0.75))&&(q.usage!=='正常'||(!u.quota||u.used/u.quota<0.75)));
-  const total=filtered.length,pg=Math.min(ST.pager.storage,Math.max(1,Math.ceil(total/10)));
-  const list=filtered.slice((pg-1)*10,pg*10);
-  $('#mainHost').innerHTML=`<div class="page">
-    <div class="page-head"><div><h1>存储空间管理</h1></div></div>
-    <div class="stats">
-      <div class="stat"><div class="lb">总分配空间</div><div class="vl">${totalQuota.toLocaleString('zh-CN')}<span class="unit">GB</span></div></div>
-      <div class="stat"><div class="lb">已使用空间</div><div class="vl">${totalUsed.toLocaleString('zh-CN')}<span class="unit">GB</span></div></div>
-      <div class="stat"><div class="lb">剩余空间</div><div class="vl">${(totalQuota-totalUsed).toLocaleString('zh-CN')}<span class="unit">GB</span></div></div>
-    </div>
-    <div class="qbar">
-      <div class="qf"><label>用户信息</label><input class="qi" id="qSKw" value="${esc(q.kw)}" placeholder="姓名 / 手机号" onkeydown="if(event.key==='Enter')querySto()"></div>
-      <div class="qf"><label>所属部门</label><select class="qi" id="qSDept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
-      <div class="qf"><label>使用情况</label><select class="qi" id="qSUsage"><option value="">全部</option>${opts(['正常','即将用满'],q.usage)}</select></div>
-      <div class="q-tools"><button class="btn btn-pri" onclick="querySto()">查 询</button><button class="btn btn-ghost" onclick="resetSto()">重 置</button></div>
-    </div>
-    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:820px"><thead><tr>
-      <th>用户姓名</th><th>手机号</th><th>所属部门</th><th>剩余空间</th><th>存储空间</th><th>操作</th></tr></thead><tbody>
-      ${list.map(u=>`<tr class="row-click" onclick="goUser(${u.id},1,'storage')">
-        <td><div class="u-cell">${avatarHtml(u.name)}<span class="cell-strong">${esc(u.name)}</span></div></td>
-        <td>${esc(u.phone)}</td><td>${esc(u.dept)}</td>
-        <td>${fmtGB(Math.max(0,u.quota-u.used))} GB</td>
-        <td>${progHtml(u.used,u.quota)}</td>
-        <td class="ops-cell" onclick="event.stopPropagation()"><span class="op" onclick="openQuota(${u.id})">调整配额</span></td>
-      </tr>`).join('')}
-      ${list.length===0?'<tr><td colspan="6"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
-    </tbody></table></div>${pager(total,pg,'storage')}</div></div>`;
 }
 
 /* =====================================================
@@ -1552,16 +1501,17 @@ function renderLogs(){
       <div class="q-tools"><button class="btn btn-pri" onclick="queryLogs()">查 询</button><button class="btn btn-ghost" onclick="resetLogs()">重 置</button></div>
     </div>
     <div class="tcard"><div class="twrap"><table class="tb" style="min-width:860px"><thead><tr>
-      <th>操作时间</th><th>操作人</th><th>所属部门</th><th>操作端</th><th>操作内容</th><th>操作结果</th></tr></thead><tbody>
-      ${list.map(l=>`<tr class="row-click" onclick="openLogDrawer(${l.idx})">
+      <th>操作时间</th><th>操作人</th><th>所属部门</th><th>操作端</th><th>操作内容</th><th>操作结果</th><th>操作</th></tr></thead><tbody>
+      ${list.map(l=>`<tr>
         <td class="td-sub" style="white-space:nowrap">${esc(l.time)}</td>
         <td><div class="u-cell">${avatarHtml(l.user)}<span>${esc(l.user)}</span></div></td>
         <td>${esc(l.dept)}</td>
         <td><span class="tag ${l.end==='前台'?'tg-blue':'tg-purple'}">${l.end}</span></td>
         <td>${esc(l.action)}</td>
         <td>${l.ok?'<span class="tstat-dot d-OK"></span>成功':'<span class="tstat-dot" style="background:var(--danger)"></span>失败'}</td>
+        <td class="ops-cell"><span class="op" onclick="openLogDrawer(${l.idx})">查看</span></td>
       </tr>`).join('')}
-      ${list.length===0?'<tr><td colspan="6"><div class="empty">暂无符合条件的日志</div></td></tr>':''}
+      ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的日志</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'logs')}</div></div>`;
 }
 function openLogDrawer(i){
