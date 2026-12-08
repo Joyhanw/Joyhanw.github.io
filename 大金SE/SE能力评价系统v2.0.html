@@ -493,6 +493,9 @@ body.sb-collapsed .sb-toggle{left:64px}
 .rm-cat{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--g600);font-size:13.5px;transition:background .15s,color .15s}
 .rm-cat:hover{background:var(--g50)}
 .rm-cat.active{background:var(--e50,#f0fdf6);color:var(--e600);font-weight:600}
+/* 新增需求标记：粉色（KPI工单异常） */
+.rm-cat.is-new{background:#fdf2f8;color:#db2777;font-weight:600;box-shadow:inset 0 0 0 1px #fbcfe8}
+.rm-cat.is-new.active{background:#fdf2f8;color:#db2777}
 .rm-cat i{font-size:16px}
 .rm-cat .rm-cat-name{flex:1}
 /* 参数配置 · 校验开关 */
@@ -3459,9 +3462,14 @@ function handleAct(act, el) {
     case 'perf-office-drill':
       APP.officeDetail = d.office;
       APP.view = 'office_detail'; renderShell(); break;
-    case 'dash-query':
+    case 'dash-query': {
+      const f = ($('#dash-range-from') || {}).value || '';
+      const t = ($('#dash-range-to') || {}).value || '';
+      APP.q.dash = Object.assign({}, APP.q.dash, { range: (f || t) ? { from: f, to: t } : null });
+      renderView(APP.view); break;
+    }
     case 'dash-reset':
-      /* 认证周期切换后自动刷新；查询/重置保留为空操作（无其他业务筛选） */
+      APP.q.dash = Object.assign({}, APP.q.dash, { range: null, region: '全部' });
       renderView(APP.view); break;
     case 'cert-year': {
       const store = d.store || 'dash';
@@ -3477,9 +3485,12 @@ function handleAct(act, el) {
       APP.q.dash = { ...(APP.q.dash || {}), region: el.value };
       renderView(APP.view); break;
     case 'office-detail-back': APP.view = 'dash_comp'; renderShell(); break;
-    case 'od-search':
-      APP.q.officeDetail = { office: ($('#od-office') || {}).value || '全部事务所', kw: ($('#od-kw') || {}).value || '', level: ($('#od-level') || {}).value || '全部等级' };
+    case 'od-search': {
+      const f = ($('#officeDetail-range-from') || {}).value || '';
+      const t = ($('#officeDetail-range-to') || {}).value || '';
+      APP.q.officeDetail = { office: ($('#od-office') || {}).value || '全部事务所', kw: ($('#od-kw') || {}).value || '', level: ($('#od-level') || {}).value || '全部等级', range: (f || t) ? { from: f, to: t } : null };
       renderView(APP.view); break;
+    }
     case 'od-reset': APP.q.officeDetail = {}; renderView(APP.view); break;
     /* ---- 审批列表 ---- */
     case 'al-filter':
@@ -3673,6 +3684,15 @@ function handleAct(act, el) {
       break;
     }
     case 'se-detail-tab': APP.tab.seDetail = d.tab; renderView(APP.view); break;
+    case 'se-detail-range-query': {
+      const f = ($('#seDetail-range-from') || {}).value || '';
+      const t = ($('#seDetail-range-to') || {}).value || '';
+      APP.q.seDetail = Object.assign({}, APP.q.seDetail, { range: (f || t) ? { from: f, to: t } : null });
+      renderView(APP.view); break;
+    }
+    case 'se-detail-range-reset':
+      APP.q.seDetail = Object.assign({}, APP.q.seDetail, { range: null });
+      renderView(APP.view); break;
     case 'se-detail-back': APP.view = APP.seDetailBack || 'dash_comp'; renderShell(); break;
     case 'ledger-tab': APP.tab.ledger = d.tab; renderView(APP.view); break;
     case 'ledger-search':
@@ -3721,7 +3741,7 @@ function handleAct(act, el) {
     case 'ms-metric': openMsKpiDrawer(msMonthState().mid, msMonthState().month); break;
     case 'ms-order-query': {
       APP.drawerQ = APP.drawerQ || {};
-      APP.drawerQ.ms = { recvFrom: ($('#mq-recv-from') || {}).value || '', recvTo: ($('#mq-recv-to') || {}).value || '', compFrom: ($('#mq-comp-from') || {}).value || '', compTo: ($('#mq-comp-to') || {}).value || '' };
+      APP.drawerQ.ms = { recvFrom: ($('#mq-recv-from') || {}).value || '', recvTo: ($('#mq-recv-to') || {}).value || '', compFrom: ($('#mq-comp-from') || {}).value || '', compTo: ($('#mq-comp-to') || {}).value || '', same: ($('#mq-same') || {}).value || '', next: ($('#mq-next') || {}).value || '', once: ($('#mq-once') || {}).value || '', three: ($('#mq-three') || {}).value || '' };
       updateDrawer(msDrawerBody(msMonthState().mid, msMonthState().month)); break;
     }
     case 'ms-order-reset': APP.drawerQ = APP.drawerQ || {}; APP.drawerQ.ms = {}; updateDrawer(msDrawerBody(msMonthState().mid, msMonthState().month)); break;
@@ -3833,8 +3853,14 @@ function handleAct(act, el) {
     case 'gen-quarter-score': openGenQuarterScoreModal(); break;
 
     /* ---- 协力店看板 ---- */
-    case 'pb-year':
-      APP.q.pb = Object.assign({}, APP.q.pb, { year: el.value });
+    case 'pb-range-query': {
+      const f = ($('#pb-range-from') || {}).value || '';
+      const t = ($('#pb-range-to') || {}).value || '';
+      APP.q.pb = Object.assign({}, APP.q.pb, { range: (f || t) ? { from: f, to: t } : null });
+      APP.q.pbPage = 1; renderView(APP.view); break;
+    }
+    case 'pb-range-reset':
+      APP.q.pb = Object.assign({}, APP.q.pb, { range: null });
       APP.q.pbPage = 1; renderView(APP.view); break;
     case 'pb-org-open':
       el.closest('.def-jsel').classList.toggle('open'); break;
@@ -3858,9 +3884,12 @@ function handleAct(act, el) {
       APP.pbBack = d.back === 'board' ? 'pb_board' : 'pb_rank';
       handleNav('pb_members'); break;
     case 'pb-back-list': handleNav(APP.pbBack === 'pb_board' ? 'pb_board' : 'pb_rank'); break;
-    case 'pb-m-search':
-      APP.q.pbMembers = Object.assign({}, APP.q.pbMembers, { name: ($('#pbm-name') || {}).value || '', id: ($('#pbm-id') || {}).value || '' });
+    case 'pb-m-search': {
+      const f = ($('#pbMembers-range-from') || {}).value || '';
+      const t = ($('#pbMembers-range-to') || {}).value || '';
+      APP.q.pbMembers = Object.assign({}, APP.q.pbMembers, { name: ($('#pbm-name') || {}).value || '', id: ($('#pbm-id') || {}).value || '', range: (f || t) ? { from: f, to: t } : null });
       renderView(APP.view); break;
+    }
     case 'pb-m-reset': APP.q.pbMembers = {}; renderView(APP.view); break;
     case 'pb-view':
       APP.drawerQ = APP.drawerQ || {}; APP.drawerQ.kpi = {};
@@ -4828,6 +4857,19 @@ function certCycleYear(now) {
   now = now || new Date();
   return now.getMonth() + 1 >= 4 ? now.getFullYear() : now.getFullYear() - 1;
 }
+/* 统计区间（年月日）查询项：仅控件展示，不参与数据过滤 */
+function dateRangeSel(store, key) {
+  key = key || 'range';
+  const q = APP.q[store] || {};
+  const r = q[key] || {};
+  return `
+  <div style="display:flex;align-items:center;gap:8px">
+    <span style="font-size:13px;color:var(--g600)">统计区间</span>
+    <input type="date" class="input" id="${store}-${key}-from" value="${esc(r.from || '')}" style="width:150px">
+    <span style="color:var(--g400)">~</span>
+    <input type="date" class="input" id="${store}-${key}-to" value="${esc(r.to || '')}" style="width:150px">
+  </div>`;
+}
 /* 认证年度下拉查询项 */
 function certYearSelect(store) {
   const cur = certCycleYear();
@@ -4945,7 +4987,9 @@ function vDashComp(el) {
   ${pageHead('综合看板', '', `<button class="btn" data-act="toast" data-msg="已导出综合看板报告（演示）"><i class="ri-download-2-line"></i>导出报告</button>`)}
   <div class="dash">
   <div class="filter-bar">
-    ${certYearSelect('dash')}
+    ${dateRangeSel('dash')}
+    <button class="btn btn-primary" data-act="dash-query"><i class="ri-search-line"></i>查询</button>
+    <button class="btn" data-act="dash-reset">重置</button>
   </div>
   <div class="grid grid-2 mt16">
     ${statMini('工程师总数', fmt(h.se) + '<small>人</small>')}
@@ -5111,7 +5155,9 @@ function vTeamBoard(el) {
         ${allOffices.map(x => `<option${dOffice === x ? ' selected' : ''}>${x}</option>`).join('')}
       </select>
     </div>
-    ${certYearSelect('dash')}
+    ${dateRangeSel('dash')}
+    <button class="btn btn-primary" data-act="dash-query"><i class="ri-search-line"></i>查询</button>
+    <button class="btn" data-act="dash-reset">重置</button>
   </div>
   <div class="grid grid-3 mt16">
     ${statMini('工程师总数', o.se + '<small>人</small>')}
@@ -5165,6 +5211,7 @@ function vOfficeDetail(el) {
     <select class="select" id="od-office" style="min-width:150px">${['全部事务所', ...new Set(DEMO.members.map(m => m.office))].map(c => `<option${selOffice === c ? ' selected' : ''}>${c}</option>`).join('')}</select>
     <input class="input" id="od-kw" placeholder="搜索工程师姓名" value="${esc(kw)}" style="min-width:160px">
     <select class="select" id="od-level" style="min-width:130px">${['全部等级', '新人', '1级技术员', '2级高级技术员', '3级技师', '4级工程师', '5级技术主任'].map(c => `<option${(q.level || '全部等级') === c ? ' selected' : ''}>${c}</option>`).join('')}</select>
+    ${dateRangeSel('officeDetail')}
     <button class="btn btn-primary" data-act="od-search"><i class="ri-search-line"></i>查询</button>
     <button class="btn" data-act="od-reset">重置</button>
   </div>
@@ -6012,8 +6059,10 @@ function openKpiDetail(idx) {
 function kpiDrawerBody(r, idx) {
   const q = (APP.drawerQ && APP.drawerQ.kpi) || {};
   const inRange = (d, s, e) => (!s || d >= s) && (!e || d <= e);
+  const ynOk = (sel, flag) => !sel || (sel === (flag ? '是' : '否'));
   const orders = (r.orders || []).map((o, i) => ({ o, i }))
-    .filter(({ o }) => inRange(o.recvDate, q.recvFrom, q.recvTo) && inRange(o.completeDate, q.compFrom, q.compTo));
+    .filter(({ o }) => inRange(o.recvDate, q.recvFrom, q.recvTo) && inRange(o.completeDate, q.compFrom, q.compTo)
+      && ynOk(q.same, o.sameDay) && ynOk(q.next, o.nextDay) && ynOk(q.once, o.oneTime) && ynOk(q.three, o.threeDay));
   const f = { same: 0, next: 0, once: 0, three: 0 };
   if (orders.length) {
     const cnt = orders.length;
@@ -6044,6 +6093,30 @@ function kpiDrawerBody(r, idx) {
       <input type="date" class="input" id="kq-comp-from" value="${esc(q.compFrom || '')}" style="width:140px" data-enter="kpi-order-query">
       <span style="color:var(--g400)">~</span>
       <input type="date" class="input" id="kq-comp-to" value="${esc(q.compTo || '')}" style="width:140px" data-enter="kpi-order-query">
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">当天出动</span>
+      <select class="input" id="kq-same" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.same ? '' : ' selected'}>全部</option>
+        <option value="是"${q.same === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.same === '否' ? ' selected' : ''}>否</option>
+      </select>
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">次日上门</span>
+      <select class="input" id="kq-next" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.next ? '' : ' selected'}>全部</option>
+        <option value="是"${q.next === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.next === '否' ? ' selected' : ''}>否</option>
+      </select>
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">一次完成</span>
+      <select class="input" id="kq-once" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.once ? '' : ' selected'}>全部</option>
+        <option value="是"${q.once === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.once === '否' ? ' selected' : ''}>否</option>
+      </select>
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">三天完成</span>
+      <select class="input" id="kq-three" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.three ? '' : ' selected'}>全部</option>
+        <option value="是"${q.three === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.three === '否' ? ' selected' : ''}>否</option>
+      </select>
       <button class="btn btn-primary" data-act="kpi-order-query" data-idx="${idx}"><i class="ri-search-line"></i>查询</button>
       <button class="btn" data-act="kpi-order-reset" data-idx="${idx}">重置</button>
     </div>
@@ -6087,6 +6160,10 @@ function doKpiOrderQuery(idx) {
     recvTo:   ($('#kq-recv-to') || {}).value || '',
     compFrom: ($('#kq-comp-from') || {}).value || '',
     compTo:   ($('#kq-comp-to') || {}).value || '',
+    same:  ($('#kq-same') || {}).value || '',
+    next:  ($('#kq-next') || {}).value || '',
+    once:  ($('#kq-once') || {}).value || '',
+    three: ($('#kq-three') || {}).value || '',
   };
   const rows = kpiSourceRows();
   const r = rows[idx]; if (!r) return;
@@ -6347,13 +6424,10 @@ function pbMemberRows() {
 }
 /* 看板 / 排名列表页共用查询条：年度 + 所属组织多选（条件存 APP.q.pb，跨页保留） */
 function pbFilterBar() {
-  const q = APP.q.pb || {};
-  const year = q.year || pbCurYear();
   return `
-  <div style="display:flex;align-items:center;gap:8px">
-    <span style="font-size:13px;color:var(--g600)">年度</span>
-    <select class="select" data-change="pb-year" style="width:110px">${PB_YEARS.slice().reverse().map(y => `<option${String(y) === String(year) ? ' selected' : ''}>${y}</option>`).join('')}</select>
-  </div>
+  ${dateRangeSel('pb')}
+  <button class="btn btn-primary" data-act="pb-range-query"><i class="ri-search-line"></i>查询</button>
+  <button class="btn" data-act="pb-range-reset">重置</button>
   <div style="display:flex;align-items:center;gap:8px">
     <span style="font-size:13px;color:var(--g600)">所属组织</span>
     ${pbOrgMulti('pb')}
@@ -6441,7 +6515,6 @@ function vPbMembers(el) {
   const q = APP.q.pbMembers || {};
   const stOpts = pbOrgStores((APP.q.pb || {}).orgs);
   if (stOpts.length && !stOpts.find(s => s.id === (APP.pbStore || {}).id)) APP.pbStore = stOpts[0];
-  const year = (APP.q.pb || {}).year || pbCurYear();
   const rows = pbMemberRows();
   el.innerHTML = `
   ${pageHead('协力店人员明细', '', `<button class="btn" data-act="pb-back-list"><i class="ri-arrow-left-line"></i>返回</button>`)}
@@ -6452,10 +6525,7 @@ function vPbMembers(el) {
     </div>
     <input class="input" id="pbm-name" placeholder="姓名" value="${esc(q.name || '')}" style="min-width:120px">
     <input class="input" id="pbm-id" placeholder="工号" value="${esc(q.id || '')}" style="min-width:120px">
-    <div style="display:flex;align-items:center;gap:8px">
-      <span style="font-size:13px;color:var(--g600)">年度</span>
-      <select class="select" data-change="pb-year" style="width:110px">${PB_YEARS.slice().reverse().map(y => `<option${String(y) === String(year) ? ' selected' : ''}>${y}</option>`).join('')}</select>
-    </div>
+    ${dateRangeSel('pbMembers')}
     <button class="btn btn-primary" data-act="pb-m-search"><i class="ri-search-line"></i>查询</button>
     <button class="btn" data-act="pb-m-reset">重置</button>
   </div>
@@ -7667,7 +7737,9 @@ function msDrawerBody(mid, month) {
   const q = (APP.drawerQ && APP.drawerQ.ms) || {};
   const m = msMemberOf(mid); if (!m) return '';
   const inRange = (d, s2, e) => (!s2 || d >= s2) && (!e || d <= e);
-  const orders = msOrders(mid, month).filter(o => inRange(o.recv, q.recvFrom, q.recvTo) && inRange(o.complete, q.compFrom, q.compTo));
+  const ynOk = (sel, flag) => !sel || (sel === (flag ? '是' : '否'));
+  const orders = msOrders(mid, month).filter(o => inRange(o.recv, q.recvFrom, q.recvTo) && inRange(o.complete, q.compFrom, q.compTo)
+    && ynOk(q.same, o.gap === 0) && ynOk(q.next, o.gap <= 1) && ynOk(q.once, o.first === o.complete) && ynOk(q.three, msDayDiff(o.first, o.complete) <= 2));
   const f = { same: 0, next: 0, once: 0, three: 0 };
   if (orders.length) {
     const cnt = orders.length;
@@ -7698,6 +7770,30 @@ function msDrawerBody(mid, month) {
       <input type="date" class="input" id="mq-comp-from" value="${esc(q.compFrom || '')}" style="width:140px">
       <span style="color:var(--g400)">~</span>
       <input type="date" class="input" id="mq-comp-to" value="${esc(q.compTo || '')}" style="width:140px">
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">当天出动</span>
+      <select class="input" id="mq-same" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.same ? '' : ' selected'}>全部</option>
+        <option value="是"${q.same === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.same === '否' ? ' selected' : ''}>否</option>
+      </select>
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">次日上门</span>
+      <select class="input" id="mq-next" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.next ? '' : ' selected'}>全部</option>
+        <option value="是"${q.next === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.next === '否' ? ' selected' : ''}>否</option>
+      </select>
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">一次完成</span>
+      <select class="input" id="mq-once" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.once ? '' : ' selected'}>全部</option>
+        <option value="是"${q.once === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.once === '否' ? ' selected' : ''}>否</option>
+      </select>
+      <span style="font-size:12.5px;color:#db2777;font-weight:600">三天完成</span>
+      <select class="input" id="mq-three" style="width:84px;border-color:#fbcfe8;color:#db2777">
+        <option value=""${q.three ? '' : ' selected'}>全部</option>
+        <option value="是"${q.three === '是' ? ' selected' : ''}>是</option>
+        <option value="否"${q.three === '否' ? ' selected' : ''}>否</option>
+      </select>
       <button class="btn btn-primary" data-act="ms-order-query"><i class="ri-search-line"></i>查询</button>
       <button class="btn" data-act="ms-order-reset">重置</button>
     </div>
@@ -7809,6 +7905,11 @@ function vSEDetail(el) {
   ${pageHead('', '', `<button class="btn" data-act="se-detail-back"><i class="ri-arrow-left-line"></i>返回</button>
     <button class="btn" data-act="toast" data-msg="已导出 ${esc(m.name)} 的个人报告（演示）"><i class="ri-download-2-line"></i>导出报告</button>`)}
   ${nav}
+  <div class="filter-bar mt16">
+    ${dateRangeSel('seDetail')}
+    <button class="btn btn-primary" data-act="se-detail-range-query"><i class="ri-search-line"></i>查询</button>
+    <button class="btn" data-act="se-detail-range-reset">重置</button>
+  </div>
   ${tab === 'info' ? seDetailInfo(m) : seDetailTech(m)}
   `;
 }
@@ -13136,11 +13237,12 @@ function doIvPassSave() {
 }
 function doIvPassCancel() { APP.tab.ivPassEditing = null; renderView(APP.view); }
 /* ---- 提醒规则（一期：只读查看，非配置。系统按内置规则自动发送消息）---- */
-/* 三类：证书 / 考试 / 面谈。字段：提醒事项 | 提醒时间 | 提醒对象 | 提醒内容，无操作列。 */
+/* 四类：证书 / 考试 / 面谈 / KPI工单异常。字段：提醒事项 | 提醒时间 | 提醒对象 | 提醒内容，无操作列。KPI工单异常为新增需求，粉色标记。 */
 const REMIND_TABS = [
   ['证书', 'ri-award-line'],
   ['考试', 'ri-file-list-3-line'],
   ['面谈/答辩', 'ri-chat-3-line'],
+  ['KPI工单异常', 'ri-alarm-warning-line', true],
 ];
 const REMIND_VIEW_RULES = {
   '证书': [
@@ -13161,16 +13263,19 @@ const REMIND_VIEW_RULES = {
     { item: '面谈/答辩结果生成提醒', time: '全部评分人员完成评分、最终结果生成后', who: '工程师', content: '您的【面谈/答辩类型】【任务名称】已完成评分，最终得分为【最终得分】分，请查看。' },
     { item: '评分人失效提醒', time: '任务发布后，尚未评分的指定评分人离职或停用时', who: '系统管理员', content: '任务【任务名称】的评分人【评分人姓名】已失效且尚未评分，请及时更换评分人。' },
   ],
+  'KPI工单异常': [
+    { item: 'KPI工单异常提醒', time: 'KPI台账导入成功后', who: '工程师、事务所管理员', content: '您本次导入的KPI工单中，有【异常工单数量】张工单存在指标异常，请及时关注。', isNew: true },
+  ],
 };
 function paramRemind() {
   const cur = REMIND_TABS.some(t => t[0] === APP.tab.remindType) ? APP.tab.remindType : REMIND_TABS[0][0];
   const side = REMIND_TABS.map(t => {
     const active = t[0] === cur;
-    return `<div class="rm-cat${active ? ' active' : ''}" data-act="remind-cat" data-type="${t[0]}">
+    return `<div class="rm-cat${active ? ' active' : ''}${t[2] ? ' is-new' : ''}" data-act="remind-cat" data-type="${t[0]}">
       <i class="${t[1]}"></i><span class="rm-cat-name">${t[0]}</span></div>`;
   }).join('');
-  const rows = (REMIND_VIEW_RULES[cur] || []).map(r => `<tr>
-        <td class="fw600">${esc(r.item)}</td>
+  const rows = (REMIND_VIEW_RULES[cur] || []).map(r => `<tr${r.isNew ? ' style="background:#fdf2f8"' : ''}>
+        <td class="fw600"${r.isNew ? ' style="color:#db2777"' : ''}>${esc(r.item)}${r.isNew ? ' <span style="display:inline-block;font-size:11px;font-weight:600;color:#db2777;background:#fce7f3;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle">新增</span>' : ''}</td>
         <td>${esc(r.time)}</td>
         <td>${esc(r.who)}</td>
         <td style="color:var(--g600)">${esc(r.content)}</td>
