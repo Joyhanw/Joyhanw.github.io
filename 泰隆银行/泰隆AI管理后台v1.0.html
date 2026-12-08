@@ -227,7 +227,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .back-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text-2);display:flex;align-items:center;justify-content:center}
 .back-btn:hover{border-color:var(--primary);color:var(--primary)}
 .form-head h1{font-size:19px;font-weight:600}
-.form-wrap{max-width:900px;margin:24px auto 0;background:transparent;border:none;border-radius:0;padding:4px 0 24px}
+.form-wrap{max-width:900px;margin:24px 24px 0 0;background:transparent;border:none;border-radius:0;padding:4px 0 24px}
 .frow{display:flex;margin-bottom:20px;align-items:flex-start}
 .flabel{width:110px;text-align:right;padding-right:14px;font-size:13.5px;color:var(--text-1);line-height:36px;flex-shrink:0}
 .flabel .req{color:var(--danger);margin-right:2px}
@@ -786,7 +786,7 @@ const ST={
 const MENUS=[
   {group:'平台管理',items:[['users','用户管理','user'],['apps','应用管理','layout'],['storage','存储空间管理','db']]},
   {group:'开发配置',items:[['fences','围栏管理','fence'],['deps','依赖管理','comp']]},
-  {group:'日志管理',items:[['logs','平台使用日志','doc'],['trace','智能体 Trace 日志','chart']]}
+  {group:'日志管理',items:[['logs','平台使用日志','doc'],['trace','智能体日志','chart']]}
 ];
 const PARENT={userDetail:'users',userAdd:'users',userEdit:'users',appDetail:'apps',fenceForm:'fences',fenceDetail:'fences',depForm:'deps',depDetail:'deps'};
 function renderNav(){
@@ -997,7 +997,7 @@ function renderUserDetail(){
         <div class="ig"><label>最近登录时间</label><div class="v">${esc(u.last||'—')}</div></div>
       </div>
     </div>
-    <div class="tabs">${tabs.map((t,i)=>`<div class="tab${ST.userTab===i?' on':''}" onclick="ST.userTab=${i};render()">${t}<span class="tbadge">${i===0?apps.length:''}</span></div>`).join('')}</div>
+    <div class="tabs">${tabs.map((t,i)=>`<div class="tab${ST.userTab===i?' on':''}" onclick="ST.userTab=${i};render()">${t}</div>`).join('')}</div>
     ${ST.userTab===0?`
     <div class="tcard"><div class="twrap"><table class="tb"><thead><tr><th>应用名称</th><th>应用类型</th><th>创建时间</th><th>最近更新时间</th><th>应用状态</th></tr></thead><tbody>
       ${apps.map(a=>`<tr><td class="cell-name-link" onclick="goApp('${esc(a.name)}')">${esc(a.name)}</td><td>${typeTag(a.type)}</td><td class="td-sub">${esc(a.created)}</td><td class="td-sub">${esc(a.updated)}</td><td>${statusTag(a.status)}</td></tr>`).join('')}
@@ -1307,7 +1307,8 @@ function saveFence(){
     FENCES.unshift({no,name:d.name.trim(),type:d.type,deps:[...d.deps],isDefault:d.isDefault,intro:d.intro,created:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,creator:'admin'});
     addLog('新建围栏',1,`新建围栏「${d.name.trim()}」${d.isDefault?'并设为默认':''}`);
   }
-  toast('围栏已保存','success');go('fences');
+  toast('围栏已保存','success');
+  if(ST.page==='fenceDetail')render();else go('fences');
 }
 
 /* ============ 依赖选择抽屉 ============ */
@@ -1343,24 +1344,20 @@ function closeDrawer(){
 function renderFenceDetail(){
   const f=FENCES.find(x=>x.no===ST.fenceDetailNo);
   if(!f){go('fences');return}
+  const d=(ST.fenceDraft&&ST.fenceDraft.no===f.no)?ST.fenceDraft:{mode:'edit',no:f.no,name:f.name,type:f.type,deps:[...f.deps],isDefault:f.isDefault,intro:f.intro||''};
+  ST.fenceDraft=d;
   $('#mainHost').innerHTML=`<div class="page">
     <div class="detail-head">
       <div class="form-head"><button class="back-btn" onclick="go('fences')">${I('left')}</button><h1>围栏详情</h1></div>
-      <div class="head-tools">
-        <button class="btn btn-ghost" onclick="openFenceForm('edit',${f.no})">${I('edit')} 编辑围栏</button>
-        <button class="btn btn-dang" onclick="delFence(${f.no})">${I('trash')} 删除围栏</button>
-      </div>
     </div>
-    <div class="info-card">
-      <div class="kv">
-        <div class="kvr"><dt>名称</dt><dd class="cell-strong">${esc(f.name)}${f.isDefault?'<span class="tag tg-orange" style="margin-left:8px">默认</span>':''}</dd></div>
-        <div class="kvr"><dt>应用类型</dt><dd>${typeTag(f.type)}</dd></div>
-        <div class="kvr"><dt>设为默认</dt><dd>${f.isDefault?'是':'否'}</dd></div>
-        <div class="kvr"><dt>简介</dt><dd class="normal">${esc(f.intro)||'—'}</dd></div>
-        <div class="kvr"><dt>依赖库</dt><dd><div class="dt-list">${f.deps.map(t=>`<span class="dt">${esc(t)}</span>`).join('')}</div></dd></div>
-        <div class="kvr"><dt>创建人</dt><dd>${esc(f.creator)}</dd></div>
-        <div class="kvr"><dt>创建时间</dt><dd>${esc(f.created)}</dd></div>
-      </div>
+    <div class="form-wrap">
+      <div class="frow"><div class="flabel"><span class="req">*</span>名称：</div><div class="fctrl"><input class="fin" id="ffName" value="${esc(d.name)}" placeholder="请输入围栏名称" oninput="ST.fenceDraft.name=this.value"></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>应用类型：</div><div class="fctrl"><div class="seg disabled">
+        ${['PC','小程序','H5'].map(t=>`<div class="seg-i${d.type===t?' on':''}" onclick="setFenceType('${t}')">${I(t==='PC'?'monitor':t==='H5'?'globe':'phone','width:14px;height:14px')}${t}</div>`).join('')}</div></div></div>
+      <div class="frow"><div class="flabel"><span class="req">*</span>依赖库<span class="help-ic" data-tip="该围栏下应用生成时可使用的依赖范围">?</span>：</div><div class="fctrl"><div class="dt-list" id="fenceDeps">${depTagList(d.deps,true)}<button class="add-dep" onclick="openDepPicker()" style="height:28px">${I('plus','width:13px;height:13px')} 添加依赖</button></div></div></div>
+      <div class="frow"><div class="flabel">设为默认<span class="help-ic" data-tip="同类型新建应用默认使用该围栏">?</span>：</div><div class="fctrl" style="line-height:36px"><span class="sw${d.isDefault?' on':''}" onclick="toggleFenceDefault()"><i></i></span></div></div>
+      <div class="frow"><div class="flabel">简介：</div><div class="fctrl"><textarea class="fin" id="ffIntro" placeholder="请输入简介" oninput="ST.fenceDraft.intro=this.value;$('#taCnt').textContent=this.value.length">${esc(d.intro)}</textarea><div class="ta-counter" id="taCnt">${(d.intro||'').length}</div></div></div>
+      <div class="save-row"><button class="btn btn-pri" style="min-width:118px" onclick="saveFence()">保 存</button></div>
     </div>
   </div>`;
 }
@@ -1505,11 +1502,9 @@ function renderDepDetail(){
   $('#mainHost').innerHTML=`<div class="page">
     <div class="detail-head">
       <div class="form-head"><button class="back-btn" onclick="go('deps')">${I('left')}</button><h1>依赖详情</h1></div>
-      <div class="head-tools">
-        <button class="btn btn-dang" onclick="delDep('${esc(x.name)}')">${I('trash')} 删除依赖</button>
-      </div>
     </div>
-    <div class="info-card">
+    <div style="max-width:900px">
+    <div class="info-card" style="margin-top:0">
       <div class="sec-card-t">登记信息</div>
       <div class="kv">
         <div class="kvr"><dt>库名</dt><dd class="cell-strong">${esc(x.name)}</dd></div>
@@ -1525,6 +1520,7 @@ function renderDepDetail(){
         <div class="mded-b"><div class="mded-gut" id="ddGut">${Array.from({length:Math.max(1,(x.doc||'').split('\n').length)},(_,i)=>i+1).join('<br>')}</div><textarea id="ddDoc" placeholder="用 markdown 记录引入说明、使用示例等" oninput="depDetailInput('doc',this)">${esc(x.doc)}</textarea></div>
       </div></div></div>
       <div class="save-row"><button class="btn btn-pri" style="min-width:118px" onclick="saveDepDetail()">保 存</button></div>
+    </div>
     </div>
   </div>`;
 }
@@ -1633,7 +1629,7 @@ function renderTrace(){
   const timeLabel={today:'今天','7d':'近7天','30d':'近30天'}[t.time];
   const chipDefs=[['RUN','c-blue'],['OK','c-green'],['ERROR','c-red'],['TIMEOUT','c-orange'],['STOP','c-gray']];
   let html=`<div class="page">
-    <div class="page-head"><div class="page-head-l"><div class="page-head-icon">${I('chart')}</div><h1>Trace 观测</h1></div>
+    <div class="page-head"><div class="page-head-l"><div class="page-head-icon">${I('chart')}</div><h1>智能体日志</h1></div>
       <div class="head-tools"><button class="btn btn-ghost" onclick="toast('数据已刷新','success')">${I('refresh')} 刷新</button></div></div>
     <div class="qbar">
       <div class="qf"><label>时间</label><select class="qi" style="width:110px" onchange="setTraceF('time',this.value)">
