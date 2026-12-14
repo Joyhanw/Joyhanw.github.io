@@ -127,6 +127,7 @@ input.qi-date{width:140px}
 
 /* ============ 表格 ============ */
 .tcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-top:16px;overflow:hidden}
+.list-ops{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .twrap{overflow-x:auto}
 table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .tb th{background:var(--bg-light);color:var(--text-2);font-weight:500;text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -165,6 +166,27 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .prog i.warn{background:var(--warning)}
 .prog i.dang{background:var(--danger)}
 .prog-t{font-size:12px;color:var(--text-2);white-space:nowrap}
+
+/* ============ 列表紧凑资源格 / 详情资源卡 ============ */
+.res-mini{min-width:92px}
+.res-mini-t{font-size:12.5px;color:var(--text-1);white-space:nowrap}
+.res-mini-t b{font-weight:600}
+.res-mini-bar{width:88px;height:4px;background:#EDF1F7;border-radius:2px;overflow:hidden;margin-top:5px}
+.res-mini-bar i{display:block;height:100%;border-radius:2px;background:var(--primary)}
+.res-mini-bar i.warn{background:var(--warning)}
+.res-mini-bar i.dang{background:var(--danger)}
+.v-red{color:var(--danger)}
+.v-orange{color:var(--warning)}
+.ures-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ures{border:1px solid var(--border);border-radius:8px;padding:14px 16px;background:#FAFBFE}
+.ures-t{font-size:13px;color:var(--text-2);margin-bottom:10px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+.ures-l{font-size:13px;color:var(--text-1);line-height:2}
+.ures-l b{font-size:15px;font-weight:600}
+.ures-bar{height:6px;background:#EDF1F7;border-radius:3px;overflow:hidden;margin-top:10px}
+.ures-bar i{display:block;height:100%;border-radius:3px;background:var(--primary)}
+.ures-bar i.warn{background:var(--warning)}
+.ures-bar i.dang{background:var(--danger)}
+.cfg-readonly{padding-top:8px;font-size:13.5px;color:var(--text-1)}
 
 /* ============ 分页 ============ */
 .pager{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:12.5px;color:var(--text-3)}
@@ -217,6 +239,62 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .more-btn{width:26px;height:26px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .more-btn:hover{background:var(--bg-light);color:var(--text-1)}
 .vmenu{position:fixed;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.12);padding:4px;z-index:800;min-width:112px}
+/* ============ 平台应用卡片 / 上传组件 ============ */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;transition:box-shadow .15s}
+.pcard:hover{box-shadow:0 6px 18px rgba(38,53,74,.10)}
+.pcard-cover{height:118px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:600;letter-spacing:3px}
+.pcard-more{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.92);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.pcard-more:hover{color:var(--primary)}
+.pcard-body{padding:12px 14px 14px}
+.pcard-name{font-size:14px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-meta{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pcard-src{font-size:11.5px;color:var(--text-3)}
+.pcard-stats{display:flex;gap:14px;margin-top:9px;font-size:12px;color:var(--text-3)}
+.pcard-stats b{color:var(--text-1);font-weight:600}
+.upbox{border:1px dashed var(--border);border-radius:8px;padding:20px;text-align:center}
+.pv-frame{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#FAFBFE;padding:14px 16px}
+.pv-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-1);margin-bottom:12px}
+.pv-tabs span{padding:3px 10px;border-radius:5px;cursor:pointer;font-size:12px;color:var(--text-2);margin-left:6px}
+.pv-tabs span.on{background:var(--primary);color:#fff}
+.pv-stats{display:flex;gap:26px;margin-bottom:12px}
+.pv-stat b{font-size:20px;display:block}
+.pv-stat span{font-size:12px;color:var(--text-3)}
+.pv-bars{margin-bottom:12px}
+.pv-bar{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-2);margin-bottom:6px}
+.pv-bar span{width:64px;flex-shrink:0}
+.pv-bar-t{flex:1;height:8px;background:#EDF1F7;border-radius:4px;overflow:hidden}
+.pv-bar-t i{display:block;height:100%;background:var(--primary);border-radius:4px}
+.pv-phone{display:flex;justify-content:center}
+.pv-h5{width:300px;border:1px solid var(--border);border-radius:14px;background:#fff;padding:14px}
+.pv-h5-title{font-size:14px;font-weight:600;text-align:center;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.pv-h5-tabs{display:flex;gap:8px;margin:10px 0}
+.pv-h5-tabs span{padding:3px 12px;border-radius:12px;font-size:12px;color:var(--text-2);background:#F1F4F9;cursor:pointer}
+.pv-h5-tabs span.on{background:var(--primary);color:#fff}
+.pv-h5-card{background:#F5F8FF;border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--text-2);display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.pv-h5-card b{color:var(--text-1)}
+.pv-li{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--text-1);padding:8px 2px;border-bottom:1px dashed #EDF1F7}
+.pv-li small{color:var(--text-3);margin-left:auto;margin-right:8px}
+.pv-mini{width:300px;border:1px solid var(--border);border-radius:16px;background:#F8FAFD;padding:12px}
+.pv-mini-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.pv-capsule{font-size:10px;color:var(--text-3);border:1px solid var(--border);border-radius:10px;padding:1px 8px;background:#fff}
+.pv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pv-grid-it{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 4px;text-align:center;font-size:11.5px;color:var(--text-1);cursor:pointer}
+.pv-grid-it:hover{color:var(--primary);border-color:var(--primary)}
+.pv-mini-t{font-size:12px;color:var(--text-3);margin-bottom:4px}
+.plat-preview{height:200px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-size:20px;font-weight:600;letter-spacing:2px;cursor:zoom-in}
+.plat-preview:hover{filter:brightness(1.05)}
+.pv-tip{font-size:12px;font-weight:400;letter-spacing:0;opacity:.85}
+.upbox:hover{border-color:var(--primary)}
+.upfile{display:flex;align-items:center;gap:10px;background:#F8FAFD;border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.upfile .fname{font-size:13px;color:var(--text-1);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-ok{color:var(--ok,#16A36A);font-size:12.5px}
+.up-err{color:var(--danger);font-size:12.5px}
+
+/* ============ 查询组织下拉树面板 ============ */
+.org-pop{position:fixed;z-index:400;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.12);width:264px;padding:6px}
+.org-pop .org-tree{max-height:300px;overflow-y:auto}
+.org-pop .org-node.sel{color:var(--primary);font-weight:600;background:#F5F8FF}
 .vmenu-item{padding:7px 12px;font-size:13px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .vmenu-item:hover{background:var(--bg-light)}
 .vmenu-item.red{color:var(--danger)}
@@ -300,7 +378,7 @@ textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
 .dmask.open{display:block;animation:fade .15s}
 .drawer{position:absolute;right:0;top:0;bottom:0;width:440px;background:#fff;box-shadow:-12px 0 40px rgba(15,23,42,.14);display:none;flex-direction:column;animation:dIn .2s ease}
 .drawer.open{display:flex}
-.drawer-wide{width:520px}
+.drawer-wide{width:700px}
 @keyframes dIn{from{transform:translateX(40px);opacity:.5}to{transform:none;opacity:1}}
 .dhead{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
 .dtitle{font-size:14.5px;font-weight:600;flex:1}
@@ -398,6 +476,49 @@ textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
 .tdw-search .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text-3)}
 .tdw-search input{width:100%;height:34px;border:1px solid var(--border);border-radius:6px;padding:0 10px 0 32px;background:#fff}
 .tdw-search input:focus{border-color:var(--primary)}
+
+/* ============ 运营看板 ============ */
+.dash-sec{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-top:16px}
+.dash-sec-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dash-sec-t h3{font-size:15px;font-weight:600}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dash-grid.g2{grid-template-columns:repeat(2,1fr)}
+.dcard{background:var(--bg-light);border:1px solid var(--border);border-radius:8px;padding:14px 16px;transition:.15s}
+.dcard.click{cursor:pointer}
+.dcard.click:hover{border-color:#AEC0F8;box-shadow:var(--shadow)}
+.dcard .lb{font-size:12.5px;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.cur{font-size:10px;color:var(--primary);background:var(--primary-light);border-radius:3px;padding:1px 5px;flex-shrink:0;vertical-align:1px}
+.dcard .vl{font-size:20px;font-weight:700;margin-top:5px}
+.dcard{padding:12px 14px}
+.donut-legend{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--text-2)}
+.donut-legend b{color:var(--text-1);margin-left:auto}
+.donut-legend .sq{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.dcard .vl .u{font-size:12px;font-weight:400;color:var(--text-3);margin-left:2px}
+.dcard .sub{font-size:12px;color:var(--text-3);margin-top:4px}
+.dcard .sub b{color:var(--text-1)}
+.dcard .sub .up{color:var(--success)} .dcard .sub .dn{color:var(--danger)}
+.mini-seg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--text-2)}
+.mini-seg .track{flex:1;height:8px;border-radius:4px;background:#EDF1F7;overflow:hidden;display:flex}
+.mini-seg .track i{height:100%}
+.mini-seg .seg-lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--text-3);margin-top:6px}
+.chart-card{background:var(--bg-light);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.chart-card .ct{font-size:12.5px;color:var(--text-2);margin-bottom:8px;display:flex;justify-content:space-between}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--text-3)}
+.legend .sq{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.rk-row{background:#FDF6F6;border-left:3px solid var(--danger)}
+
+/* ============ 组织树 / 授权 ============ */
+.org-tree{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:8px;background:#fff}
+.org-node{display:flex;align-items:center;gap:6px;height:32px;cursor:pointer;border-radius:6px;font-size:13px;color:var(--text-1)}
+.org-node:hover{background:#F3F6FC}
+.org-tw{display:inline-flex;transition:transform .15s;flex-shrink:0;color:var(--text-3)}
+.org-tw.open{transform:rotate(0deg)}
+.org-tw:not(.open){transform:rotate(-90deg)}
+.org-cnt{margin-left:auto;font-size:11px;color:var(--text-3)}
+.org-user{display:flex;align-items:center;gap:7px;height:30px;font-size:12.5px;color:var(--text-1)}
+.org-user:hover{background:#F8FAFD;border-radius:6px}
+.org-user input,.org-node input{accent-color:var(--primary);margin:0}
+.detail-foot{position:sticky;bottom:0;background:#fff;display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;border-top:1px solid var(--border);margin-top:16px;border-radius:8px;box-shadow:0 -2px 8px rgba(38,53,74,.04)}
 
 /* ============ 访问链接弹窗 ============ */
 .link-group{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;height:38px;padding:0 8px 0 10px;background:#fff}
@@ -505,6 +626,7 @@ const IC={
   comp:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8.5 13h7M8.5 17h4.5"/>',
   chart:'<path d="M3 3v18h18"/><path d="M6 16l4.5-5 3.5 3.5L19 8"/>',
+  gauge:'<path d="M4.5 13a7.5 7.5 0 1 1 15 0"/><path d="M12 13l3.5-3.5"/><path d="M3 17h18"/>',
   monitor:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/>',
@@ -546,7 +668,7 @@ function userFormErr(m){const e=$('#uFormErr');if(!e)return toast(m,'error');e.s
 function copyText(t){try{navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast('已复制到剪贴板','success')}
 
 /* ============ 通用小构件 ============ */
-function avatarHtml(name){const cs=['#4163F5','#16A36A','#E9A23B','#7050E0','#17A09A','#E05252','#3B82F6','#D46B08'];let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="avatar" style="background:${cs[h%cs.length]}">${esc(name.slice(0,1))}</span>`}
+function avatarHtml(name,size){const cs=['#4163F5','#16A36A','#E9A23B','#7050E0','#17A09A','#E05252','#3B82F6','#D46B08'];let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="avatar" style="background:${cs[h%cs.length]}${size?`;width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px`:''}">${esc(name.slice(0,1))}</span>`}
 function progHtml(used,total){const p=total>0?Math.min(100,used/total*100):0;const cls=p>90?'dang':(p>=75?'warn':'');return `<div class="prog-wrap"><div class="prog"><i class="${cls}" style="width:${p}%"></i></div><span class="prog-t">${fmtGB(used)} / ${fmtGB(total)} GB</span></div>`}
 function typeTag(t){const m={PC:['monitor','tg-blue'],H5:['globe','tg-green'],'小程序':['phone','tg-purple']};return `<span class="tag ${m[t][1]}">${I(m[t][0])}${t}</span>`}
 function statusTag(s){const m={'已发布':'tg-green','草稿':'tg-gray','已停用':'tg-orange'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`}
@@ -564,21 +686,30 @@ function setPage(key,p){ST.pager[key]=p;render()}
 /* =====================================================
    业务数据
    ===================================================== */
-const DEPTS=['公司金融部','零售金融部','普惠金融部','风险管理部','科技管理部','运营管理部','计划财务部'];
+const PLATFORM_WARN=80;
+const ORG_TREE=[
+ {name:'总行',children:[
+   {name:'科技管理部'},{name:'公司金融部'},{name:'零售金融部'},{name:'运营管理部'},
+   {name:'杭州分行',children:[{name:'杭州城东支行'},{name:'杭州城西支行'},{name:'杭州滨江支行'}]},
+   {name:'宁波分行',children:[{name:'宁波海曙支行'},{name:'宁波鄞州支行'},{name:'宁波江北支行'}]}]}];
+const SYNC_POOL=[
+ {name:'沈洁',empNo:'10388',org:'总行/零售金融部'},
+ {name:'傅亚军',empNo:'10395',org:'总行/杭州分行/杭州滨江支行'},
+ {name:'龚婷婷',empNo:'10401',org:'总行/宁波分行/宁波鄞州支行'}];
 const USERS=[
-  {id:1,name:'张明',acc:'TL009821',phone:'13901012233',dept:'公司金融部',quota:10,status:'正常',created:'2026-08-12',last:'2026-12-07 09:42'},
-  {id:2,name:'李婷',acc:'TL010433',phone:'13812348765',dept:'零售金融部',quota:10,status:'正常',created:'2026-08-15',last:'2026-12-07 10:12'},
-  {id:3,name:'王浩',acc:'TL007856',phone:'13755446621',dept:'普惠金融部',quota:10,status:'正常',created:'2026-07-28',last:'2026-12-07 09:35'},
-  {id:4,name:'陈静',acc:'TL012207',phone:'15022331144',dept:'公司金融部',quota:10,status:'正常',created:'2026-09-02',last:'2026-12-06 17:48'},
-  {id:5,name:'刘洋',acc:'TL006512',phone:'18677665533',dept:'零售金融部',quota:5,status:'正常',created:'2026-07-05',last:'2026-12-06 15:20'},
-  {id:6,name:'赵磊',acc:'TL013980',phone:'13144556677',dept:'风险管理部',quota:5,status:'正常',created:'2026-09-18',last:'2026-12-06 18:30'},
-  {id:7,name:'孙洁',acc:'TL009144',phone:'13599887711',dept:'普惠金融部',quota:10,status:'正常',created:'2026-08-20',last:'2026-12-06 16:44'},
-  {id:8,name:'周敏',acc:'TL011568',phone:'18922334455',dept:'运营管理部',quota:10,status:'禁用',created:'2026-08-28',last:'2026-12-03 14:15'},
-  {id:9,name:'吴强',acc:'TL008271',phone:'13666778899',dept:'科技管理部',quota:10,status:'正常',created:'2026-08-05',last:'2026-12-06 10:50'},
-  {id:10,name:'郑雪',acc:'TL014502',phone:'17788990011',dept:'计划财务部',quota:10,status:'正常',created:'2026-10-11',last:'2026-12-05 16:10'},
-  {id:11,name:'何伟',acc:'TL010889',phone:'15800112222',dept:'公司金融部',quota:10,status:'正常',created:'2026-12-06',last:''},
-  {id:12,name:'林芳',acc:'TL012760',phone:'18844556677',dept:'零售金融部',quota:10,status:'正常',created:'2026-09-08',last:'2026-12-06 14:30'},
-  {id:13,name:'徐磊',acc:'TL005437',phone:'13999887766',dept:'风险管理部',quota:10,status:'禁用',created:'2026-06-30',last:'2026-12-05 17:32'}
+  {id:1,name:'张明',empNo:'10241',org:'总行/公司金融部',authed:1,appsMax:10,tokUsed:420000,tokQuota:500000,storeQuota:10,created:'2026-08-12',last:'2026-12-07 09:42'},
+  {id:2,name:'李婷',empNo:'10287',org:'总行/零售金融部',authed:1,appsMax:10,tokUsed:96000,tokQuota:500000,storeQuota:10,created:'2026-08-15',last:'2026-12-07 10:12'},
+  {id:3,name:'王浩',empNo:'10153',org:'总行/杭州分行/杭州城东支行',authed:1,appsMax:10,tokUsed:486000,tokQuota:500000,storeQuota:10,created:'2026-07-28',last:'2026-12-07 09:35'},
+  {id:4,name:'陈静',empNo:'10312',org:'总行/公司金融部',authed:1,appsMax:10,tokUsed:152000,tokQuota:500000,storeQuota:10,created:'2026-09-02',last:'2026-12-06 17:48'},
+  {id:5,name:'刘洋',empNo:'10098',org:'总行/零售金融部',authed:1,appsMax:5,tokUsed:210000,tokQuota:300000,storeQuota:5,created:'2026-07-05',last:'2026-12-06 15:20'},
+  {id:6,name:'赵磊',empNo:'10402',org:'总行/宁波分行/宁波鄞州支行',authed:1,appsMax:10,tokUsed:88000,tokQuota:500000,storeQuota:5,created:'2026-09-18',last:'2026-12-06 18:30'},
+  {id:7,name:'吴强',empNo:'10177',org:'总行/科技管理部',authed:1,appsMax:10,tokUsed:448000,tokQuota:500000,storeQuota:10,created:'2026-08-05',last:'2026-12-06 10:50'},
+  {id:8,name:'林芳',empNo:'10268',org:'总行/零售金融部',authed:1,appsMax:10,tokUsed:64000,tokQuota:500000,storeQuota:10,created:'2026-09-08',last:'2026-12-06 14:30'},
+  {id:9,name:'孙洁',empNo:'10220',org:'总行/运营管理部',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-08-20',last:''},
+  {id:10,name:'周敏',empNo:'10233',org:'总行/零售金融部',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-08-28',last:''},
+  {id:11,name:'郑雪',empNo:'10345',org:'总行/运营管理部',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-10-11',last:''},
+  {id:12,name:'何伟',empNo:'10352',org:'总行/公司金融部',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-12-06',last:''},
+  {id:13,name:'徐磊',empNo:'10074',org:'总行/杭州分行/杭州城西支行',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-06-30',last:''}
 ];
 const APPS=[
   {name:'客户经理拜访记录',type:'PC',owner:'张明',created:'2026-12-01',updated:'2026-12-06',status:'已发布',size:1.8},
@@ -588,28 +719,211 @@ const APPS=[
   {name:'产品问答知识库',type:'H5',owner:'李婷',created:'2026-11-20',updated:'2026-11-28',status:'已发布',size:1.2},
   {name:'客户回访计划',type:'小程序',owner:'李婷',created:'2026-12-02',updated:'2026-12-02',status:'草稿',size:0.9},
   {name:'营销话术助手',type:'H5',owner:'李婷',created:'2026-11-12',updated:'2026-11-25',status:'已发布',size:1.1},
-  {name:'理财到期提醒工具',type:'PC',owner:'王浩',created:'2026-11-10',updated:'2026-12-04',status:'已发布',size:3.4},
-  {name:'网点晨会看板',type:'PC',owner:'王浩',created:'2026-10-28',updated:'2026-11-30',status:'已发布',size:2.8},
-  {name:'存量客户筛查',type:'PC',owner:'王浩',created:'2026-12-05',updated:'2026-12-06',status:'草稿',size:3.2},
+  {name:'理财到期提醒工具',type:'PC',owner:'王浩',created:'2026-11-10',updated:'2026-12-04',status:'已发布',size:1.2},
+  {name:'网点晨会看板',type:'PC',owner:'王浩',created:'2026-10-28',updated:'2026-11-30',status:'已发布',size:1.1},
+  {name:'存量客户筛查',type:'PC',owner:'王浩',created:'2026-12-05',updated:'2026-12-06',status:'草稿',size:1.0},
+  {name:'客户资产查询',type:'PC',owner:'王浩',created:'2026-11-20',updated:'2026-12-05',status:'已发布',size:1.2},
+  {name:'营销素材下载',type:'H5',owner:'王浩',created:'2026-11-16',updated:'2026-12-02',status:'已发布',size:1.0},
+  {name:'会议预约',type:'H5',owner:'王浩',created:'2026-11-22',updated:'2026-11-29',status:'已发布',size:0.9},
+  {name:'网点活动通知',type:'小程序',owner:'王浩',created:'2026-11-26',updated:'2026-12-03',status:'已发布',size:1.1},
+  {name:'产品说明生成器',type:'PC',owner:'王浩',created:'2026-12-01',updated:'2026-12-06',status:'已发布',size:1.0},
+  {name:'值班安排表',type:'PC',owner:'王浩',created:'2026-11-12',updated:'2026-11-25',status:'已发布',size:0.9},
   {name:'客户满意度调查',type:'H5',owner:'陈静',created:'2026-11-15',updated:'2026-11-22',status:'已发布',size:1.5},
   {name:'投诉处理跟踪',type:'H5',owner:'陈静',created:'2026-11-26',updated:'2026-12-03',status:'已发布',size:1.7},
   {name:'大堂活动登记',type:'小程序',owner:'陈静',created:'2026-12-01',updated:'2026-12-01',status:'已发布',size:1.3},
   {name:'网点排班登记',type:'小程序',owner:'刘洋',created:'2026-11-22',updated:'2026-11-30',status:'已发布',size:1.1},
   {name:'会议纪要整理',type:'H5',owner:'刘洋',created:'2026-12-06',updated:'2026-12-06',status:'草稿',size:1.0},
-  {name:'信贷材料核对助手',type:'PC',owner:'赵磊',created:'2026-11-08',updated:'2026-11-26',status:'已发布',size:2.6},
-  {name:'反洗钱台账',type:'H5',owner:'赵磊',created:'2026-11-19',updated:'2026-12-06',status:'已发布',size:2.3},
+  {name:'厅堂营销提示卡',type:'H5',owner:'刘洋',created:'2026-11-28',updated:'2026-12-03',status:'已发布',size:1.4},
+  {name:'信贷材料核对助手',type:'PC',owner:'赵磊',created:'2026-11-08',updated:'2026-11-26',status:'已发布',size:1.7},
+  {name:'反洗钱台账',type:'H5',owner:'赵磊',created:'2026-11-19',updated:'2026-12-06',status:'已发布',size:1.5},
+  {name:'合同要素提取',type:'PC',owner:'赵磊',created:'2026-11-30',updated:'2026-12-04',status:'已发布',size:1.8},
   {name:'对公业务资料清单',type:'H5',owner:'孙洁',created:'2026-10-30',updated:'2026-11-10',status:'已发布',size:0.9},
   {name:'贷后回访提醒',type:'小程序',owner:'孙洁',created:'2026-12-04',updated:'2026-12-05',status:'草稿',size:0.7},
   {name:'员工费用自查',type:'PC',owner:'周敏',created:'2026-09-14',updated:'2026-10-20',status:'已停用',size:0.8},
   {name:'监管报表核对',type:'PC',owner:'吴强',created:'2026-10-15',updated:'2026-11-21',status:'已发布',size:2.1},
   {name:'系统操作指引',type:'H5',owner:'吴强',created:'2026-11-05',updated:'2026-11-18',status:'已发布',size:1.8},
+  {name:'权限申请自助单',type:'H5',owner:'吴强',created:'2026-11-24',updated:'2026-12-02',status:'已发布',size:0.8},
   {name:'营业厅排队看板',type:'PC',owner:'郑雪',created:'2026-12-05',updated:'2026-12-06',status:'已发布',size:1.2},
   {name:'培训考试答题',type:'H5',owner:'林芳',created:'2026-11-02',updated:'2026-11-20',status:'已发布',size:3.0},
   {name:'新员工学习打卡',type:'小程序',owner:'林芳',created:'2026-09-25',updated:'2026-10-12',status:'已停用',size:2.5},
   {name:'资产盘点台账',type:'PC',owner:'徐磊',created:'2026-10-08',updated:'2026-12-01',status:'已发布',size:8.9}
 ];
+const DASH_MONTHS={1:{c:2,g:6,f:1,s:8,v:36,vu:5,ti:52000,to:16000},2:{c:3,g:8,f:1,s:12,v:52,vu:6,ti:78000,to:24000},3:{c:3,g:9,f:1,s:14,v:64,vu:6,ti:96000,to:29000},4:{c:4,g:12,f:1,s:18,v:88,vu:7,ti:148000,to:45000},5:{c:4,g:14,f:2,s:22,v:110,vu:7,ti:186000,to:56000},6:{c:5,g:15,f:1,s:25,v:132,vu:8,ti:214000,to:64000},7:{c:5,g:17,f:2,s:28,v:158,vu:8,ti:258000,to:78000},8:{c:6,g:18,f:1,s:32,v:184,vu:9,ti:298000,to:92000},9:{c:6,g:19,f:2,s:35,v:210,vu:9,ti:334000,to:104000},10:{c:7,g:21,f:2,s:38,v:242,vu:9,ti:392000,to:122000},11:{c:7,g:23,f:2,s:42,v:268,vu:9,ti:448000,to:138000},12:{c:6,g:24,f:2,s:46,v:286,vu:9,ti:610000,to:184000}};
+const DASH_DAYS={};
+for(let i=1;i<=10;i++){DASH_DAYS['2026-12-'+pad(i)]={c:2+(i%3),g:14+(i*7)%12,f:i%4===0?1:0,s:26+i*2,v:160+i*11,vu:5+(i%4),ti:38000+i*9000,to:11000+i*2800}}
+const RISKS=[
+ {appName:'营销活动登记',owner:'张明',org:'总行/公司金融部',level:'高',source:'组件及依赖安全',status:'待复查',time:'2026-12-05'},
+ {appName:'资产盘点台账',owner:'徐磊',org:'总行/杭州分行/杭州城西支行',level:'高',source:'数据安全',status:'整改中',time:'2026-11-28'},
+ {appName:'培训考试答题',owner:'林芳',org:'总行/零售金融部',level:'中',source:'应用运行安全',status:'待整改',time:'2026-12-06'},
+ {appName:'客户满意度调查',owner:'陈静',org:'总行/公司金融部',level:'中',source:'内容及业务合规',status:'待整改',time:'2026-12-03'},
+ {appName:'理财到期提醒工具',owner:'王浩',org:'总行/杭州分行/杭州城东支行',level:'中',source:'内容及业务合规',status:'整改中',time:'2026-12-02'},
+ {appName:'对公业务资料清单',owner:'孙洁',org:'总行/运营管理部',level:'低',source:'代码技术安全',status:'已解决',time:'2026-11-15'},
+ {appName:'监管报表核对',owner:'吴强',org:'总行/科技管理部',level:'低',source:'数据安全',status:'已解决',time:'2026-11-20'}
+];
+const DEPTS=[...new Set(USERS.map(u=>u.org))];
+APPS.forEach(a=>{a.share=a.share||0;a.promo=a.promo||'未推广';a.scope=a.scope||[];a.lastShare=a.lastShare||''});
+Object.assign(APPS.find(a=>a.name==='营销活动登记'),{share:34,promo:'推广中',scope:['总行/零售金融部','杭州分行'],lastShare:'2026-12-06 15:10'});
+Object.assign(APPS.find(a=>a.name==='培训考试答题'),{share:21,promo:'推广中',scope:['总行'],lastShare:'2026-12-05 09:30'});
+Object.assign(APPS.find(a=>a.name==='客户满意度调查'),{share:8,promo:'已驳回',lastShare:'2026-12-03 11:00'});
+Object.assign(APPS.find(a=>a.name==='员工费用自查'),{share:2,promo:'已下架'});
+Object.assign(APPS.find(a=>a.name==='活动签到二维码'),{share:22,lastShare:'2026-12-05 18:02'});
+Object.assign(APPS.find(a=>a.name==='客户经理拜访记录'),{share:12,lastShare:'2026-12-06 08:40'});
+Object.assign(APPS.find(a=>a.name==='理财到期提醒工具'),{share:15,lastShare:'2026-12-04 14:22'});
+const PROMOS=[
+ {id:1,appName:'客户拜访助手',owner:'张明',org:'总行/公司金融部',type:'PC',scope:['杭州分行'],applyTime:'2026-12-08 10:20',status:'待审核',opinion:'',auditTime:''},
+ {id:2,appName:'业务数据看板',owner:'李婷',org:'总行/零售金融部',type:'PC',scope:['全行'],applyTime:'2026-12-08 11:05',status:'待审核',opinion:'',auditTime:''},
+ {id:3,appName:'活动报名工具',owner:'王浩',org:'总行/杭州分行/杭州城东支行',type:'H5',scope:['总行'],applyTime:'2026-12-08 14:32',status:'待审核',opinion:'',auditTime:''},
+ {id:4,appName:'客户信息整理工具',owner:'陈敏',org:'总行/宁波分行/宁波鄞州支行',type:'H5',scope:['宁波分行'],applyTime:'2026-12-08 16:18',status:'待审核',opinion:'',auditTime:''},
+ {id:5,appName:'经营分析看板',owner:'刘洋',org:'总行/零售金融部',type:'PC',scope:['全行'],applyTime:'2026-12-05 09:40',status:'已通过',opinion:'符合推广要求，同意',auditTime:'2026-12-05 15:10',reviewer:'管理员'},
+ {id:6,appName:'会议纪要助手',owner:'赵倩',org:'总行/科技管理部',type:'H5',scope:['科技管理部'],applyTime:'2026-12-04 10:12',status:'已通过',opinion:'通过，注意投放范围控制',auditTime:'2026-12-04 14:00',reviewer:'管理员'},
+ {id:7,appName:'业务台账管理',owner:'周凯',org:'总行/杭州分行/杭州城东支行',type:'PC',scope:['杭州分行'],applyTime:'2026-12-03 15:26',status:'已通过',opinion:'同意推广',auditTime:'2026-12-03 17:30',reviewer:'管理员'},
+ {id:8,appName:'PDF文件转换工具',owner:'孙悦',org:'总行/科技管理部',type:'PC',scope:['总行'],applyTime:'2026-12-02 11:00',status:'已驳回',opinion:'工具能力与现有平台功能重复，暂不推广',auditTime:'2026-12-02 16:20',reviewer:'管理员'},
+ {id:9,appName:'营销活动统计工具',owner:'吴晨',org:'总行/宁波分行/宁波鄞州支行',type:'H5',scope:['宁波分行'],applyTime:'2026-12-01 09:30',status:'已驳回',opinion:'涉及客户数据统计口径，需先与数据管理部门确认',auditTime:'2026-12-01 15:45',reviewer:'管理员'},
+ {id:10,appName:'客户资料整理助手',owner:'郑敏',org:'总行/公司金融部',type:'PC',scope:['公司金融部'],applyTime:'2026-11-30 14:10',status:'已驳回',opinion:'应用内含未脱敏示例数据，修改后重新申请',auditTime:'2026-11-30 17:05',reviewer:'管理员'}
+];
 const userUsed=name=>+APPS.filter(a=>a.owner===name).reduce((s,a)=>s+a.size,0).toFixed(1);
 const userApps=name=>APPS.filter(a=>a.owner===name);
+/* 应用维度 Token 消耗：按各应用存储占比分摊，合计=用户已用 Token */
+USERS.forEach(u=>{
+  const as=userApps(u.name);if(!as.length||!u.tokUsed)return;
+  const sum=as.reduce((s,a)=>s+a.size,0);let acc=0;
+  as.forEach((a,i)=>{const v=i===as.length-1?Math.max(0,u.tokUsed-acc):Math.round(u.tokUsed*a.size/sum/100)*100;a.atk=v;acc+=v});
+});
+
+/* ============ 应用详情扩展：版本 / 简介 / 推广时间 / 安全检查（模拟数据） ============ */
+const APP_INTROS={
+ '客户经理拜访记录':'面向客户经理的拜访记录工具，支持拜访计划、现场记录与后续跟进提醒。',
+ '营销活动登记':'网点营销活动信息登记与进度跟踪，支持活动数据汇总导出。',
+ '理财到期提醒工具':'面向理财经理的客户理财到期提醒工具，自动匹配到期客户并生成提醒任务。',
+ '培训考试答题':'行内培训考试答题应用，支持在线答题、自动判分与成绩统计。',
+ '客户满意度调查':'客户满意度问卷调查工具，支持问卷投放与结果统计分析。',
+ '资产盘点台账':'分支机构资产盘点台账，支持扫码登记与差异核对。'};
+const TYPE_INTROS={PC:'面向行内员工的 PC 端效率工具，支持数据导入与报表导出。',H5:'轻量化 H5 应用，移动端随时随地处理业务。','小程序':'小程序端应用，无需安装、扫码即用。'};
+const SEC_CATS=[
+ {name:'内容及业务合规',content:'敏感词、违规内容、金融宣传规范',type:'内容合规'},
+ {name:'数据安全',content:'敏感信息、数据脱敏、数据权限',type:'数据安全'},
+ {name:'代码安全',content:'代码漏洞、危险代码、密钥泄露',type:'代码安全'},
+ {name:'组件及依赖',content:'组件漏洞、依赖版本、来源',type:'组件依赖'},
+ {name:'网络及接口',content:'外部网络、接口授权、访问权限',type:'网络及接口'}];
+const SEC_PRESETS={
+ '理财到期提醒工具':{ver:'V1.2',scans:[
+   {ver:'V1.2',time:'2026-12-05 10:24',range:'全量检查',result:'存在风险'},
+   {ver:'V1.1',time:'2026-11-18 15:02',range:'全量检查',result:'检查通过'},
+   {ver:'V1.0',time:'2026-11-02 09:41',range:'基础检查',result:'检查通过'}],
+  risks:[
+   {ver:'V1.2',name:'客户手机号未脱敏展示',type:'数据安全',level:'高风险',time:'2026-12-05',status:'待处理',desc:'到期客户列表直接展示完整手机号，存在敏感信息泄露风险。',loc:'提醒列表页 · 到期客户查询接口',affect:'pages/list.js · /api/expiring-customers',advice:'对手机号中间四位脱敏展示，接口返回前统一调用脱敏工具类处理。',records:[],recheck:'—'},
+   {ver:'V1.2',name:'理财营销文案含收益承诺表述',type:'内容合规',level:'中风险',time:'2026-12-05',status:'整改中',desc:'提醒文案中出现"稳赚不赔"等承诺收益表述，不符合金融宣传规范。',loc:'提醒文案模板',affect:'tpl/remind.tpl',advice:'删除收益承诺类表述，改用中性风险提示措辞并提交合规复核。',records:[{time:'2026-12-06 10:12',text:'文案组已确认问题，正在修改模板措辞'}],recheck:'—'},
+   {ver:'V1.2',name:'依赖组件 echarts 版本过低',type:'组件依赖',level:'中风险',time:'2026-12-05',status:'待复查',desc:'使用 echarts 4.x 存在已知组件安全漏洞，需升级至 5.x。',loc:'依赖清单 package.json',affect:'echarts@4.2.1',advice:'升级 echarts 至 5.6.0 并回归图表功能。',records:[{time:'2026-12-07 11:20',text:'已完成组件升级，提交安全团队复查'}],recheck:'复查中，等待安全团队确认'},
+   {ver:'V1.2',name:'外部行情接口未配置访问白名单',type:'网络及接口',level:'低风险',time:'2026-12-05',status:'已解决',desc:'应用调用外部行情接口未限制来源，存在接口被滥用风险。',loc:'行情数据接口配置',affect:'/api/market-quote',advice:'在网关配置来源白名单并限制调用频次。',records:[{time:'2026-12-06 16:40',text:'已配置白名单并复测通过'}],recheck:'复测通过，风险关闭'}]},
+ '营销活动登记':{ver:'V1.1',scans:[
+   {ver:'V1.1',time:'2026-12-04 20:15',range:'全量检查',result:'存在风险'},
+   {ver:'V1.0',time:'2026-11-12 10:05',range:'全量检查',result:'检查通过'}],
+  risks:[
+   {ver:'V1.1',name:'第三方营销组件存在高危漏洞',type:'组件依赖',level:'高风险',time:'2026-12-04',status:'待复查',desc:'使用的第三方营销活动组件存在远程代码执行高危漏洞。',loc:'活动页组件依赖',affect:'mall-activity-sdk@2.3.0',advice:'升级组件至官方修复版本，并对活动页做安全回归测试。',records:[{time:'2026-12-05 09:30',text:'组件已升级至 2.3.1，待安全团队复查'}],recheck:'复查中'},
+   {ver:'V1.1',name:'活动数据导出未做权限校验',type:'数据安全',level:'低风险',time:'2026-12-04',status:'已解决',desc:'活动数据导出接口未校验导出权限，普通人员可导出全量数据。',loc:'数据导出接口',affect:'/api/activity-export',advice:'导出接口增加权限校验，仅允许登记人及管理员导出。',records:[{time:'2026-12-05 15:40',text:'已增加权限校验并复测通过'}],recheck:'复测通过，风险关闭'}]},
+ '培训考试答题':{ver:'V1.2',scans:[
+   {ver:'V1.2',time:'2026-12-03 19:08',range:'全量检查',result:'存在风险'},
+   {ver:'V1.1',time:'2026-11-10 10:22',range:'全量检查',result:'检查通过'}],
+  risks:[
+   {ver:'V1.2',name:'定时任务未配置运行内存上限',type:'配置及运行环境',level:'中风险',time:'2026-12-03',status:'待处理',desc:'成绩统计定时任务未设置内存上限，大题量时可能占满运行环境资源。',loc:'定时任务配置',affect:'score-stat-job',advice:'为定时任务配置内存上限与超时时间，超限时自动终止。',records:[],recheck:'—'},
+   {ver:'V1.2',name:'题库导入接口未限制文件类型',type:'内容合规',level:'低风险',time:'2026-12-03',status:'已解决',desc:'题库导入接口未限制上传文件类型，可上传任意文件。',loc:'题库导入接口',affect:'/api/question-import',advice:'限制仅允许导入标准题库模板文件并校验文件头。',records:[{time:'2026-12-04 11:05',text:'已限制文件类型并复测通过'}],recheck:'复测通过，风险关闭'}]},
+ '客户满意度调查':{ver:'V1.1',scans:[
+   {ver:'V1.1',time:'2026-12-02 18:30',range:'全量检查',result:'存在风险'},
+   {ver:'V1.0',time:'2026-11-08 11:12',range:'基础检查',result:'检查通过'}],
+  risks:[
+   {ver:'V1.1',name:'问卷文案涉及客户隐私表述',type:'内容合规',level:'中风险',time:'2026-12-02',status:'待处理',desc:'问卷第 3 题选项涉及收集客户职业及收入细节，超出调查必要范围。',loc:'问卷编辑页 · 第 3 题',affect:'pages/editor.js',advice:'删除超范围采集项，仅保留与满意度相关的题目。',records:[],recheck:'—'},
+   {ver:'V1.1',name:'调查结果报表含客户姓名未脱敏',type:'数据安全',level:'低风险',time:'2026-12-02',status:'整改中',desc:'结果报表导出文件包含客户完整姓名，未做脱敏处理。',loc:'结果报表导出',affect:'/api/survey-report',advice:'导出文件对客户姓名做脱敏处理。',records:[],recheck:'—'}]},
+ '资产盘点台账':{ver:'V2.0',scans:[
+   {ver:'V2.0',time:'2026-11-27 21:05',range:'全量检查',result:'存在风险'},
+   {ver:'V1.2',time:'2026-10-18 09:30',range:'全量检查',result:'检查通过'}],
+  risks:[
+   {ver:'V2.0',name:'盘点照片未按机构隔离存储',type:'数据安全',level:'高风险',time:'2026-11-27',status:'整改中',desc:'盘点照片统一存储在同一目录，跨机构人员可互相访问。',loc:'文件存储配置',affect:'upload/photo-store',advice:'按机构维度隔离存储目录并校验访问权限。',records:[{time:'2026-11-29 10:20',text:'存储改造方案已评审，开发中'}],recheck:'—'},
+   {ver:'V2.0',name:'上传组件未校验文件签名',type:'组件依赖',level:'中风险',time:'2026-11-27',status:'待处理',desc:'上传组件未校验文件签名，可上传伪装后缀的可执行文件。',loc:'上传组件',affect:'uploader@1.4.0',advice:'开启文件头校验并限制可上传类型白名单。',records:[],recheck:'—'}]},
+ '监管报表核对':{ver:'V1.3',scans:[
+   {ver:'V1.3',time:'2026-11-30 13:40',range:'全量检查',result:'存在风险'},
+   {ver:'V1.2',time:'2026-10-22 15:10',range:'基础检查',result:'检查通过'}],
+  risks:[
+   {ver:'V1.3',name:'报表模板内置测试数据未清理',type:'数据安全',level:'低风险',time:'2026-11-30',status:'已解决',desc:'报表模板中内置的测试客户数据未清理，正式发布时随模板输出。',loc:'报表模板配置',affect:'tpl/report-v3.xlsx',advice:'清理模板内置测试数据，发布前执行模板检查。',records:[{time:'2026-12-01 09:50',text:'已清理测试数据并复测通过'}],recheck:'复测通过，风险关闭'}]},
+ '对公业务资料清单':{ver:'V1.1',scans:[
+   {ver:'V1.1',time:'2026-11-13 17:26',range:'全量检查',result:'存在风险'},
+   {ver:'V1.0',time:'2026-10-05 10:44',range:'基础检查',result:'检查通过'}],
+  risks:[
+   {ver:'V1.1',name:'前端日志打印用户资料字段',type:'代码安全',level:'低风险',time:'2026-11-13',status:'已解决',desc:'清单详情页前端日志打印客户资料字段，浏览器控制台可见。',loc:'清单详情页脚本',affect:'pages/detail.js',advice:'移除调试日志并关闭生产环境日志输出。',records:[{time:'2026-11-14 10:30',text:'已移除调试日志并复测通过'}],recheck:'复测通过，风险关闭'}]},
+ '网点晨会看板':{ver:'V1.3',scanning:true,scans:[
+   {ver:'V1.2',time:'2026-11-25 14:00',range:'全量检查',result:'检查通过'}],risks:[]}
+};
+function finalizeSec(status,lastScan,scans,risks,cur){
+  const cats=SEC_CATS.map(c=>({...c,result:cur.some(r=>r.type===c.type)?'发现风险':'通过'}));
+  const st={hi:0,mid:0,lo:0};cur.forEach(r=>{if(r.level==='高风险')st.hi++;else if(r.level==='中风险')st.mid++;else st.lo++});
+  const proc={'待处理':0,'整改中':0,'待复查':0,'已解决':0};cur.forEach(r=>{if(proc[r.status]!=null)proc[r.status]++});
+  return {status,lastScan,scans,risks,cur,cats,st,proc};
+}
+function buildSec(name,ver){
+  const p=SEC_PRESETS[name];
+  if(p&&p.scanning)return {status:'扫描中',lastScan:'2026-12-10 09:12',scans:p.scans,risks:[],cur:[],cats:SEC_CATS.map(c=>({...c,result:'检查中'}))};
+  if(p){
+    const cur=p.risks.filter(r=>r.ver===ver);
+    const scan=p.scans.find(s=>s.ver===ver);
+    return finalizeSec(scan?scan.result:'未扫描',scan?scan.time:'—',p.scans,p.risks,cur);
+  }
+  const h=[...name].reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,0)%10;
+  const pv=ver.replace(/(\d+)$/,m=>String(+m-1));
+  if(h<6){const scans=[{ver,time:'2026-12-06 10:30',range:'全量检查',result:'检查通过'},{ver:pv,time:'2026-11-16 09:20',range:'全量检查',result:'检查通过'}];return finalizeSec('检查通过','2026-12-06 10:30',scans,[],[])}
+  if(h<8){
+    const type=['内容合规','数据安全','代码安全','组件依赖','网络及接口'][h%5];
+    const r=h===6?{ver,name:'日志输出含敏感配置信息',type,level:'低风险',time:'2026-12-07',status:'已解决',desc:'应用日志输出中包含数据库连接配置信息，存在信息泄露风险。',loc:'服务端日志配置',affect:'logger.conf',advice:'关闭生产环境敏感配置的日志输出并清理历史日志。',records:[{time:'2026-12-07 15:10',text:'已关闭敏感配置日志输出并复测通过'}],recheck:'复测通过，风险关闭'}
+      :{ver,name:'查询接口未限制调用频次',type,level:'低风险',time:'2026-12-07',status:'待处理',desc:'部分查询接口未限制调用频次，存在被批量拉取数据的风险。',loc:'查询接口网关配置',affect:'/api/search',advice:'在网关配置接口限流规则并对异常调用告警。',records:[],recheck:'—'};
+    const scans=[{ver,time:'2026-12-07 11:16',range:'全量检查',result:'存在风险'},{ver:pv,time:'2026-11-16 09:20',range:'全量检查',result:'检查通过'}];
+    return finalizeSec('存在风险','2026-12-07 11:16',scans,[r],[r]);
+  }
+  if(h===8)return {status:'未扫描',lastScan:'—',scans:[],risks:[],cur:[],cats:SEC_CATS.map(c=>({...c,result:'未检查'}))};
+  const scans=[{ver,time:'2026-12-08 16:40',range:'全量检查',result:'扫描失败'},{ver:pv,time:'2026-11-16 09:20',range:'全量检查',result:'检查通过'}];
+  return {status:'扫描失败',lastScan:'2026-12-08 16:40',scans,risks:[],cur:[],cats:SEC_CATS.map((c,i)=>({...c,result:i<3?'检查失败':'未检查'}))};
+}
+const nameHash=s=>[...s].reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,0);
+APPS.forEach(a=>{
+  a.intro=APP_INTROS[a.name]||TYPE_INTROS[a.type]||'面向行内用户的业务应用。';
+  a.ver=SEC_PRESETS[a.name]?SEC_PRESETS[a.name].ver:('V1.'+(nameHash(a.name)%4+1));
+  a.sec=buildSec(a.name,a.ver);
+});
+Object.assign(APPS.find(a=>a.name==='营销活动登记'),{promoTime:'2026-11-28 14:20'});
+Object.assign(APPS.find(a=>a.name==='培训考试答题'),{promoTime:'2026-11-25 10:40'});
+Object.assign(APPS.find(a=>a.name==='员工费用自查'),{scope:['总行/零售金融部']});
+Object.assign(APPS.find(a=>a.name==='大堂活动登记'),{sec:{status:'未扫描',lastScan:'—',scans:[],risks:[],cur:[],cats:SEC_CATS.map(c=>({...c,result:'未检查'}))}});
+
+/* ============ 平台应用（平台自建） ============ */
+const PAPPS=[
+ {name:'经营数据看板',type:'PC',ver:'V1.1',status:'已上架',intro:'全行经营指标可视化看板，支持机构、条线多维度下钻分析。',share:12,visits:86,scope:['总行'],owner:'管理员',org:'总行/科技管理部',created:'2026-09-15',updated:'2026-12-08'},
+ {name:'移动展业助手',type:'小程序',ver:'V2.0',status:'已上架',intro:'客户经理移动展业工具，集成产品查询、客户预约与任务提醒能力。',share:8,visits:54,scope:['总行','总行/杭州分行'],owner:'管理员',org:'总行/科技管理部',created:'2026-10-08',updated:'2026-12-05'},
+ {name:'智能审批工作流',type:'PC',ver:'V1.0',status:'草稿',intro:'对公审批流程可视化配置与流转跟踪工具。',share:0,visits:0,scope:['总行/公司金融部'],owner:'管理员',org:'总行/科技管理部',created:'2026-12-09',updated:'2026-12-09'},
+ {name:'客户资料查重工具',type:'H5',ver:'V1.2',status:'已下架',intro:'客户资料重复项检测与合并建议工具。',share:5,visits:31,scope:['总行/宁波分行'],owner:'管理员',org:'总行/科技管理部',created:'2026-08-22',updated:'2026-11-28'}
+];
+function platPassSec(ver,time){return finalizeSec('检查通过',time,[{ver,time,range:'全量检查',result:'检查通过'}],[],[])}
+PAPPS.forEach((a,i)=>{
+  a.source='平台自建';a.link=null;a.pkg={name:a.name+'.zip',size:+(8+((nameHash(a.name)%90)/10)).toFixed(1)};
+  if(a.name==='经营数据看板')a.sec={status:'检查通过',lastScan:'2026-12-08 09:30',scans:[{ver:'V1.1',time:'2026-12-08 09:30',range:'全量检查',result:'检查通过'},{ver:'V1.0',time:'2026-11-20 14:10',range:'全量检查',result:'检查通过'}],risks:[],cur:[{name:'经营指标接口返回未脱敏客户编号',type:'数据安全'},{name:'图表组件版本偏低',type:'组件依赖'}],cats:SEC_CATS.map(c=>({...c,result:['数据安全','组件及依赖'].includes(c.name)?'发现风险':'通过'}))};
+  else if(a.name==='移动展业助手')a.sec=platPassSec('V2.0','2026-12-05 18:20');
+  else if(a.name==='智能审批工作流')a.sec={status:'扫描中',lastScan:'2026-12-09 16:40',scans:[],risks:[],cur:[],cats:SEC_CATS.map(c=>({...c,result:'检查中'}))};
+  else a.sec={status:'检查通过',lastScan:'2026-11-28 10:05',scans:[{ver:'V1.2',time:'2026-11-28 10:05',range:'全量检查',result:'检查通过'},{ver:'V1.1',time:'2026-10-15 09:40',range:'基础检查',result:'检查通过'}],risks:[],cur:[],cats:SEC_CATS.map(c=>({...c,result:'通过'}))};
+});
+const platStatusTag=s=>{const m={'已上架':'tg-green','草稿':'tg-gray','已下架':'tg-orange'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`};
+const findApp=name=>APPS.find(x=>x.name===name)||PAPPS.find(x=>x.name===name);
+const isPlatApp=name=>!!PAPPS.find(x=>x.name===name);
+function bumpVer(v){return v.replace(/(\d+)$/,m=>String(+m+1))}
+function secUpdate(a){
+  const now=new Date();
+  const t=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  a.sec={status:'扫描中',lastScan:t,scans:[{ver:a.ver,time:t,range:'全量检查',result:'扫描中'},...(a.sec?a.sec.scans:[])],risks:[],cur:[],cats:SEC_CATS.map(c=>({...c,result:'检查中'}))};
+  setTimeout(()=>{
+    if(a.sec.status!=='扫描中')return;
+    a.sec.status='检查通过';
+    const sc=a.sec.scans.find(x=>x.ver===a.ver);if(sc)sc.result='检查通过';
+    a.sec.cats=SEC_CATS.map(c=>({...c,result:'通过'}));
+    if(ST.page==='appDetail'&&ST.appDetail===a.name)render();
+    toast(`「${a.name}」新版本安全检查通过`,'success');
+  },2500);
+}
+const pcardGrad=n=>{const gs=['linear-gradient(135deg,#4163F5,#7B93FF)','linear-gradient(135deg,#16A36A,#4FD69C)','linear-gradient(135deg,#7050E0,#A78BFA)','linear-gradient(135deg,#E9A23B,#F5C36B)','linear-gradient(135deg,#17A09A,#4FC8C0)'];return gs[nameHash(n)%gs.length]};
 
 /* ============ 依赖 ============ */
 const DEPS=[
@@ -637,6 +951,9 @@ const FENCES=[
 
 /* ============ 平台使用日志 ============ */
 const LOGS=[
+  {time:'2026-12-10 09:35:00',user:'管理员',dept:'科技管理部',end:'后台',action:'授权用户',ok:1,note:'授权「王浩」「吴强」等 2 人使用平台'},
+  {time:'2026-12-10 09:12:00',user:'管理员',dept:'科技管理部',end:'后台',action:'同步人员',ok:1,note:'从小鱼泡泡同步人员 3 人'},
+  {time:'2026-12-09 16:20:00',user:'管理员',dept:'科技管理部',end:'后台',action:'调整Token额度',ok:1,note:'将李婷Token额度上限调整为 500,000'},
   {time:'2026-12-07 10:58:00',user:'张明',dept:'公司金融部',end:'前台',action:'编辑应用',ok:1,note:'修改「客户经理拜访记录」列表页字段'},
   {time:'2026-12-07 11:20:00',user:'张明',dept:'公司金融部',end:'前台',action:'访问应用',ok:1,note:'打开应用「客户经理拜访记录」'},
   {time:'2026-12-07 10:52:00',user:'管理员',dept:'科技管理部',end:'后台',action:'调整存储配额',ok:1,note:'将李婷存储配额由 5 GB 调整为 10 GB'},
@@ -769,10 +1086,14 @@ TRACE.rows.forEach(r=>{if(r.parent)r.subTok=TRACE.rows.filter(x=>x.sess===r.sess
 
 /* ============ 全局状态 ============ */
 const ST={
-  page:'users',pager:{users:1,apps:1,logs:1,trace:1,sess:1},
-  userQ:{kw:'',dept:'',status:''},appQ:{kw:'',owner:'',dept:'',type:'',status:'',date:''},
+  page:'dash',pager:{users:1,apps:1,promos:1,logs:1,trace:1,sess:1},
+  userQ:{kw:'',org:'',perm:'',res:''},
+  promoTab:'pending',promoQ:{kw:'',owner:'',org:'',scope:''},promoSel:{orgs:[],users:[]},promoKw:'',promoDraft:null,
+  dash:{type:'month',year:2026,month:12,quarter:4,day:'2026-12-10',d1:'2026-12-01',d2:'2026-12-10',org:''},
+  syncing:false,authSel:{orgs:[],users:[]},authExp:{'总行':true},authKw:'',appQ:{kw:'',owner:'',dept:'',type:'',status:'',date:''},
   logQ:{d1:'',d2:'',kw:'',action:'',end:''},
-  userTab:0,userDetail:null,appDetail:null,userEditId:null,userFrom:'users',
+  orgPop:null,userSel:[],batchDraft:null,appsTab:'emp',platQ:{kw:'',status:''},riskMore:false,platForm:null,platUp:null,platSel:{orgs:[]},platUpFile:null,
+  userDetail:null,userFrom:'users',userEditFrom:'users',userCfgFrom:'users',userEditDraft:null,userCfgDraft:null,appFromUser:null,appTab:'overview',secCat:'',
   fenceDraft:null,depDraft:null,
   trace:{time:'today',src:'all',agent:'all',model:'all',q:'',chips:new Set(),tab:'trace',sortKey:'',sortDir:1},
   traceCur:null,spanCur:null
@@ -782,11 +1103,11 @@ const ST={
    路由 / 登录 / 用户管理
    ===================================================== */
 const MENUS=[
-  {group:'平台管理',items:[['users','用户管理','user'],['apps','应用管理','layout']]},
+  {group:'平台管理',items:[['dash','运营看板','gauge'],['users','用户管理','user'],['apps','应用列表','layout'],['promos','推广审核','check']]},
   {group:'开发配置',items:[['fences','围栏管理','fence'],['deps','依赖管理','comp']]},
   {group:'日志管理',items:[['logs','平台使用日志','doc'],['trace','智能体日志','chart']]}
 ];
-const PARENT={userDetail:'users',userAdd:'users',userEdit:'users',appDetail:'apps',fenceForm:'fences',fenceDetail:'fences',depForm:'deps',depDetail:'deps'};
+const PARENT={userView:'users',userEdit:'users',userCfg:'users',appDetail:'apps',fenceForm:'fences',fenceDetail:'fences',depForm:'deps',depDetail:'deps'};
 function renderNav(){
   const act=PARENT[ST.page]||ST.page;
   $('#sideNav').innerHTML=MENUS.map(g=>`<div class="side-group">${g.group}</div>`+g.items.map(it=>`<div class="side-item${it[0]===act?' on':''}" title="${it[1]}" onclick="go('${it[0]}')">${I(it[2])}<span class="side-item-text">${it[1]}</span></div>`).join('')).join('');
@@ -795,7 +1116,7 @@ function go(p){ST.page=p;render();window.scrollTo(0,0)}
 function render(){
   renderNav();
   const h=$('#mainHost');
-  ({users:renderUsers,userAdd:renderUserAdd,userEdit:renderUserEdit,userDetail:renderUserDetail,apps:renderApps,appDetail:renderAppDetail,fences:renderFences,fenceForm:renderFenceForm,fenceDetail:renderFenceDetail,deps:renderDeps,depForm:renderDepForm,depDetail:renderDepDetail,logs:renderLogs,trace:renderTrace}[ST.page]||renderUsers)();
+  ({dash:renderDash,users:renderUsers,userView:renderUserView,userEdit:renderUserEdit,userCfg:renderUserCfg,apps:renderApps,appDetail:renderAppDetail,promos:renderPromos,fences:renderFences,fenceForm:renderFenceForm,fenceDetail:renderFenceDetail,deps:renderDeps,depForm:renderDepForm,depDetail:renderDepDetail,logs:renderLogs,trace:renderTrace}[ST.page]||renderUsers)();
 }
 function opts(arr,cur){return arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('')}
 function backHead(title){return `<div class="form-head"><button class="back-btn" onclick="go('${PARENT[ST.page]}')">${I('left')}</button><h1>${esc(title)}</h1></div>`}
@@ -803,278 +1124,990 @@ function backHead(title){return `<div class="form-head"><button class="back-btn"
 /* ============ 登录 ============ */
 function doLogin(){
   const u=$('#loginUser').value.trim(),p=$('#loginPass').value;
-  if(u==='admin'&&p==='admin123'){$('#loginPage').style.display='none';$('#app').classList.add('logged-in');go('users')}
+  if(u==='admin'&&p==='admin123'){$('#loginPage').style.display='none';$('#app').classList.add('logged-in');go('dash')}
   else $('#loginError').style.display='block';
 }
 function doLogout(){
   confirmDlg({title:'退出登录',html:'确定要退出管理后台吗？',okText:'退出登录',onOk:()=>{addLog('退出登录',1,'管理员退出管理后台');$('#app').classList.remove('logged-in');$('#loginPage').style.display='flex'}});
 }
 
-/* ============ 用户管理 ============ */
-function queryUsers(){
-  ST.userQ={kw:$('#qUKw').value.trim(),dept:$('#qUDept').value,status:$('#qUStatus').value};
-  ST.pager.users=1;render();
+/* ============ 运营看板 ============ */
+const LEVEL_CLS={'高':'tg-red','中':'tg-orange','低':'tg-gray'};
+function dashRange(){
+  const t=ST.dash;
+  const sum=ms=>ms.reduce((s,m)=>{const d=DASH_MONTHS[m]||{c:0,g:0,f:0,s:0,v:0,vu:0,ti:0,to:0};return{c:s.c+d.c,g:s.g+d.g,f:s.f+d.f,s:s.s+d.s,v:s.v+d.v,vu:s.vu+d.vu,ti:s.ti+d.ti,to:s.to+d.to}},{c:0,g:0,f:0,s:0,v:0,vu:0,ti:0,to:0});
+  if(t.type==='month'){
+    const cur=sum([t.month]),pm=t.month===1?12:t.month-1;
+    return{label:t.year+'年'+t.month+'月',cur,prev:sum([pm]),prevLabel:(t.month===1?t.year-1:t.year)+'年'+pm+'月',
+      points:{labels:Array.from({length:10},(_,i)=>(i+1)+'日'),
+        c:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{c:0}).c),
+        g:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{g:0}).g),
+        v:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{v:0}).v),
+        s:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{s:0}).s)}};
+  }
+  if(t.type==='quarter'){
+    const ms=[1,2,3].map(i=>(t.quarter-1)*3+i),pms=ms.map(m=>m<=3?m+9:m-3);
+    return{label:t.year+'年Q'+t.quarter,cur:sum(ms),prev:sum(pms),prevLabel:(t.quarter===1?t.year-1:t.year)+'年Q'+(t.quarter===1?4:t.quarter-1),
+      points:{labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        c:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].c),
+        g:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].g),
+        v:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].v),
+        s:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].s)}};
+  }
+  if(t.type==='year'){
+    const ms=Array.from({length:12},(_,i)=>i+1);
+    return{label:t.year+'年',cur:sum(ms),prev:sum(ms),prevLabel:(t.year-1)+'年',
+      points:{labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        c:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].c),
+        g:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].g),
+        v:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].v),
+        s:Array.from({length:12},(_,i)=>DASH_MONTHS[i+1].s)}};
+  }
+  if(t.type==='day'){
+    const d=DASH_DAYS[t.day]||{c:0,g:0,f:0,s:0,v:0,vu:0,ti:0,to:0};
+    return{label:t.day,cur:{c:d.c,g:d.g,f:d.f,s:d.s,v:d.v,vu:d.vu,ti:d.ti,to:d.to},prev:null,prevLabel:'',
+      points:{labels:Array.from({length:10},(_,i)=>(i+1)+'日'),
+        c:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{c:0}).c),
+        g:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{g:0}).g),
+        v:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{v:0}).v),
+        s:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{s:0}).s)}};
+  }
+  const m1=+t.d1.slice(5,7),m2=+t.d2.slice(5,7);const ms=[];
+  for(let m=Math.min(m1,m2);m<=Math.max(m1,m2);m++)ms.push(m);
+  return{label:t.d1+' 至 '+t.d2,cur:sum(ms),prev:null,prevLabel:'',
+    points:{labels:Array.from({length:10},(_,i)=>(i+1)+'日'),
+      c:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{c:0}).c),
+      g:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{g:0}).g),
+      v:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{v:0}).v),
+      s:Array.from({length:10},(_,i)=>(DASH_DAYS['2026-12-'+pad(i+1)]||{s:0}).s)}};
 }
-function resetUsers(){ST.userQ={kw:'',dept:'',status:''};ST.pager.users=1;render()}
+function orgUsersIn(path){return USERS.filter(u=>u.org===path||u.org.startsWith(path+'/'))}
+function orgWeight(path){return USERS.length?orgUsersIn(path).length/USERS.length:0}
+function dashLineChart(series,labels){
+  const w=760,h=150,pad=26;
+  const max=Math.max(1,...series.flatMap(s=>s.data))*1.18;
+  const n=labels.length;
+  const X=i=>pad+i*(w-pad*2)/Math.max(1,n-1);
+  const Y=v=>h-pad-(v/max)*(h-pad-16);
+  const colors=['#4163F5','#16A36A'];
+  let grid='';for(let g=0;g<4;g++){const y=pad+(h-pad*2-16)*g/3;grid+=`<line x1="${pad}" y1="${y}" x2="${w-pad}" y2="${y}" stroke="#EDF1F7"/>`}
+  let body='';
+  series.forEach((s,si)=>{
+    const pts=s.data.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    body+=`<polyline fill="none" stroke="${colors[si]}" stroke-width="2" points="${pts}"/>`;
+    s.data.forEach((v,i)=>{body+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" fill="#fff" stroke="${colors[si]}" stroke-width="1.6"/>`});
+  });
+  let lx='';const step=Math.ceil(n/8);
+  labels.forEach((l,i)=>{if(i%step===0||i===n-1)lx+=`<text x="${X(i).toFixed(1)}" y="${h-8}" font-size="10" fill="#94A3B8" text-anchor="middle">${l}</text>`});
+  return `<svg width="100%" viewBox="0 0 ${w} ${h}" style="display:block;max-width:640px">${grid}${body}${lx}</svg>
+    <div class="legend" style="margin-top:6px">${series.map((s,si)=>`<span><span class="sq" style="background:${colors[si]}"></span>${s.name}</span>`).join('')}</div>`;
+}
+function dashChange(cur,prev){
+  if(prev==null||!prev)return '';
+  const p=Math.round((cur-prev)/prev*100);
+  if(!p)return '较上期持平';
+  const cls=p>0?'up':'dn';const sign=p>0?'+':'';
+  return `较上期 <span class="${cls}">${sign}${p}%</span>`;
+}
+function dashOrgLabel(){return ST.dash.org||'全行'}
+function renderDash(){
+  const t=ST.dash;
+  const R=dashRange();
+  const orgOK=!!t.org;
+  const w=orgOK?orgWeight(t.org):1;
+  const sc=v=>orgOK?Math.max(0,Math.round(v*w)):v;
+  const us=orgOK?orgUsersIn(t.org):USERS;
+  const authedN=us.filter(u=>u.authed).length;
+  const orgMatch=o=>o===t.org||o.startsWith(t.org+'/');
+  const apps=orgOK?APPS.filter(x=>{const o=(USERS.find(u=>u.name===x.owner)||{}).org||'';return orgMatch(o)}):APPS;
+  const papps=orgOK?PAPPS.filter(x=>orgMatch(x.org||'')):PAPPS;
+  const totalApps=apps.length+papps.length;
+  const pDraft=papps.filter(x=>x.status==='草稿').length;
+  const pShelf=papps.filter(x=>x.status==='已上架').length;
+  const pOff=papps.filter(x=>x.status==='已下架').length;
+  const dist=[
+    ['草稿',apps.filter(x=>x.status==='草稿').length+pDraft,'#94A3B8'],
+    ['已发布',apps.filter(x=>x.status==='已发布'&&x.promo!=='推广中').length+pShelf,'#4163F5'],
+    ['已上架',apps.filter(x=>x.promo==='推广中').length,'#16A36A'],
+    ['已下架',apps.filter(x=>x.promo==='已下架').length+pOff,'#E9A23B'],
+    ['已停用',apps.filter(x=>x.status==='已停用').length,'#64748B']];
+  const promoting=dist[2][1];
+  const offed=dist[3][1];
+  const tokTotal=R.cur.ti+R.cur.to;
+  const stoTotal=us.reduce((s,u)=>s+u.storeQuota,0);
+  const stoUsed=+us.reduce((s,u)=>s+userUsed(u.name),0).toFixed(1);
+  const stoPct=stoTotal?Math.min(100,Math.round(stoUsed/stoTotal*100)):0;
+  const scanApps=[...apps.filter(x=>x.status==='已发布'),...papps.filter(x=>x.status==='已上架'||x.status==='已下架')];
+  const endD=t.type==='day'?t.day:t.type==='month'?`${t.year}-${pad(t.month)}-31`:t.type==='quarter'?`${t.year}-${pad((t.quarter-1)*3+3)}-31`:t.type==='year'?`${t.year}-12-31`:t.d2;
+  let scanRisk=0,scanSafe=0,scanAbn=0;
+  const catMap={};
+  scanApps.forEach(x=>{
+    const sx=x.sec;
+    const scanned=sx.lastScan&&sx.lastScan!=='—'&&sx.lastScan.slice(0,10)<=endD;
+    if(!scanned||sx.status==='扫描失败'||sx.status==='未扫描'||sx.status==='扫描中'){scanAbn++;return}
+    const bad=sx.cats.filter(c=>c.result==='发现风险');
+    if(bad.length){
+      scanRisk++;
+      bad.forEach(c=>{catMap[c.name]=(catMap[c.name]||0)+1});
+    }else scanSafe++;
+  });
+  const catRows=Object.entries(catMap).sort((x,y)=>y[1]-x[1]);
+  const maxCat=Math.max(1,...catRows.map(r=>r[1]));
+  const card=(lb,val,unit)=>`<div class="dcard"><div class="lb">${lb}</div><div class="vl">${val}${unit?`<span class="u">${unit}</span>`:''}</div></div>`;
+  // 近 7 天（月/日/自定义），季度/年为 12 点
+  const near=(arr)=>(t.type==='quarter'||t.type==='year')?arr:arr.slice(-7);
+  const genLabels=near(R.points.labels),genData=near(R.points.g).map(x=>sc(x));
+  // 环形图（五状态构成）
+  let segs='',cum=0;
+  dist.forEach(d=>{
+    const pct=totalApps?d[1]/totalApps*100:0;
+    segs+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${d[2]}" stroke-width="5" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${25-cum}" stroke-linecap="butt"/>`;
+    cum+=pct;
+  });
+  const donut=`<svg width="104" height="104" viewBox="0 0 42 42" style="flex-shrink:0">
+    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#F1F4F9" stroke-width="5"/>
+    ${segs}
+    <text x="21" y="20" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1D2939">${totalApps}</text>
+    <text x="21" y="26" text-anchor="middle" font-size="3.4" fill="#94A3B8">应用总量</text>
+  </svg>`;
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>运营看板</h1></div></div>
+    <div class="qbar">
+      <div class="qf"><label>日期范围</label><select class="qi" style="width:100px" onchange="ST.dash.type=this.value;render()">
+        ${['month','quarter','year','day','custom'].map(v=>`<option value="${v}"${t.type===v?' selected':''}>${v==='month'?'月':v==='quarter'?'季度':v==='year'?'年':v==='day'?'日':'自定义'}</option>`).join('')}</select></div>
+      <div class="qf"><label>时间</label>${t.type==='month'?`<select class="qi" style="width:110px" onchange="ST.dash.month=+this.value;render()">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${t.month===i+1?' selected':''}>${i+1} 月</option>`).join('')}</select>`:''}
+        ${t.type==='quarter'?`<select class="qi" style="width:110px" onchange="ST.dash.quarter=+this.value;render()">${[1,2,3,4].map(q=>`<option value="${q}"${t.quarter===q?' selected':''}>Q${q}</option>`).join('')}</select>`:''}
+        ${t.type==='year'?`<select class="qi" style="width:110px" onchange="ST.dash.year=+this.value;render()"><option value="2026"${t.year===2026?' selected':''}>2026 年</option></select>`:''}
+        ${t.type==='day'?`<input type="date" class="qi qi-date" value="${esc(t.day)}" onchange="ST.dash.day=this.value;render()">`:''}
+        ${t.type==='custom'?`<input type="date" class="qi qi-date" value="${esc(t.d1)}" onchange="ST.dash.d1=this.value;render()"><span class="td-sub">至</span><input type="date" class="qi qi-date" value="${esc(t.d2)}" onchange="ST.dash.d2=this.value;render()">`:''}</div>
+      <div class="qf"><label>组织范围</label><button class="btn btn-ghost" style="width:170px;justify-content:flex-start;overflow:hidden" onclick="toggleOrgPop('dashorg')" data-orgpop="dashorg"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.org?esc(t.org):'全行'}</span></button></div>
+      <div class="q-tools"><button class="btn btn-pri" onclick="ST.dash={type:'month',year:2026,month:12,quarter:4,day:'2026-12-10',d1:'2026-12-01',d2:'2026-12-10',org:''};render()">查 询</button><button class="btn btn-ghost" onclick="ST.dash={type:'month',year:2026,month:12,quarter:4,day:'2026-12-10',d1:'2026-12-01',d2:'2026-12-10',org:''};render()">重 置</button></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start;margin-top:16px">
+      <div class="dash-sec" style="margin-top:0">
+        <div class="dash-sec-t"><h3>平台使用</h3></div>
+        <div class="dash-grid g2">
+          ${card('授权用户数',authedN,'人')}
+          ${card('活跃创作者数',sc(R.cur.c),'人')}
+        </div>
+        <div class="chart-card" style="margin-top:12px"><div class="ct"><span>应用生成趋势（近 7 天）</span><span style="text-align:right"><span class="td-sub">本期生成总量</span><div style="font-size:18px;font-weight:700;color:var(--text-1);line-height:1.2">${sc(R.cur.g)}<span style="font-size:12px;font-weight:400">个</span></div></span></div>
+          ${dashLineChart([{name:'应用生成量',data:genData}],genLabels)}
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="dash-sec" style="margin-top:0">
+        <div class="dash-sec-t"><h3>应用建设与推广</h3></div>
+        <div style="display:flex;align-items:center;gap:18px">
+          ${donut}
+          <div class="donut-legend" style="flex:1">
+            ${dist.map(d=>`<div style="display:flex;align-items:center;gap:8px"><span class="sq" style="background:${d[2]}"></span>${d[0]}<b>${d[1]}</b></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="dash-sec">
+        <div class="dash-sec-t"><h3>应用使用情况</h3></div>
+        <div class="dash-grid g2">
+          ${card('访问次数',sc(R.cur.v),'次')}
+          ${card('分享次数',sc(R.cur.s),'次')}
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="dash-sec">
+      <div class="dash-sec-t"><h3>资源使用</h3></div>
+      <div class="dash-grid g2">
+        ${card('Token消耗',tokTotal.toLocaleString('zh-CN'),'')}
+        <div class="dcard"><div class="lb">存储空间</div>
+          <div class="vl">${fmtGB(stoUsed)}<span class="u">GB</span></div>
+          <div class="sub">总量 ${fmtGB(stoTotal)} GB · 剩余 ${fmtGB(Math.max(0,stoTotal-stoUsed))} GB · 使用比例 ${stoPct}%</div>
+          <div style="height:6px;background:#EDF1F7;border-radius:3px;overflow:hidden;margin-top:8px"><i style="display:block;height:100%;width:${stoPct}%;background:var(--primary);border-radius:3px"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-sec">
+      <div class="dash-sec-t"><h3>安全监测</h3></div>
+      <div class="dash-grid" style="grid-template-columns:repeat(3,1fr)">
+        ${card('应扫描应用数',scanApps.length,'个')}
+        ${card('存在风险的应用数',scanRisk,'个')}
+        ${card('扫描异常数',scanAbn,'个')}
+      </div>
+      <div class="chart-card" style="margin-top:12px"><div class="ct"><span>安全问题类别分布</span></div>
+        ${catRows.length?catRows.map(r=>`<div class="mini-seg"><span style="width:120px">${esc(r[0])}</span><div class="track"><i style="width:${r[1]/maxCat*100}%;background:var(--danger)"></i></div><b style="width:24px;text-align:right">${r[1]}</b></div>`).join(''):'<div class="empty">当前未发现存在安全问题的应用</div>'}
+      </div>
+    </div>
+  </div>`;
+}
+function orgPopCur(mode){return mode==='filter'?ST.userQ.org:mode==='appfilter'?ST.appQ.dept:mode==='promoorg'?ST.promoQ.org:mode==='dashorg'?ST.dash.org:''}
+function toggleOrgPop(mode){
+  if(ST.orgPop&&ST.orgPop.mode===mode){closeOrgPop();return}
+  ST.orgPop={mode};ST.authExp=mode==='dashorg'?{'泰隆银行':true}:{'总行':true};ST.authKw='';
+  renderOrgPop();
+}
+function closeOrgPop(){ST.orgPop=null;const el=$('#orgPop');if(el)el.remove()}
+function renderOrgPop(){
+  let el=document.getElementById('orgPop');if(el)el.remove();
+  el=document.createElement('div');el.id='orgPop';el.className='org-pop';
+  el.innerHTML='<div class="org-tree" id="orgTree"></div>';
+  document.body.appendChild(el);
+  const btn=document.querySelector(`[data-orgpop="${ST.orgPop.mode}"]`);
+  if(btn){const r=btn.getBoundingClientRect();
+    el.style.top=Math.min(r.bottom+6,window.innerHeight-340)+'px';
+    el.style.left=Math.min(r.left,window.innerWidth-284)+'px';}
+  renderOrgTree(ST.orgPop.mode);
+}
+document.addEventListener('click',e=>{
+  if(!ST.orgPop)return;
+  const p=document.getElementById('orgPop');
+  if(p&&!p.contains(e.target)&&!(e.target.closest&&e.target.closest('[data-orgpop]')))closeOrgPop();
+});
+function pickDashOrg(path){
+  const org=path==='泰隆银行'?'':(path.startsWith('泰隆银行/')?path.slice(5):path);
+  ST.dash.org=ST.dash.org===org?'':org;
+  closeOrgPop();render();
+}
+
+/* ============ 用户管理 ============ */
+const miniRes=(used,total,fmt)=>{
+  const p=total>0?Math.min(100,used/total*100):0;
+  const cls=p>=100?'dang':(p>=PLATFORM_WARN?'warn':'');
+  const tag=p>=100?'<div style="margin-top:5px"><span class="tag tg-red">已达上限</span></div>':(p>=PLATFORM_WARN?'<div style="margin-top:5px"><span class="tag tg-orange">预警</span></div>':'');
+  return `<div class="res-mini"><div class="res-mini-t"><b>${fmt(used)}</b> <span class="td-sub">/ ${fmt(total)}</span></div><div class="res-mini-bar"><i class="${cls}" style="width:${p}%"></i></div>${tag}</div>`;
+};
+function userResStat(u){
+  const n=userApps(u.name).length,used=userUsed(u.name);
+  const ps=[u.appsMax?n/u.appsMax*100:0,u.tokQuota?u.tokUsed/u.tokQuota*100:0,u.storeQuota?used/u.storeQuota*100:0];
+  if(ps.some(x=>x>=100))return '已达上限';
+  if(ps.some(x=>x>=PLATFORM_WARN))return '预警';
+  return '正常';
+}
+function queryUsers(){
+  ST.userQ={kw:$('#qUKw').value.trim(),org:ST.userQ.org,perm:$('#qUPerm').value,res:$('#qURes').value};
+  ST.userSel=[];ST.pager.users=1;render();
+}
+function resetUsers(){ST.userQ={kw:'',org:'',perm:'',res:''};ST.userSel=[];ST.pager.users=1;render()}
 function userFilter(list){const q=ST.userQ;
-  return list.filter(u=>(!q.kw||u.name.includes(q.kw)||u.phone.includes(q.kw))&&(!q.dept||u.dept===q.dept)&&(!q.status||u.status===q.status));}
+  return list.filter(u=>(!q.kw||u.name.includes(q.kw)||u.empNo.includes(q.kw))&&(!q.org||u.org===q.org||u.org.startsWith(q.org+'/'))&&(!q.perm||(q.perm==='已授权')===!!u.authed)&&(!q.res||userResStat(u)===q.res));}
 function renderUsers(){
   const all=userFilter(USERS);
   const total=all.length,pg=Math.min(ST.pager.users,Math.max(1,Math.ceil(total/10)));
   const list=all.slice((pg-1)*10,pg*10);
   const q=ST.userQ;
+  const pageAuthed=list.filter(u=>u.authed);
+  const allSel=pageAuthed.length>0&&pageAuthed.every(u=>ST.userSel.includes(u.id));
+  const selN=ST.userSel.length;
   $('#mainHost').innerHTML=`<div class="page">
     <div class="page-head"><div><h1>用户管理</h1></div></div>
     <div class="qbar">
-      <div class="qf"><label>用户信息</label><input class="qi" id="qUKw" value="${esc(q.kw)}" placeholder="姓名 / 手机号" onkeydown="if(event.key==='Enter')queryUsers()"></div>
-      <div class="qf"><label>所属部门</label><select class="qi" id="qUDept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
-      <div class="qf"><label>用户状态</label><select class="qi" id="qUStatus"><option value="">全部</option>${opts(['正常','禁用'],q.status)}</select></div>
+      <div class="qf"><label>用户信息</label><input class="qi" id="qUKw" value="${esc(q.kw)}" placeholder="姓名 / 工号" onkeydown="if(event.key==='Enter')queryUsers()"></div>
+      <div class="qf"><label>所属组织</label><button class="btn btn-ghost" style="width:170px;justify-content:flex-start;overflow:hidden" onclick="toggleOrgPop('filter')" data-orgpop="filter"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.org?esc(q.org):'全部组织'}</span></button></div>
+      <div class="qf"><label>使用权限</label><select class="qi" id="qUPerm"><option value="">全部</option>${opts(['已授权','未授权'],q.perm)}</select></div>
+      <div class="qf"><label>资源状态</label><select class="qi" id="qURes"><option value="">全部</option>${opts(['正常','预警','已达上限'],q.res)}</select></div>
       <div class="q-tools"><button class="btn btn-pri" onclick="queryUsers()">查 询</button><button class="btn btn-ghost" onclick="resetUsers()">重 置</button></div>
     </div>
-    <div class="list-tools"><button class="btn btn-pri" onclick="go('userAdd')">${I('plus')} 新增用户</button></div>
-    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:900px"><thead><tr>
-      <th>用户姓名</th><th>所属部门</th><th>应用数量</th><th>存储空间</th><th>最近登录时间</th><th>用户状态</th><th>操作</th></tr></thead><tbody>
+    <div class="list-ops">
+      ${selN?`<span class="td-sub">已选 <b>${selN}</b> 人</span>`:''}
+      <button class="btn btn-ghost" id="syncBtn" ${ST.syncing?'disabled':''} onclick="syncUsers()">${ST.syncing?'<span class="spin"></span> 同步中…':I('refresh')+' 同步人员'}</button>
+      <button class="btn btn-pri" onclick="openAuthModal()">${I('user')} 授权使用</button>
+      <button class="btn btn-ghost" id="batchCfgBtn" ${selN?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="openBatchCfg()">批量配置</button>
+    </div>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:1120px"><thead><tr>
+      <th style="width:40px"><input type="checkbox" ${allSel?'checked':''} onclick="toggleUserSelAll()"></th>
+      <th>用户信息</th><th>所属组织</th><th>使用权限</th><th>应用数量</th><th>Token使用</th><th>存储空间</th><th>最近使用时间</th><th>操作</th></tr></thead><tbody>
       ${list.map(u=>{
-        const used=userUsed(u.name);
+        const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+        const appCell=u.authed?miniRes(n,u.appsMax,v=>v+'个'):'<span class="td-sub">—</span>';
+        const tokCell=u.authed?miniRes(tu,u.tokQuota,fmtK):'<span class="td-sub">—</span>';
+        const stoCell=u.authed?miniRes(used,u.storeQuota,v=>fmtGB(v)+'GB'):'<span class="td-sub">—</span>';
         return `<tr>
-        <td><div class="u-cell">${avatarHtml(u.name)}<span class="cell-strong">${esc(u.name)}</span></div></td>
-        <td>${esc(u.dept)}</td>
-        <td>${userApps(u.name).length} 个</td>
-        <td>${progHtml(used,u.quota)}</td>
+        <td><input type="checkbox" ${ST.userSel.includes(u.id)?'checked':''} ${u.authed?'':'disabled style="opacity:.4;cursor:not-allowed"'} onclick="toggleUserSel(${u.id})"></td>
+        <td><div class="u-cell">${avatarHtml(u.name)}<div><div class="cell-strong">${esc(u.name)}</div><div class="u-sub">${esc(u.empNo)}</div></div></div></td>
+        <td>${esc(u.org)}</td>
+        <td><span class="tag ${u.authed?'tg-green':'tg-gray'}">${u.authed?'已授权':'未授权'}</span></td>
+        <td>${appCell}</td><td>${tokCell}</td><td>${stoCell}</td>
         <td class="td-sub">${esc(u.last||'—')}</td>
-        <td><span class="tag ${u.status==='正常'?'tg-green':'tg-gray'}">${u.status}</span></td>
-        <td class="ops-cell"><span class="op" onclick="goUser(${u.id},0,'users')">查看</span><span class="op" onclick="goUserEdit(${u.id})">编辑</span><span class="op" onclick="openResetPwd(${u.id})">重置密码</span><span class="op ${u.status==='正常'?'red':''}" onclick="toggleUser(${u.id})">${u.status==='正常'?'禁用':'启用'}</span></td>
+        <td class="ops-cell"><span class="op" onclick="goUserView(${u.id})">查看</span><span class="op" onclick="goUserEdit(${u.id})">编辑</span><span class="op" onclick="goUserCfg(${u.id})">配置资源</span></td>
       </tr>`}).join('')}
-      ${list.length===0?'<tr><td colspan="8"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
+      ${list.length===0?'<tr><td colspan="9"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'users')}</div></div>`;
 }
-function goUser(id,tab,from){ST.userDetail=id;ST.userTab=tab||0;ST.userFrom=from||'users';go('userDetail')}
-function goUserEdit(id){ST.userEditId=id;go('userEdit')}
+/* ===== 列表复选框 / 批量配置 ===== */
+function toggleUserSel(id){
+  const i=ST.userSel.indexOf(id);
+  if(i>=0)ST.userSel.splice(i,1);else ST.userSel.push(id);
+  render();
+}
+function toggleUserSelAll(){
+  const pg=Math.min(ST.pager.users,Math.max(1,Math.ceil(userFilter(USERS).length/10)));
+  const pageAuthed=userFilter(USERS).slice((pg-1)*10,pg*10).filter(u=>u.authed);
+  const allSel=pageAuthed.length>0&&pageAuthed.every(u=>ST.userSel.includes(u.id));
+  if(allSel)ST.userSel=ST.userSel.filter(id=>!pageAuthed.some(u=>u.id===id));
+  else pageAuthed.forEach(u=>{if(!ST.userSel.includes(u.id))ST.userSel.push(u.id)});
+  render();
+}
+function openBatchCfg(){
+  const sel=ST.userSel.map(id=>USERS.find(u=>u.id===id)).filter(u=>u&&u.authed);
+  if(!sel.length)return;
+  ST.batchDraft={appsMax:'',tokQuota:'',storeQuota:''};
+  openModal(`${mHead('批量配置')}
+    <div class="mbody">
+      <div class="ibar" style="padding:9px 12px">已选择 <b>${sel.length}</b> 名用户</div>
+      <div class="mrow"><label class="mlabel">最大应用数量</label><input class="fin" id="bcApps" type="number" min="1" style="width:140px" oninput="ST.batchDraft.appsMax=this.value"><span class="td-sub">个</span></div>
+      <div class="mrow"><label class="mlabel">Token额度上限</label><input class="fin" id="bcTok" type="number" min="1" style="width:140px" oninput="ST.batchDraft.tokQuota=this.value"><span class="td-sub">Token</span></div>
+      <div class="mrow"><label class="mlabel">存储空间总额度</label><input class="fin" id="bcStore" type="number" min="1" step="0.5" style="width:140px" oninput="ST.batchDraft.storeQuota=this.value"><span class="td-sub">GB</span></div>
+      <div class="merr" id="uFormErr"></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="confirmBatchCfg()">确认配置</button></div>`,true);
+}
+function confirmBatchCfg(){
+  const d=ST.batchDraft;
+  const am=+d.appsMax||0,tq=+d.tokQuota||0,sq=+d.storeQuota||0;
+  const errEl=$('#uFormErr');
+  const showErr=lines=>{errEl.style.display='block';errEl.innerHTML=lines.join('<br>')};
+  if(!(am>=1)||!(tq>=1)||!(sq>=1))return showErr(['请完整填写三项资源额度']);
+  const sel=ST.userSel.map(id=>USERS.find(u=>u.id===id)).filter(u=>u&&u.authed);
+  const bad=[];
+  sel.forEach(u=>{
+    const n=userApps(u.name).length,tu=u.tokUsed,used=userUsed(u.name);
+    const rs=[];
+    if(am<n)rs.push(`已创建 ${n} 个应用，超过上限`);
+    if(tq<tu)rs.push(`已使用 Token ${fmtK(tu)}，超过上限`);
+    if(sq<used)rs.push(`已使用空间 ${fmtGB(used)} GB，超过上限`);
+    if(rs.length)bad.push(`<b>${esc(u.name)}</b>：${rs.join('；')}`);
+  });
+  if(bad.length)return showErr(bad);
+  sel.forEach(u=>Object.assign(u,{appsMax:am,tokQuota:tq,storeQuota:sq}));
+  addLog('批量配置资源',1,`为 ${sel.length} 名用户统一配置资源额度（应用 ${am} 个 / Token ${tq.toLocaleString('zh-CN')} / 存储 ${sq} GB）：${sel.slice(0,3).map(u=>u.name).join('、')}${sel.length>3?' 等':''}`);
+  ST.userSel=[];
+  closeModal();
+  toast(`已成功为 ${sel.length} 名用户配置资源`,'success');
+  render();
+}
+function goUser(id,tab,from){goUserView(id,from)}
+function goUserView(id,from){ST.userDetail=id;ST.userFrom=from||'users';go('userView')}
+function goUserEdit(id,from){ST.userDetail=id;ST.userEditFrom=from||'users';ST.userEditDraft=null;go('userEdit')}
+function goUserCfg(id,from){ST.userDetail=id;ST.userCfgFrom=from||'users';ST.userCfgDraft=null;go('userCfg')}
+function goUserCancel(which){go(which==='edit'?(ST.userEditFrom||'users'):(ST.userCfgFrom||'users'))}
 
-/* ============ 新增用户（独立页面） ============ */
-function renderUserAdd(){
+/* ===== 同步人员 ===== */
+function syncUsers(){
+  if(ST.syncing)return;
+  ST.syncing=true;render();
+  setTimeout(()=>{
+    let n=0;
+    SYNC_POOL.forEach(pp=>{
+      if(!USERS.some(u=>u.name===pp.name&&u.empNo===pp.empNo)){
+        USERS.push({id:Math.max(...USERS.map(u=>u.id))+1,name:pp.name,empNo:pp.empNo,org:pp.org,authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-12-10',last:''});
+        n++;
+      }
+    });
+    SYNC_POOL.length=0;
+    ST.syncing=false;
+    addLog('同步人员',1,n?`从小鱼泡泡同步人员 ${n} 人`:'从小鱼泡泡同步人员，本次无新增');
+    toast(n?`人员同步成功，本次新增 ${n} 人`:'人员同步成功，本次无新增人员','success');
+    render();
+  },2000);
+}
+
+/* ===== 组织架构树 ===== */
+function userCountIn(path){return USERS.filter(u=>u.org===path||u.org.startsWith(path+'/')).length}
+function orgMatchKw(node,path,kw){
+  if(node.name.includes(kw))return true;
+  if(USERS.some(u=>(u.org===path||u.org.startsWith(path+'/'))&&(u.name.includes(kw)||u.empNo.includes(kw))))return true;
+  return (node.children||[]).some(c=>orgMatchKw(c,path+'/'+c.name,kw));
+}
+function selObjOf(mode){return mode==='promo'?ST.promoSel:mode==='platscope'?ST.platSel:ST.authSel}
+function kwOf(mode){return mode==='promo'?ST.promoKw:ST.authKw}
+function toggleSelOrg(mode,path){
+  if(mode==='auth')return toggleAuthOrg(path);
+  const s=selObjOf(mode);
+  if(s.orgs.includes(path))s.orgs=s.orgs.filter(x=>x!==path);else s.orgs.push(path);
+  mode==='promo'?renderPromoBody():mode==='platscope'?renderOrgTree('platscope'):renderAuthBody();
+}
+function toggleSelUser(mode,id){
+  if(mode==='auth')return toggleAuthUser(id);
+  const s=selObjOf(mode);
+  if(s.users.includes(id))s.users=s.users.filter(x=>x!==id);else s.users.push(id);
+  mode==='promo'?renderPromoBody():mode==='platscope'?renderOrgTree('platscope'):renderAuthBody();
+}
+function orgNodeHtml(node,path,depth,mode){
+  const kw=kwOf(mode)||'';
+  if(kw&&!orgMatchKw(node,path,kw))return '';
+  const hasCh=node.children&&node.children.length;
+  const exp=!!ST.authExp[path];
+  const sel=selObjOf(mode);
+  const chev=hasCh?`<span class="org-tw${exp?' open':''}" onclick="event.stopPropagation();toggleOrgNode('${path}')">${I('chev','width:12px;height:12px')}</span>`:'<span style="width:12px;flex-shrink:0"></span>';
+  let cb='';
+  if(mode==='auth')cb=`<input type="checkbox" data-org="${path}" ${authAllSel(path)?'checked':''} onclick="event.stopPropagation();toggleSelOrg('${mode}','${path}')">`;
+  else if(mode==='promo'||mode==='platscope')cb=`<input type="checkbox" ${sel.orgs.includes(path)?'checked':''} onclick="event.stopPropagation();toggleSelOrg('${mode}','${path}')">`;
+  const pickFn={filter:'pickOrg',appfilter:'pickAppOrg',promoorg:'pickPromoOrg',dashorg:'pickDashOrg'}[mode];
+  const nameClick=pickFn?`${pickFn}('${path}')`:`toggleOrgNode('${path}')`;
+  const selCls=pickFn&&orgPopCur(mode)===path?' sel':'';
+  let html=`<div class="org-node${selCls}" style="padding-left:${depth*16}px">${chev}${cb}<span onclick="${nameClick}">${esc(node.name)}</span></div>`;
+  if(exp){
+    html+=(node.children||[]).map(c=>orgNodeHtml(c,path+'/'+c.name,depth+1,mode)).join('');
+    if(mode==='auth'){
+      html+=USERS.filter(u=>u.org===path).map(u=>`
+        <div class="org-user" style="padding-left:${(depth+1)*16+20}px">
+          <input type="checkbox" ${sel.users.includes(u.id)?'checked':''} onclick="event.stopPropagation();toggleSelUser('${mode}',${u.id})">
+          <span>${esc(u.name)}</span><span class="td-sub">${esc(u.empNo)}</span>
+          <span class="tag ${u.authed?'tg-green':'tg-gray'}" style="margin-left:auto">${u.authed?'已授权':'未授权'}</span>
+        </div>`).join('');
+    }
+  }
+  return html;
+}
+function toggleOrgNode(path){
+  ST.authExp[path]=!ST.authExp[path];
+  const m=ST.orgTreeMode||'auth';
+  if(m==='auth')renderAuthBody();
+  else if(m==='promo')renderPromoBody();
+  else renderOrgTree(m);
+}
+function pickOrg(path){ST.userQ.org=ST.userQ.org===path?'':path;closeOrgPop();ST.pager.users=1;render()}
+function renderOrgTree(mode){
+  ST.orgTreeMode=mode;
+  const tree=mode==='dashorg'?[{name:'泰隆银行',children:ORG_TREE}]:ORG_TREE;
+  const el=(ST.orgPop&&ST.orgPop.mode===mode)?document.querySelector('#orgPop #orgTree'):document.querySelector('#orgTree');
+  const kw=kwOf(mode)||'';
+  if(kw){const walk=(n,path)=>{if(orgMatchKw(n,path,kw))ST.authExp[path]=true;(n.children||[]).forEach(c=>walk(c,path+'/'+c.name))};tree.forEach(n=>walk(n,n.name))}
+  el.innerHTML=tree.map(n=>orgNodeHtml(n,n.name,0,mode)).join('')||'<div class="empty">无匹配组织或人员</div>';
+  if(mode==='auth')el.querySelectorAll('input[data-org]').forEach(cb=>{
+    const p=cb.getAttribute('data-org');
+    cb.indeterminate=authSomeSel(p)&&!authAllSel(p);
+  });
+}
+
+/* ===== 授权使用（父子级联 + 半选 + 人员去重） ===== */
+function authUserIdsUnder(path){return USERS.filter(u=>u.org===path||u.org.startsWith(path+'/')).map(u=>u.id)}
+function authAllSel(path){const ids=authUserIdsUnder(path);return ids.length>0&&ids.every(id=>ST.authSel.users.includes(id))}
+function authSomeSel(path){return authUserIdsUnder(path).some(id=>ST.authSel.users.includes(id))}
+function estAuthCount(){return ST.authSel.users.filter(id=>{const u=USERS.find(x=>x.id===id);return u&&!u.authed}).length}
+function renderAuthSelBar(){
+  $('#authSelBar').innerHTML=`<div class="ibar" style="padding:9px 12px">预计授权人数：<b>${estAuthCount()}</b> 人</div>`;
+}
+function toggleAuthOrg(path){
+  const ids=authUserIdsUnder(path);
+  if(authAllSel(path))ST.authSel.users=ST.authSel.users.filter(id=>!ids.includes(id));
+  else{const set=new Set(ST.authSel.users);ids.forEach(id=>set.add(id));ST.authSel.users=[...set]}
+  renderAuthBody();
+}
+function toggleAuthUser(id){
+  const s=ST.authSel;
+  if(s.users.includes(id))s.users=s.users.filter(x=>x!==id);else s.users.push(id);
+  renderAuthBody();
+}
+function confirmAuth(){
+  let n=0;const names=[];
+  ST.authSel.users.forEach(id=>{const u=USERS.find(x=>x.id===id);if(u&&!u.authed){u.authed=1;n++;names.push(u.name)}});
+  addLog('授权用户',1,n?`授权 ${n} 人使用平台：${names.slice(0,3).join('、')}${n>3?' 等':''}`:'执行授权操作，所选人员均已授权');
+  closeModal();
+  toast(n?`授权成功，本次新增授权 ${n} 人`:'所选人员均已授权，无需重复授权','success');
+  render();
+}
+function openAuthModal(){
+  ST.authSel={orgs:[],users:[]};ST.authKw='';ST.authExp={'总行':true};
+  openModal(`${mHead('授权使用')}
+    <div class="mbody">
+      <div id="authSelBar" style="margin-bottom:10px"></div>
+      <div class="dsearch" style="margin:0 0 10px">${I('search')}<input id="authKw" placeholder="搜索组织名称、人员姓名或工号" oninput="ST.authKw=this.value;renderAuthBody()"></div>
+      <div class="org-tree" id="orgTree"></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="confirmAuth()">确认授权</button></div>`,true);
+  renderAuthBody();
+}
+function renderAuthBody(){renderAuthSelBar();renderOrgTree('auth')}
+
+/* ===== 用户查看（只读详情） ===== */
+function resPctCls(p){return p>=100?'v-red':(p>=PLATFORM_WARN?'v-orange':'')}
+function resBarCls(p){return p>=100?'dang':(p>=PLATFORM_WARN?'warn':'')}
+function resTagTxt(p){return p>=100?'已达上限':(p>=PLATFORM_WARN?'预警':'')}
+function resTagCls(p){return p>=100?'tg-red':(p>=PLATFORM_WARN?'tg-orange':'tg-gray')}
+function resTagHtml(p){return p>=PLATFORM_WARN?`<span class="tag ${resTagCls(p)}">${resTagTxt(p)}</span>`:''}
+function renderUserView(){
+  const u=USERS.find(x=>x.id===ST.userDetail);
+  if(!u){go('users');return}
+  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed,apps=userApps(u.name);
+  const backTo=ST.userFrom||'users';
+  const backTxt=backTo==='apps'?'应用列表':'用户列表';
+  const ap=u.appsMax?Math.min(100,Math.round(n/u.appsMax*100)):0;
+  const tp=u.tokQuota?Math.min(100,Math.round(tu/u.tokQuota*100)):0;
+  const sp=u.storeQuota?Math.min(100,Math.round(used/u.storeQuota*100)):0;
   $('#mainHost').innerHTML=`<div class="page">
-    ${backHead('新增用户')}
-    <div class="form-wrap">
-      <div class="frow"><div class="flabel"><span class="req">*</span>用户姓名：</div><div class="fctrl"><input class="fin" id="fName" placeholder="请输入真实姓名"></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>所属部门：</div><div class="fctrl"><select class="fin" id="fDept"><option value="">请选择部门</option>${opts(DEPTS)}</select></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>存储空间配额：</div><div class="fctrl"><input class="fin" id="fQuota" type="number" min="1" value="10" placeholder="单位 GB"></div></div>
-      <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="go('users')">取 消</button><button class="btn btn-pri" style="min-width:118px" onclick="saveUserAdd()">保 存</button></div>
+    <div class="detail-head">
+      <div class="form-head"><button class="back-btn back-btn-txt" onclick="go('${backTo}')">${I('left')} ${backTxt}</button><h1>用户详情</h1></div>
+      <div class="head-tools"><button class="btn btn-ghost" onclick="goUserEdit(${u.id},'userView')">编 辑</button><button class="btn btn-pri" onclick="goUserCfg(${u.id},'userView')">配置资源</button></div>
+    </div>
+    <div style="max-width:900px">
+    <div class="info-card" style="margin-top:0">
+      <div style="display:flex;align-items:center;gap:14px">
+        ${avatarHtml(u.name,44)}
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:baseline;gap:10px"><span class="cell-strong" style="font-size:16px">${esc(u.name)}</span><span class="u-sub">工号 ${esc(u.empNo)}</span></div>
+          <div class="u-sub" style="margin-top:7px">所属组织 ${esc(u.org)} · 最近使用时间 ${esc(u.last||'—')}</div>
+        </div>
+        <span class="tag ${u.authed?'tg-green':'tg-gray'}">${u.authed?'已授权':'未授权'}</span>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="sec-card-t">资源使用情况</div>
+      <div class="ures-grid">
+        <div class="ures">
+          <div class="ures-t">应用数量${resTagHtml(ap)}</div>
+          <div class="ures-l">已创建 <b>${n}</b> 个 / 上限 ${u.appsMax} 个</div>
+          <div class="ures-l">剩余 <b>${Math.max(0,u.appsMax-n)}</b> 个</div>
+          <div class="ures-l">使用比例 <b class="${resPctCls(ap)}">${ap}%</b></div>
+          <div class="ures-bar"><i class="${resBarCls(ap)}" style="width:${ap}%"></i></div>
+        </div>
+        <div class="ures">
+          <div class="ures-t">Token${resTagHtml(tp)}</div>
+          <div class="ures-l">已使用 <b>${fmtK(tu)}</b> / 上限 ${fmtK(u.tokQuota)}</div>
+          <div class="ures-l">剩余 <b>${fmtK(Math.max(0,u.tokQuota-tu))}</b></div>
+          <div class="ures-l">使用比例 <b class="${resPctCls(tp)}">${tp}%</b></div>
+          <div class="ures-bar"><i class="${resBarCls(tp)}" style="width:${tp}%"></i></div>
+        </div>
+        <div class="ures">
+          <div class="ures-t">存储空间${resTagHtml(sp)}</div>
+          <div class="ures-l">已使用 <b>${fmtGB(used)}</b> GB / 总额度 ${fmtGB(u.storeQuota)} GB</div>
+          <div class="ures-l">剩余 <b>${fmtGB(Math.max(0,u.storeQuota-used))}</b> GB</div>
+          <div class="ures-l">使用比例 <b class="${resPctCls(sp)}">${sp}%</b></div>
+          <div class="ures-bar"><i class="${resBarCls(sp)}" style="width:${sp}%"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="sec-card-t">创建的应用</div>
+      <div class="twrap"><table class="tb" style="min-width:820px"><thead><tr>
+        <th>应用名称</th><th>应用状态</th><th>推广状态</th><th>Token消耗</th><th>存储占用</th><th>最近使用时间</th><th>操作</th></tr></thead><tbody>
+        ${apps.map(a=>`<tr>
+          <td><div class="cell-strong">${esc(a.name)}</div><div class="u-sub" style="margin-top:2px">${typeTag(a.type)}</div></td>
+          <td>${statusTag(a.status)}</td>
+          <td>${promoTag(a.promo)}</td>
+          <td>${fmtK(a.atk||0)}</td>
+          <td>${fmtGB(a.size)} GB</td>
+          <td class="td-sub">${esc(a.updated)}</td>
+          <td class="ops-cell"><span class="op" onclick="goAppFromUser('${esc(a.name)}',${u.id})">查看</span></td>
+        </tr>`).join('')}
+        ${apps.length===0?'<tr><td colspan="7"><div class="empty">暂无创建的应用</div></td></tr>':''}
+      </tbody></table></div>
+    </div>
     </div>
   </div>`;
 }
-function saveUserAdd(){
-  const name=$('#fName').value.trim(),dept=$('#fDept').value,quota=+$('#fQuota').value;
-  if(!name)return toast('请输入用户姓名','error');
-  if(!dept)return toast('请选择所属部门','error');
-  if(!(quota>0))return toast('存储空间配额必须大于 0','error');
-  const now=new Date();
-  const acc='TL'+String(Math.max(0,...USERS.map(u=>parseInt(u.acc.slice(2),10)||0))+1).padStart(6,'0');
-  const phone='1'+rint(3,9)+String(Math.floor(Math.random()*1e9)).padStart(9,'0');
-  USERS.push({id:Math.max(...USERS.map(u=>u.id))+1,name,acc,phone,dept,quota,status:'正常',created:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,last:''});
-  addLog('新增用户',1,`新增用户「${name}」，初始配额 ${quota} GB`);
-  toast('用户创建成功','success');
-  go('users');
-}
+function goAppFromUser(name,id){ST.appFromUser=id;ST.appDetail=name;ST.appTab='overview';ST.secCat='';go('appDetail')}
 
-/* ============ 编辑用户（独立页面） ============ */
+/* ===== 编辑用户（仅平台使用权限） ===== */
 function renderUserEdit(){
-  const u=USERS.find(x=>x.id===ST.userEditId);
+  const u=USERS.find(x=>x.id===ST.userDetail);
   if(!u){go('users');return}
+  if(!ST.userEditDraft||ST.userEditDraft.id!==u.id)ST.userEditDraft={id:u.id,authed:!!u.authed,note:''};
+  const d=ST.userEditDraft;
+  const backTo=ST.userEditFrom||'users';
+  const backTxt=backTo==='userView'?'用户详情':'用户列表';
   $('#mainHost').innerHTML=`<div class="page">
-    ${backHead('编辑用户')}
+    <div class="detail-head">
+      <div class="form-head"><button class="back-btn back-btn-txt" onclick="goUserCancel('edit')">${I('left')} ${backTxt}</button><h1>编辑用户</h1></div>
+    </div>
     <div class="form-wrap">
-      <div class="frow"><div class="flabel"><span class="req">*</span>用户姓名：</div><div class="fctrl"><input class="fin" id="fName" value="${esc(u.name)}"></div></div>
-      <div class="frow"><div class="flabel">登录账号：</div><div class="fctrl"><input class="fin" value="${esc(u.acc)}" readonly></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>手机号：</div><div class="fctrl"><input class="fin" id="fPhone" value="${esc(u.phone)}" maxlength="11"></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>所属部门：</div><div class="fctrl"><select class="fin" id="fDept">${opts(DEPTS,u.dept)}</select></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>存储空间配额：</div><div class="fctrl"><input class="fin" id="fQuota" type="number" min="1" value="${u.quota}" placeholder="单位 GB"></div></div>
-      <div class="frow"><div class="flabel"><span class="req">*</span>用户状态：</div><div class="fctrl"><select class="fin" id="fStatus">${opts(['正常','禁用'],u.status)}</select></div></div>
-      <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="go('users')">取 消</button><button class="btn btn-pri" style="min-width:118px" onclick="saveUserEdit()">保 存</button></div>
+      <div class="info-card" style="margin-top:0">
+        <div class="sec-card-t">基本信息</div>
+        <div class="kv">
+          <div class="kvr"><dt>用户姓名</dt><dd class="cell-strong">${esc(u.name)}</dd></div>
+          <div class="kvr"><dt>工号</dt><dd>${esc(u.empNo)}</dd></div>
+          <div class="kvr"><dt>所属组织</dt><dd>${esc(u.org)}</dd></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="sec-card-t">平台使用权限</div>
+        <div class="frow"><div class="flabel"><span class="req">*</span>使用权限：</div><div class="fctrl" style="display:flex;gap:24px;padding-top:8px">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="uPermR" ${d.authed?'checked':''} onclick="ST.userEditDraft.authed=true">已授权</label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="uPermR" ${d.authed?'':'checked'} onclick="ST.userEditDraft.authed=false">未授权</label>
+        </div></div>
+        <div class="frow"><div class="flabel">备注：</div><div class="fctrl"><textarea class="fin" id="uEditNote" rows="3" style="width:100%;resize:vertical" placeholder="请填写授权或取消授权原因（选填）" oninput="ST.userEditDraft.note=this.value">${esc(d.note)}</textarea></div></div>
+      </div>
+      <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="goUserCancel('edit')">取 消</button><button class="btn btn-pri" style="min-width:96px" onclick="saveUserEdit()">保 存</button></div>
     </div>
   </div>`;
 }
 function saveUserEdit(){
-  const u=USERS.find(x=>x.id===ST.userEditId);
-  const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),dept=$('#fDept').value,quota=+$('#fQuota').value,status=$('#fStatus').value;
-  if(!name)return toast('请输入用户姓名','error');
-  if(!/^1\d{10}$/.test(phone))return toast('请输入正确的 11 位手机号','error');
-  const used=userUsed(name);
-  if(!(quota>0))return toast('存储空间配额必须大于 0','error');
-  if(quota<used)return toast(`配额不能低于已用空间 ${fmtGB(used)} GB`,'error');
-  const oldQ=u.quota,oldS=u.status;
-  u.name=name;u.phone=phone;u.dept=dept;u.quota=quota;u.status=status;
-  const notes=[];
-  if(quota!==oldQ)notes.push(`配额由 ${oldQ} GB 调整为 ${quota} GB`);
-  if(status!==oldS)notes.push(`状态由${oldS}改为${status}`);
-  addLog('编辑用户',1,`编辑用户「${name}」${notes.length?'：'+notes.join('，'):''}`);
-  toast('用户信息已更新','success');
-  go('users');
-}
-
-/* ============ 重置密码（居中弹窗） ============ */
-function openResetPwd(id){
-  const u=USERS.find(x=>x.id===id);
-  const pwd=u.phone.slice(-6);
-  openModal(`${mHead('重置密码')}
-    <div class="mbody">
-      <div class="mtip" style="margin:0 0 14px">重置后，初始密码默认为用户手机号后六位。</div>
-      <div class="mrow"><label class="mlabel">重置后的初始密码</label><div style="background:var(--bg-light);border-radius:6px;padding:10px 14px;font-size:18px;font-weight:700;letter-spacing:3px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--primary)">${esc(pwd)}</div></div>
-    </div>
-    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="doResetPwd(${u.id})">确认重置</button></div>`);
-}
-function doResetPwd(id){
-  const u=USERS.find(x=>x.id===id);
-  const pwd=u.phone.slice(-6);
-  addLog('重置密码',1,`重置「${u.name}」登录密码，初始密码为手机号后六位`);
-  closeModal();toast(`密码已重置，初始密码为 ${pwd}`,'success');
-}
-function toggleUser(id){
-  const u=USERS.find(x=>x.id===id);
-  if(u.status==='正常'){
-    confirmDlg({title:'禁用用户',html:`确定要禁用用户「${esc(u.name)}」吗？禁用后该用户将无法登录前台平台。`,okText:'禁 用',danger:true,
-      onOk:()=>{u.status='禁用';addLog('禁用用户',1,`禁用「${u.name}」`);toast('用户已禁用','success');render()}});
-  }else{
-    confirmDlg({title:'启用用户',html:`确定要启用用户「${esc(u.name)}」吗？启用后恢复前台使用资格。`,okText:'启 用',
-      onOk:()=>{u.status='正常';addLog('启用用户',1,`启用「${u.name}」`);toast('用户已启用','success');render()}});
+  const u=USERS.find(x=>x.id===ST.userDetail);if(!u)return;
+  const d=ST.userEditDraft;
+  const apply=()=>{
+    if(!!d.authed!==!!u.authed){
+      u.authed=d.authed?1:0;
+      addLog(d.authed?'授权用户':'取消授权',1,`${d.authed?'授权':'取消授权'}「${u.name}」使用平台${d.note?'：'+esc(d.note):''}`);
+    }
+    ST.userEditDraft=null;
+    toast('已保存','success');
+    go(ST.userEditFrom||'users');
+  };
+  if(!!d.authed===!!u.authed){apply();return}
+  if(!d.authed){
+    confirmDlg({title:'取消授权',html:'取消授权后，该用户将无法继续进入AI应用创新平台，已创建的应用数据暂时保留，是否确认取消？',okText:'确认取消',danger:true,onOk:apply});
+    return;
   }
-}
-function openQuota(id){
-  const u=USERS.find(x=>x.id===id);ST.userEditId=id;
-  const used=userUsed(u.name);
-  openModal(`${mHead('调整配额')}
-    <div class="mbody">
-      <div class="kv" style="margin-bottom:16px">
-        <div class="kvr"><dt>用户姓名</dt><dd>${esc(u.name)}</dd></div>
-        <div class="kvr"><dt>当前配额</dt><dd>${fmtGB(u.quota)} GB</dd></div>
-        <div class="kvr"><dt>已使用空间</dt><dd>${fmtGB(used)} GB</dd></div>
-        <div class="kvr"><dt>调整后剩余</dt><dd id="qPreview">${fmtGB(Math.max(0,u.quota-used))} GB</dd></div>
-      </div>
-      <div class="mrow"><label class="mlabel"><span class="req">*</span>调整后配额（GB）</label><input class="fin" id="fQuota" type="number" min="1" value="${u.quota}" oninput="$('#qPreview').textContent=fmtGB(Math.max(0,(+this.value||0)-${used}))+' GB'"></div>
-      <div class="merr" id="uFormErr"></div>
-    </div>
-    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="saveQuota()">确 定</button></div>`);
-}
-function saveQuota(){
-  const u=USERS.find(x=>x.id===ST.userEditId);const used=userUsed(u.name);const v=+$('#fQuota').value;
-  if(!(v>0))return userFormErr('配额必须大于 0');
-  if(v<used)return userFormErr(`配额不能低于已用空间 ${fmtGB(used)} GB`);
-  const old=u.quota;u.quota=v;
-  if(v!==old)addLog('调整存储配额',1,`将${u.name}存储配额由 ${old} GB 调整为 ${v} GB`);
-  closeModal();toast('配额已调整','success');render();
+  apply();
 }
 
-/* ============ 用户详情 ============ */
-function renderUserDetail(){
+/* ===== 配置资源（单人：用户卡 + 资源配置表格） ===== */
+function renderUserCfg(){
   const u=USERS.find(x=>x.id===ST.userDetail);
   if(!u){go('users');return}
-  const used=userUsed(u.name);const apps=userApps(u.name);
-  const tabs=['应用列表','存储空间'];
+  if(!ST.userCfgDraft||ST.userCfgDraft.id!==u.id)ST.userCfgDraft={id:u.id,appsMax:u.appsMax,tokQuota:u.tokQuota,storeQuota:u.storeQuota};
+  const d=ST.userCfgDraft;
+  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+  const backTo=ST.userCfgFrom||'users';
+  const backTxt=backTo==='userView'?'用户详情':'用户列表';
   $('#mainHost').innerHTML=`<div class="page">
     <div class="detail-head">
-      <div class="form-head"><button class="back-btn" onclick="go('${ST.userFrom||'users'}')">${I('left')}</button><h1>用户详情</h1></div>
-      <div class="head-tools">
-        <button class="btn btn-ghost" onclick="goUserEdit(${u.id})">${I('edit')} 编辑</button>
-        <button class="btn btn-ghost" onclick="openResetPwd(${u.id})">${I('key')} 重置密码</button>
-        <button class="btn btn-ghost" onclick="toggleUser(${u.id})">${u.status==='正常'?'禁用':'启用'}</button>
-      </div>
+      <div class="form-head"><button class="back-btn back-btn-txt" onclick="goUserCancel('cfg')">${I('left')} ${backTxt}</button><h1>配置资源</h1></div>
     </div>
-    <div class="info-card"><div class="sec-card-t">基本信息</div>
-      <div class="info-g">
-        <div class="ig"><label>用户姓名</label><div class="v">${esc(u.name)}</div></div>
-        <div class="ig"><label>所属部门</label><div class="v">${esc(u.dept)}</div></div>
-        <div class="ig"><label>用户状态</label><div class="v"><span class="tag ${u.status==='正常'?'tg-green':'tg-gray'}">${u.status}</span></div></div>
-        <div class="ig"><label>创建时间</label><div class="v">${esc(u.created)}</div></div>
-        <div class="ig"><label>最近登录时间</label><div class="v">${esc(u.last||'—')}</div></div>
+    <div class="form-wrap">
+      <div class="info-card" style="margin-top:0;display:flex;align-items:center;gap:12px;padding:16px 22px">
+        ${avatarHtml(u.name)}
+        <div><div class="cell-strong" style="font-size:15px">${esc(u.name)}</div><div class="u-sub" style="margin-top:2px">工号 ${esc(u.empNo)} · 所属组织 ${esc(u.org)}</div></div>
       </div>
+      <div class="info-card">
+        <div class="sec-card-t">资源配置</div>
+        <div class="twrap"><table class="tb" style="min-width:560px"><thead><tr>
+          <th style="width:110px">资源类型</th><th style="width:130px">已使用</th><th>配置上限</th><th style="width:120px">剩余</th></tr></thead><tbody>
+          <tr><td class="cell-strong">应用数量</td><td>${n} 个</td><td><input class="fin" id="cfgApps" type="number" min="1" style="width:120px" value="${d.appsMax}" oninput="ST.userCfgDraft.appsMax=+this.value||0;updUserCfgCalc()"> 个</td><td id="cfgAppsRemain">${Math.max(0,d.appsMax-n)} 个</td></tr>
+          <tr><td class="cell-strong">Token</td><td>${fmtK(tu)}</td><td><input class="fin" id="cfgTok" type="number" min="1" step="1000" style="width:140px" value="${d.tokQuota}" oninput="ST.userCfgDraft.tokQuota=+this.value||0;updUserCfgCalc()"> Token</td><td id="cfgTokRemain">${fmtK(Math.max(0,d.tokQuota-tu))}</td></tr>
+          <tr><td class="cell-strong">存储空间</td><td>${fmtGB(used)} GB</td><td><input class="fin" id="cfgStore" type="number" min="1" step="0.5" style="width:120px" value="${d.storeQuota}" oninput="ST.userCfgDraft.storeQuota=+this.value||0;updUserCfgCalc()"> GB</td><td id="cfgStoreRemain">${fmtGB(Math.max(0,d.storeQuota-used))} GB</td></tr>
+        </tbody></table></div>
+        <div style="margin-top:14px;font-size:13px;color:var(--text-1)">资源预警阈值<span class="help-ic" data-tip="当用户资源使用达到平台预设比例时，系统将触发资源预警。目前平台默认预警比例为80%。">?</span>：平台默认 <b>${PLATFORM_WARN}%</b></div>
+      </div>
+      <div class="save-row"><button class="btn btn-ghost" style="min-width:96px" onclick="goUserCancel('cfg')">取 消</button><button class="btn btn-pri" style="min-width:96px" onclick="saveUserCfg()">保 存</button></div>
     </div>
-    <div class="tabs">${tabs.map((t,i)=>`<div class="tab${ST.userTab===i?' on':''}" onclick="ST.userTab=${i};render()">${t}</div>`).join('')}</div>
-    ${ST.userTab===0?`
-    <div class="tcard"><div class="twrap"><table class="tb"><thead><tr><th>应用名称</th><th>应用类型</th><th>创建时间</th><th>最近更新时间</th><th>应用状态</th></tr></thead><tbody>
-      ${apps.map(a=>`<tr><td class="cell-name-link" onclick="goApp('${esc(a.name)}')">${esc(a.name)}</td><td>${typeTag(a.type)}</td><td class="td-sub">${esc(a.created)}</td><td class="td-sub">${esc(a.updated)}</td><td>${statusTag(a.status)}</td></tr>`).join('')}
-      ${apps.length===0?'<tr><td colspan="5"><div class="empty">该用户尚未创建应用</div></td></tr>':''}
-    </tbody></table></div></div>`:`
-    <div class="info-card"><div class="sec-card-t">空间使用<div class="sub-r"><button class="btn btn-pri btn-sm" onclick="openQuota(${u.id})">调整配额</button></div></div>
-      <div class="space-stats">
-        <div class="ss"><label>总配额</label><div class="v">${fmtGB(u.quota)}<span class="unit"> GB</span></div></div>
-        <div class="ss"><label>已使用空间</label><div class="v">${fmtGB(used)}<span class="unit"> GB</span></div></div>
-        <div class="ss"><label>剩余空间</label><div class="v">${fmtGB(Math.max(0,u.quota-used))}<span class="unit"> GB</span></div></div>
-        <div class="ss"><label>使用率</label><div class="v">${u.quota?Math.round(used/u.quota*100):0}<span class="unit"> %</span></div></div>
-      </div>
-      <table class="tb"><thead><tr><th>应用名称</th><th>应用类型</th><th>占用空间</th><th>最近更新时间</th></tr></thead><tbody>
-        ${apps.map(a=>`<tr><td class="cell-strong">${esc(a.name)}</td><td>${typeTag(a.type)}</td><td>${fmtGB(a.size)} GB</td><td class="td-sub">${esc(a.updated)}</td></tr>`).join('')}
-        ${apps.length===0?'<tr><td colspan="4"><div class="empty">暂无占用明细</div></td></tr>':''}
-      </tbody></table>
-    </div>`}
   </div>`;
+}
+function updUserCfgCalc(){
+  const u=USERS.find(x=>x.id===ST.userDetail);if(!u)return;
+  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+  const am=+($('#cfgApps')?$('#cfgApps').value:0)||0;
+  const tq=+($('#cfgTok')?$('#cfgTok').value:0)||0;
+  const sq=+($('#cfgStore')?$('#cfgStore').value:0)||0;
+  Object.assign(ST.userCfgDraft,{appsMax:am,tokQuota:tq,storeQuota:sq});
+  $('#cfgAppsRemain').textContent=Math.max(0,am-n)+' 个';
+  $('#cfgTokRemain').textContent=fmtK(Math.max(0,tq-tu));
+  $('#cfgStoreRemain').textContent=fmtGB(Math.max(0,sq-used))+' GB';
+}
+function saveUserCfg(){
+  const u=USERS.find(x=>x.id===ST.userDetail);if(!u)return;
+  const d=ST.userCfgDraft;
+  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+  if(!(d.appsMax>=1))return toast('请输入最大应用数量','error');
+  if(!(d.appsMax>=n))return toast(`最大应用数量不能低于已创建的 ${n} 个`,'error');
+  if(!(d.tokQuota>=1))return toast('请输入Token额度上限','error');
+  if(!(d.tokQuota>=tu))return toast(`Token额度上限不能低于已使用的 ${fmtK(tu)}`,'error');
+  if(!(d.storeQuota>=1))return toast('请输入存储空间总额度','error');
+  if(!(d.storeQuota>=used))return toast(`存储空间总额度不能低于已使用的 ${fmtGB(used)} GB`,'error');
+  if(d.appsMax!==u.appsMax)addLog('调整应用数量额度',1,`将${u.name}最大应用数量调整为 ${d.appsMax} 个`);
+  if(d.tokQuota!==u.tokQuota)addLog('调整Token额度',1,`将${u.name}Token额度上限调整为 ${d.tokQuota.toLocaleString('zh-CN')}`);
+  if(d.storeQuota!==u.storeQuota)addLog('调整存储空间额度',1,`将${u.name}存储空间总额度调整为 ${d.storeQuota} GB`);
+  Object.assign(u,{appsMax:d.appsMax,tokQuota:d.tokQuota,storeQuota:d.storeQuota});
+  ST.userCfgDraft=null;
+  toast('资源配置已保存','success');
+  go(ST.userCfgFrom||'users');
 }
 
 /* =====================================================
-   应用管理
+   应用管理（应用列表 + 推广审核）
    ===================================================== */
 function ownerId(name){const u=USERS.find(x=>x.name===name);return u?u.id:null}
+function ownerEmpNo(name){const u=USERS.find(x=>x.name===name);return u?u.empNo:''}
+function promoTag(s){const m={'未推广':'tg-gray','审核中':'tg-blue','推广中':'tg-green','已驳回':'tg-red','已下架':'tg-gray'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`}
 function queryApps(){
-  ST.appQ={kw:$('#qAKw').value.trim(),owner:$('#qAOwner').value.trim(),dept:$('#qADept').value,type:$('#qAType').value,status:$('#qAStatus').value,d1:$('#qAD1').value,d2:$('#qAD2').value};
+  ST.appQ={kw:$('#qAKw').value.trim(),owner:$('#qAOwner').value.trim(),dept:ST.appQ.dept,type:$('#qAType').value,status:$('#qAStatus').value,promo:$('#qAPromo').value};
   ST.pager.apps=1;render();
 }
-function resetApps(){ST.appQ={kw:'',owner:'',dept:'',type:'',status:'',d1:'',d2:''};ST.pager.apps=1;render()}
+function resetApps(){ST.appQ={kw:'',owner:'',dept:'',type:'',status:'',promo:''};ST.pager.apps=1;render()}
+function setAppsTab(t){ST.appsTab=t;render()}
 function renderApps(){
+  if(ST.appsTab==='plat')return renderPlatApps();
   const q=ST.appQ;
-  const all=APPS.map(a=>({...a,ownerDept:(USERS.find(u=>u.name===a.owner)||{}).dept||'—'})).filter(a=>
-    (!q.kw||a.name.includes(q.kw))&&(!q.owner||a.owner.includes(q.owner))&&(!q.dept||a.ownerDept===q.dept)&&(!q.type||a.type===q.type)&&(!q.status||a.status===q.status)&&
-    (!q.d1||a.created>=q.d1)&&(!q.d2||a.created<=q.d2));
+  const all=APPS.map(a=>({...a,ownerOrg:(USERS.find(u=>u.name===a.owner)||{}).org||'—'})).filter(a=>
+    (!q.kw||a.name.includes(q.kw))&&(!q.owner||a.owner.includes(q.owner))&&(!q.dept||a.ownerOrg===q.dept||a.ownerOrg.startsWith(q.dept+'/'))&&(!q.type||a.type===q.type)&&(!q.status||a.status===q.status)&&(!q.promo||a.promo===q.promo));
   const total=all.length,pg=Math.min(ST.pager.apps,Math.max(1,Math.ceil(total/10)));
   const list=all.slice((pg-1)*10,pg*10);
   $('#mainHost').innerHTML=`<div class="page">
-    <div class="page-head"><div><h1>应用管理</h1></div></div>
+    <div class="page-head"><div><h1>应用列表</h1></div></div>
+    ${appsTabsHtml()}
     <div class="qbar">
       <div class="qf"><label>应用名称</label><input class="qi" id="qAKw" value="${esc(q.kw)}" placeholder="请输入应用名称" onkeydown="if(event.key==='Enter')queryApps()"></div>
       <div class="qf"><label>创建人</label><input class="qi" id="qAOwner" value="${esc(q.owner)}" placeholder="请输入创建人姓名" onkeydown="if(event.key==='Enter')queryApps()"></div>
-      <div class="qf"><label>所属部门</label><select class="qi" id="qADept"><option value="">全部</option>${opts(DEPTS,q.dept)}</select></div>
+      <div class="qf"><label>所属组织</label><button class="btn btn-ghost" style="width:170px;justify-content:flex-start;overflow:hidden" onclick="toggleOrgPop('appfilter')" data-orgpop="appfilter"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.dept?esc(q.dept):'全部组织'}</span></button></div>
       <div class="qf"><label>应用类型</label><select class="qi" id="qAType"><option value="">全部</option>${opts(['PC','H5','小程序'],q.type)}</select></div>
       <div class="qf"><label>应用状态</label><select class="qi" id="qAStatus"><option value="">全部</option>${opts(['草稿','已发布','已停用'],q.status)}</select></div>
-      <div class="qf"><label>创建时间</label><input type="date" class="qi qi-date" id="qAD1" value="${esc(q.d1)}"><span class="td-sub">至</span><input type="date" class="qi qi-date" id="qAD2" value="${esc(q.d2)}"></div>
+      <div class="qf"><label>推广状态</label><select class="qi" id="qAPromo"><option value="">全部</option>${opts(['未推广','审核中','推广中','已驳回','已下架'],q.promo)}</select></div>
       <div class="q-tools"><button class="btn btn-pri" onclick="queryApps()">查 询</button><button class="btn btn-ghost" onclick="resetApps()">重 置</button></div>
     </div>
-    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:1080px"><thead><tr>
-      <th>应用名称</th><th>应用类型</th><th>创建人</th><th>所属部门</th><th>创建时间</th><th>最近更新时间</th><th>应用状态</th><th>存储占用</th><th>操作</th></tr></thead><tbody>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:1000px"><thead><tr>
+      <th>应用名称</th><th>创建人</th><th>所属组织</th><th>应用状态</th><th>分享次数</th><th>推广状态</th><th>操作</th></tr></thead><tbody>
       ${list.map(a=>`<tr>
-        <td class="cell-strong">${esc(a.name)}</td>
-        <td>${typeTag(a.type)}</td>
-        <td><div class="u-cell">${avatarHtml(a.owner)}<span class="cell-name-link" onclick="event.stopPropagation();goUser(${ownerId(a.owner)},0,'apps')">${esc(a.owner)}</span></div></td>
-        <td>${esc(a.ownerDept)}</td>
-        <td class="td-sub">${esc(a.created)}</td><td class="td-sub">${esc(a.updated)}</td>
+        <td><div class="cell-strong">${esc(a.name)}</div><div class="u-sub" style="margin-top:2px">${typeTag(a.type)}</div></td>
+        <td><div class="u-cell">${avatarHtml(a.owner)}<div><div>${esc(a.owner)}</div><div class="u-sub">${esc(ownerEmpNo(a.owner)||'—')}</div></div></div></td>
+        <td>${esc(a.ownerOrg)}</td>
         <td>${statusTag(a.status)}</td>
-        <td>${fmtGB(a.size)} GB</td>
+        <td>${a.share}</td>
+        <td>${promoTag(a.promo)}</td>
         <td class="ops-cell">${appOpsList(a)}</td>
       </tr>`).join('')}
-      ${list.length===0?'<tr><td colspan="9"><div class="empty">暂无符合条件的应用</div></td></tr>':''}
+      ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的应用</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'apps')}</div></div>`;
 }
-function goApp(name){ST.appDetail=name;go('appDetail')}
+function pickAppOrg(path){ST.appQ.dept=ST.appQ.dept===path?'':path;closeOrgPop();ST.pager.apps=1;render()}
+function appOpsList(a){
+  return `<span class="op" onclick="goApp('${esc(a.name)}')">查看</span>`;
+}
+function goApp(name){ST.appFromUser=null;ST.appDetail=name;ST.appTab='overview';ST.secCat='';go('appDetail')}
+
+/* ===== 平台应用（卡片列表 / 新增 / 更新） ===== */
+function appsTabsHtml(){return `<div class="tabs" style="margin-top:2px">
+  <div class="tab${ST.appsTab!=='plat'?' on':''}" onclick="setAppsTab('emp')">员工应用</div>
+  <div class="tab${ST.appsTab==='plat'?' on':''}" onclick="setAppsTab('plat')">平台应用</div></div>`}
+function platCardsHtml(){
+  const q=ST.platQ;
+  const list=PAPPS.filter(a=>(!q.kw||a.name.includes(q.kw))&&(!q.status||a.status===q.status));
+  return list.map(a=>{
+    const items=platMenuItems(a.name);
+    return `<div class="pcard" title="查看详情" onclick="goApp('${esc(a.name)}')">
+      <div class="pcard-cover" style="background:${pcardGrad(a.name)}">${esc(a.name.slice(0,4))}</div>
+      ${items.length?`<div class="pcard-more" title="更多操作" onclick="showMenu(event,'plat','${esc(a.name)}')">⋮</div>`:''}
+      <div class="pcard-body">
+        <div class="pcard-name">${esc(a.name)}</div>
+        <div class="pcard-meta">${typeTag(a.type)}<span class="pcard-src">平台自建</span><span style="margin-left:auto">${platStatusTag(a.status)}</span></div>
+        <div class="pcard-stats"><span>访问 <b>${a.visits}</b></span><span>分享 <b>${a.share}</b></span><span>版本 <b>${esc(a.ver)}</b></span></div>
+      </div>
+    </div>`}).join('')+(list.length===0?'<div class="empty" style="grid-column:1/-1">暂无符合条件的平台应用</div>':'');
+}
+function queryPlat(){
+  ST.platQ={kw:$('#qPKw')?$('#qPKw').value.trim():ST.platQ.kw,status:$('#qPStatus')?$('#qPStatus').value:ST.platQ.status};
+  const grid=$('#platGrid');
+  if(grid){grid.innerHTML=platCardsHtml();return}
+  render();
+}
+function renderPlatApps(){
+  const q=ST.platQ;
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>应用列表</h1></div></div>
+    ${appsTabsHtml()}
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px">
+      <input class="qi" id="qPKw" style="width:190px" value="${esc(q.kw)}" placeholder="应用名称" oninput="queryPlat()">
+      <select class="qi" id="qPStatus" style="width:130px" onchange="queryPlat()"><option value="">全部状态</option>${opts(['草稿','已上架','已下架'],q.status)}</select>
+      <button class="btn btn-pri" onclick="openPlatModal('new')">新增应用</button>
+    </div>
+    <div class="pgrid" id="platGrid">${platCardsHtml()}</div>
+  </div>`;
+}
+function platMenuItems(name){
+  const a=PAPPS.find(x=>x.name===name);if(!a)return[];
+  const q=esc(name);
+  if(a.status==='草稿')return[['编辑','',`openPlatModal('edit','${q}')`],['删除','red',`openAppDel('${q}')`]];
+  if(a.status==='已上架')return[['更新','',`openPlatUpdModal('${q}')`]];
+  if(a.status==='已下架')return[['编辑','',`openPlatModal('edit','${q}')`],['删除','red',`openAppDel('${q}')`]];
+  return[];
+}
+function openPlatScopeAdjust(name){
+  const a=findApp(name);if(!a||a.status!=='已上架')return;
+  ST.platUp=name;ST.platSel={orgs:[...a.scope]};ST.authExp={'总行':true};ST.authKw='';
+  openModal(`${mHead('调整推广范围')}
+    <div class="mbody"><div class="org-tree" id="orgTree"></div></div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="savePlatScopeAdjust()">保 存</button></div>`,true);
+  renderOrgTree('platscope');
+}
+function savePlatScopeAdjust(){
+  const name=ST.platUp,a=findApp(name);
+  if(!a||a.status!=='已上架')return;
+  if(!ST.platSel.orgs.length)return toast('请选择适用范围','error');
+  const before=a.scope.join('、')||'（空）';
+  const now=new Date();
+  a.scope=[...ST.platSel.orgs];
+  addLog('调整适用范围',1,`调整平台应用「${name}」适用范围（${before} → ${a.scope.join('、')}），操作人：管理员，${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`);
+  ST.platSel={orgs:[]};ST.platUp=null;
+  closeModal();
+  toast('适用范围已更新','success');
+  render();
+}
+function platPublish(name){
+  const a=findApp(name);if(!a)return;
+  const st=a.sec.status;
+  if(st==='未扫描'||st==='扫描中'||st==='扫描失败')return toast(`当前版本安全检查未完成（${st}），不允许发布`,'error');
+  const chips=x=>x&&x.length?x.map(s=>`<span class="dt" style="margin:1px 4px 1px 0">${esc(s)}</span>`).join(''):'—';
+  const bad=a.sec.cats.filter(c=>c.result==='发现风险');
+  const secHtml=`<div class="mtip">安全检查结果：${bad.length?`存在 <b style="color:var(--danger)">${bad.length}</b> 项问题（${bad.map(c=>esc(c.name)).join('、')}）`:'<b style="color:#16A36A">检查通过，无问题</b>'}</div>`;
+  const info=`<div class="kv" style="margin:0 0 4px">
+    <div class="kvr"><dt>应用名称</dt><dd class="cell-strong">${esc(a.name)}</dd></div>
+    <div class="kvr"><dt>当前版本</dt><dd>${esc(a.ver)}</dd></div>
+    <div class="kvr"><dt>适用范围</dt><dd>${chips(a.scope)}</dd></div>
+  </div>${secHtml}`;
+  const doPub=note=>{a.status='已上架';addLog('发布应用',1,`发布平台应用「${name}」${note}`);toast('应用已发布','success');render()};
+  if(bad.length){
+    return confirmDlg({title:'发布确认',html:info+`<div class="mtip">当前版本存在安全问题，确认仍要发布吗？</div>`,okText:'确认发布',danger:true,
+      onOk:()=>doPub('（安全检查存在 '+bad.length+' 项问题，人工确认发布）')});
+  }
+  confirmDlg({title:'发布应用',html:info+`<div class="mtip">确认后应用将上架前台应用市场，按适用范围控制员工可见及访问权限。</div>`,okText:'确认发布',
+    onOk:()=>doPub('')});
+}
+function platOff(name){
+  confirmDlg({title:'下架应用',html:`确定要将平台应用「${esc(name)}」从应用市场下架吗？下架不影响应用数据与版本记录。`,okText:'下 架',danger:true,
+    onOk:()=>{const a=findApp(name);a.status='已下架';addLog('下架应用',1,`下架平台应用「${name}」`);toast('应用已下架','success');render()}});
+}
+function platReUp(name){
+  const a=findApp(name);if(!a)return;
+  const st=a.sec.status;
+  if(st==='未扫描'||st==='扫描中'||st==='扫描失败')return toast(`当前版本安全检查未完成（${st}），不允许上架`,'error');
+  const bad=a.sec.cats.filter(c=>c.result==='发现风险');
+  if(bad.length){
+    return confirmDlg({title:'重新上架确认',html:`当前版本安全检查存在 <b>${bad.length}</b> 项问题（${bad.map(c=>esc(c.name)).join('、')}），确认仍要重新上架吗？`,okText:'确认上架',
+      onOk:()=>{a.status='已上架';addLog('上架应用',1,`重新上架平台应用「${name}」（安全检查存在 ${bad.length} 项问题，人工确认上架）`);toast('应用已重新上架','success');render()}});
+  }
+  confirmDlg({title:'重新上架',html:`确定要重新上架平台应用「${esc(name)}」吗？上架后应用按原适用范围展示。`,okText:'重新上架',
+    onOk:()=>{a.status='已上架';addLog('上架应用',1,`重新上架平台应用「${name}」`);toast('应用已重新上架','success');render()}});
+}
+function openCoverModal(name){
+  const a=findApp(name);if(!a)return;
+  openModal(`${mHead('应用预览','info')}
+    <div class="mbody"><div class="pcard-cover" style="background:${pcardGrad(name)};height:260px;border-radius:8px">${esc(name)}</div></div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">关 闭</button></div>`);
+}
+/* ===== 新增 / 编辑平台应用 ===== */
+function openPlatModal(mode,name){
+  const a=mode==='edit'?findApp(name):null;
+  if(mode==='edit'&&!a)return;
+  ST.platForm={mode,name:name||''};
+  ST.platUpFile=null;
+  ST.platSel={orgs:a?[...a.scope]:[]};
+  ST.platDraft=a?{name:a.name,intro:a.intro,type:a.type}:{name:'',intro:'',type:'PC'};
+  openModal(`${mHead(mode==='edit'?'编辑应用':'新增平台应用')}
+    <div class="mbody" id="platModalBody">${platModalBodyHtml()}</div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="savePlatForm()">${mode==='edit'?'保 存':'保存草稿'}</button></div>`,true);
+}
+function platModalBodyHtml(){
+  const m=ST.platForm.mode,d=ST.platDraft;
+  const info=`<div class="sec" style="margin-top:0">应用信息</div>
+    <div class="mrow"><label class="mlabel"><span class="req">*</span>应用名称</label><input class="fin" style="flex:1;min-width:0" value="${esc(d.name)}" placeholder="请输入应用名称" oninput="ST.platDraft.name=this.value"></div>
+    <div class="mrow"><label class="mlabel"><span class="req">*</span>应用简介</label><textarea class="fin" style="height:72px;flex:1;min-width:0;resize:vertical" placeholder="请输入应用简介" oninput="ST.platDraft.intro=this.value">${esc(d.intro)}</textarea></div>
+    <div class="mrow"><label class="mlabel"><span class="req">*</span>应用类型</label>${m==='edit'?`<span class="fin" style="border:none;background:none;padding:0;color:var(--text-1)">${esc(d.type)}</span>`:`<select class="fin" style="width:140px" onchange="ST.platDraft.type=this.value">${opts(['PC','H5','小程序'],d.type)}</select>`}</div>
+    <div class="mrow"><label class="mlabel">应用封面</label><div style="display:flex;align-items:center;gap:10px"><button class="btn btn-ghost btn-sm" onclick="toast('已选择封面图片 cover_demo.png','success')">${I('plus')} 上传封面</button><span class="td-sub">不上传使用平台默认封面</span></div></div>
+    <div class="mrow" style="align-items:flex-start"><label class="mlabel" style="padding-top:6px"><span class="req">*</span>适用范围</label><div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;flex:1;min-width:0"><div id="platScopeChips" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0">${platScopeChipsHtml()}</div><button class="btn btn-ghost btn-sm" onclick="openPlatScope()">${I('search','width:14px;height:14px')} 选择组织</button></div></div>`;
+  const pkg=m==='new'?`<div class="sec">上传应用包</div>${upBoxHtml(ST.platUpFile,true,'点击上传')}`:'';
+  return info+pkg+`<div class="merr" id="uFormErr"></div>`;
+}
+function pickPlatFile(name){
+  name=name||'智能报表平台.zip';
+  ST.platUpFile=name.endsWith('.zip')?{name,size:18.6,state:'ok'}:{name,size:2.1,state:'fail'};
+  refreshPlatFiles();
+}
+function removePlatFile(){ST.platUpFile=null;refreshPlatFiles()}
+function refreshPlatFiles(){
+  const pm=$('#platModalBody');if(pm){pm.innerHTML=platModalBodyHtml();return}
+  const pu=$('#platUpdBody');if(pu){pu.innerHTML=platUpdBodyHtml()}
+}
+function upBoxHtml(file,editable,label){
+  if(file&&file.state==='ok')return `<div class="upfile">${I('doc')}<span class="fname">${esc(file.name)}</span><span class="td-sub">${file.size} MB</span><span class="up-ok">上传成功</span>${editable?`<span class="op" onclick="removePlatFile()">移除</span><span class="op" onclick="pickPlatFile()">重新上传</span>`:''}</div>`;
+  if(file&&file.state==='fail')return `<div class="upfile">${I('doc')}<span class="fname">${esc(file.name)}</span><span class="td-sub">${file.size} MB</span><span class="up-err">上传失败：仅支持 ZIP 压缩包</span>${editable?`<span class="op" onclick="removePlatFile()">移除</span><span class="op" onclick="pickPlatFile()">重新上传</span>`:''}</div>`;
+  return `<div class="upbox"><button class="btn btn-ghost" ${editable?'':'disabled'} onclick="pickPlatFile()">${I('plus')} ${label||'点击上传'}</button></div>`;
+}
+function platScopeChipsHtml(){
+  const s=ST.platSel;
+  return s.orgs.length?s.orgs.map(o=>`<span class="dt">${esc(o)}<span class="dt-x" onclick="unselPlatScope('${esc(o)}')">${I('x','width:12px;height:12px')}</span></span>`).join(''):'<span class="td-sub">未选择组织</span>';
+}
+function unselPlatScope(o){ST.platSel.orgs=ST.platSel.orgs.filter(x=>x!==o);syncPlatScopeChips()}
+function syncPlatScopeChips(){const el=$('#platScopeChips');if(el)el.innerHTML=platScopeChipsHtml()}
+function savePlatForm(){
+  const d=ST.platDraft,m=ST.platForm.mode;
+  const errEl=$('#uFormErr');
+  const err=t=>{errEl.style.display='block';errEl.textContent=t};
+  if(!d.name.trim())return err('请填写应用名称');
+  if(!d.intro.trim())return err('请填写应用简介');
+  if(!ST.platSel.orgs.length)return err('请选择适用范围');
+  if(m==='new'&&!(ST.platUpFile&&ST.platUpFile.state==='ok'))return err('请上传应用压缩包');
+  const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  if(m==='edit'){
+    const a=findApp(ST.platForm.name);
+    Object.assign(a,{name:d.name.trim(),intro:d.intro.trim(),scope:[...ST.platSel.orgs],updated:today});
+    addLog('编辑应用',1,`编辑平台应用「${a.name}」`);
+    ST.platForm=null;ST.platSel={orgs:[]};
+    closeModal();
+    toast('已保存','success');
+    render();
+    return;
+  }
+  const app={name:d.name.trim(),type:d.type,ver:'V1.0',status:'草稿',intro:d.intro.trim(),share:0,visits:0,scope:[...ST.platSel.orgs],owner:'管理员',org:'总行/科技管理部',created:today,updated:today,source:'平台自建',pkg:{...ST.platUpFile},link:null};
+  PAPPS.push(app);
+  addLog('新建应用',1,`新增平台应用「${app.name}」（平台自建）`);
+  secUpdate(app);
+  ST.platForm=null;ST.platUpFile=null;ST.platSel={orgs:[]};
+  closeModal();
+  toast('应用已保存为草稿','success');
+  render();
+}
+/* ===== 更新平台应用 ===== */
+function openPlatUpdModal(name){
+  const a=findApp(name);if(!a||a.status==='草稿')return;
+  ST.platUp=name;ST.platUpFile=null;
+  openModal(`${mHead('更新应用')}
+    <div class="mbody" id="platUpdBody">${platUpdBodyHtml()}</div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="confirmPlatUpdate()">确认更新</button></div>`,true);
+}
+function platUpdBodyHtml(){
+  const a=findApp(ST.platUp);
+  return `<div class="kv" style="margin-top:0">
+      <div class="kvr"><dt>应用名称</dt><dd class="cell-strong">${esc(a.name)}</dd></div>
+      <div class="kvr"><dt>当前版本</dt><dd>${esc(a.ver)}</dd></div>
+    </div>
+    <div class="sec">上传新版本应用包</div>
+    ${upBoxHtml(ST.platUpFile,true,'点击上传')}
+    <div class="merr" id="uFormErr"></div>`;
+}
+function confirmPlatUpdate(){
+  const name=ST.platUp,a=findApp(name);
+  if(!a)return;
+  const errEl=$('#uFormErr');
+  if(!(ST.platUpFile&&ST.platUpFile.state==='ok')){errEl.style.display='block';errEl.textContent='请上传新版本应用压缩包';return}
+  const oldVer=a.ver;
+  a.ver=bumpVer(a.ver);
+  a.pkg={...ST.platUpFile};
+  const now=new Date();
+  a.updated=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  addLog('更新应用',1,`将平台应用「${name}」由 ${oldVer} 更新至 ${a.ver}，自动触发安全检查`);
+  secUpdate(a);
+  ST.platUpFile=null;ST.platUp=null;
+  closeModal();
+  toast('新版本已上传，安全检查进行中','success');
+  render();
+}
+function openPlatScope(){
+  ST.authExp={'总行':true};ST.authKw='';
+  ST.platSelSnap=[...ST.platSel.orgs];
+  openModal(`${mHead('选择适用范围')}
+    <div class="mbody"><div class="org-tree" id="orgTree"></div></div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="ST.platSel.orgs=[...(ST.platSelSnap||[])];reopenPlatModal()">取 消</button><button class="btn btn-pri" onclick="reopenPlatModal()">确 定</button></div>`,true);
+  renderOrgTree('platscope');
+}
+function reopenPlatModal(){
+  if(!ST.platForm){closeModal();render();return}
+  const m=ST.platForm.mode;
+  openModal(`${mHead(m==='edit'?'编辑应用':'新增平台应用')}
+    <div class="mbody" id="platModalBody">${platModalBodyHtml()}</div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="savePlatForm()">${m==='edit'?'保 存':'保存草稿'}</button></div>`,true);
+}
 /* ===== 访问应用（列表/详情共用弹窗） ===== */
 function appLink(a){if(!a.link)a.link='https://aiapp.tlbank.com.cn/app/'+hexid(8);return a.link}
 function openAccess(name){
-  const a=APPS.find(x=>x.name===name);if(!a)return;
-  openModal(`${mHead('访问应用','info')}
-    <div class="mbody">
-      <label class="mlabel">访问链接</label>
-      <div class="link-group"><input id="acLink" readonly value="${esc(appLink(a))}"><button class="link-copy" title="复制" onclick="copyAccessLink()">${I('copy')}</button></div>
-    </div>
-    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">关 闭</button></div>`);
-}
-function copyAccessLink(){
-  const v=$('#acLink').value;
-  try{navigator.clipboard.writeText(v)}catch(e){const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}
-  toast('链接已复制','success');
+  const a=findApp(name);if(!a)return;
+  const link=appLink(a);
+  try{navigator.clipboard.writeText(link)}catch(e){const ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}
+  toast('访问链接已复制，粘贴到浏览器即可打开应用','success');
 }
 /* ===== 停用 / 启用 ===== */
 let disAppName=null;
 function openAppDisable(name){
   disAppName=name;
+  const syncing=APPS.find(x=>x.name===name)&&APPS.find(x=>x.name===name).promo==='推广中';
   openModal(`${mHead('停用应用')}
     <div class="mbody">
-      <div class="mtip">停用后应用访问链接将不可访问，应用数据及文件暂时保留。</div>
+      <div class="mtip">停用后应用访问链接将不可访问，应用数据及文件暂时保留。${syncing?'<br>该应用正在推广中，停用后将同步从应用市场下架。':''}</div>
       <div class="mrow"><label class="mlabel"><span class="req">*</span>停用原因</label><textarea class="fin" id="fReason" style="height:88px" placeholder="请填写停用原因"></textarea></div>
       <div class="merr" id="uFormErr"></div>
     </div>
@@ -1088,6 +2121,7 @@ function confirmAppDisable(){
 function doAppDisable(reason){
   const a=APPS.find(x=>x.name===disAppName);
   a.status='已停用';
+  if(a.promo==='推广中')a.promo='已下架';
   addLog('停用应用',1,`停用应用「${a.name}」：${reason}`);
   closeModal();toast('应用已停用','success');
   render();
@@ -1096,14 +2130,7 @@ function openAppEnable(name){
   confirmDlg({title:'启用应用',html:`确定要启用应用「${esc(name)}」吗？启用后将恢复原访问链接的访问能力。`,okText:'启 用',
     onOk:()=>{const a=APPS.find(x=>x.name===name);a.status='已发布';addLog('启用应用',1,`启用应用「${a.name}」`);toast('应用已启用','success');render()}});
 }
-/* ===== 按状态映射操作 ===== */
-function appOpsList(a){
-  const n=esc(a.name);
-  if(a.status==='已发布')return `<span class="op" onclick="goApp('${n}')">查看</span><span class="op" onclick="openAccess('${n}')">访问应用</span><span class="op" onclick="openAppDisable('${n}')">停用</span>`;
-  if(a.status==='已停用')return `<span class="op" onclick="goApp('${n}')">查看</span><span class="op" onclick="openAppEnable('${n}')">启用</span><span class="op red" onclick="openAppDel('${n}')">删除</span>`;
-  if(a.status==='草稿')return `<span class="op" onclick="goApp('${n}')">查看</span><span class="op red" onclick="openAppDel('${n}')">删除</span>`;
-  return '<span class="td-sub">—</span>';
-}
+/* ===== 删除应用（两步确认） ===== */
 let delAppName=null;
 function openAppDel(name){
   delAppName=name;
@@ -1121,39 +2148,351 @@ function confirmAppDel(){
   confirmDlg({title:'二次确认',html:`确认删除应用「${esc(delAppName)}」吗？删除后不可恢复。`,okText:'确认删除',danger:true,onOk:()=>doAppDel(r)});
 }
 function doAppDel(reason){
-  const i=APPS.findIndex(a=>a.name===delAppName);
-  const a=APPS[i];APPS.splice(i,1);
+  const a=findApp(delAppName);if(!a)return;
+  const arr=isPlatApp(delAppName)?PAPPS:APPS;
+  arr.splice(arr.indexOf(a),1);
   addLog('删除应用',1,`删除应用「${a.name}」：${reason}`);
   closeModal();toast('应用已删除','success');
   if(ST.page==='appDetail')go('apps');else render();
 }
+
+/* ===== 推广范围选择弹窗 ===== */
+function openPromoScope(name,resub,adjust){
+  const a=APPS.find(x=>x.name===name);if(!a)return;
+  ST.promoDraft={appName:name,orgs:(resub||adjust||a.promo==='推广中')&&a.scope.length?[...a.scope]:[],users:[]};
+  ST.promoSel={orgs:[...ST.promoDraft.orgs],users:[]};
+  ST.promoKw='';ST.authExp={'总行':true};
+  openModal(`${mHead(resub?'重新上架':adjust?'调整推广范围':'选择推广范围')}
+    <div class="mbody">
+      <div id="promoSelBar" style="margin-bottom:10px"></div>
+      <div class="dsearch" style="margin:0 0 10px">${I('search')}<input id="promoKw" placeholder="搜索组织名称或员工姓名" oninput="ST.promoKw=this.value;renderPromoBody()"></div>
+      <div class="org-tree" id="orgTree"></div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="submitPromo(${adjust?1:0})">${adjust?'提交审核':'提交推广申请'}</button></div>`,true);
+  renderPromoBody();
+}
+function renderPromoBody(){renderPromoSelBar();renderOrgTree('promo')}
+function renderPromoSelBar(){
+  const s=ST.promoSel,n=s.users.length+s.orgs.reduce((acc,o)=>acc+USERS.filter(u=>(u.org===o||u.org.startsWith(o+'/'))&&!s.users.includes(u.id)).length,0);
+  const chips=(s.orgs.length||s.users.length)?`<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+    ${s.orgs.map(o=>`<span class="dt">组织：${esc(o)}<span class="dt-x" onclick="unselPromo('org','${esc(o)}')">${I('x','width:12px;height:12px')}</span></span>`).join('')}
+    ${s.users.map(id=>{const u=USERS.find(x=>x.id===id);return u?`<span class="dt">人员：${esc(u.name)}<span class="dt-x" onclick="unselPromo('user',${id})">${I('x','width:12px;height:12px')}</span></span>`:''}).join('')}
+  </div>`:'';
+  $('#promoSelBar').innerHTML=`<div class="ibar" style="padding:9px 12px">已选组织 <b>${s.orgs.length}</b> 个、人员 <b>${n}</b> 人${chips}</div>`;
+}
+function unselPromo(type,v){
+  if(type==='org')ST.promoSel.orgs=ST.promoSel.orgs.filter(x=>x!==v);
+  else ST.promoSel.users=ST.promoSel.users.filter(x=>x!==v);
+  renderPromoBody();
+}
+function submitPromo(adjust){
+  const s=ST.promoSel,d=ST.promoDraft;
+  if(!s.orgs.length&&!s.users.length)return toast('请选择推广范围','error');
+  const a=APPS.find(x=>x.name===d.appName);
+  const now=new Date();
+  PROMOS.unshift({id:Math.max(0,...PROMOS.map(pp=>pp.id))+1,appName:d.appName,owner:a?a.owner:'—',org:a?(USERS.find(u=>u.name===a.owner)||{}).org||'—':'—',type:a?a.type:'—',scope:[...s.orgs,...s.users.map(id=>{const u=USERS.find(x=>x.id===id);return u?'人员：'+u.name:''})].filter(Boolean),applyTime:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,status:'待审核',opinion:'',auditTime:'',adjust:!!adjust});
+  if(a&&!adjust)a.promo='审核中';
+  closeModal();
+  toast(adjust?'范围调整申请已提交，原推广范围继续生效':'推广申请已提交，请等待审核','success');
+  render();
+}
+
+/* ===== 推广审核页 ===== */
+function setPromoTab(v){ST.promoTab=v;ST.pager.promos=1;render()}
+function queryPromos(){
+  ST.promoQ={kw:$('#qPKw').value.trim(),owner:$('#qPOwner').value.trim(),org:ST.promoQ.org,scope:$('#qPScope').value};
+  ST.pager.promos=1;render();
+}
+function resetPromos(){ST.promoQ={kw:'',owner:'',org:'',scope:''};ST.pager.promos=1;render()}
+function pickPromoOrg(path){ST.promoQ.org=ST.promoQ.org===path?'':path;closeOrgPop();ST.pager.promos=1;render()}
+function promoStatusTag(s){const m={'待审核':'tg-blue','已通过':'tg-green','已驳回':'tg-red'};return `<span class="tag ${m[s]||'tg-gray'}">${esc(s)}</span>`}
+function renderPromos(){
+  const t=ST.promoTab,q=ST.promoQ;
+  const tabDef=[['all','全部'],['pending','待审核'],['passed','已通过'],['rejected','已驳回']];
+  const all=PROMOS.filter(p=>
+    (t==='all'||(t==='pending'&&p.status==='待审核')||(t==='passed'&&p.status==='已通过')||(t==='rejected'&&p.status==='已驳回'))&&
+    (!q.kw||p.appName.includes(q.kw))&&(!q.owner||p.owner.includes(q.owner))&&
+    (!q.org||p.org===q.org||p.org.startsWith(q.org+'/'))&&
+    (!q.scope||p.scope.some(s=>s===q.scope||s.includes(q.scope))));
+  const total=all.length,pg=Math.min(ST.pager.promos,Math.max(1,Math.ceil(total/10)));
+  const list=all.slice((pg-1)*10,pg*10);
+  const scopes=[...new Set(PROMOS.flatMap(p=>p.scope))];
+  $('#mainHost').innerHTML=`<div class="page">
+    <div class="page-head"><div><h1>推广审核</h1></div></div>
+    <div class="qbar">
+      <div class="qf"><label>应用名称</label><input class="qi" id="qPKw" value="${esc(q.kw)}" placeholder="请输入应用名称" onkeydown="if(event.key==='Enter')queryPromos()"></div>
+      <div class="qf"><label>创建人</label><input class="qi" id="qPOwner" value="${esc(q.owner)}" placeholder="请输入创建人姓名" onkeydown="if(event.key==='Enter')queryPromos()"></div>
+      <div class="qf"><label>所属组织</label><button class="btn btn-ghost" style="width:170px;justify-content:flex-start;overflow:hidden" onclick="toggleOrgPop('promoorg')" data-orgpop="promoorg"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.org?esc(q.org):'全部组织'}</span></button></div>
+      <div class="qf"><label>推广范围</label><select class="qi" style="width:170px" id="qPScope"><option value="">全部</option>${opts(scopes,q.scope)}</select></div>
+      <div class="q-tools"><button class="btn btn-pri" onclick="queryPromos()">查 询</button><button class="btn btn-ghost" onclick="resetPromos()">重 置</button></div>
+    </div>
+    <div class="tabs">${tabDef.map(([k,l])=>`<div class="tab${t===k?' on':''}" onclick="setPromoTab('${k}')">${l}<span class="tbadge">${k==='all'?PROMOS.length:''}</span></div>`).join('')}</div>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:900px"><thead><tr>
+      <th>应用名称</th><th>创建人</th><th>所属组织</th><th>推广范围</th><th>申请时间</th><th>审核状态</th><th>操作</th></tr></thead><tbody>
+      ${list.map(pp=>`<tr>
+        <td><div class="cell-strong">${esc(pp.appName)}</div><div class="u-sub" style="margin-top:2px">${pp.type&&pp.type!=='—'?typeTag(pp.type):'—'}</div></td>
+        <td><div class="u-cell">${avatarHtml(pp.owner)}<div><div>${esc(pp.owner)}</div><div class="u-sub">${esc(ownerEmpNo(pp.owner)||'—')}</div></div></div></td>
+        <td>${esc(pp.org)}</td>
+        <td>${pp.scope.map(s=>`<span class="dt" style="margin:1px 4px 1px 0">${esc(s)}</span>`).join('')}</td>
+        <td class="td-sub">${esc(pp.applyTime)}</td>
+        <td>${promoStatusTag(pp.status)}</td>
+        <td class="ops-cell"><span class="op" onclick="openPromoDrawer(${pp.id})">查看</span></td>
+      </tr>`).join('')}
+      ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的推广申请</div></td></tr>':''}
+    </tbody></table></div>${pager(total,pg,'promos')}</div></div>`;
+}
+
+/* ===== 推广审核详情抽屉 ===== */
+function openPromoDrawer(id){
+  const pp=PROMOS.find(x=>x.id===id);if(!pp)return;
+  ST.promoCur=id;
+  const a=APPS.find(x=>x.name===pp.appName);
+  const done=pp.status!=='待审核';
+  const records=PROMOS.filter(x=>x.appName===pp.appName).sort((x,y)=>y.applyTime.localeCompare(x.applyTime));
+  $('#drawerB').innerHTML=`<div class="dhead"><div class="dtitle">推广申请详情</div><button class="dclose" onclick="closeDrawer()">×</button></div>
+    <div class="dbody">
+      <div class="sec" style="margin-top:0">应用基本信息</div>
+      <div class="kv">
+        <div class="kvr"><dt>应用名称</dt><dd class="cell-strong">${esc(pp.appName)}</dd></div>
+        <div class="kvr"><dt>应用类型</dt><dd>${pp.type&&pp.type!=='—'?typeTag(pp.type):'—'}</dd></div>
+        <div class="kvr"><dt>创建人</dt><dd>${esc(pp.owner)}</dd></div>
+        <div class="kvr"><dt>所属组织</dt><dd>${esc(pp.org)}</dd></div>
+        <div class="kvr"><dt>应用状态</dt><dd>${a?statusTag(a.status):'—'}</dd></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="previewPromoApp('${esc(pp.appName)}')">${I('eye')} 应用预览</button></div>
+      <div class="sec">推广申请记录（共 ${records.length} 次）</div>
+      <table class="tb" style="table-layout:fixed"><thead><tr>
+        <th style="width:96px">申请时间</th><th style="width:150px">推广范围</th><th style="width:60px">审核人</th><th style="width:96px">审核时间</th><th style="width:64px">审核结果</th><th>审核意见</th></tr></thead><tbody>
+        ${records.map(r=>`<tr${r.id===pp.id?' style="background:#F5F8FF"':''}>
+          <td class="td-sub" style="word-break:break-all">${esc(r.applyTime)}</td>
+          <td style="word-break:break-all">${esc(r.scope.join('、'))}</td>
+          <td>${esc(r.reviewer||'—')}</td>
+          <td class="td-sub" style="word-break:break-all">${esc(r.auditTime||'—')}</td>
+          <td>${promoStatusTag(r.status)}</td>
+          <td style="word-break:break-all;line-height:1.6">${esc(r.opinion)||'—'}</td>
+        </tr>`).join('')}
+      </tbody></table>
+      ${done?'':`
+      <div class="mrow" style="margin-top:16px"><label class="mlabel">审核意见</label><textarea class="fin" id="promoOpinion" style="height:88px" placeholder="驳回时必填，通过时选填"></textarea><div class="merr" id="uFormErr"></div></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-dang" onclick="auditPromo(${pp.id},false)">审核驳回</button>
+        <button class="btn btn-pri" onclick="auditPromo(${pp.id},true)">审核通过</button>
+      </div>`}
+    </div>`;
+  $('#drawerMask').classList.add('open');$('#drawerB').classList.add('open');
+}
+function previewPromoApp(name){
+  if(APPS.find(x=>x.name===name))openAccess(name);
+  else toast('演示环境暂无该应用的预览链接','success');
+}
+function auditPromo(id,pass){
+  const pp=PROMOS.find(x=>x.id===id);if(!pp||pp.status!=='待审核')return;
+  const op=$('#promoOpinion')?$('#promoOpinion').value.trim():'';
+  if(!pass&&!op)return userFormErr('请填写驳回原因');
+  const now=new Date();
+  pp.status=pass?'已通过':'已驳回';pp.opinion=op;pp.reviewer='管理员';
+  pp.auditTime=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const a=APPS.find(x=>x.name===pp.appName);
+  const isAdj=!!pp.adjust;
+  if(a){
+    if(pass){a.scope=[...pp.scope];a.promoTime=pp.auditTime;if(!isAdj)a.promo='推广中';}
+    else if(!isAdj)a.promo='已驳回';
+  }
+  closeDrawer();
+  toast(pass?'审核成功':'审核已驳回','success');
+  render();
+}
+
+/* ===== 应用详情 ===== */
 function renderAppDetail(){
-  const a=APPS.find(x=>x.name===ST.appDetail);
+  const a=findApp(ST.appDetail);
   if(!a){go('apps');return}
-  const dept=(USERS.find(u=>u.name===a.owner)||{}).dept||'—';
+  const isPlat=isPlatApp(a.name);
+  const dept=(USERS.find(u=>u.name===a.owner)||{}).org||a.org||'—';
   const n=esc(a.name);
   let tools='';
-  if(a.status==='已发布')tools=`<button class="btn btn-pri" onclick="openAccess('${n}')">${I('eye')} 访问应用</button><button class="btn btn-ghost" onclick="openAppDisable('${n}')">停 用</button>`;
-  else if(a.status==='已停用')tools=`<button class="btn btn-ghost" onclick="openAppEnable('${n}')">启 用</button><button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
+  if(isPlat)tools=platDetailTools(a);
+  else if(a.status==='已发布'){
+    const base=`<button class="btn btn-pri" onclick="openAccess('${n}')">${I('eye')} 访问应用</button>`;
+    const stop=`<button class="btn btn-ghost" onclick="openAppDisable('${n}')">停 用</button>`;
+    if(a.promo==='未推广')tools=base+`<button class="btn btn-ghost" onclick="openPromoScope('${n}')">推广</button>`+stop;
+    else if(a.promo==='审核中')tools=base;
+    else if(a.promo==='推广中')tools=base+`<button class="btn btn-ghost" onclick="openPromoScope('${n}',false,true)">调整推广范围</button><button class="btn btn-ghost" onclick="offPromo('${n}')">下 架</button>`+stop;
+    else if(a.promo==='已驳回')tools=base+`<button class="btn btn-ghost" onclick="openPromoScope('${n}')">重新推广</button>`+stop;
+    else if(a.promo==='已下架')tools=base+`<button class="btn btn-ghost" onclick="resubmitPromo('${n}')">重新上架</button>`+stop;
+    else tools=base;
+  }else if(a.status==='已停用')tools=`<button class="btn btn-ghost" onclick="openAppEnable('${n}')">启 用</button>`;
   else if(a.status==='草稿')tools=`<button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
   $('#mainHost').innerHTML=`<div class="page">
     <div class="detail-head">
-      <div class="form-head"><button class="back-btn back-btn-txt" onclick="go('apps')">${I('left')} 应用管理</button><h1>应用详情</h1></div>
+      <div class="form-head"><button class="back-btn back-btn-txt" onclick="go('${!isPlat&&ST.appFromUser?'userView':'apps'}')">${I('left')} ${!isPlat&&ST.appFromUser?'用户详情':'应用列表'}</button><h1>${isPlat?esc(a.name):'应用详情'}</h1></div>
       <div class="head-tools">${tools}</div>
     </div>
-    <div class="info-card"><div class="sec-card-t">应用基本信息</div>
+    ${appHeadStrip(a,isPlat,dept)}
+    <div style="max-width:900px">
+      ${appInfoSection(a,isPlat)}
+      ${secSectionHtml(a)}
+    </div>
+  </div>`;
+}
+function platDetailTools(a){
+  const n=esc(a.name);
+  const edit=`<button class="btn btn-ghost" onclick="openPlatModal('edit','${n}')">编 辑</button>`;
+  const upd=`<button class="btn btn-ghost" onclick="openPlatUpdModal('${n}')">更 新</button>`;
+  const acc=`<button class="btn btn-pri" onclick="openAccess('${n}')">${I('eye')} 访问应用</button>`;
+  if(a.status==='草稿')return edit+`<button class="btn btn-pri" onclick="platPublish('${n}')">发 布</button><button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
+  if(a.status==='已上架')return edit+upd+acc+`<button class="btn btn-ghost" onclick="openPlatScopeAdjust('${n}')">调整推广范围</button><button class="btn btn-ghost" onclick="platOff('${n}')">下 架</button>`;
+  return edit+upd+acc+`<button class="btn btn-ghost" onclick="platReUp('${n}')">重新上架</button><button class="btn btn-dang" onclick="openAppDel('${n}')">${I('trash')} 删除应用</button>`;
+}
+/* ===== 详情：顶部基础信息横条 + 四区域 ===== */
+function appHeadStrip(a,isPlat,dept){
+  return `<div class="info-card" style="margin-top:0;display:flex;align-items:center;gap:14px">
+    <div class="pcard-cover" style="background:${pcardGrad(a.name)};width:44px;height:44px;border-radius:10px;font-size:15px;letter-spacing:0;flex-shrink:0">${esc(a.name.slice(0,2))}</div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="cell-strong" style="font-size:16px">${esc(a.name)}</span>
+        ${typeTag(a.type)}
+        ${isPlat?platStatusTag(a.status):statusTag(a.status)}
+        <span class="tag tg-blue">当前版本 ${esc(a.ver)}</span>
+        ${isPlat?'<span class="pcard-src" style="font-size:12px">平台自建</span>':''}
+      </div>
+      <div class="u-sub" style="margin-top:7px;display:flex;align-items:center;gap:6px">创建人 ${avatarHtml(a.owner,22)} <span style="color:var(--text-1)">${esc(a.owner)}</span> · 所属组织 ${esc(a.org||dept)}</div>
+    </div>
+  </div>`;
+}
+function appInfoSection(a,isPlat){
+  const chips=arr=>arr&&arr.length?arr.map(s=>`<span class="dt" style="margin:1px 4px 1px 0">${esc(s)}</span>`).join(''):'—';
+  const adjPending=!isPlat&&PROMOS.some(p=>p.appName===a.name&&p.adjust&&p.status==='待审核');
+  let promoCells='';
+  if(isPlat){
+    promoCells+=`<div class="ig" style="grid-column:1/-1"><label>当前适用范围</label><div class="v normal">${chips(a.scope)}</div></div>`;
+  }else{
+    promoCells+=`<div class="ig"><label>推广状态</label><div class="v">${promoTag(a.promo)}${adjPending?'<span class="tag tg-blue" style="margin-left:8px">范围调整审核中</span>':''}</div></div>`;
+    if(a.promo==='审核中'){
+      const lat=PROMOS.filter(p=>p.appName===a.name).sort((x,y)=>y.applyTime.localeCompare(x.applyTime))[0];
+      promoCells+=`<div class="ig"><label>本次申请的推广范围</label><div class="v normal">${chips(lat?lat.scope:[])}</div></div>`;
+      promoCells+=`<div class="ig"><label>申请时间</label><div class="v normal">${esc(lat?lat.applyTime:'—')}</div></div>`;
+    }else if(a.promo==='推广中'){
+      promoCells+=`<div class="ig"><label>当前生效推广范围</label><div class="v normal">${chips(a.scope)}</div></div>`;
+      promoCells+=`<div class="ig"><label>最新推广时间</label><div class="v normal">${esc(a.promoTime||'—')}</div></div>`;
+    }else if(a.promo==='已下架'){
+      promoCells+=`<div class="ig"><label>最近一次推广范围</label><div class="v normal">${chips(a.scope)}</div></div>`;
+      promoCells+=`<div class="ig"><label>最近一次推广时间</label><div class="v normal">${esc(a.promoTime||'—')}</div></div>`;
+    }
+  }
+  return `<div class="info-card" style="margin-top:0"><div class="sec-card-t">应用信息</div>
+    <div class="info-g">
+      <div class="ig" style="grid-column:1/-1"><label>应用简介</label><div class="v normal" style="line-height:1.7">${esc(a.intro||'—')}</div></div>
+      <div class="ig"><label>创建时间</label><div class="v normal">${esc(a.created)}</div></div>
+      ${isPlat?'':`<div class="ig"><label>存储占用</label><div class="v">${fmtGB(a.size)} GB</div></div>`}
+      ${isPlat?`<div class="ig"><label>累计访问次数</label><div class="v">${a.visits||0}</div></div>`:''}
+      <div class="ig"><label>累计分享次数</label><div class="v">${a.share}</div></div>
+      ${isPlat?'':`<div class="ig"><label>最近分享时间</label><div class="v normal">${esc(a.lastShare||'—')}</div></div>`}
+      ${promoCells}
+    </div>
+  </div>`;
+}
+function secSectionHtml(a){
+  const s=a.sec;
+  const resMap={'通过':'无问题','发现风险':'有问题','未检查':'待检查','检查中':'检查中','检查失败':'检查失败'};
+  const clsMap={'通过':'tg-green','发现风险':'tg-red','未检查':'tg-gray','检查中':'tg-blue','检查失败':'tg-red'};
+  return `<div class="info-card"><div class="sec-card-t">安全检查</div>
+    <div style="display:flex;align-items:center;gap:48px;margin-bottom:12px">
+      <span style="font-size:13.5px;color:var(--text-2)">当前应用版本：<b style="color:var(--text-1);font-size:14px">${esc(a.ver)}</b></span>
+      <span style="font-size:13.5px;color:var(--text-2)">最近扫描时间：<b style="color:var(--text-1);font-size:14px">${esc(s.lastScan)}</b></span>
+    </div>
+    <div class="twrap"><table class="tb" style="min-width:480px"><thead><tr><th>检查类别</th><th style="width:120px">检查结果</th></tr></thead><tbody>
+      ${s.cats.map(c=>`<tr><td class="cell-strong">${esc(c.name)}</td><td><span class="tag ${clsMap[c.result]||'tg-gray'}">${resMap[c.result]||esc(c.result)}</span></td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`;
+}
+function appOverviewHtml(a,dept){
+  const chips=arr=>arr&&arr.length?arr.map(s=>`<span class="dt" style="margin:1px 6px 1px 0">${esc(s)}</span>`).join(''):'—';
+  const adjPending=PROMOS.some(p=>p.appName===a.name&&p.adjust&&p.status==='待审核');
+  let promoRows=`<div class="kvr"><dt>推广状态</dt><dd>${promoTag(a.promo)}${adjPending?'<span class="tag tg-blue" style="margin-left:8px">范围调整审核中</span>':''}</dd></div>`;
+  if(a.promo==='审核中'){
+    const lat=PROMOS.filter(p=>p.appName===a.name).sort((x,y)=>y.applyTime.localeCompare(x.applyTime))[0];
+    promoRows+=`<div class="kvr"><dt>本次申请的推广范围</dt><dd>${chips(lat?lat.scope:[])}</dd></div>`;
+    promoRows+=`<div class="kvr"><dt>申请时间</dt><dd>${esc(lat?lat.applyTime:'—')}</dd></div>`;
+  }else if(a.promo==='推广中'){
+    promoRows+=`<div class="kvr"><dt>当前生效推广范围</dt><dd>${chips(a.scope)}</dd></div>`;
+    promoRows+=`<div class="kvr"><dt>最新推广时间</dt><dd>${esc(a.promoTime||'—')}</dd></div>`;
+  }else if(a.promo==='已下架'){
+    promoRows+=`<div class="kvr"><dt>最近一次推广范围</dt><dd>${chips(a.scope)}</dd></div>`;
+    promoRows+=`<div class="kvr"><dt>最近一次推广时间</dt><dd>${esc(a.promoTime||'—')}</dd></div>`;
+  }
+  return `<div style="max-width:900px">
+    <div class="info-card" style="margin-top:0"><div class="sec-card-t">应用基本信息</div>
       <div class="info-g">
         <div class="ig"><label>应用名称</label><div class="v">${esc(a.name)}</div></div>
         <div class="ig"><label>应用类型</label><div class="v">${typeTag(a.type)}</div></div>
         <div class="ig"><label>应用状态</label><div class="v">${statusTag(a.status)}</div></div>
+        <div class="ig"><label>当前版本</label><div class="v">${esc(a.ver)}</div></div>
         <div class="ig"><label>创建人</label><div class="v"><div class="u-cell">${avatarHtml(a.owner)}<span class="cell-name-link" onclick="goUser(${ownerId(a.owner)},0,'apps')">${esc(a.owner)}</span></div></div></div>
-        <div class="ig"><label>所属部门</label><div class="v">${esc(dept)}</div></div>
+        <div class="ig"><label>所属组织</label><div class="v normal">${esc(dept)}</div></div>
         <div class="ig"><label>存储占用</label><div class="v">${fmtGB(a.size)} GB</div></div>
         <div class="ig"><label>创建时间</label><div class="v normal">${esc(a.created)}</div></div>
-        <div class="ig"><label>最近更新时间</label><div class="v normal">${esc(a.updated)}</div></div>
+        <div class="ig"><label>累计分享次数</label><div class="v">${a.share}</div></div>
+        <div class="ig"><label>最近分享时间</label><div class="v normal">${esc(a.lastShare||'—')}</div></div>
+        <div class="ig" style="grid-column:1/-1"><label>应用简介</label><div class="v normal" style="line-height:1.7">${esc(a.intro||'—')}</div></div>
+      </div>
+    </div>
+    <div class="info-card"><div class="sec-card-t">推广情况</div>
+      <div class="kv">${promoRows}</div>
+    </div>
+  </div>`;
+}
+function secTabHtmlPlat(a){
+  const s=a.sec;
+  const resMap={'通过':'无问题','发现风险':'有问题','未检查':'待检查','检查中':'检查中','检查失败':'检查失败'};
+  const clsMap={'通过':'tg-green','发现风险':'tg-red','未检查':'tg-gray','检查中':'tg-blue','检查失败':'tg-red'};
+  return `<div style="max-width:900px">
+    <div class="info-card" style="margin-top:0;display:flex;align-items:center;gap:48px;padding:14px 20px">
+      <span style="font-size:13.5px;color:var(--text-2)">当前应用版本：<b style="color:var(--text-1);font-size:14px">${esc(a.ver)}</b></span>
+      <span style="font-size:13.5px;color:var(--text-2)">最近扫描时间：<b style="color:var(--text-1);font-size:14px">${esc(s.lastScan)}</b></span>
+    </div>
+    <div class="info-card"><div class="sec-card-t">检查结果</div>
+      <div class="twrap"><table class="tb" style="min-width:480px"><thead><tr><th>检查类别</th><th style="width:120px">检查结果</th></tr></thead><tbody>
+        ${s.cats.map(c=>`<tr><td class="cell-strong">${esc(c.name)}</td><td><span class="tag ${clsMap[c.result]||'tg-gray'}">${resMap[c.result]||esc(c.result)}</span></td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+  </div>`;
+}
+function platOverviewHtml(a){
+  const chips=x=>x&&x.length?x.map(s=>`<span class="dt" style="margin:1px 6px 1px 0">${esc(s)}</span>`).join(''):'—';
+  return `<div style="max-width:900px">
+    <div class="info-card" style="margin-top:0"><div class="sec-card-t">应用信息</div>
+      <div class="info-g">
+        <div class="ig" style="grid-column:1/-1"><label>应用名称</label><div class="v">${esc(a.name)}</div></div>
+        <div class="ig" style="grid-column:1/-1"><label>应用简介</label><div class="v normal" style="line-height:1.7">${esc(a.intro||'—')}</div></div>
+        <div class="ig"><label>应用来源</label><div class="v normal">平台自建</div></div>
+        <div class="ig"><label>应用类型</label><div class="v">${typeTag(a.type)}</div></div>
+        <div class="ig"><label>当前版本</label><div class="v">${esc(a.ver)}</div></div>
+        <div class="ig"><label>应用状态</label><div class="v">${platStatusTag(a.status)}</div></div>
+        <div class="ig"><label>创建人</label><div class="v">${esc(a.owner)}</div></div>
+        <div class="ig"><label>所属组织</label><div class="v normal">${esc(a.org||'总行/科技管理部')}</div></div>
+        <div class="ig"><label>创建时间</label><div class="v normal">${esc(a.created)}</div></div>
+        <div class="ig" style="grid-column:1/-1"><label>适用范围</label><div class="v normal">${chips(a.scope)}</div></div>
+        <div class="ig"><label>累计访问次数</label><div class="v">${a.visits||0}</div></div>
+        <div class="ig"><label>累计分享次数</label><div class="v">${a.share||0}</div></div>
       </div>
     </div>
   </div>`;
+}
+function viewLatestPromo(name){
+  const p=PROMOS.filter(pp=>pp.appName===name).sort((x,y)=>y.applyTime.localeCompare(x.applyTime))[0];
+  if(p)openPromoDrawer(p.id);else toast('暂无推广申请记录','success');
+}
+function offPromo(name){
+  confirmDlg({title:'下架',html:`确定要将应用「${esc(name)}」从公共应用市场下架吗？下架不影响创建者继续使用自己的应用，原数据与记录保留，后续可重新上架。`,okText:'确认下架',danger:true,
+    onOk:()=>{const a=APPS.find(x=>x.name===name);a.promo='已下架';addLog('下架应用',1,`将应用「${name}」从应用市场下架`);toast('应用已下架','success');render()}});
+}
+function resubmitPromo(name){
+  openPromoScope(name,true);
+}
+function cancelPromo(name){
+  confirmDlg({title:'取消推广',html:`确定要取消应用「${esc(name)}」的推广吗？取消后应用回到未推广状态，原推广范围失效。`,okText:'取消推广',danger:true,
+    onOk:()=>{const a=APPS.find(x=>x.name===name);a.promo='未推广';a.scope=[];a.promoTime='';toast('已取消推广','success');render()}});
 }
 
 /* =====================================================
@@ -1166,6 +2505,8 @@ function showMenu(e,kind,no){
   e.stopPropagation();closeMenu();
   const items=kind==='fence'
     ?[['删除','red',`delFence(${no})`]]
+    :kind==='plat'
+    ?platMenuItems(no)
     :[['删除','red',`delDep('${no}')`]];
   menuEl=document.createElement('div');menuEl.className='vmenu';
   menuEl.innerHTML=items.map(i=>`<div class="vmenu-item ${i[1]}" onclick="event.stopPropagation();${i[2]}">${i[0]}</div>`).join('');
@@ -1477,7 +2818,7 @@ function renderDepDetail(){
 /* =====================================================
    平台使用日志
    ===================================================== */
-const LOG_ACTIONS=['登录平台','退出登录','新建应用','编辑应用','发布应用','访问应用','停用应用','启用应用','删除应用','新增用户','编辑用户','重置密码','禁用用户','启用用户','调整存储配额','新建围栏','编辑围栏','删除围栏','新建依赖','编辑依赖','删除依赖'];
+const LOG_ACTIONS=['登录平台','退出登录','新建应用','编辑应用','发布应用','访问应用','停用应用','启用应用','删除应用','更新应用','下架应用','上架应用','调整适用范围','同步人员','授权用户','取消授权','调整应用数量额度','调整Token额度','调整存储空间额度','调整资源预警比例','批量配置资源','新增用户','编辑用户','重置密码','禁用用户','启用用户','调整存储配额','新建围栏','编辑围栏','删除围栏','新建依赖','编辑依赖','删除依赖'];
 function queryLogs(){
   ST.logQ={d1:$('#qL1').value,d2:$('#qL2').value,kw:$('#qLKw').value.trim(),action:$('#qLAction').value,end:$('#qLEnd').value};
   ST.pager.logs=1;render();
@@ -1487,7 +2828,7 @@ function renderLogs(){
   const q=ST.logQ;
   const all=LOGS.map((l,i)=>({...l,idx:i,day:l.time.slice(0,10)})).filter(l=>
     (!q.d1||l.day>=q.d1)&&(!q.d2||l.day<=q.d2)&&
-    (!q.kw||l.user.includes(q.kw)||(()=>{const u=USERS.find(x=>x.name===l.user);return !!(u&&u.phone.includes(q.kw))})())&&
+    (!q.kw||l.user.includes(q.kw))&&
     (!q.action||l.action===q.action)&&(!q.end||l.end===q.end));
   const total=all.length,pg=Math.min(ST.pager.logs,Math.max(1,Math.ceil(total/10)));
   const list=all.slice((pg-1)*10,pg*10);
@@ -1750,7 +3091,7 @@ function init(){
   renderNav();
   $('#app').classList.add('logged-in');
   $('#loginPage').style.display='none';
-  go('users');
+  go('dash');
 }
 init();
 
