@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>泰隆银行 AI 应用创新平台管理后台</title>
+<title>AI应用管理后台</title>
 <style>
 /* ============ 全局变量 ============ */
 :root{
@@ -548,7 +548,7 @@ textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
     <div class="login-logo">
       <div class="login-logo-icon" id="loginBolt"></div>
       <div>
-        <div class="login-logo-text">泰隆 AI 管理后台</div>
+        <div class="login-logo-text">AI应用管理后台</div>
         <div class="login-logo-sub">泰隆银行 AI 应用创新平台</div>
       </div>
     </div>
@@ -572,7 +572,7 @@ textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
   <aside class="sidebar">
     <div class="side-logo">
       <div class="side-logo-icon" id="sideBolt"></div>
-      <span class="side-logo-text">泰隆 AI 管理后台</span>
+      <span class="side-logo-text">AI应用管理后台</span>
       <button class="side-toggle" id="sideToggle" title="收起/展开菜单"></button>
     </div>
     <nav class="side-nav" id="sideNav"></nav>
@@ -1875,7 +1875,7 @@ function platCardsHtml(){
       ${items.length?`<div class="pcard-more" title="更多操作" onclick="showMenu(event,'plat','${esc(a.name)}')">⋮</div>`:''}
       <div class="pcard-body">
         <div class="pcard-name">${esc(a.name)}</div>
-        <div class="pcard-meta">${typeTag(a.type)}<span class="pcard-src">平台自建</span><span style="margin-left:auto">${platStatusTag(a.status)}</span></div>
+        <div class="pcard-meta">${typeTag(a.type)}<span style="margin-left:auto">${platStatusTag(a.status)}</span></div>
         <div class="pcard-stats"><span>访问 <b>${a.visits}</b></span><span>分享 <b>${a.share}</b></span><span>版本 <b>${esc(a.ver)}</b></span></div>
       </div>
     </div>`}).join('')+(list.length===0?'<div class="empty" style="grid-column:1/-1">暂无符合条件的平台应用</div>':'');
@@ -1988,8 +1988,8 @@ function platModalBodyHtml(){
     <div class="mrow"><label class="mlabel"><span class="req">*</span>应用名称</label><input class="fin" style="flex:1;min-width:0" value="${esc(d.name)}" placeholder="请输入应用名称" oninput="ST.platDraft.name=this.value"></div>
     <div class="mrow"><label class="mlabel"><span class="req">*</span>应用简介</label><textarea class="fin" style="height:72px;flex:1;min-width:0;resize:vertical" placeholder="请输入应用简介" oninput="ST.platDraft.intro=this.value">${esc(d.intro)}</textarea></div>
     <div class="mrow"><label class="mlabel"><span class="req">*</span>应用类型</label>${m==='edit'?`<span class="fin" style="border:none;background:none;padding:0;color:var(--text-1)">${esc(d.type)}</span>`:`<select class="fin" style="width:140px" onchange="ST.platDraft.type=this.value">${opts(['PC','H5','小程序'],d.type)}</select>`}</div>
-    <div class="mrow"><label class="mlabel">应用封面</label><div style="display:flex;align-items:center;gap:10px"><button class="btn btn-ghost btn-sm" onclick="toast('已选择封面图片 cover_demo.png','success')">${I('plus')} 上传封面</button><span class="td-sub">不上传使用平台默认封面</span></div></div>
-    <div class="mrow" style="align-items:flex-start"><label class="mlabel" style="padding-top:6px"><span class="req">*</span>适用范围</label><div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;flex:1;min-width:0"><div id="platScopeChips" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0">${platScopeChipsHtml()}</div><button class="btn btn-ghost btn-sm" onclick="openPlatScope()">${I('search','width:14px;height:14px')} 选择组织</button></div></div>`;
+    <div class="mrow"><label class="mlabel">应用封面</label><div style="display:flex;align-items:center;gap:10px"><button class="btn btn-ghost btn-sm" ${m==='edit'?'disabled style="opacity:.5;cursor:not-allowed"':'onclick="toast(\'已选择封面图片 cover_demo.png\',\'success\')"'}>${I('plus')} 上传封面</button><span class="td-sub">不上传使用平台默认封面</span></div></div>
+    <div class="mrow" style="align-items:flex-start"><label class="mlabel" style="padding-top:6px"><span class="req">${m==='new'?'*':''}</span>适用范围</label><div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;flex:1;min-width:0"><div id="platScopeChips" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0">${platScopeChipsHtml()}</div>${m==='new'?'<button class="btn btn-ghost btn-sm" onclick="openPlatScope()">'+I('search','width:14px;height:14px')+' 选择组织</button>':''}</div></div>`;
   const pkg=m==='new'?`<div class="sec">上传应用包</div>${upBoxHtml(ST.platUpFile,true,'点击上传')}`:'';
   return info+pkg+`<div class="merr" id="uFormErr"></div>`;
 }
@@ -2354,7 +2354,7 @@ function appHeadStrip(a,isPlat,dept){
         ${typeTag(a.type)}
         ${isPlat?platStatusTag(a.status):statusTag(a.status)}
         <span class="tag tg-blue">当前版本 ${esc(a.ver)}</span>
-        ${isPlat?'<span class="pcard-src" style="font-size:12px">平台自建</span>':''}
+        
       </div>
       <div class="u-sub" style="margin-top:7px;display:flex;align-items:center;gap:6px">创建人 ${avatarHtml(a.owner,22)} <span style="color:var(--text-1)">${esc(a.owner)}</span> · 所属组织 ${esc(a.org||dept)}</div>
     </div>
@@ -2382,13 +2382,13 @@ function appInfoSection(a,isPlat){
   }
   return `<div class="info-card" style="margin-top:0"><div class="sec-card-t">应用信息</div>
     <div class="info-g">
-      <div class="ig" style="grid-column:1/-1"><label>应用简介</label><div class="v normal" style="line-height:1.7">${esc(a.intro||'—')}</div></div>
       <div class="ig"><label>创建时间</label><div class="v normal">${esc(a.created)}</div></div>
       ${isPlat?'':`<div class="ig"><label>存储占用</label><div class="v">${fmtGB(a.size)} GB</div></div>`}
       ${isPlat?`<div class="ig"><label>累计访问次数</label><div class="v">${a.visits||0}</div></div>`:''}
       <div class="ig"><label>累计分享次数</label><div class="v">${a.share}</div></div>
       ${isPlat?'':`<div class="ig"><label>最近分享时间</label><div class="v normal">${esc(a.lastShare||'—')}</div></div>`}
       ${promoCells}
+      <div class="ig" style="grid-column:1/-1"><label>应用简介</label><div class="v normal" style="line-height:1.7">${esc(a.intro||'—')}</div></div>
     </div>
   </div>`;
 }
@@ -2465,7 +2465,7 @@ function platOverviewHtml(a){
       <div class="info-g">
         <div class="ig" style="grid-column:1/-1"><label>应用名称</label><div class="v">${esc(a.name)}</div></div>
         <div class="ig" style="grid-column:1/-1"><label>应用简介</label><div class="v normal" style="line-height:1.7">${esc(a.intro||'—')}</div></div>
-        <div class="ig"><label>应用来源</label><div class="v normal">平台自建</div></div>
+
         <div class="ig"><label>应用类型</label><div class="v">${typeTag(a.type)}</div></div>
         <div class="ig"><label>当前版本</label><div class="v">${esc(a.ver)}</div></div>
         <div class="ig"><label>应用状态</label><div class="v">${platStatusTag(a.status)}</div></div>
