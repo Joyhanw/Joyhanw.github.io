@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泰隆银行 AI 应用平台安全方案</title>
+<style>
+:root{
+  --blue:#491176; --blue-dark:#34007C; --blue-light:#E7DEF7; --blue-lighter:#F7F5FA;
+  --gray-bg:#F7F8FA; --border:#E5E6EB; --border-light:#F0F1F3;
+  --text-1:#1D2129; --text-2:#4E5969; --text-3:#86909C; --text-4:#C9CDD4;
+  --radius:10px; --radius-sm:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;
+  background:#fff;color:var(--text-1);font-size:13px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* ===== 顶部固定导航 ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;
+  border-bottom:1px solid var(--border);height:56px;
+  display:flex;align-items:center;padding:0 32px;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:30px;height:30px;border-radius:6px;background:var(--blue);
+  color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.brand-title{font-size:15px;font-weight:700;color:var(--text-1)}
+.nav-items{display:flex;align-items:center;gap:28px;margin-left:auto}
+.nav-item{
+  display:flex;align-items:center;gap:8px;cursor:pointer;transition:.15s;
+  font-size:13px;color:var(--text-3);white-space:nowrap;
+}
+.nav-item:hover{color:var(--blue)}
+.nav-num{
+  width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--gray-bg);color:var(--text-3);border:1px solid var(--border);transition:.15s;
+}
+.nav-item.active{color:var(--blue);font-weight:600}
+.nav-item.active .nav-num{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* ===== 页面 ===== */
+.page{max-width:1400px;margin:0 auto;padding:88px 40px 48px;display:flex;flex-direction:column;gap:44px}
+section{scroll-margin-top:76px}
+.sec-head{margin-bottom:18px}
+.sec-title{font-size:19px;font-weight:700;color:var(--text-1)}
+.sec-title .t-num{
+  display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:7px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;
+  margin-right:10px;vertical-align:-4px;
+}
+.sec-sub{font-size:13px;color:var(--text-3);margin-top:6px}
+/* ===== 区域一：建设背景 ===== */
+.bg-text{
+  font-size:14px;color:var(--text-2);line-height:2;
+  background:var(--blue-lighter);border-left:4px solid var(--blue);
+  border-radius:var(--radius-sm);padding:18px 22px;
+}
+.bg-text strong{color:var(--text-1)}
+/* ===== 区域二：安全类型图例 ===== */
+.legend{display:flex;flex-wrap:wrap;gap:12px 28px;padding:14px 18px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--gray-bg)}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.lg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* ===== 区域三：流程树 ===== */
+.tree{display:flex;gap:20px;align-items:flex-start}
+.stage-col{flex:1;min-width:0;display:flex;flex-direction:column}
+.stage-node{
+  background:var(--blue);color:#fff;border-radius:8px;padding:10px 12px;
+  text-align:center;font-size:14px;font-weight:700;box-shadow:0 2px 6px rgba(73,17,118,.25);
+}
+.col-line{display:flex;flex-direction:column;align-items:center}
+.col-line .v{width:2px;height:12px;background:var(--text-4)}
+.col-line .a{color:var(--text-4);font-size:9px;line-height:1;margin-top:-2px}
+.biz-group{border:1px solid var(--border);border-radius:8px;background:#fff;margin-top:0}
+.biz-name{
+  padding:8px 12px;font-size:13px;font-weight:600;color:var(--text-1);
+  background:var(--blue-lighter);border-bottom:1px solid var(--border-light);
+  border-radius:8px 8px 0 0;
+}
+.biz-items{position:relative;padding:10px 10px 10px 28px;display:flex;flex-direction:column;gap:6px}
+.biz-items::before{content:'';position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--border)}
+.item{
+  position:relative;display:flex;align-items:center;gap:7px;
+  border:1px solid var(--border);background:#fff;border-radius:var(--radius-sm);
+  padding:7px 10px;font-size:12px;color:var(--text-2);cursor:pointer;transition:.15s;
+}
+.item::before{content:'';position:absolute;left:-13px;top:50%;margin-top:-1px;width:11px;height:2px;background:var(--border)}
+.item:hover{border-color:var(--blue);background:var(--blue-lighter);color:var(--text-1)}
+.item-name{flex:1;min-width:0}
+.dots{display:flex;gap:3px;flex-shrink:0}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+/* ===== 区域四：业务场景表 ===== */
+.risk-table{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.risk-table th{
+  background:var(--blue-lighter);color:var(--text-1);font-weight:600;text-align:left;
+  padding:11px 16px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+.risk-table td{padding:11px 16px;border-bottom:1px solid var(--border-light);color:var(--text-2);vertical-align:top}
+.risk-table tr:last-child td{border-bottom:none}
+.risk-table td:first-child{font-weight:600;color:var(--text-1);white-space:nowrap}
+.risk-table tr:hover td{background:var(--gray-bg)}
+/* ===== 抽屉 ===== */
+.mask{
+  position:fixed;inset:0;background:rgba(29,33,41,.4);z-index:200;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.mask.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;transform:translateX(105%);width:480px;max-width:94vw;height:100vh;
+  background:#fff;z-index:201;transition:transform .25s ease;
+  box-shadow:-8px 0 24px rgba(0,0,0,.12);display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  padding:18px 22px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;
+}
+.drawer-title{font-size:16px;font-weight:700;color:var(--text-1)}
+.drawer-close{
+  width:30px;height:30px;border-radius:6px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:var(--text-3);font-size:16px;background:#fff;transition:.15s;flex-shrink:0;
+}
+.drawer-close:hover{color:var(--text-1);border-color:var(--text-3)}
+.drawer-body{padding:20px 22px 28px;overflow-y:auto;flex:1}
+.d-label{font-size:12px;font-weight:600;color:var(--text-3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.d-label::before{content:'';width:3px;height:12px;border-radius:2px;background:var(--blue)}
+.d-node{
+  font-size:13px;color:var(--text-2);line-height:1.9;
+  background:var(--gray-bg);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:20px;
+}
+.d-measures{margin-bottom:22px}
+.d-measures li{
+  list-style:none;display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:var(--text-2);line-height:1.8;padding:5px 0;
+}
+.d-measures li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:8px}
+.impl-tag{
+  display:inline-flex;align-items:center;padding:5px 14px;border-radius:16px;
+  background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:600;
+}
+/* ===== 响应式 ===== */
+@media(max-width:1200px){
+  .tree{flex-wrap:wrap}
+  .stage-col{flex:1 1 46%}
+}
+@media(max-width:760px){
+  .page{padding:80px 16px 32px}
+  .stage-col{flex:1 1 100%}
+  .nav{padding:0 16px;gap:12px}
+  .nav-items{gap:14px}
+  .brand-title{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部固定导航 ===== -->
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">泰</div>
+    <div class="brand-title">AI应用平台安全方案</div>
+  </div>
+  <div class="nav-items">
+    <div class="nav-item active" data-target="sec1"><span class="nav-num">01</span>建设背景</div>
+    <div class="nav-item" data-target="sec2"><span class="nav-num">02</span>安全类型</div>
+    <div class="nav-item" data-target="sec3"><span class="nav-num">03</span>生命周期安全流程</div>
+    <div class="nav-item" data-target="sec4"><span class="nav-num">04</span>业务场景补充</div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ===== 区域一：建设背景 ===== -->
+  <section id="sec1">
+    <div class="sec-head">
+      <div class="sec-title"><span class="t-num">01</span>建设背景</div>
+    </div>
+    <div class="bg-text">
+      AI 应用平台在提升员工自助开发效率的同时，需要将<strong>安全控制融入需求输入、应用生成、发布分享和运行管理全过程</strong>，确保应用使用安全、数据使用合规、操作过程可追溯。
+    </div>
+  </section>
+
+  <!-- ===== 区域二：安全类型 ===== -->
+  <section id="sec2">
+    <div class="sec-head">
+      <div class="sec-title"><span class="t-num">02</span>安全类型</div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- ===== 区域三：生命周期安全流程 ===== -->
+  <section id="sec3">
+    <div class="sec-head">
+      <div class="sec-title"><span class="t-num">03</span>AI 应用全生命周期安全防护</div>
+    </div>
+    <div class="tree" id="tree"></div>
+  </section>
+
+  <!-- ===== 区域四：业务场景补充 ===== -->
+  <section id="sec4">
+    <div class="sec-head">
+      <div class="sec-title"><span class="t-num">04</span>银行业务场景安全风险补充</div>
+      <div class="sec-sub">结合银行实际业务，识别 AI 应用自助开发中可能涉及的业务风险</div>
+    </div>
+    <table class="risk-table">
+      <thead>
+        <tr><th style="width:180px">业务方向</th><th>典型业务场景</th><th>重点风险</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>客户信息管理</td><td>客户资料查询、客户名单整理、客户信息维护</td><td>客户信息泄露、越权查询、批量导出</td></tr>
+        <tr><td>客户营销管理</td><td>客群分析、营销活动、客户触达</td><td>客户名单滥用、违规营销、超范围触达</td></tr>
+        <tr><td>信贷业务</td><td>贷款材料整理、贷后跟踪、风险分析</td><td>敏感数据泄露、未经授权的自动审批或决策</td></tr>
+        <tr><td>账户与支付</td><td>账户查询、交易统计、支付管理</td><td>越权操作、资金安全、核心交易风险</td></tr>
+        <tr><td>财务与人事管理</td><td>费用统计、预算管理、员工信息及考勤管理</td><td>财务数据泄露、员工隐私泄露、未经授权修改</td></tr>
+        <tr><td>内部办公与监管报送</td><td>制度查询、会议纪要、监管数据整理、报表生成</td><td>内部资料外泄、数据错误、未经审核对外报送</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<!-- ===== 抽屉 ===== -->
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-title" id="dTitle">检查项</div>
+    <div class="drawer-close" id="dClose">✕</div>
+  </div>
+  <div class="drawer-body">
+    <div class="d-label">安全检查节点</div>
+    <div class="d-node" id="dNode"></div>
+    <div class="d-label">对应检查措施</div>
+    <ul class="d-measures" id="dMeasures"></ul>
+    <div class="d-label">实现方式</div>
+    <div id="dImpl"></div>
+  </div>
+</aside>
+
+<script>
+/* ===== 安全类型定义 ===== */
+const TYPES = {
+  content:{n:'内容与AI安全', c:'#3478F6'},
+  biz:    {n:'业务合规安全', c:'#8B5CF6'},
+  data:   {n:'数据安全',     c:'#F59E0B'},
+  code:   {n:'代码与组件安全', c:'#16A34A'},
+  auth:   {n:'身份与权限安全', c:'#D6A000'},
+  pub:    {n:'发布与分享安全', c:'#EF4444'},
+  audit:  {n:'运行与审计安全', c:'#64748B'}
+};
+const IMPL = {func:'产品功能', tech:'后台技术', both:'产品功能 + 后台技术'};
+
+/* ===== 全生命周期安全流程数据（4阶段 · 12业务节点 · 57检查项） ===== */
+const STAGES = [
+  {
+    name:'应用创建前',
+    groups:[
+      {name:'身份与权限准入', items:[
+        {id:1, name:'用户身份认证', t:['auth'], impl:'both',
+         node:'员工进入 AI 应用平台、登录和访问平台时。',
+         m:['对接银行统一登录。','校验用户身份和账号状态。','未通过身份验证的用户禁止进入平台。','记录登录人员及时间。']},
+        {id:2, name:'用户角色权限', t:['auth'], impl:'both',
+         node:'用户进入平台、访问不同功能时。',
+         m:['根据用户岗位、组织和角色分配权限。','不同角色看到不同功能。','未授权用户不能访问管理功能。']},
+        {id:3, name:'应用创建权限', t:['auth'], impl:'both',
+         node:'用户创建、修改、发布和分享应用时。',
+         m:['检查用户是否有创建应用的权限。','控制创建人和管理员的操作范围。','禁止无权限用户修改他人应用。']}
+      ]},
+      {name:'需求输入检查', items:[
+        {id:4, name:'敏感词过滤', t:['content'], impl:'both',
+         node:'用户输入需求、发送 AI 对话时。',
+         m:['建立银行敏感词和违规词库。','识别谐音、拆字等变形输入。','输入时可以提示，提交时再次检查。','命中禁止规则时阻止提交。','记录命中内容和处理结果。']},
+        {id:5, name:'违规内容识别', t:['content'], impl:'both',
+         node:'用户提交需求、AI 接收需求前。',
+         m:['检查是否包含违规、违禁内容。','禁止违规内容进入生成流程。','对疑似违规内容提示修改或人工确认。','保留检查记录。']},
+        {id:6, name:'诱导AI违规操作识别', t:['content'], impl:'tech',
+         node:'用户输入需求或在对话过程中尝试改变 AI 原有规则时。',
+         m:['识别诱导 AI 忽略安全规则的内容。','识别要求泄露内部规则、配置和敏感信息的输入。','对恶意输入进行拦截。','不允许用户通过对话绕过平台限制。']},
+        {id:7, name:'敏感信息识别', t:['data'], impl:'both',
+         node:'用户输入需求、提交业务资料时。',
+         m:['识别身份证号、银行卡号、手机号等敏感信息。','提示用户是否需要脱敏。','对禁止输入的信息进行拦截。','防止敏感信息进入不允许使用的 AI 服务。']},
+        {id:8, name:'上传文件检查', t:['content','data'], impl:'tech',
+         node:'用户上传 Word、PDF、Excel、图片等文件时。',
+         m:['检查文件格式和大小。','检查是否包含恶意文件。','识别文件中的敏感信息。','对有风险的文件进行拦截或隔离。','保存文件检查结果。']}
+      ]},
+      {name:'需求分析与业务风险识别', items:[
+        {id:9, name:'违规业务识别', t:['biz'], impl:'both',
+         node:'AI 分析用户需求、生成应用方案时。',
+         m:['识别核心交易、支付、授信决策等受限制业务。','建立禁止和限制开发的业务范围。','禁止开发的需求不进入生成流程。','限制开发的需求要求调整范围或进一步审核。']},
+        {id:10, name:'数据敏感性识别', t:['data'], impl:'both',
+         node:'AI 分析需求、拆解数据字段时。',
+         m:['识别客户信息、账户信息、内部经营数据等。','根据银行数据管理规则判断敏感程度。','标记需要保护的数据。','对敏感数据使用设置限制。']},
+        {id:11, name:'数据来源检查', t:['data'], impl:'both',
+         node:'AI 分析数据需求、设计数据字段时。',
+         m:['判断数据来自人工录入、文件上传、独立数据库还是行内系统。','检查数据来源是否明确。','禁止使用未经授权的数据来源。','无法确认来源时提示补充说明。']},
+        {id:12, name:'功能权限识别', t:['auth','biz'], impl:'both',
+         node:'AI 拆解应用功能和操作流程时。',
+         m:['识别查询、增加、修改、删除、导出等操作。','识别批量操作等高风险功能。','检查是否超出用户允许的业务范围。','对高风险操作增加权限或限制。']},
+        {id:13, name:'应用范围识别', t:['auth','pub'], impl:'func',
+         node:'AI 分析应用需求、确定使用范围时。',
+         m:['判断应用面向个人、小组、部门还是全行。','根据使用范围设置访问权限。','扩大使用范围时重新检查权限。']},
+        {id:14, name:'能力调用检查', t:['code','auth'], impl:'both',
+         node:'AI 匹配应用所需组件和系统能力时。',
+         m:['只能使用平台已经开放的组件和服务。','检查是否具有使用权限。','禁止 AI 随意连接未知系统。','需要授权的能力必须先获得授权。']}
+      ]}
+    ]
+  },
+  {
+    name:'应用生成中',
+    groups:[
+      {name:'AI 生成过程约束', items:[
+        {id:15, name:'组件白名单校验', t:['code'], impl:'tech',
+         node:'AI 生成页面、组装应用时。',
+         m:['建立审核通过的组件清单。','AI 只能使用清单内的组件。','禁止引入未经审核的组件。','记录应用使用的组件。']},
+        {id:16, name:'外部代码和工具检查', t:['code'], impl:'tech',
+         node:'AI 生成代码、引入外部工具时。',
+         m:['限制未经审核的外部代码和工具。','检查外部代码的来源。','检查是否存在已知安全问题。','禁止使用不安全的外部依赖。']},
+        {id:17, name:'危险代码检查', t:['code'], impl:'tech',
+         node:'AI 生成和修改代码时。',
+         m:['检查常见代码漏洞。','识别不安全的代码操作。','限制未经授权的文件和网络访问。','发现高风险代码时要求修复。']},
+        {id:18, name:'密钥信息检查', t:['code','data'], impl:'tech',
+         node:'AI 生成代码、配置应用参数时。',
+         m:['检查代码中是否存在明文密码、密钥等。','禁止将敏感配置直接写在代码中。','通过安全配置方式保存密钥。','发现泄露信息时要求处理。']},
+        {id:19, name:'系统连接限制', t:['code','auth'], impl:'tech',
+         node:'AI 生成应用逻辑、配置系统连接时。',
+         m:['只允许使用平台已开放的系统连接。','检查是否具备调用权限。','禁止随意连接未经授权的外部系统。','限制未批准的数据访问。']},
+        {id:20, name:'生成内容合规检查', t:['content','biz'], impl:'tech',
+         node:'AI 生成页面文案和业务内容时。',
+         m:['检查生成内容是否包含违规信息。','检查不当业务宣传和违规承诺。','对不符合规则的内容进行修改或拦截。','保留检查记录。']}
+      ]},
+      {name:'应用预览与测试检查', items:[
+        {id:21, name:'页面敏感内容检查', t:['content'], impl:'tech',
+         node:'应用生成完成、员工预览页面时。',
+         m:['检查页面文字和图片。','识别违规、不适宜展示的内容。','对问题内容进行提示或拦截。']},
+        {id:22, name:'敏感字段检查', t:['data'], impl:'both',
+         node:'生成表单、列表和数据模型时。',
+         m:['检查身份证号、银行卡号、手机号、客户信息等敏感字段。','标记需要保护的字段。','限制未经授权的字段展示和使用。']},
+        {id:23, name:'数据脱敏检查', t:['data'], impl:'both',
+         node:'页面预览、数据展示和文件导出时。',
+         m:['检查敏感字段是否需要隐藏部分内容。','按规则进行脱敏展示。','禁止未经授权的明文展示。','检查导出数据是否符合要求。']},
+        {id:24, name:'数据权限检查', t:['data','auth'], impl:'tech',
+         node:'应用测试、用户查询数据时。',
+         m:['检查用户是否有权访问对应数据。','验证不同用户的数据访问范围。','防止跨部门、跨用户越权查询。','通过实际数据访问控制执行校验。']},
+        {id:25, name:'高风险操作检查', t:['biz','auth'], impl:'both',
+         node:'应用预览和功能测试时。',
+         m:['检查批量导出、修改、删除等操作。','对高风险操作设置权限限制。','必要时增加二次确认或审核。','无权限用户不能执行相关操作。']},
+        {id:26, name:'测试环境隔离', t:['code','audit'], impl:'tech',
+         node:'应用生成、调试和测试时。',
+         m:['测试环境与正式使用环境分开。','测试应用默认不访问正式业务数据。','使用模拟数据或经过授权的测试数据。','限制测试环境的访问范围。']}
+      ]}
+    ]
+  },
+  {
+    name:'应用发布时',
+    groups:[
+      {name:'发布前安全扫描', items:[
+        {id:27, name:'应用内容扫描', t:['content','biz'], impl:'tech',
+         node:'员工提交应用发布申请时。',
+         m:['检查页面文字、图片和展示内容。','识别违规信息和不当内容。','检查银行业务宣传内容是否符合要求。','输出检查结果。']},
+        {id:28, name:'敏感数据扫描', t:['data'], impl:'tech',
+         node:'员工提交应用发布申请时。',
+         m:['检查应用中的数据字段和相关内容。','识别客户信息、身份证号、银行卡号等敏感信息。','检查是否存在未脱敏展示。','输出检查结果。']},
+        {id:29, name:'代码安全扫描', t:['code'], impl:'tech',
+         node:'应用生成完成、提交发布前。',
+         m:['对应用代码进行安全检查。','识别常见漏洞和危险操作。','检查是否存在明文密码、密钥。','对高风险问题提出整改要求。']},
+        {id:30, name:'组件依赖扫描', t:['code'], impl:'tech',
+         node:'应用提交发布前。',
+         m:['检查应用使用的组件和外部代码。','检查是否存在已知安全问题。','检查是否使用未经审核的组件。','输出检查结果。']},
+        {id:31, name:'权限配置检查', t:['auth'], impl:'both',
+         node:'应用发布前。',
+         m:['检查应用访问权限。','检查数据使用权限。','检查系统连接权限。','对超出授权范围的配置进行限制。']},
+        {id:32, name:'安全检查结果', t:['pub'], impl:'both',
+         node:'应用完成所有安全检查后、进入发布流程前。',
+         m:['汇总各项检查结果。','区分通过、需要整改、禁止发布。','将检查结果与当前应用版本关联。','存在高风险问题时禁止发布。']}
+      ]},
+      {name:'应用发布管理', items:[
+        {id:33, name:'发布人身份校验', t:['auth','pub'], impl:'both',
+         node:'员工提交应用发布申请时。',
+         m:['确认发布人身份。','关联应用创建人和责任人。','记录发布人和发布时间。','未授权用户不能代替责任人发布。']},
+        {id:34, name:'发布审核管理', t:['biz','pub'], impl:'func',
+         node:'应用进入发布审核流程时。',
+         m:['根据应用使用范围和风险确定审核要求。','将安全检查结果提供给审核人员。','记录审核人和审核意见。','审核不通过时退回整改。']},
+        {id:35, name:'发布版本校验', t:['code','pub'], impl:'both',
+         node:'应用生成发布包、提交发布时。',
+         m:['确保发布版本与检查通过的版本一致。','检查发布内容是否发生变化。','修改关键内容后重新检查。','保存发布版本和记录。']},
+        {id:36, name:'高风险应用拦截', t:['pub'], impl:'both',
+         node:'应用发布前发现严重风险时。',
+         m:['根据风险规则判断是否允许发布。','高风险问题未处理时禁止发布。','记录拦截原因。','整改通过后才能继续发布。']}
+      ]},
+      {name:'应用分享与推广', items:[
+        {id:37, name:'分享对象校验', t:['auth','pub'], impl:'both',
+         node:'员工分享应用时。',
+         m:['检查接收人身份。','检查接收人所属组织。','判断是否有权使用该应用。','禁止向无权限人员分享敏感应用。']},
+        {id:38, name:'分享范围控制', t:['auth','pub'], impl:'func',
+         node:'员工选择应用分享范围时。',
+         m:['控制个人、部门、机构等分享范围。','限制超出授权范围的分享。','扩大分享范围时重新检查权限。','支持管理员设置分享限制。']},
+        {id:39, name:'应用访问授权', t:['auth'], impl:'tech',
+         node:'其他员工通过分享入口打开应用时。',
+         m:['校验访问人身份。','检查是否具有应用访问权限。','分享链接不能代替身份验证。','无权限用户禁止访问。']},
+        {id:40, name:'推广范围审核', t:['pub','biz'], impl:'func',
+         node:'应用进入公共应用市场或扩大推广范围时。',
+         m:['检查应用适用范围。','校验目标组织和用户。','检查应用是否符合推广要求。','管理员控制应用推广和上架范围。']},
+        {id:41, name:'分享行为留痕', t:['audit','pub'], impl:'both',
+         node:'员工分享应用、修改分享范围时。',
+         m:['记录分享人和接收人。','记录分享时间和分享范围。','记录分享范围变更和取消情况。','支持后续查询。']}
+      ]}
+    ]
+  },
+  {
+    name:'应用运行后',
+    groups:[
+      {name:'应用运行安全', items:[
+        {id:42, name:'用户访问权限', t:['auth'], impl:'both',
+         node:'员工打开应用、使用应用功能时。',
+         m:['校验用户身份。','检查是否具有应用访问权限。','按组织和角色控制访问范围。','用户权限变化后同步调整。']},
+        {id:43, name:'数据访问权限', t:['data','auth'], impl:'tech',
+         node:'用户查询和读取应用数据时。',
+         m:['根据用户权限控制数据访问范围。','必要时控制到具体数据和字段。','防止跨组织、跨用户越权查询。','对敏感数据增加额外限制。']},
+        {id:44, name:'敏感操作审计', t:['audit','data'], impl:'tech',
+         node:'用户查询、修改、删除、导出数据时。',
+         m:['记录操作人员和操作时间。','记录操作类型。','记录涉及的应用和数据。','重要数据变更保留操作前后记录。']},
+        {id:45, name:'异常行为识别', t:['audit'], impl:'tech',
+         node:'应用运行过程中。',
+         m:['识别短时间大量查询、频繁下载等异常行为。','设置访问频率和操作数量限制。','发现异常时记录并通知管理员。','必要时限制异常账号或应用访问。']},
+        {id:46, name:'系统调用记录', t:['audit','auth'], impl:'tech',
+         node:'应用调用已经开放的行内系统或服务时。',
+         m:['记录调用用户和应用。','记录调用的系统、时间及结果。','检查是否具有调用权限。','支持后续查询和追溯。']},
+        {id:47, name:'敏感信息保护', t:['data','audit'], impl:'tech',
+         node:'应用展示数据、记录日志和导出文件时。',
+         m:['限制敏感信息明文展示。','对日志中的敏感信息进行隐藏。','对导出文件执行权限和脱敏检查。','防止敏感信息通过非授权渠道泄露。']}
+      ]},
+      {name:'应用修改与版本管理', items:[
+        {id:48, name:'应用变更记录', t:['audit'], impl:'both',
+         node:'员工修改应用页面、功能、数据和配置时。',
+         m:['记录修改人和修改时间。','记录修改内容。','保留应用历史版本。','支持查询修改记录。']},
+        {id:49, name:'变更安全复检', t:['code','data'], impl:'tech',
+         node:'应用修改代码、数据字段和使用组件时。',
+         m:['检查修改内容涉及哪些安全事项。','对修改部分重新执行安全检查。','对关键风险重新验证。','检查未通过时禁止发布新版本。']},
+        {id:50, name:'权限变更校验', t:['auth'], impl:'both',
+         node:'应用增加用户、扩大使用范围或增加数据权限时。',
+         m:['检查新增权限是否必要。','校验新增数据和系统能力是否获得授权。','高风险权限变更增加审核。','记录权限变化。']},
+        {id:51, name:'历史版本管理', t:['audit'], impl:'both',
+         node:'应用修改、发布和版本回退时。',
+         m:['保存应用历史版本。','关联每个版本的检查结果和发布记录。','支持查看版本差异。','支持恢复到之前的安全版本。']}
+      ]},
+      {name:'风险整改与应用退出', items:[
+        {id:52, name:'风险台账管理', t:['audit'], impl:'func',
+         node:'安全扫描发现问题、运行中发现异常或人工检查发现风险时。',
+         m:['记录风险来源和具体问题。','关联对应应用。','记录风险等级、责任人和处理状态。','支持风险查询。']},
+        {id:53, name:'风险整改通知', t:['audit'], impl:'func',
+         node:'发现风险并要求应用创建人处理时。',
+         m:['通知应用创建人或管理员。','说明问题和整改要求。','明确整改责任人。','跟踪整改进度。']},
+        {id:54, name:'整改复查', t:['audit'], impl:'both',
+         node:'应用创建人提交整改完成后。',
+         m:['重新执行相关检查。','对需要人工判断的问题进行复核。','记录复查人员和结果。','通过后关闭风险，未通过则继续整改。']},
+        {id:55, name:'高风险应用停用', t:['audit','pub'], impl:'both',
+         node:'发现严重安全问题，需要立即停止应用使用时。',
+         m:['管理员可以暂停应用访问。','必要时停止应用运行。','限制其他员工继续使用。','记录停用原因和操作人员。']},
+        {id:56, name:'应用下架管理', t:['pub','audit'], impl:'both',
+         node:'应用存在持续风险或不再允许推广使用时。',
+         m:['管理员撤销应用上架状态。','撤销公共推广入口。','限制其他用户继续访问。','保留应用下架记录。']},
+        {id:57, name:'权限回收与数据处置', t:['data','auth','audit'], impl:'both',
+         node:'应用停止使用、下架或正式退出时。',
+         m:['回收应用访问权限。','回收不再需要的系统使用权限。','按银行要求处理应用数据。','删除或保留数据按照银行规定执行。','保留必要的操作记录。']}
+      ]}
+    ]
+  }
+];
+
+/* ===== 渲染 ===== */
+// 图例
+const legendEl = document.getElementById('legend');
+legendEl.innerHTML = Object.keys(TYPES).map(k =>
+  `<div class="legend-item"><span class="lg-dot" style="background:${TYPES[k].c}"></span>${TYPES[k].n}</div>`
+).join('');
+
+// 流程树
+const treeEl = document.getElementById('tree');
+treeEl.innerHTML = STAGES.map(stage => `
+  <div class="stage-col">
+    <div class="stage-node">${stage.name}</div>
+    <div class="col-line"><div class="v"></div><div class="a">▼</div></div>
+    ${stage.groups.map((g,gi) => `
+      ${gi>0 ? '<div class="col-line"><div class="v"></div></div>' : ''}
+      <div class="biz-group">
+        <div class="biz-name">${g.name}</div>
+        <div class="biz-items">
+          ${g.items.map(it => `
+            <div class="item" data-id="${it.id}">
+              <span class="dots">${it.t.map(k=>`<span class="dot" style="background:${TYPES[k].c}"></span>`).join('')}</span>
+              <span class="item-name">${it.name}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('')}
+  </div>
+`).join('');
+
+/* ===== 抽屉 ===== */
+const itemIndex = {};
+STAGES.forEach(s => s.groups.forEach(g => g.items.forEach(it => itemIndex[it.id] = it)));
+const mask = document.getElementById('mask');
+const drawer = document.getElementById('drawer');
+const dTitle = document.getElementById('dTitle');
+const dNode = document.getElementById('dNode');
+const dMeasures = document.getElementById('dMeasures');
+const dImpl = document.getElementById('dImpl');
+
+function openDrawer(id){
+  const it = itemIndex[id];
+  if(!it) return;
+  dTitle.textContent = it.name;
+  dNode.textContent = it.node;
+  dMeasures.innerHTML = it.m.map(x => `<li>${x}</li>`).join('');
+  dImpl.innerHTML = `<span class="impl-tag">${IMPL[it.impl]}</span>`;
+  mask.classList.add('open');
+  drawer.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(){
+  mask.classList.remove('open');
+  drawer.classList.remove('open');
+  document.body.style.overflow = '';
+}
+treeEl.addEventListener('click', e => {
+  const item = e.target.closest('.item');
+  if(item) openDrawer(Number(item.dataset.id));
+});
+mask.addEventListener('click', closeDrawer);
+document.getElementById('dClose').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+
+/* ===== 导航 ===== */
+const navItems = document.querySelectorAll('.nav-item');
+navItems.forEach(n => n.addEventListener('click', () => {
+  const el = document.getElementById(n.dataset.target);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}));
+const secIds = ['sec1','sec2','sec3','sec4'];
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if(!ticking){
+    window.requestAnimationFrame(() => {
+      let current = 'sec1';
+      for(const id of secIds){
+        const el = document.getElementById(id);
+        if(el && el.getBoundingClientRect().top <= 100) current = id;
+      }
+      navItems.forEach(n => n.classList.toggle('active', n.dataset.target === current));
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+</script>
+</body>
+</html>
