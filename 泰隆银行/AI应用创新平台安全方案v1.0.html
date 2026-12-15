@@ -66,8 +66,11 @@ section{scroll-margin-top:76px}
 .legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
 .lg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 /* ===== 区域三：流程树 ===== */
-.tree{display:flex;gap:20px;align-items:flex-start}
-.stage-col{flex:1;min-width:0;display:flex;flex-direction:column}
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
+.stage-col{
+  min-width:0;display:flex;flex-direction:column;
+  background:#F7F5FA;border:1px solid var(--border);border-radius:10px;padding:12px;
+}
 .stage-node{
   background:var(--blue);color:#fff;border-radius:8px;padding:10px 12px;
   text-align:center;font-size:14px;font-weight:700;box-shadow:0 2px 6px rgba(73,17,118,.25);
@@ -133,24 +136,40 @@ section{scroll-margin-top:76px}
   font-size:13px;color:var(--text-2);line-height:1.9;
   background:var(--gray-bg);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:20px;
 }
-.d-measures{margin-bottom:22px}
-.d-measures li{
+.d-cats{display:flex;gap:8px;margin-bottom:20px}
+.cat-tag{display:inline-flex;align-items:center;padding:4px 14px;border-radius:14px;font-size:12px;font-weight:600}
+.cat-func{background:var(--blue-light);color:var(--blue)}
+.cat-tech{background:#fff;color:var(--text-2);border:1px solid var(--border)}
+.cat-bank{background:var(--gray-bg);color:#667085;border:1px solid var(--border)}
+.rule-group{margin-bottom:14px}
+.rule-party{
+  font-size:12px;font-weight:700;color:var(--text-1);margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.rule-party::before{content:'';width:3px;height:12px;border-radius:2px;background:var(--blue)}
+.rule-group ul{margin-bottom:2px}
+.rule-group li{
   list-style:none;display:flex;align-items:flex-start;gap:8px;
-  font-size:13px;color:var(--text-2);line-height:1.8;padding:5px 0;
+  font-size:13px;color:var(--text-2);line-height:1.8;padding:4px 0;
 }
-.d-measures li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:8px}
-.impl-tag{
-  display:inline-flex;align-items:center;padding:5px 14px;border-radius:16px;
-  background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:600;
+.rule-group li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:8px}
+.rule-empty{
+  font-size:13px;color:var(--text-3);background:var(--gray-bg);
+  border-radius:var(--radius-sm);padding:10px 14px;
 }
+.pend-box{
+  margin-top:18px;border:1px dashed var(--orange-border);background:#FFF9F5;
+  border-radius:var(--radius-sm);padding:10px 14px;
+}
+.pend-label{font-size:12px;font-weight:700;color:var(--orange-border);margin-bottom:4px}
+.pend-text{font-size:12px;color:var(--text-2);line-height:1.7}
 /* ===== 响应式 ===== */
 @media(max-width:1200px){
-  .tree{flex-wrap:wrap}
-  .stage-col{flex:1 1 46%}
+  .tree{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .page{padding:80px 16px 32px}
-  .stage-col{flex:1 1 100%}
+  .tree{grid-template-columns:minmax(0,1fr)}
   .nav{padding:0 16px;gap:12px}
   .nav-items{gap:14px}
   .brand-title{display:none}
@@ -232,12 +251,13 @@ section{scroll-margin-top:76px}
     <div class="drawer-close" id="dClose">✕</div>
   </div>
   <div class="drawer-body">
-    <div class="d-label">安全检查节点</div>
+    <div class="d-label">01 · 安全检查节点</div>
     <div class="d-node" id="dNode"></div>
-    <div class="d-label">对应检查措施</div>
-    <ul class="d-measures" id="dMeasures"></ul>
-    <div class="d-label">实现方式</div>
-    <div id="dImpl"></div>
+    <div class="d-label">02 · 初步归类</div>
+    <div class="d-cats" id="dCats"></div>
+    <div class="d-label">03 · 规则与配合事项</div>
+    <div id="dRules"></div>
+    <div id="dPend"></div>
   </div>
 </aside>
 
@@ -252,7 +272,6 @@ const TYPES = {
   pub:    {n:'发布与分享安全', c:'#EF4444'},
   audit:  {n:'运行与审计安全', c:'#64748B'}
 };
-const IMPL = {func:'产品功能', tech:'后台技术', both:'产品功能 + 后台技术'};
 
 /* ===== 全生命周期安全流程数据（4阶段 · 12业务节点 · 57检查项） ===== */
 const STAGES = [
@@ -260,52 +279,38 @@ const STAGES = [
     name:'应用创建前',
     groups:[
       {name:'身份与权限准入', items:[
-        {id:1, name:'用户身份认证', t:['auth'], impl:'both',
-         node:'员工进入 AI 应用平台、登录和访问平台时。',
-         m:['对接银行统一登录。','校验用户身份和账号状态。','未通过身份验证的用户禁止进入平台。','记录登录人员及时间。']},
-        {id:2, name:'用户角色权限', t:['auth'], impl:'both',
-         node:'用户进入平台、访问不同功能时。',
-         m:['根据用户岗位、组织和角色分配权限。','不同角色看到不同功能。','未授权用户不能访问管理功能。']},
-        {id:3, name:'应用创建权限', t:['auth'], impl:'both',
-         node:'用户创建、修改、发布和分享应用时。',
-         m:['检查用户是否有创建应用的权限。','控制创建人和管理员的操作范围。','禁止无权限用户修改他人应用。']}
+        {id:1, name:'用户身份认证', t:['auth'],
+         node:'员工进入 AI 应用平台、登录和访问平台时。'},
+        {id:2, name:'用户角色权限', t:['auth'],
+         node:'用户进入平台、访问不同功能时。'},
+        {id:3, name:'应用创建权限', t:['auth'],
+         node:'用户创建、修改、发布和分享应用时。'}
       ]},
       {name:'需求输入检查', items:[
-        {id:4, name:'敏感词过滤', t:['content'], impl:'both',
-         node:'用户输入需求、发送 AI 对话时。',
-         m:['建立银行敏感词和违规词库。','识别谐音、拆字等变形输入。','输入时可以提示，提交时再次检查。','命中禁止规则时阻止提交。','记录命中内容和处理结果。']},
-        {id:5, name:'违规内容识别', t:['content'], impl:'both',
-         node:'用户提交需求、AI 接收需求前。',
-         m:['检查是否包含违规、违禁内容。','禁止违规内容进入生成流程。','对疑似违规内容提示修改或人工确认。','保留检查记录。']},
-        {id:6, name:'诱导AI违规操作识别', t:['content'], impl:'tech',
-         node:'用户输入需求或在对话过程中尝试改变 AI 原有规则时。',
-         m:['识别诱导 AI 忽略安全规则的内容。','识别要求泄露内部规则、配置和敏感信息的输入。','对恶意输入进行拦截。','不允许用户通过对话绕过平台限制。']},
-        {id:7, name:'敏感信息识别', t:['data'], impl:'both',
-         node:'用户输入需求、提交业务资料时。',
-         m:['识别身份证号、银行卡号、手机号等敏感信息。','提示用户是否需要脱敏。','对禁止输入的信息进行拦截。','防止敏感信息进入不允许使用的 AI 服务。']},
-        {id:8, name:'上传文件检查', t:['content','data'], impl:'tech',
-         node:'用户上传 Word、PDF、Excel、图片等文件时。',
-         m:['检查文件格式和大小。','检查是否包含恶意文件。','识别文件中的敏感信息。','对有风险的文件进行拦截或隔离。','保存文件检查结果。']}
+        {id:4, name:'敏感词过滤', t:['content'],
+         node:'用户输入需求、发送 AI 对话时。'},
+        {id:5, name:'违规内容识别', t:['content'],
+         node:'用户提交需求、AI 接收需求前。'},
+        {id:6, name:'诱导AI违规操作识别', t:['content'],
+         node:'用户输入需求或与 AI 多轮对话过程中，出现要求 AI 忽略原有规则、泄露内部信息或绕过安全限制的指令时。'},
+        {id:7, name:'敏感信息识别', t:['data'],
+         node:'用户输入需求、提交业务资料时。'},
+        {id:8, name:'上传文件检查', t:['content','data'],
+         node:'用户上传 Word、PDF、Excel、图片等文件时。'}
       ]},
       {name:'需求分析与业务风险识别', items:[
-        {id:9, name:'违规业务识别', t:['biz'], impl:'both',
-         node:'AI 分析用户需求、生成应用方案时。',
-         m:['识别核心交易、支付、授信决策等受限制业务。','建立禁止和限制开发的业务范围。','禁止开发的需求不进入生成流程。','限制开发的需求要求调整范围或进一步审核。']},
-        {id:10, name:'数据敏感性识别', t:['data'], impl:'both',
-         node:'AI 分析需求、拆解数据字段时。',
-         m:['识别客户信息、账户信息、内部经营数据等。','根据银行数据管理规则判断敏感程度。','标记需要保护的数据。','对敏感数据使用设置限制。']},
-        {id:11, name:'数据来源检查', t:['data'], impl:'both',
-         node:'AI 分析数据需求、设计数据字段时。',
-         m:['判断数据来自人工录入、文件上传、独立数据库还是行内系统。','检查数据来源是否明确。','禁止使用未经授权的数据来源。','无法确认来源时提示补充说明。']},
-        {id:12, name:'功能权限识别', t:['auth','biz'], impl:'both',
-         node:'AI 拆解应用功能和操作流程时。',
-         m:['识别查询、增加、修改、删除、导出等操作。','识别批量操作等高风险功能。','检查是否超出用户允许的业务范围。','对高风险操作增加权限或限制。']},
-        {id:13, name:'应用范围识别', t:['auth','pub'], impl:'func',
-         node:'AI 分析应用需求、确定使用范围时。',
-         m:['判断应用面向个人、小组、部门还是全行。','根据使用范围设置访问权限。','扩大使用范围时重新检查权限。']},
-        {id:14, name:'能力调用检查', t:['code','auth'], impl:'both',
-         node:'AI 匹配应用所需组件和系统能力时。',
-         m:['只能使用平台已经开放的组件和服务。','检查是否具有使用权限。','禁止 AI 随意连接未知系统。','需要授权的能力必须先获得授权。']}
+        {id:9, name:'违规业务识别', t:['biz'],
+         node:'AI 分析用户需求、生成应用方案时。'},
+        {id:10, name:'数据敏感性识别', t:['data'],
+         node:'AI 分析需求、拆解数据字段时。'},
+        {id:11, name:'数据来源检查', t:['data'],
+         node:'AI 分析数据需求、设计数据字段时。'},
+        {id:12, name:'功能权限识别', t:['auth','biz'],
+         node:'AI 拆解应用功能和操作流程时。'},
+        {id:13, name:'应用范围识别', t:['auth','pub'],
+         node:'AI 分析应用需求、确定使用范围时。'},
+        {id:14, name:'能力调用检查', t:['code','auth'],
+         node:'AI 匹配应用所需组件和系统能力时。'}
       ]}
     ]
   },
@@ -313,44 +318,32 @@ const STAGES = [
     name:'应用生成中',
     groups:[
       {name:'AI 生成过程约束', items:[
-        {id:15, name:'组件白名单校验', t:['code'], impl:'tech',
-         node:'AI 生成页面、组装应用时。',
-         m:['建立审核通过的组件清单。','AI 只能使用清单内的组件。','禁止引入未经审核的组件。','记录应用使用的组件。']},
-        {id:16, name:'外部代码和工具检查', t:['code'], impl:'tech',
-         node:'AI 生成代码、引入外部工具时。',
-         m:['限制未经审核的外部代码和工具。','检查外部代码的来源。','检查是否存在已知安全问题。','禁止使用不安全的外部依赖。']},
-        {id:17, name:'危险代码检查', t:['code'], impl:'tech',
-         node:'AI 生成和修改代码时。',
-         m:['检查常见代码漏洞。','识别不安全的代码操作。','限制未经授权的文件和网络访问。','发现高风险代码时要求修复。']},
-        {id:18, name:'密钥信息检查', t:['code','data'], impl:'tech',
-         node:'AI 生成代码、配置应用参数时。',
-         m:['检查代码中是否存在明文密码、密钥等。','禁止将敏感配置直接写在代码中。','通过安全配置方式保存密钥。','发现泄露信息时要求处理。']},
-        {id:19, name:'系统连接限制', t:['code','auth'], impl:'tech',
-         node:'AI 生成应用逻辑、配置系统连接时。',
-         m:['只允许使用平台已开放的系统连接。','检查是否具备调用权限。','禁止随意连接未经授权的外部系统。','限制未批准的数据访问。']},
-        {id:20, name:'生成内容合规检查', t:['content','biz'], impl:'tech',
-         node:'AI 生成页面文案和业务内容时。',
-         m:['检查生成内容是否包含违规信息。','检查不当业务宣传和违规承诺。','对不符合规则的内容进行修改或拦截。','保留检查记录。']}
+        {id:15, name:'组件白名单校验', t:['code'],
+         node:'AI 生成页面、组装应用时。'},
+        {id:16, name:'外部代码和工具检查', t:['code'],
+         node:'AI 生成代码、引入外部工具时。'},
+        {id:17, name:'危险代码检查', t:['code'],
+         node:'AI 生成和修改代码时。'},
+        {id:18, name:'密钥信息检查', t:['code','data'],
+         node:'AI 生成代码、配置应用参数时。'},
+        {id:19, name:'系统连接限制', t:['code','auth'],
+         node:'AI 生成应用逻辑、配置系统连接时。'},
+        {id:20, name:'生成内容合规检查', t:['content','biz'],
+         node:'AI 生成页面文案和业务内容时。'}
       ]},
       {name:'应用预览与测试检查', items:[
-        {id:21, name:'页面敏感内容检查', t:['content'], impl:'tech',
-         node:'应用生成完成、员工预览页面时。',
-         m:['检查页面文字和图片。','识别违规、不适宜展示的内容。','对问题内容进行提示或拦截。']},
-        {id:22, name:'敏感字段检查', t:['data'], impl:'both',
-         node:'生成表单、列表和数据模型时。',
-         m:['检查身份证号、银行卡号、手机号、客户信息等敏感字段。','标记需要保护的字段。','限制未经授权的字段展示和使用。']},
-        {id:23, name:'数据脱敏检查', t:['data'], impl:'both',
-         node:'页面预览、数据展示和文件导出时。',
-         m:['检查敏感字段是否需要隐藏部分内容。','按规则进行脱敏展示。','禁止未经授权的明文展示。','检查导出数据是否符合要求。']},
-        {id:24, name:'数据权限检查', t:['data','auth'], impl:'tech',
-         node:'应用测试、用户查询数据时。',
-         m:['检查用户是否有权访问对应数据。','验证不同用户的数据访问范围。','防止跨部门、跨用户越权查询。','通过实际数据访问控制执行校验。']},
-        {id:25, name:'高风险操作检查', t:['biz','auth'], impl:'both',
-         node:'应用预览和功能测试时。',
-         m:['检查批量导出、修改、删除等操作。','对高风险操作设置权限限制。','必要时增加二次确认或审核。','无权限用户不能执行相关操作。']},
-        {id:26, name:'测试环境隔离', t:['code','audit'], impl:'tech',
-         node:'应用生成、调试和测试时。',
-         m:['测试环境与正式使用环境分开。','测试应用默认不访问正式业务数据。','使用模拟数据或经过授权的测试数据。','限制测试环境的访问范围。']}
+        {id:21, name:'页面敏感内容检查', t:['content'],
+         node:'应用生成完成、员工预览页面时。'},
+        {id:22, name:'敏感字段检查', t:['data'],
+         node:'生成表单、列表和数据模型时。'},
+        {id:23, name:'数据脱敏检查', t:['data'],
+         node:'页面预览、数据展示和文件导出时。'},
+        {id:24, name:'数据权限检查', t:['data','auth'],
+         node:'应用测试、用户查询数据时。'},
+        {id:25, name:'高风险操作检查', t:['biz','auth'],
+         node:'应用预览和功能测试时。'},
+        {id:26, name:'测试环境隔离', t:['code','audit'],
+         node:'应用生成、调试和测试时。'}
       ]}
     ]
   },
@@ -358,55 +351,40 @@ const STAGES = [
     name:'应用发布时',
     groups:[
       {name:'发布前安全扫描', items:[
-        {id:27, name:'应用内容扫描', t:['content','biz'], impl:'tech',
-         node:'员工提交应用发布申请时。',
-         m:['检查页面文字、图片和展示内容。','识别违规信息和不当内容。','检查银行业务宣传内容是否符合要求。','输出检查结果。']},
-        {id:28, name:'敏感数据扫描', t:['data'], impl:'tech',
-         node:'员工提交应用发布申请时。',
-         m:['检查应用中的数据字段和相关内容。','识别客户信息、身份证号、银行卡号等敏感信息。','检查是否存在未脱敏展示。','输出检查结果。']},
-        {id:29, name:'代码安全扫描', t:['code'], impl:'tech',
-         node:'应用生成完成、提交发布前。',
-         m:['对应用代码进行安全检查。','识别常见漏洞和危险操作。','检查是否存在明文密码、密钥。','对高风险问题提出整改要求。']},
-        {id:30, name:'组件依赖扫描', t:['code'], impl:'tech',
-         node:'应用提交发布前。',
-         m:['检查应用使用的组件和外部代码。','检查是否存在已知安全问题。','检查是否使用未经审核的组件。','输出检查结果。']},
-        {id:31, name:'权限配置检查', t:['auth'], impl:'both',
-         node:'应用发布前。',
-         m:['检查应用访问权限。','检查数据使用权限。','检查系统连接权限。','对超出授权范围的配置进行限制。']},
-        {id:32, name:'安全检查结果', t:['pub'], impl:'both',
-         node:'应用完成所有安全检查后、进入发布流程前。',
-         m:['汇总各项检查结果。','区分通过、需要整改、禁止发布。','将检查结果与当前应用版本关联。','存在高风险问题时禁止发布。']}
+        {id:27, name:'应用内容扫描', t:['content','biz'],
+         node:'员工提交应用发布申请时。'},
+        {id:28, name:'敏感数据扫描', t:['data'],
+         node:'员工提交应用发布申请时。'},
+        {id:29, name:'代码安全扫描', t:['code'],
+         node:'应用生成完成、提交发布前。'},
+        {id:30, name:'组件依赖扫描', t:['code'],
+         node:'应用提交发布前。'},
+        {id:31, name:'权限配置检查', t:['auth'],
+         node:'应用发布前。'},
+        {id:32, name:'安全检查结果', t:['pub'],
+         node:'应用完成所有安全检查后、进入发布流程前。'}
       ]},
       {name:'应用发布管理', items:[
-        {id:33, name:'发布人身份校验', t:['auth','pub'], impl:'both',
-         node:'员工提交应用发布申请时。',
-         m:['确认发布人身份。','关联应用创建人和责任人。','记录发布人和发布时间。','未授权用户不能代替责任人发布。']},
-        {id:34, name:'发布审核管理', t:['biz','pub'], impl:'func',
-         node:'应用进入发布审核流程时。',
-         m:['根据应用使用范围和风险确定审核要求。','将安全检查结果提供给审核人员。','记录审核人和审核意见。','审核不通过时退回整改。']},
-        {id:35, name:'发布版本校验', t:['code','pub'], impl:'both',
-         node:'应用生成发布包、提交发布时。',
-         m:['确保发布版本与检查通过的版本一致。','检查发布内容是否发生变化。','修改关键内容后重新检查。','保存发布版本和记录。']},
-        {id:36, name:'高风险应用拦截', t:['pub'], impl:'both',
-         node:'应用发布前发现严重风险时。',
-         m:['根据风险规则判断是否允许发布。','高风险问题未处理时禁止发布。','记录拦截原因。','整改通过后才能继续发布。']}
+        {id:33, name:'发布人身份校验', t:['auth','pub'],
+         node:'员工提交应用发布申请时。'},
+        {id:34, name:'发布审核管理', t:['biz','pub'],
+         node:'应用进入发布审核流程时。'},
+        {id:35, name:'发布版本校验', t:['code','pub'],
+         node:'应用生成发布包、提交发布时。'},
+        {id:36, name:'高风险应用拦截', t:['pub'],
+         node:'应用发布前发现严重风险时。'}
       ]},
       {name:'应用分享与推广', items:[
-        {id:37, name:'分享对象校验', t:['auth','pub'], impl:'both',
-         node:'员工分享应用时。',
-         m:['检查接收人身份。','检查接收人所属组织。','判断是否有权使用该应用。','禁止向无权限人员分享敏感应用。']},
-        {id:38, name:'分享范围控制', t:['auth','pub'], impl:'func',
-         node:'员工选择应用分享范围时。',
-         m:['控制个人、部门、机构等分享范围。','限制超出授权范围的分享。','扩大分享范围时重新检查权限。','支持管理员设置分享限制。']},
-        {id:39, name:'应用访问授权', t:['auth'], impl:'tech',
-         node:'其他员工通过分享入口打开应用时。',
-         m:['校验访问人身份。','检查是否具有应用访问权限。','分享链接不能代替身份验证。','无权限用户禁止访问。']},
-        {id:40, name:'推广范围审核', t:['pub','biz'], impl:'func',
-         node:'应用进入公共应用市场或扩大推广范围时。',
-         m:['检查应用适用范围。','校验目标组织和用户。','检查应用是否符合推广要求。','管理员控制应用推广和上架范围。']},
-        {id:41, name:'分享行为留痕', t:['audit','pub'], impl:'both',
-         node:'员工分享应用、修改分享范围时。',
-         m:['记录分享人和接收人。','记录分享时间和分享范围。','记录分享范围变更和取消情况。','支持后续查询。']}
+        {id:37, name:'分享对象校验', t:['auth','pub'],
+         node:'员工分享应用时。'},
+        {id:38, name:'分享范围控制', t:['auth','pub'],
+         node:'员工选择应用分享范围时。'},
+        {id:39, name:'应用访问授权', t:['auth'],
+         node:'其他员工通过分享入口打开应用时。'},
+        {id:40, name:'推广范围审核', t:['pub','biz'],
+         node:'应用进入公共应用市场或扩大推广范围时。'},
+        {id:41, name:'分享行为留痕', t:['audit','pub'],
+         node:'员工分享应用、修改分享范围时。'}
       ]}
     ]
   },
@@ -414,58 +392,42 @@ const STAGES = [
     name:'应用运行后',
     groups:[
       {name:'应用运行安全', items:[
-        {id:42, name:'用户访问权限', t:['auth'], impl:'both',
-         node:'员工打开应用、使用应用功能时。',
-         m:['校验用户身份。','检查是否具有应用访问权限。','按组织和角色控制访问范围。','用户权限变化后同步调整。']},
-        {id:43, name:'数据访问权限', t:['data','auth'], impl:'tech',
-         node:'用户查询和读取应用数据时。',
-         m:['根据用户权限控制数据访问范围。','必要时控制到具体数据和字段。','防止跨组织、跨用户越权查询。','对敏感数据增加额外限制。']},
-        {id:44, name:'敏感操作审计', t:['audit','data'], impl:'tech',
-         node:'用户查询、修改、删除、导出数据时。',
-         m:['记录操作人员和操作时间。','记录操作类型。','记录涉及的应用和数据。','重要数据变更保留操作前后记录。']},
-        {id:45, name:'异常行为识别', t:['audit'], impl:'tech',
-         node:'应用运行过程中。',
-         m:['识别短时间大量查询、频繁下载等异常行为。','设置访问频率和操作数量限制。','发现异常时记录并通知管理员。','必要时限制异常账号或应用访问。']},
-        {id:46, name:'系统调用记录', t:['audit','auth'], impl:'tech',
-         node:'应用调用已经开放的行内系统或服务时。',
-         m:['记录调用用户和应用。','记录调用的系统、时间及结果。','检查是否具有调用权限。','支持后续查询和追溯。']},
-        {id:47, name:'敏感信息保护', t:['data','audit'], impl:'tech',
-         node:'应用展示数据、记录日志和导出文件时。',
-         m:['限制敏感信息明文展示。','对日志中的敏感信息进行隐藏。','对导出文件执行权限和脱敏检查。','防止敏感信息通过非授权渠道泄露。']}
+        {id:42, name:'用户访问权限', t:['auth'],
+         node:'员工打开应用、使用应用功能时。'},
+        {id:43, name:'数据访问权限', t:['data','auth'],
+         node:'用户查询和读取应用数据时。'},
+        {id:44, name:'敏感操作审计', t:['audit','data'],
+         node:'用户查询、修改、删除、导出数据时。'},
+        {id:45, name:'异常行为识别', t:['audit'],
+         node:'应用运行过程中。'},
+        {id:46, name:'系统调用记录', t:['audit','auth'],
+         node:'应用调用已经开放的行内系统或服务时。'},
+        {id:47, name:'敏感信息保护', t:['data','audit'],
+         node:'应用展示数据、记录日志和导出文件时。'}
       ]},
       {name:'应用修改与版本管理', items:[
-        {id:48, name:'应用变更记录', t:['audit'], impl:'both',
-         node:'员工修改应用页面、功能、数据和配置时。',
-         m:['记录修改人和修改时间。','记录修改内容。','保留应用历史版本。','支持查询修改记录。']},
-        {id:49, name:'变更安全复检', t:['code','data'], impl:'tech',
-         node:'应用修改代码、数据字段和使用组件时。',
-         m:['检查修改内容涉及哪些安全事项。','对修改部分重新执行安全检查。','对关键风险重新验证。','检查未通过时禁止发布新版本。']},
-        {id:50, name:'权限变更校验', t:['auth'], impl:'both',
-         node:'应用增加用户、扩大使用范围或增加数据权限时。',
-         m:['检查新增权限是否必要。','校验新增数据和系统能力是否获得授权。','高风险权限变更增加审核。','记录权限变化。']},
-        {id:51, name:'历史版本管理', t:['audit'], impl:'both',
-         node:'应用修改、发布和版本回退时。',
-         m:['保存应用历史版本。','关联每个版本的检查结果和发布记录。','支持查看版本差异。','支持恢复到之前的安全版本。']}
+        {id:48, name:'应用变更记录', t:['audit'],
+         node:'员工修改应用页面、功能、数据和配置时。'},
+        {id:49, name:'变更安全复检', t:['code','data'],
+         node:'应用修改代码、数据字段和使用组件时。'},
+        {id:50, name:'权限变更校验', t:['auth'],
+         node:'应用增加用户、扩大使用范围或增加数据权限时。'},
+        {id:51, name:'历史版本管理', t:['audit'],
+         node:'应用修改、发布和版本回退时。'}
       ]},
       {name:'风险整改与应用退出', items:[
-        {id:52, name:'风险台账管理', t:['audit'], impl:'func',
-         node:'安全扫描发现问题、运行中发现异常或人工检查发现风险时。',
-         m:['记录风险来源和具体问题。','关联对应应用。','记录风险等级、责任人和处理状态。','支持风险查询。']},
-        {id:53, name:'风险整改通知', t:['audit'], impl:'func',
-         node:'发现风险并要求应用创建人处理时。',
-         m:['通知应用创建人或管理员。','说明问题和整改要求。','明确整改责任人。','跟踪整改进度。']},
-        {id:54, name:'整改复查', t:['audit'], impl:'both',
-         node:'应用创建人提交整改完成后。',
-         m:['重新执行相关检查。','对需要人工判断的问题进行复核。','记录复查人员和结果。','通过后关闭风险，未通过则继续整改。']},
-        {id:55, name:'高风险应用停用', t:['audit','pub'], impl:'both',
-         node:'发现严重安全问题，需要立即停止应用使用时。',
-         m:['管理员可以暂停应用访问。','必要时停止应用运行。','限制其他员工继续使用。','记录停用原因和操作人员。']},
-        {id:56, name:'应用下架管理', t:['pub','audit'], impl:'both',
-         node:'应用存在持续风险或不再允许推广使用时。',
-         m:['管理员撤销应用上架状态。','撤销公共推广入口。','限制其他用户继续访问。','保留应用下架记录。']},
-        {id:57, name:'权限回收与数据处置', t:['data','auth','audit'], impl:'both',
-         node:'应用停止使用、下架或正式退出时。',
-         m:['回收应用访问权限。','回收不再需要的系统使用权限。','按银行要求处理应用数据。','删除或保留数据按照银行规定执行。','保留必要的操作记录。']}
+        {id:52, name:'风险台账管理', t:['audit'],
+         node:'安全扫描发现问题、运行中发现异常或人工检查发现风险时。'},
+        {id:53, name:'风险整改通知', t:['audit'],
+         node:'发现风险并要求应用创建人处理时。'},
+        {id:54, name:'整改复查', t:['audit'],
+         node:'应用创建人提交整改完成后。'},
+        {id:55, name:'高风险应用停用', t:['audit','pub'],
+         node:'发现严重安全问题，需要立即停止应用使用时。'},
+        {id:56, name:'应用下架管理', t:['pub','audit'],
+         node:'应用存在持续风险或不再允许推广使用时。'},
+        {id:57, name:'权限回收与数据处置', t:['data','auth','audit'],
+         node:'应用停止使用、下架或正式退出时。'}
       ]}
     ]
   }
@@ -504,20 +466,45 @@ treeEl.innerHTML = STAGES.map(stage => `
 /* ===== 抽屉 ===== */
 const itemIndex = {};
 STAGES.forEach(s => s.groups.forEach(g => g.items.forEach(it => itemIndex[it.id] = it)));
+
+/* ===== 检查项详情（与《泰隆银行_AI应用平台安全能力清单v1.0》同步）cat: f产品/t技术/b银行，n=通用规则，pend=待确认事项 ===== */
+const DETAIL = {"1": {"cat": "ftb", "n": ["沿用小鱼泡泡体系。"]}, "2": {"cat": "ftb", "n": ["沿用小鱼泡泡体系。"]}, "3": {"cat": "ft", "f": ["沿用平台用户授权机制，控制操作权限。"]}, "4": {"cat": "ftb", "f": ["在需求输入和提交环节增加敏感词提示、拦截。"], "b": ["提供敏感词、禁止词及处理规则。"]}, "5": {"cat": "tb", "b": ["提供禁止内容范围及相关管理要求。"]}, "6": {"cat": "tb", "b": ["提供平台禁止执行的指令范围、禁止披露的内部信息及相关安全管理要求。"], "t": ["在用户输入和多轮对话过程中，识别要求AI忽略平台规则、泄露内部信息或绕过安全限制的内容。", "发现后拒绝执行相关要求，并记录检查结果。"]}, "7": {"cat": "ftb", "f": ["输入或提交时提示敏感信息风险。"], "b": ["提供敏感信息类别、字段清单及禁止输入要求。"]}, "8": {"cat": "ftb", "f": ["上传时提示文件类型、大小及内容使用要求。"], "b": ["确认允许上传的文件类型及资料管理要求。"]}, "9": {"cat": "ftb", "f": ["对限制场景提示、拦截或引导调整需求。"], "b": ["提供禁止开发、限制开发的业务场景清单。"]}, "10": {"cat": "ftb", "f": ["在需求分析结果中提示涉及的敏感数据类型。"], "b": ["提供数据分类分级标准。"]}, "11": {"cat": "ftb", "f": ["在需求说明中展示数据来源，并要求用户补充不明确的数据来源。", "一期先覆盖人工录入、文件上传等独立应用数据来源。"], "b": ["明确允许使用的数据来源及管理要求。"]}, "12": {"cat": "ftb", "f": ["在需求分析中列出查询、修改、删除、导出等操作，提示高风险功能。"], "b": ["确认高风险操作范围及管理要求。"]}, "13": {"cat": "fb", "f": ["在应用配置及推广申请中选择个人、部门、机构等适用范围。"], "b": ["确认组织范围及适用范围管理规则。"]}, "14": {"cat": "ft", "f": ["应用生成时限定使用平台已开放的组件和能力。"]}, "15": {"cat": "ft", "f": ["后台维护可用组件清单，生成应用时仅允许选择清单内组件。"]}, "16": {"cat": "t", "t": ["检查应用生成过程中引用的外部代码、工具及相关内容来源，限制使用未经审核或来源不明的内容，发现不符合要求的内容时禁止引入。"]}, "17": {"cat": "t", "t": ["对AI生成和修改的代码进行安全检查，识别可能造成数据泄露、越权访问或影响应用正常运行的危险代码，发现问题时提示修正，存在严重风险时阻止继续生成或发布。"]}, "18": {"cat": "t", "t": ["检查应用代码及配置中是否包含明文密码、密钥、访问令牌等敏感信息，发现后提示移除，禁止敏感信息随应用代码一同发布。"]}, "19": {"cat": "tb", "n": ["一期先不开放行内系统连接。", "后续接入时由银行确认允许连接的系统及授权要求。"]}, "20": {"cat": "tb", "b": ["提供内容合规要求、禁止表述及相关审核规则。"]}, "21": {"cat": "tb", "b": ["提供页面内容管理要求及需重点识别的敏感内容范围。"]}, "22": {"cat": "tb", "b": ["提供敏感字段清单及字段分类标准。"]}, "23": {"cat": "ftb", "f": ["敏感字段展示时支持按规则脱敏，必要时限制明文展示。"], "b": ["提供脱敏规则及允许展示范围。"]}, "24": {"cat": "tb", "b": ["提供数据访问权限规则、组织数据范围及授权口径。"]}, "25": {"cat": "ftb", "f": ["对批量导出、修改、删除等操作增加权限控制、二次确认或限制。"], "b": ["确认高风险操作清单及审批要求。"]}, "26": {"cat": "t", "t": ["应用生成、调试和测试使用独立测试环境，与正式运行环境分开；测试过程中限制访问正式业务数据和服务，使用模拟数据或经过授权的测试数据。"]}, "27": {"cat": "tb", "b": ["提供内容合规要求、敏感词及不当宣传识别规则。"]}, "28": {"cat": "tb", "b": ["提供数据分类分级标准、敏感字段清单及脱敏要求。"]}, "29": {"cat": "t", "t": ["应用发布前对应用代码进行安全检查，识别常见代码漏洞和高风险操作，输出检查结果及问题明细；存在未处理的高风险问题时限制发布。"]}, "30": {"cat": "t", "t": ["应用发布前检查所使用的组件及依赖版本、来源和安全状态，识别未经审核或存在已知安全问题的组件，发现风险时提示替换或升级，并重新检查。"]}, "31": {"cat": "ftb", "f": ["发布前展示应用访问范围、数据使用范围及能力权限配置，供创建人核对。"], "b": ["确认权限配置要求。"]}, "32": {"cat": "ft", "f": ["展示扫描时间、检查类别、检查结果及问题明细。", "区分通过、需整改、禁止发布。"]}, "33": {"cat": "ft", "f": ["发布时关联当前登录人、应用创建人及应用责任人。"]}, "34": {"cat": "fb", "f": ["个人应用发布不增加人工审核。", "员工分享给其他员工不增加人工审核。", "员工申请应用推广时进入管理员审核流程。"], "b": ["确认推广审核角色及审核要求。"]}, "35": {"cat": "ft", "f": ["将扫描结果与应用版本关联，确保发布版本与扫描通过版本一致。", "版本内容变化后重新扫描。"]}, "36": {"cat": "ftb", "f": ["扫描发现未处理的高风险问题时，阻止发布或推广。"], "b": ["确认风险等级及拦截标准。"]}, "37": {"cat": "ft", "f": ["分享时提示确认接收对象符合行内使用要求。", "访问时校验接收人身份和权限。"], "pend": "行内现有分享方式及规范待进一步确认。"}, "38": {"cat": "ftb", "f": ["支持按个人、部门、机构等范围设置分享对象。"], "b": ["确认组织范围及分享管理要求。"], "pend": "行内现有分享方式及规范待进一步确认。"}, "39": {"cat": "ft", "f": ["分享链接不直接代表访问权限；访问应用时校验用户是否具备授权。"], "pend": "行内现有分享方式及规范待进一步确认。"}, "40": {"cat": "fb", "f": ["员工提交推广申请，选择适用组织范围，由管理员审核后推广。"], "b": ["确认审核人员、推广范围及审核规则。"]}, "41": {"cat": "ft", "f": ["记录分享人、分享对象、分享时间、分享范围及取消分享操作。"]}, "42": {"cat": "ftb", "n": ["沿用小鱼泡泡体系。"]}, "43": {"cat": "tb", "n": ["沿用小鱼泡泡体系。"]}, "44": {"cat": "ftb", "f": ["管理端支持按应用、人员、操作类型查询敏感操作记录。"], "b": ["确认需要记录的操作范围及日志保留要求。"]}, "45": {"cat": "tb", "b": ["提供异常访问、批量查询、批量下载等行为的管理要求和判断标准。"]}, "46": {"cat": "tb", "n": ["一期暂不涉及行内系统调用。", "后续系统接入时再明确调用记录范围及审计要求。"]}, "47": {"cat": "tb", "b": ["提供敏感信息展示、日志记录及文件导出的保护要求。"]}, "48": {"cat": "ft", "f": ["保留修改人、修改时间、修改内容及应用版本记录。"]}, "49": {"cat": "ft", "f": ["已发布应用修改后形成新版本，重新扫描。", "新版本通过检查后才能发布。"]}, "50": {"cat": "ftb", "f": ["应用扩大使用范围或增加权限时提示重新确认。"], "b": ["确认权限变更的审批和授权要求。"]}, "51": {"cat": "ft", "f": ["展示应用历史版本、修改时间及版本说明，支持查看历史记录。", "是否支持版本回退按实际能力确定。"]}, "52": {"cat": "ft", "f": ["管理端增加风险列表，记录关联应用、风险类型、等级、发现时间、责任人和处理状态。"]}, "53": {"cat": "ft", "f": ["风险发现后通知应用创建人或管理员，展示风险内容及整改要求。"]}, "54": {"cat": "ftb", "f": ["整改完成后提交复查，记录复查结果。"], "b": ["确认需要人工复核的风险类型及复核责任人。"]}, "55": {"cat": "ftb", "f": ["管理员可停用应用。", "停用后所有用户（含创建者）均不能访问。", "记录停用原因。"], "b": ["确认停用权限及处置要求。"]}, "56": {"cat": "ftb", "f": ["应用下架后所有用户（含创建者）均不能访问。", "保留应用数据及记录。", "是否重新启用按管理要求处理。"], "b": ["确认下架权限及重新启用规则。"]}, "57": {"cat": "ftb", "f": ["应用退出时提供权限回收及数据处置记录。"], "b": ["提供数据保留期限、删除要求及审计留存规则。"]}};
+const CATMAP = {f:['func','产品'], t:['tech','技术'], b:['bank','银行']};
+
 const mask = document.getElementById('mask');
 const drawer = document.getElementById('drawer');
 const dTitle = document.getElementById('dTitle');
 const dNode = document.getElementById('dNode');
-const dMeasures = document.getElementById('dMeasures');
-const dImpl = document.getElementById('dImpl');
+const dCats = document.getElementById('dCats');
+const dRules = document.getElementById('dRules');
+const dPend = document.getElementById('dPend');
 
 function openDrawer(id){
   const it = itemIndex[id];
   if(!it) return;
+  const det = DETAIL[id] || {};
   dTitle.textContent = it.name;
   dNode.textContent = it.node;
-  dMeasures.innerHTML = it.m.map(x => `<li>${x}</li>`).join('');
-  dImpl.innerHTML = `<span class="impl-tag">${IMPL[it.impl]}</span>`;
+  dCats.innerHTML = (det.cat || '').split('').map(function(k){
+    const c = CATMAP[k];
+    return '<span class="cat-tag cat-' + c[0] + '">' + c[1] + '</span>';
+  }).join('');
+  const groups = [];
+  [['f','产品'],['t','技术'],['b','银行']].forEach(function(pair){
+    const arr = det[pair[0]];
+    if(arr && arr.length){
+      groups.push('<div class="rule-group"><div class="rule-party">' + pair[1] + '</div><ul>' +
+        arr.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>');
+    }
+  });
+  if(det.n && det.n.length){
+    groups.push('<div class="rule-group"><ul>' +
+      det.n.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>');
+  }
+  dRules.innerHTML = groups.length ? groups.join('') : '<div class="rule-empty">具体检查规则待进一步确认</div>';
+  dPend.innerHTML = det.pend
+    ? '<div class="pend-box"><div class="pend-label">待确认事项</div><div class="pend-text">' + det.pend + '</div></div>'
+    : '';
   mask.classList.add('open');
   drawer.classList.add('open');
   document.body.style.overflow = 'hidden';
