@@ -153,7 +153,8 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .detail-stats{display:flex;gap:12px;margin:14px 0 16px;padding:12px 8px;background:#F7F9FE;border-radius:10px}
 .detail-stats .ds{flex:1;text-align:center}
 .ds-val{font-size:15px;font-weight:600;color:var(--text-1)}
-.ds-lbl{font-size:11px;color:var(--text-3);margin-top:2px}
+.ds{position:relative;cursor:default}
+.ds:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1D2129;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:40;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .di-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:8px}
 .di-row span:first-child{color:var(--text-3)}
 .detail-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
@@ -208,7 +209,8 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .proj-body{padding:10px 14px 12px;position:relative}
 .proj-name{font-size:13px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .proj-meta{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:8px;margin-top:5px}
-.rename-input{width:100%;font-size:13px;font-weight:600;padding:2px 6px;border:1.5px solid var(--primary);border-radius:4px;outline:none;font-family:inherit;color:var(--text-1)}
+.proj-desc{font-size:11px;color:var(--text-3);margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;cursor:default}
+.proj-desc:hover::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);background:#1D2129;color:#fff;padding:7px 10px;border-radius:6px;font-size:11px;line-height:1.6;white-space:normal;width:230px;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .proj-empty{padding:90px 0;text-align:center;color:var(--text-3);font-size:13px}
 .proj-empty .e-ico{font-size:40px;margin-bottom:12px;opacity:.4}
 .tag-danger{background:#FFF1F0;color:var(--danger)}
@@ -1337,6 +1339,7 @@ function renderMarketCards(list,source){
       </div>
       <div class="proj-body">
         <div class="proj-name">${a.name}</div>
+        ${a.desc?`<div class="proj-desc" data-tip="${(a.desc||'').replace(/"/g,'&quot;')}">${a.desc}</div>`:''}
         <div class="proj-meta">
           <span class="m-creator">${a.isAdmin?'👤 管理员':'👤 '+a.creator}</span>
           <span class="m-stats">${statIcons(a)}</span>
@@ -1438,9 +1441,9 @@ function pageDetail(){
         <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-top:12px">${a.desc}</div>
         <div class="di-row" style="margin-top:14px"><span>创作者</span><strong>${a.isAdmin?'管理员':a.creator}</strong></div>
         <div class="detail-stats">
-          <div class="ds" title="浏览次数"><div class="ds-val">👁 ${a.views}</div></div>
-          <div class="ds" title="使用次数"><div class="ds-val">▶ ${a.uses}</div></div>
-          <div class="ds" title="转发次数"><div class="ds-val">↗ ${a.forwards}</div></div>
+          <div class="ds" data-tip="浏览次数"><div class="ds-val">👁 ${a.views}</div></div>
+          <div class="ds" data-tip="使用次数"><div class="ds-val">▶ ${a.uses}</div></div>
+          <div class="ds" data-tip="分享次数"><div class="ds-val">↗ ${a.forwards}</div></div>
         </div>
         <div class="detail-actions">
           <button class="btn btn-primary" style="padding:11px 0;font-size:14px" onclick="openAppInNewTab()">🚀 访问应用</button>
@@ -1514,18 +1517,14 @@ function shareCanvas(){
 
 /* ============ 分享应用弹窗（按分享状态动态渲染） ============ */
 const ORG_TREE={name:'全行',count:200,children:[
-  {name:'杭州分行',count:120,children:[
-    {name:'城东支行',count:36},
-    {name:'城西支行',count:42},
-    {name:'零售金融部',count:42}]},
-  {name:'宁波分行',count:80,children:[
-    {name:'江北支行',count:45},
+  {name:'杭州分行',count:120,people:['刘洋'],children:[
+    {name:'城东支行',count:36,people:['张晓']},
+    {name:'城西支行',count:42,people:['李强']},
+    {name:'零售金融部',count:42,people:['王芳']}]},
+  {name:'宁波分行',count:80,people:['赵敏'],children:[
+    {name:'江北支行',count:45,people:['陈晨']},
     {name:'公司业务部',count:35}]}
 ]};
-const SHARE_PEOPLE=[
-  {name:'张晓',org:'城东支行'},{name:'李强',org:'城西支行'},{name:'王芳',org:'零售金融部'},
-  {name:'陈晨',org:'江北支行'},{name:'赵敏',org:'宁波分行'},{name:'刘洋',org:'杭州分行'}
-];
 let _share=null;
 function shareModeOf(app){
   const s=app.shareStatus||'none';
@@ -1572,6 +1571,14 @@ function renderOrgNode(node,depth,mode){
     </div>`;
   }
   if(hasKids&&expanded) html+=node.children.map(c=>renderOrgNode(c,depth+1,mode)).join('');
+  (node.people||[]).forEach(p=>{
+    const match=!_share.kw||p.includes(_share.kw)||node.name.includes(_share.kw);
+    if(_share.kw&&!match) return;
+    html+=`<div class="scope-node scope-person" style="padding-left:${depth*16+18}px">
+      <span class="scope-caret"></span>
+      <label class="scope-label"><input type="checkbox" ${_share.selPeople.has(p)?'checked':''} ${mode==='adjusting'?'disabled':''} onchange="togglePerson('${p}',this.checked)"><span>👤 ${p}</span></label>
+    </div>`;
+  });
   return html;
 }
 function renderShareModal(){
@@ -1589,9 +1596,7 @@ function renderShareModal(){
       <div class="share-left">
         <div style="font-size:13px;font-weight:600;margin-bottom:8px">选择分享范围</div>
         <div class="proj-search" style="margin-bottom:8px"><span class="s-ico">🔍</span><input id="shareKw" placeholder="搜索组织/人员" value="${_share.kw}" oninput="shareSearch(this.value)" style="width:100%"></div>
-        <div id="shareTree" class="scope-tree"></div>
-        <div style="font-size:13px;font-weight:600;margin:10px 0 6px">具体人员</div>
-        <div id="sharePeople" class="scope-people"></div>
+        <div id="shareTree" class="scope-tree" style="max-height:280px"></div>
       </div>
       <div class="share-right">
         <div style="font-size:13px;font-weight:600;margin-bottom:8px" id="shareSelCount">已选范围（0）</div>
@@ -1658,10 +1663,6 @@ function renderShareModal(){
   }
   // 渲染树/人员/chips
   $('#shareTree').innerHTML=renderOrgNode(ORG_TREE,0,_share.mode);
-  $('#sharePeople').innerHTML=SHARE_PEOPLE
-    .filter(p=>!_share.kw||p.name.includes(_share.kw)||p.org.includes(_share.kw))
-    .map(p=>`<label class="scope-person"><input type="checkbox" ${_share.selPeople.has(p.name)?'checked':''} ${mode==='adjusting'?'disabled':''} onchange="togglePerson('${p.name}',this.checked)"><span>${p.name}</span><span class="p-org">${p.org}</span></label>`).join('')
-    ||'<div style="font-size:12px;color:var(--text-4);padding:4px 0">无匹配人员</div>';
   const chips=[..._share.selOrgs,..._share.selPeople].map(n=>`<span class="scope-chip">${n}<span onclick="removeScope('${n}')">×</span></span>`).join('');
   $('#shareChips').innerHTML=chips||'<span style="font-size:12px;color:var(--text-4)">暂未选择分享范围</span>';
   $('#shareSelCount').textContent=`已选范围（${_share.selOrgs.size+_share.selPeople.size}）`;
@@ -1688,11 +1689,11 @@ function estimateShareCount(){
     if(selfSelected&&!ancestorSelected) total+=node.count;
     const childCovered=ancestorSelected||selfSelected;
     if(childCovered) covered.add(node.name);
+    (node.people||[]).forEach(p=>{
+      if(_share.selPeople.has(p)&&!childCovered) total+=1;
+    });
     (node.children||[]).forEach(c=>walk(c,childCovered));
   })(ORG_TREE,false);
-  SHARE_PEOPLE.forEach(p=>{
-    if(_share.selPeople.has(p.name)&&!covered.has(p.org)) total+=1;
-  });
   return total;
 }
 function createShareRecord(app,type,scope,count,prev){
@@ -1707,19 +1708,15 @@ function createShareRecord(app,type,scope,count,prev){
 function submitFirstShare(){
   if(!_share.selOrgs.size&&!_share.selPeople.size){showToast('请先选择分享范围','warning');return;}
   const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
-  openModal('确认分享申请',`
-    <div style="font-size:13px;color:var(--text-2);line-height:1.8">本次分享预计覆盖 <strong style="color:var(--primary)">${count}</strong> 名员工，审核通过后，所选范围内的员工即可使用该应用。是否确认提交？</div>`,
-    ()=>{
-      runScan(app,'canvas',()=>{
-        createShareRecord(app,'首次分享',scope,count,null);
-        app.shareStatus='审核中';
-        app.lastApply={scope,count,time:fmtNow()};
-        showToast('安全扫描通过，分享申请已提交','success');
-        $('#shareScopeMask').classList.remove('open');
-        _share=null;
-        renderPage();
-      });
-    },{okLabel:'确认提交'});
+  runScan(app,'canvas',()=>{
+    createShareRecord(app,'首次分享',scope,count,null);
+    app.shareStatus='审核中';
+    app.lastApply={scope,count,time:fmtNow()};
+    showToast('安全扫描通过，分享申请已提交','success');
+    $('#shareScopeMask').classList.remove('open');
+    _share=null;
+    renderPage();
+  });
 }
 function submitAdjustShare(){
   const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
@@ -1880,9 +1877,8 @@ function renderProjGrid(){
         ${shieldHtml(a,{cls:'',onclick:`event.stopPropagation();openScanModal('${a.id}','card')`})}
       </div>
       <div class="proj-body">
-        ${STATE.renamingAppId===a.id
-          ?`<input class="rename-input" value="${a.name}" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();saveRenameApp('${a.id}',this)}else if(event.key==='Escape'){cancelRenameApp()}" onblur="saveRenameApp('${a.id}',this)">`
-          :`<div class="proj-name">${a.name}</div>`}
+        <div class="proj-name">${a.name}</div>
+        ${a.desc?`<div class="proj-desc" data-tip="${(a.desc||'').replace(/"/g,'&quot;')}">${a.desc}</div>`:''}
         <div class="proj-meta">
           <span class="tag ${STATUS_CLS[displayStatus(a)]||'tag-gray'}">${displayStatus(a)}</span>
           ${shareTagHtml(a)}
@@ -2016,7 +2012,7 @@ function renderRecDrawer(){
       </div>`;
   $('#recDrawerBody').innerHTML=`
     <div class="dhead">
-      <div class="dtitle">分享申请详情</div>
+      <div class="dtitle">分享详情</div>
       <span class="dclose" onclick="closeRecordDrawer()">×</span>
     </div>
     <div class="dbody">
@@ -2028,6 +2024,7 @@ function renderRecDrawer(){
         ${kv('申请时间',(r.applyTime||'—').slice(0,16))}
         ${kv('分享范围',scopeText(r.scope))}
         ${kv('分享人数',r.count+' 人')}
+        ${kv('应用简介',a.desc||'—')}
       </div>
       ${compareBlock}
       <div class="sec">审核信息</div>
@@ -2064,7 +2061,7 @@ function toggleCardMenu(e,id){
   const a=DATA.apps.find(x=>x.id===id);
   const canDel=a&&(a.status==='草稿'||a.status==='已下架');
   menu.innerHTML=`
-    <div class="card-menu-item" onclick="menuAction('rename','${id}')">编辑标题</div>
+    <div class="card-menu-item" onclick="menuAction('edit','${id}')">编辑</div>
     <div class="card-menu-item ${canDel?'danger':'disabled'}" onclick="${canDel?`menuAction('del','${id}')`:''}">删除应用</div>`;
   const r=e.currentTarget.getBoundingClientRect();
   menu.classList.add('open');
@@ -2080,29 +2077,35 @@ function closeCardMenu(){
 
 function menuAction(act,id){
   closeCardMenu();
-  if(act==='rename') startRenameApp(id);
+  if(act==='edit') openEditAppModal(id);
   if(act==='del') confirmDeleteApp(id);
 }
 
-function startRenameApp(id){
-  STATE.renamingAppId=id;
-  refreshProjGrid();
+/* 编辑应用弹窗（标题+简介） */
+function openEditAppModal(id){
+  const a=DATA.apps.find(x=>x.id===id);
+  if(!a) return;
+  openModal('编辑应用',`
+    <div style="margin-bottom:16px">
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:6px"><span style="color:var(--danger)">*</span> 应用标题</div>
+      <input id="editAppName" value="${a.name}" placeholder="请输入应用标题" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;outline:none">
+    </div>
+    <div>
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:6px">应用简介</div>
+      <textarea id="editAppDesc" placeholder="请输入应用简介" rows="4" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;resize:vertical;font-family:inherit;outline:none">${a.desc||''}</textarea>
+    </div>
+  `,()=>{
+    const name=$('#editAppName').value.trim();
+    if(!name){showToast('请输入应用标题','warning');return false;}
+    a.name=name;
+    a.desc=$('#editAppDesc').value.trim();
+    a.updatedAt=fmtNow();
+    showToast('已保存','success');
+    renderPage();
+  },{width:'520px',okLabel:'保存'});
 }
 
-function saveRenameApp(id,input){
-  const v=(input&&input.value||'').trim();
-  if(v){
-    const a=DATA.apps.find(x=>x.id===id);
-    if(a&&v!==a.name){a.name=v;a.updatedAt=fmtNow();showToast('标题已修改','success');}
-  }
-  STATE.renamingAppId=null;
-  refreshProjGrid();
-}
-
-function cancelRenameApp(){
-  STATE.renamingAppId=null;
-  refreshProjGrid();
-}
+/* ============ 分享记录 Tab ============ */
 // 点击其他地方关闭卡片菜单与资源浮层；元素选择态拦截画布点击
 document.addEventListener('click',function(e){
   if(STATE.menuAppId&&!e.target.closest('.card-menu')) closeCardMenu();
@@ -2184,9 +2187,9 @@ function createProject(){
   const c=COVER_PRESETS[_newCover];
   DATA.apps.unshift({
     id:'APP-'+String(DATA.apps.length+1).padStart(3,'0'),
-    name, ver:'v0.1.0', appStatus:'草稿', promoStatus:'none', status:'草稿', type:_newType,
+    name, ver:'v0.1.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:_newType,
     icon:c.icon, color:'#1A66FF', bg:c.bg,
-    updatedAt:fmtNow(), users:0, calls:0, rating:0, desc:'', scene:null
+    updatedAt:fmtNow(), users:0, calls:0, rating:0, desc:`「${name}」，${TYPE_FULL[_newType]}应用。`, scene:null
   });
   STATE.filterType='all';
   STATE.searchKw='';
