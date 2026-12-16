@@ -359,6 +359,105 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .hist-date{font-size:11px;color:var(--text-3)}
 .hist-note{font-size:12px;color:var(--text-2);margin:6px 0 8px;line-height:1.6}
 .hist-cur{font-size:11px;color:var(--primary)}
+/* 我的应用 Tab */
+.my-tabs{display:flex;gap:2px;background:var(--bg-page);border-radius:8px;padding:3px;width:fit-content;margin-bottom:14px}
+.my-tab{padding:6px 18px;border-radius:6px;font-size:13px;color:var(--text-2);cursor:pointer;transition:.15s;user-select:none}
+.my-tab.active{background:#fff;color:var(--primary);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+/* 安全扫描盾牌 */
+.scan-shield{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.94);cursor:pointer;transition:.15s;vertical-align:middle}
+.scan-shield:hover{transform:scale(1.1)}
+.scan-shield:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1D2129;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:80;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.scan-shield.fail{color:#F53F3F}
+.scan-shield.pass{color:#00B42A}
+.proj-cover .scan-shield{position:absolute;top:8px;right:8px}
+.proj-cover .scan-shield:hover::after{left:auto;right:0;transform:none}
+.topbar-shield{background:rgba(255,255,255,.22)}
+.topbar-shield:hover{background:rgba(255,255,255,.4)}
+.topbar-shield{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+/* 安全扫描 Loading */
+.scan-loading{position:fixed;inset:0;background:rgba(255,255,255,.88);z-index:2000;display:none;align-items:center;justify-content:center}
+.scan-loading.open{display:flex}
+.scan-loading-box{text-align:center;background:#fff;padding:36px 48px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.15)}
+/* 安全扫描结果弹窗 */
+.scan-res-head{padding:10px 14px;border-radius:10px;margin-bottom:12px}
+.scan-res-head.pass{background:#E8FFEA;color:#00B42A}
+.scan-res-head.fail{background:#FFF1F0;color:var(--danger)}
+.scan-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.scan-item{border:1px solid var(--border-light);border-radius:10px;padding:10px 12px}
+.scan-item-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-1)}
+.scan-item-reason,.scan-item-advice{font-size:12px;color:var(--text-2);margin-top:6px;line-height:1.6}
+.scan-item-advice{color:var(--text-3)}
+/* 分享记录表 */
+.rec-table{background:#fff;border-radius:10px;border:1px solid var(--border-light);width:100%}
+.rec-name{font-weight:700;color:var(--text-1);margin-bottom:4px}
+.rec-type-pc{background:#E8F0FF;color:#1A66FF}
+.rec-type-mini{background:#F2EDFF;color:#722ED1}
+.rec-type-h5{background:#E8FFEA;color:#00B42A}
+.rec-date{display:flex;align-items:center;gap:4px}
+.rec-date input{padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit}
+.scope-more{position:relative;font-size:11px;color:var(--text-3);cursor:default;font-weight:600}
+.scope-more:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;background:#1D2129;color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:60}
+/* 当前分享信息块 */
+.cur-share-block{background:#F7F9FE;border:1px solid var(--border-light);border-radius:10px;padding:12px 14px}
+.cur-share-block.reject{background:#FFF1F0;border-color:#FDCDCB}
+/* 分享记录详情抽屉 */
+.rec-drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1600;display:none}
+.rec-drawer-mask.open{display:block}
+.rec-drawer{position:fixed;top:0;right:0;bottom:0;width:440px;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column;animation:drawerIn .25s ease}
+@keyframes drawerIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.drawer-head{padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.dhead{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.dtitle{font-size:14.5px;font-weight:600;flex:1}
+.dclose{width:26px;height:26px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.dclose:hover{background:var(--bg-page);color:var(--text-1)}
+.dbody{flex:1;overflow-y:auto;padding:16px 18px}
+.sec{font-size:14.5px;font-weight:600;margin:26px 0 14px}
+.sec:first-child{margin-top:0}
+.drawer-compare{display:flex;gap:10px}
+.dc-col{flex:1;background:#F7F9FE;border-radius:10px;padding:10px 12px}
+.dc-col.dc-new{border:1px solid var(--primary)}
+.dc-title{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px}
+.dc-sub{font-size:11px;color:var(--text-3)}
+.kv{font-size:13px}
+.kvr{display:flex;padding:9px 0;border-bottom:1px dashed #EDF1F7}
+.kvr:last-child{border-bottom:none}
+.kvr dt{flex-shrink:0;width:96px;color:var(--text-3);font-weight:400}
+.kvr dd{margin:0;flex:1;color:var(--text-1)}
+.cell-strong{font-weight:600}
+.rec-table td{vertical-align:middle}
+.rec-table th{background:#FAFBFC}
+.drawer-foot{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+.tl-wrap{position:relative;padding-left:18px}
+.tl-wrap::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border-light)}
+.tl-item{position:relative;padding-bottom:14px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-17px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 0 0 1px var(--primary)}
+.tl-op{font-size:13px;font-weight:600;color:var(--text-1)}
+.tl-meta{font-size:11px;color:var(--text-4);margin-top:2px}
+.tl-note{font-size:12px;color:var(--text-2);margin-top:4px;background:#F7F8FA;border-radius:6px;padding:6px 8px}
+/* 承诺书签署 */
+.pledge-body{height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#FAFBFC}
+.pledge-body::-webkit-scrollbar{width:5px}
+.pledge-body::-webkit-scrollbar-thumb{background:var(--text-4);border-radius:3px}
+.pledge-sec{margin-bottom:12px}
+.pledge-sec-title{font-size:13px;font-weight:600;color:var(--text-1);margin-bottom:4px}
+.pledge-sec p{font-size:12px;color:var(--text-2);line-height:1.7;margin:0}
+/* 分享范围选择 */
+.share-grid{display:flex;gap:14px}
+.share-left{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:12px}
+.share-right{width:220px;flex-shrink:0;border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column}
+.scope-tree{max-height:230px;overflow-y:auto}
+.scope-node{display:flex;align-items:center;gap:4px;padding:4px 0}
+.scope-caret{width:14px;cursor:pointer;color:var(--text-3);text-align:center;flex-shrink:0;font-size:11px}
+.scope-label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);cursor:pointer}
+.scope-count{font-size:11px;color:var(--text-4)}
+.scope-people{max-height:120px;overflow-y:auto}
+.scope-person{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);padding:4px 0;cursor:pointer}
+.p-org{font-size:11px;color:var(--text-4);margin-left:auto}
+.scope-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start;min-height:60px}
+.scope-chip{display:inline-flex;align-items:center;gap:4px;background:var(--primary-light);color:var(--primary);font-size:12px;padding:3px 8px;border-radius:6px}
+.scope-chip span{cursor:pointer;font-weight:700}
 .canvas-topbar-btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
 .canvas-topbar-btn.primary:hover{background:var(--primary-dark)}
 .canvas-area{flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:center;position:relative}
@@ -504,10 +603,9 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
   <main class="main" id="main"></main>
 </div>
 
-<!-- ============ 欢迎使用（首次进入） ============ -->
+<!-- ============ 欢迎使用（强制） ============ -->
 <div class="modal-mask" id="welcomeMask" style="z-index:1000">
   <div class="modal" style="width:560px;position:relative">
-    <span class="modal-close welcome-close" onclick="closeWelcome()">×</span>
     <div class="modal-body" style="padding:28px 28px 22px">
       <div style="text-align:center;margin-bottom:18px">
         <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1A66FF,#4D8AFF);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 6px 16px rgba(26,102,255,.25)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M13.2 2 4.8 13.6h5.5L9 22l8.9-11.6h-5.6l.9-8.4z"/></svg></div>
@@ -523,18 +621,17 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
         <div style="font-size:11px;color:var(--text-4);margin-top:8px">平台使用须知 V1.0</div>
       </div>
       <div style="font-size:13px;color:var(--text-2);margin-bottom:12px">第一次使用？通过几个简单步骤，了解如何创建、修改和分享应用。</div>
-      <div style="display:flex;justify-content:flex-end;gap:8px">
-        <button class="btn" onclick="skipWelcome()">跳过引导</button>
+      <div style="display:flex;justify-content:flex-end">
         <button class="btn btn-primary" onclick="startWelcomeGuide()">开始了解</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ 新手引导（五步卡片） ============ -->
+<!-- ============ 新手引导（强制，完成后解锁平台） ============ -->
 <div class="modal-mask" id="guideMask" style="z-index:1001">
   <div class="guide-modal">
-    <span class="modal-close welcome-close" onclick="skipGuide()">×</span>
+    <span class="modal-close welcome-close" id="guideCloseBtn" onclick="skipGuide()" style="display:none">×</span>
     <div class="guide-head">
       <div class="guide-step-title" id="guideTitle">新手引导</div>
       <div class="guide-step-no" id="guideNo">1/5</div>
@@ -542,12 +639,58 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
     <div class="guide-progress"><div class="guide-progress-bar" id="guideBar" style="width:20%"></div></div>
     <div class="guide-body" id="guideBody"></div>
     <div class="guide-foot">
-      <button class="btn btn-ghost" onclick="skipGuide()">跳过引导</button>
       <div style="margin-left:auto;display:flex;gap:8px">
         <button class="btn" id="guidePrevBtn" onclick="guidePrev()">上一步</button>
         <button class="btn btn-primary" id="guideNextBtn" onclick="guideNext()">下一步</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ============ 承诺书签署弹窗（首页发送/发布/分享 三入口统一） ============ -->
+<div class="modal-mask" id="pledgeMask" style="z-index:1002">
+  <div class="modal" style="width:560px">
+    <div class="modal-head"><div class="modal-title">AI应用平台使用承诺书</div></div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。</div>
+      <div class="pledge-body" id="pledgeBody" onscroll="pledgeScrolled()">
+        <div class="pledge-sec"><div class="pledge-sec-title">一、平台使用规范</div><p>承诺遵守平台各项管理制度与操作流程，仅在授权范围内创建、修改和使用应用，不利用平台从事任何违法违规活动，不妨碍其他用户的正常使用。</p></div>
+        <div class="pledge-sec"><div class="pledge-sec-title">二、数据安全要求</div><p>不违规上传、存储或传播涉密及敏感数据；涉及客户信息的应用须遵循行内数据安全与脱敏规范，确保数据采集、存储和使用环节合法合规。</p></div>
+        <div class="pledge-sec"><div class="pledge-sec-title">三、应用开发与使用要求</div><p>对 AI 生成的内容自行完成检查与验证，确保应用功能符合业务预期；不发布未经确认的应用，不对生成结果进行违规二次传播。</p></div>
+        <div class="pledge-sec"><div class="pledge-sec-title">四、用户责任与义务</div><p>对所创建应用的内容及使用承担相应管理责任；应用的分享与推广严格遵守行内管理要求，未经批准不对范围外人员开放使用。</p></div>
+      </div>
+      <label class="notice-check" style="margin-top:12px"><input type="checkbox" id="pledgeAgree" disabled onchange="document.getElementById('pledgeOkBtn').disabled=!this.checked">我已阅读并同意以上承诺书内容</label>
+      <div style="font-size:11px;color:var(--text-4);margin-top:4px" id="pledgeHint">请阅读至承诺书底部后勾选确认。</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="cancelPledge()">取消</button>
+      <button class="btn btn-primary" id="pledgeOkBtn" disabled onclick="confirmPledge()">确认签署</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 安全扫描 Loading（全局遮罩，不可关闭） ============ -->
+<div class="scan-loading" id="scanLoadingMask">
+  <div class="scan-loading-box">
+    <div class="canvas-spinner"></div>
+    <div style="font-size:16px;font-weight:600;margin-top:14px">正在进行安全扫描</div>
+    <div style="font-size:12px;color:var(--text-3);margin-top:6px">正在检查应用是否符合平台安全规范，请稍候...</div>
+  </div>
+</div>
+
+<!-- ============ 安全扫描结果弹窗（统一复用） ============ -->
+<div class="modal-mask" id="scanResultMask" style="z-index:1500">
+  <div class="modal" style="width:560px">
+    <div id="scanResultBody"></div>
+  </div>
+</div>
+
+<!-- ============ 分享范围选择弹窗 ============ -->
+<div class="modal-mask" id="shareScopeMask" style="z-index:1002">
+  <div class="modal" style="width:820px">
+    <div class="modal-head"><div class="modal-title">分享应用</div><span class="modal-close" onclick="cancelShareScope()">×</span></div>
+    <div class="modal-body" id="shareScopeBody" style="padding:14px 20px 6px"></div>
+    <div class="modal-foot" id="shareScopeFoot" style="justify-content:space-between;align-items:center"></div>
   </div>
 </div>
 
@@ -565,27 +708,54 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 
 <div class="card-menu" id="cardMenu"></div>
 <div class="res-panel" id="resPanel"></div>
+<div class="rec-drawer-mask" id="recDrawerMask" onclick="closeRecordDrawer()"><div class="rec-drawer" onclick="event.stopPropagation()" id="recDrawerBody"></div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 /* =====================================================
-   海牛AI应用平台一期原型 - 数据与逻辑
+   AI应用创新平台v1.0 前台原型 - 数据与逻辑
    ===================================================== */
 
 /* ============ 数据 ============ */
 const DATA = {
   apps: [
-    {id:'APP-001', name:'营销活动报名', ver:'v2.0.1', appStatus:'草稿', promoStatus:'none', status:'草稿', type:'mini', icon:'🎪', color:'#00B42A', bg:'linear-gradient(135deg,#00B42A,#4CD975)', updatedAt:'2026-12-12 10:20', users:0, calls:0, rating:0, desc:'线上活动报名与签到管理', scene:'event'},
-    {id:'APP-002', name:'客户满意度调查', ver:'v0.5.0', appStatus:'草稿', promoStatus:'none', status:'草稿', type:'h5', icon:'📝', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-11 17:45', users:0, calls:0, rating:0, desc:'满意度调查与智能分析', scene:'survey'},
-    {id:'APP-003', name:'客户拜访管理', ver:'v1.2.0', appStatus:'已发布', promoStatus:'none', status:'已发布', type:'pc', icon:'🏃', color:'#1A66FF', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', updatedAt:'2026-12-06 09:18', users:156, calls:2340, rating:4.6, desc:'记录拜访信息自动生成报告', scene:'visit'},
-    {id:'APP-004', name:'活动签到核销工具', ver:'v1.0.0', appStatus:'已发布', promoStatus:'审核中', status:'上架审核中', type:'mini', icon:'🎫', color:'#0FC6C2', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', updatedAt:'2026-12-10 14:02', users:32, calls:210, rating:4.2, desc:'活动签到二维码生成与核销', scene:'event'},
-    {id:'APP-005', name:'客户信息采集助手', ver:'v0.9.0', appStatus:'已发布', promoStatus:'已驳回', status:'上架已驳回', type:'h5', icon:'📋', color:'#F53F3F', bg:'linear-gradient(135deg,#F53F3F,#F78080)', updatedAt:'2026-12-09 16:40', users:12, calls:96, rating:3.8, desc:'客户信息在线采集与汇总', scene:'survey'},
-    {id:'APP-006', name:'理财到期提醒', ver:'v1.1.0', appStatus:'已发布', promoStatus:'推广中', status:'已上架', type:'pc', icon:'💰', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-05 11:20', users:120, calls:2100, rating:4.5, desc:'到期自动提醒续期推荐', scene:'finance'},
-    {id:'APP-007', name:'网点业绩周报看板', ver:'v1.0.2', appStatus:'已发布', promoStatus:'推广中', status:'已上架', type:'pc', icon:'📊', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-04 15:30', users:89, calls:1560, rating:4.7, desc:'网点业绩数据周报汇总', scene:'finance'},
-    {id:'APP-008', name:'旧版积分商城', ver:'v1.3.0', appStatus:'已发布', promoStatus:'已下架', status:'已下架', type:'h5', icon:'🛍', color:'#86909C', bg:'linear-gradient(135deg,#86909C,#A9B4C4)', updatedAt:'2026-11-28 09:00', users:210, calls:980, rating:4.0, desc:'旧版积分兑换商城', scene:'event'}
+    {id:'APP-001', name:'营销活动报名', ver:'v2.0.1', appStatus:'已发布', shareStatus:'审核中', status:'已发布', type:'mini', icon:'🎪', color:'#00B42A', bg:'linear-gradient(135deg,#00B42A,#4CD975)', updatedAt:'2026-12-14 10:20', users:0, calls:0, rating:0, desc:'线上活动报名与签到管理', scene:'event', scan:{result:'pass',time:'2026-12-14 10:18',version:'v2.0.1'}},
+    {id:'APP-002', name:'客户满意度调查', ver:'v0.5.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:'h5', icon:'📝', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-13 17:45', users:0, calls:0, rating:0, desc:'满意度调查与智能分析', scene:'survey', scan:{result:null}},
+    {id:'APP-003', name:'客户拜访管理', ver:'v1.2.0', appStatus:'已发布', shareStatus:'none', status:'已发布', type:'pc', icon:'🏃', color:'#1A66FF', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', updatedAt:'2026-12-12 09:18', users:156, calls:2340, rating:4.6, desc:'记录拜访信息自动生成报告', scene:'visit', scan:{result:'pass',time:'2026-12-12 09:10',version:'v1.2.0'}},
+    {id:'APP-004', name:'活动签到核销工具', ver:'v0.8.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:'mini', icon:'🎫', color:'#0FC6C2', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', updatedAt:'2026-12-14 14:02', users:0, calls:0, rating:0, desc:'活动签到二维码生成与核销', scene:'event', scan:{result:'fail',time:'2026-12-13 18:00',version:'v0.8.0',failItems:[
+      {name:'敏感信息检查',result:'未通过',reason:'检测到应用中存在未脱敏的敏感信息',advice:'请修改相关内容。'},
+      {name:'外部资源检查',result:'未通过',reason:'检测到应用引用未经授权的外部资源',advice:'请移除或替换。'},
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true},
+    {id:'APP-005', name:'客户信息采集助手', ver:'v0.9.0', appStatus:'已发布', shareStatus:'审核驳回', status:'已发布', type:'h5', icon:'📋', color:'#F53F3F', bg:'linear-gradient(135deg,#F53F3F,#F78080)', updatedAt:'2026-12-11 16:40', users:12, calls:96, rating:3.8, desc:'客户信息在线采集与汇总', scene:'survey', scan:{result:'fail',time:'2026-12-11 16:35',version:'v0.9.0',failItems:[
+      {name:'敏感信息检查',result:'未通过',reason:'检测到未脱敏的敏感信息，请修改相关内容。',advice:'请修改相关内容。'},
+      {name:'外部资源检查',result:'未通过',reason:'检测到未经授权的外部资源，请移除或替换。',advice:'请移除或替换。'},
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, rejectReason:'分享范围超出试行范围，请调整分享范围后重新提交', lastApply:{scope:['全行'],count:200,time:'2026-12-11 09:30'}, auditInfo:{time:'2026-12-11 10:00',auditor:'管理员',result:'审核驳回',note:'分享范围超出试行范围，请调整分享范围后重新提交'}},
+    {id:'APP-006', name:'理财到期提醒', ver:'v1.1.0', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'💰', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-12 11:30', users:120, calls:2100, rating:4.5, desc:'到期自动提醒续期推荐', scene:'finance', scan:{result:'pass',time:'2026-12-12 11:20',version:'v1.1.0'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00'}},
+    {id:'APP-007', name:'网点业绩周报看板', ver:'v1.0.2', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'📊', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-14 09:00', users:89, calls:1560, rating:4.7, desc:'网点业绩数据周报汇总', scene:'finance', scan:{result:'pass',time:'2026-12-13 17:00',version:'v1.0.2'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00'}, pendingAdjust:{scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00'}},
+    {id:'APP-008', name:'旧版积分商城', ver:'v1.3.0', appStatus:'已发布', shareStatus:'已下架', status:'已发布', type:'h5', icon:'🛍', color:'#86909C', bg:'linear-gradient(135deg,#86909C,#A9B4C4)', updatedAt:'2026-11-28 09:00', users:210, calls:980, rating:4.0, desc:'旧版积分兑换商城', scene:'event', scan:{result:'pass',time:'2026-11-19 14:00',version:'v1.3.0'}, lastApply:{scope:['宁波分行'],count:80,time:'2026-11-20 14:00'}},
+    {id:'APP-009', name:'员工积分工具', ver:'v0.6.0', appStatus:'停用', shareStatus:'none', status:'已停用', type:'mini', icon:'⭐', color:'#86909C', bg:'linear-gradient(135deg,#A9B4C4,#C9CDD4)', updatedAt:'2026-11-15 10:00', users:0, calls:0, rating:0, desc:'员工积分记录小工具（已停用）', scene:'event', scan:{result:'pass',time:'2026-11-10 10:00',version:'v0.6.0'}},
+    {id:'APP-010', name:'员工积分商城', ver:'v1.0.0', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'h5', icon:'🎁', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-13 20:00', users:66, calls:520, rating:4.3, desc:'员工积分兑换商城（新版编辑扫描未通过，线上版本正常）', scene:'event', scan:{result:'fail',time:'2026-12-13 19:50',version:'v1.1.0编辑版',failItems:[
+      {name:'外部资源检查',result:'未通过',reason:'新版本引用未经授权的外部图片资源',advice:'请移除或替换。'},
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, activeShare:{scope:['城东支行'],count:36,effectiveTime:'2026-12-10 15:00'}}
   ]
 };
+
+/* 综合状态映射（应用状态维度，分享状态独立管理） */
+function mapStatus(a){
+  if(a.appStatus==='草稿') return '草稿';
+  if(a.appStatus==='停用') return '已停用';
+  if(a.appStatus==='已发布') return '已发布';
+  return a.appStatus;
+}
+function syncStatus(a){a.status=mapStatus(a);}
+/* 前台展示仅三种应用状态：草稿 / 已发布 / 已停用 */
+function displayStatus(a){
+  return a.appStatus==='草稿'?'草稿':a.appStatus==='停用'?'已停用':'已发布';
+}
+const SHARE_CLS={'审核中':'tag-warning','分享中':'tag-success','审核驳回':'tag-danger','已下架':'tag-gray'};
+/* 应用类型标签配色（分享记录列表用） */
+const TYPE_TAG_CLS={pc:'rec-type-pc',mini:'rec-type-mini',h5:'rec-type-h5'};
 
 /* 综合状态映射：后台双字段（应用状态+推广状态）→ 前台单一状态 */
 function mapStatus(a){
@@ -625,15 +795,43 @@ const ICONS={
 
 /* ============ 应用市场数据 ============ */
 const MARKET_APPS=[
-  {id:'MK-001', name:'营销活动报名', icon:'🎪', bg:'linear-gradient(135deg,#00B42A,#4CD975)', category:'工作台', type:'mini', desc:'线上活动报名与签到管理，支持活动发布、报名收集、扫码核销和数据统计。', creator:'唯安', isAdmin:false, views:1206, uses:486, forwards:57, allowReuse:true, marketStatus:'上架', inScope:true, scene:'event'},
-  {id:'MK-002', name:'客户拜访管理', icon:'🏃', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', category:'工作台', type:'pc', isTemplate:true, desc:'记录客户拜访信息，自动生成标准化拜访报告与统计分析。', creator:'管理员', isAdmin:true, views:2318, uses:1024, forwards:132, allowReuse:true, marketStatus:'上架', inScope:true, scene:'visit'},
-  {id:'MK-003', name:'部门经营数据看板', icon:'📊', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', category:'数据看板', type:'pc', isTemplate:true, desc:'部门核心经营指标可视化看板，支持多维度筛选与趋势分析。', creator:'管理员', isAdmin:true, views:3560, uses:1580, forwards:211, allowReuse:false, marketStatus:'上架', inScope:true, scene:'finance'},
-  {id:'MK-004', name:'客户满意度调查', icon:'📝', bg:'linear-gradient(135deg,#722ED1,#9254DE)', category:'小工具', type:'h5', desc:'在线问卷创建与发放，自动回收数据并生成智能分析报告。', creator:'李婷', isAdmin:false, views:862, uses:305, forwards:64, allowReuse:true, marketStatus:'推广', inScope:true, scene:'survey'},
-  {id:'MK-005', name:'会议室预约小工具', icon:'📅', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', category:'小工具', type:'h5', desc:'会议室在线预约与查询，支持时段占用冲突提醒。', creator:'王浩', isAdmin:false, views:655, uses:280, forwards:38, allowReuse:false, marketStatus:'上架', inScope:true, scene:'event'},
-  {id:'MK-006', name:'网点业绩周报看板', icon:'📈', bg:'linear-gradient(135deg,#F53F3F,#F78080)', category:'数据看板', type:'pc', isTemplate:true, desc:'网点业绩数据周报汇总，支持同业对标与排名展示。', creator:'管理员', isAdmin:true, views:1890, uses:760, forwards:96, allowReuse:true, marketStatus:'推广', inScope:true, scene:'finance'},
+  {id:'MK-001', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'营销活动报名', icon:'🎪', bg:'linear-gradient(135deg,#00B42A,#4CD975)', category:'工作台', type:'mini', desc:'线上活动报名与签到管理，支持活动发布、报名收集、扫码核销和数据统计。', creator:'唯安', isAdmin:false, views:1206, uses:486, forwards:57, allowReuse:true, marketStatus:'上架', inScope:true, scene:'event'},
+  {id:'MK-002', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'客户拜访管理', icon:'🏃', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', category:'工作台', type:'pc', isTemplate:true, desc:'记录客户拜访信息，自动生成标准化拜访报告与统计分析。', creator:'管理员', isAdmin:true, views:2318, uses:1024, forwards:132, allowReuse:true, marketStatus:'上架', inScope:true, scene:'visit'},
+  {id:'MK-003', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'部门经营数据看板', icon:'📊', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', category:'数据看板', type:'pc', isTemplate:true, desc:'部门核心经营指标可视化看板，支持多维度筛选与趋势分析。', creator:'管理员', isAdmin:true, views:3560, uses:1580, forwards:211, allowReuse:false, marketStatus:'上架', inScope:true, scene:'finance'},
+  {id:'MK-004', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'客户满意度调查', icon:'📝', bg:'linear-gradient(135deg,#722ED1,#9254DE)', category:'小工具', type:'h5', desc:'在线问卷创建与发放，自动回收数据并生成智能分析报告。', creator:'李婷', isAdmin:false, views:862, uses:305, forwards:64, allowReuse:true, marketStatus:'推广', inScope:true, scene:'survey'},
+  {id:'MK-005', scan:{result:'fail',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'会议室预约小工具', icon:'📅', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', category:'小工具', type:'h5', desc:'会议室在线预约与查询，支持时段占用冲突提醒。', creator:'王浩', isAdmin:false, views:655, uses:280, forwards:38, allowReuse:false, marketStatus:'上架', inScope:true, scene:'event'},
+  {id:'MK-006', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'网点业绩周报看板', icon:'📈', bg:'linear-gradient(135deg,#F53F3F,#F78080)', category:'数据看板', type:'pc', isTemplate:true, desc:'网点业绩数据周报汇总，支持同业对标与排名展示。', creator:'管理员', isAdmin:true, views:1890, uses:760, forwards:96, allowReuse:true, marketStatus:'推广', inScope:true, scene:'finance'},
   {id:'MK-007', name:'旧版活动签到工具', icon:'🎫', bg:'linear-gradient(135deg,#86909C,#A9B4C4)', category:'小工具', type:'mini', desc:'旧版签到工具，已由新版活动报名应用替代。', creator:'管理员', isAdmin:true, views:420, uses:120, forwards:12, allowReuse:false, marketStatus:'下架', inScope:true, scene:'event'},
   {id:'MK-008', name:'权限管理驾驶舱', icon:'🔐', bg:'linear-gradient(135deg,#4E5969,#86909C)', category:'工作台', type:'pc', desc:'系统权限配置驾驶舱，仅限管理员范围使用。', creator:'管理员', isAdmin:true, views:780, uses:210, forwards:15, allowReuse:false, marketStatus:'上架', inScope:false, scene:'visit'},
   {id:'MK-009', name:'贷后提醒助手', icon:'⏰', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', category:'小工具', type:'mini', desc:'贷后到期提醒助手，已停用待下线。', creator:'管理员', isAdmin:true, views:310, uses:88, forwards:9, allowReuse:false, marketStatus:'停用', inScope:true, scene:'finance'}
+];
+/* ============ 分享申请记录 ============ */
+const SHARE_RECORDS=[
+  {id:'SR-001',appId:'APP-001',type:'首次分享',scope:['杭州分行'],count:120,applyTime:'2026-12-14 10:30',audit:'审核中',auditTime:null,auditor:null,note:null,timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-14 10:30',note:'安全扫描通过'}]},
+  {id:'SR-002',appId:'APP-006',type:'首次分享',scope:['城东支行','零售金融部'],count:36,applyTime:'2026-12-12 10:30',audit:'审核通过',auditTime:'2026-12-12 11:00',auditor:'管理员',note:'范围合理，同意',timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-12 10:30',note:'安全扫描通过'},
+    {op:'审核通过',who:'管理员',time:'2026-12-12 11:00',note:'范围合理，同意'}]},
+  {id:'SR-003',appId:'APP-005',type:'首次分享',scope:['全行'],count:200,applyTime:'2026-12-11 09:30',audit:'审核驳回',auditTime:'2026-12-11 10:00',auditor:'管理员',note:'分享范围超出试行范围，请调整后重新提交',timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-11 09:30',note:'安全扫描未通过，本次未提交成功'},
+    {op:'审核驳回',who:'管理员',time:'2026-12-11 10:00',note:'分享范围超出试行范围'}]},
+  {id:'SR-004',appId:'APP-007',type:'调整分享范围',scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00',audit:'审核中',auditTime:null,auditor:null,note:null,prevScope:['城东支行','零售金融部'],prevCount:36,timeline:[
+    {op:'提交范围调整申请',who:'唯安',time:'2026-12-14 09:00',note:'安全扫描通过'}]},
+  {id:'SR-005',appId:'APP-008',type:'首次分享',scope:['宁波分行'],count:80,applyTime:'2026-11-20 14:00',audit:'审核通过',auditTime:'2026-11-20 15:00',auditor:'管理员',note:'同意',timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-11-20 14:00',note:'安全扫描通过'},
+    {op:'审核通过',who:'管理员',time:'2026-11-20 15:00',note:'同意'}]},
+  {id:'SR-006',appId:'APP-008',type:'首次分享',scope:['宁波分行'],count:80,applyTime:'2026-12-01 10:00',audit:'已撤销',auditTime:null,auditor:null,note:null,timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-01 10:00',note:'安全扫描通过'},
+    {op:'撤销申请',who:'唯安',time:'2026-12-01 11:00',note:'范围调整，主动撤销'}]},
+  {id:'SR-007',appId:'APP-005',type:'重新分享',scope:['城东支行','零售金融部'],count:36,applyTime:'2026-12-12 09:00',audit:'已撤销',auditTime:null,auditor:null,note:null,timeline:[
+    {op:'重新提交分享申请',who:'唯安',time:'2026-12-12 09:00',note:'安全扫描通过'},
+    {op:'撤销申请',who:'唯安',time:'2026-12-12 10:00',note:'调整范围后重新申请'}]}
+];
+/* 安全扫描未通过检查项（模拟） */
+const SCAN_FAIL_ITEMS=[
+  {name:'敏感信息检查',result:'未通过',reason:'检测到应用中存在未脱敏的敏感信息',advice:'请修改相关内容。'},
+  {name:'外部资源检查',result:'未通过',reason:'检测到应用引用未经授权的外部资源',advice:'请移除或替换。'},
+  {name:'应用权限检查',result:'通过',reason:'—'}
 ];
 function marketVisible(a){
   // 展示规则：已上架或推广生效 + 在有效适用/推广范围内 + 未下架未停用
@@ -645,7 +843,7 @@ function marketApps(){
 
 /* ============ 资源额度（模拟后台配置） ============ */
 const RES_CONFIG={
-  appQuota:10,         // 应用数量上限
+  appQuota:12,         // 应用数量上限
   tokenQuota:8000,     // Token总额度
   tokenUsed:4200,      // Token已使用
   tokenPerCall:500,    // 单次AI调用消耗
@@ -852,6 +1050,14 @@ let STATE = {
   pickedEl: null, // 选中的元素 {path,desc,page}
   canvasEdits: [], // 局部修改记录（重放用）
   renamingAppId: null,
+  guideClosable: false,
+  pledgeCb: null,
+  myTab: 'list', // list | records
+  statusFilter: 'all',
+  shareFilter: 'all',
+  recKw: '', recType: 'all', recAudit: 'all', recFrom: '', recTo: '',
+  viewRecId: null,
+  scanFrom: 'canvas', // 扫描结果弹窗来源 card | canvas | market | marketDetail
   editingSpec: false,
   specSections: null, // 编辑中的说明书段落（key->text）
   menuAppId: null,
@@ -892,13 +1098,15 @@ function noticeItemsHtml(){
     <div class="notice-item"><span class="n-dot">4</span><span>分享应用时，请确认分享对象和使用范围符合行内要求。</span></div>`;
 }
 
+function guideUnlocked(){return localStorage.getItem('hniu_guide_status')==='completed';}
+function requireGuide(){
+  if(guideUnlocked()) return true;
+  showToast('请先完成新手引导，完成引导后即可使用平台','warning');
+  return false;
+}
 function closeWelcome(){
   localStorage.setItem('hniu_welcome_shown','1');
   $('#welcomeMask').classList.remove('open');
-}
-function skipWelcome(){
-  localStorage.setItem('hniu_guide_status','skipped');
-  closeWelcome();
 }
 function startWelcomeGuide(){
   closeWelcome();
@@ -911,7 +1119,7 @@ function openNoticeModal(){
 }
 function openHelpCenter(){
   openModal('帮助中心',`
-    <div class="help-row" onclick="closeModal();openGuide()">
+    <div class="help-row" onclick="closeModal();openGuide(true)">
       <div class="hr-ico">🧭</div>
       <div><div class="hr-name">新手引导</div><div class="hr-desc">五步了解如何创建、修改和分享应用</div></div>
       <div class="hr-arrow">›</div>
@@ -937,8 +1145,9 @@ const GUIDE_STEPS=[
   {title:'分享你的应用',points:['进入「我的应用」页面。','找到需要分享的应用，点击分享。','根据页面提示完成分享操作。'],notes:['分享前确认应用内容不包含未经授权的信息。','确认分享对象符合行内使用要求。','分享后应用可能被其他人员访问和使用，请关注应用内容及使用情况。']}
 ];
 let _guideStep=0;
-function openGuide(){
+function openGuide(fromHelp){
   _guideStep=0;
+  STATE.guideClosable=!!fromHelp; // 从帮助中心主动查看时可关闭
   localStorage.setItem('hniu_guide_opened','1');
   $('#guideMask').classList.add('open');
   renderGuide();
@@ -958,7 +1167,8 @@ function renderGuide(){
   $('#guideBody').innerHTML=html;
   $('#guideBody').scrollTop=0;
   $('#guidePrevBtn').style.visibility=_guideStep===0?'hidden':'visible';
-  $('#guideNextBtn').textContent=_guideStep===GUIDE_STEPS.length-1?'完成':'下一步';
+  $('#guideNextBtn').textContent=_guideStep===GUIDE_STEPS.length-1?'完成引导':'下一步';
+  $('#guideCloseBtn').style.display=STATE.guideClosable?'block':'none';
 }
 function guideNext(){
   if(_guideStep<GUIDE_STEPS.length-1){_guideStep++;renderGuide();}
@@ -970,13 +1180,12 @@ function guidePrev(){
 function finishGuide(){
   localStorage.setItem('hniu_guide_status','completed');
   $('#guideMask').classList.remove('open');
-  switchNav('home');
   showToast('引导完成，开始创建你的第一个应用吧','success');
+  renderPage();
 }
 function skipGuide(){
-  if(!localStorage.getItem('hniu_guide_status')) localStorage.setItem('hniu_guide_status','skipped');
+  // 仅从帮助中心主动查看时允许关闭
   $('#guideMask').classList.remove('open');
-  switchNav('home');
 }
 function toggleSidebar(){
   STATE.sidebarCollapsed=!STATE.sidebarCollapsed;
@@ -1007,6 +1216,7 @@ function renderPage(){
 }
 
 function switchNav(nav){
+  if(!requireGuide()) return;
   STATE.nav=nav;
   STATE.page=nav==='home'?'home':nav==='market'?'market':'projects';
   renderPage();
@@ -1123,6 +1333,7 @@ function renderMarketCards(list,source){
       <div class="proj-cover" style="background:${a.bg}">
         <span>${a.icon}</span>
         ${a.isTemplate?'<span class="tag tag-tpl">模板</span>':''}
+        ${shieldHtml(a,{cls:'',onclick:`event.stopPropagation();openScanModal('${a.id}','market')`})}
       </div>
       <div class="proj-body">
         <div class="proj-name">${a.name}</div>
@@ -1189,6 +1400,7 @@ function goMarket(){
 
 /* ============ 应用详情 ============ */
 function openMarketApp(id,source){
+  if(!requireGuide()) return;
   const a=MARKET_APPS.find(x=>x.id===id);
   if(!a) return;
   _miniIdx=0;
@@ -1216,7 +1428,7 @@ function pageDetail(){
       </div>
       <aside class="detail-info">
         <div style="display:flex;align-items:center;gap:8px">
-          <div style="font-size:17px;font-weight:700;color:var(--text-1);flex:1;display:flex;align-items:center;gap:8px">${a.icon} ${a.name}</div>
+          <div style="font-size:17px;font-weight:700;color:var(--text-1);flex:1;display:flex;align-items:center;gap:8px">${a.icon} ${a.name} ${shieldHtml(a,{cls:'',onclick:`openScanModal('${a.id}','marketDetail')`})}</div>
           <button class="detail-share" onclick="forwardApp()" title="转发分享">↗</button>
         </div>
         <div style="display:flex;gap:6px;margin-top:8px">
@@ -1254,38 +1466,295 @@ function copyText(t){
   return done;
 }
 
-/* ============ 统一分享确认 ============ */
-let _shareCtx=null;
-function openShareConfirm(app,source){
-  if(!app) return;
-  const status=app.marketStatus||app.status;
-  if(status==='已下架'||status==='下架'||status==='已停用'||status==='停用'){
-    showToast('该应用已下架或停用，暂不可分享','warning');
-    return;
-  }
-  _shareCtx={app,source:source||'market'};
-  openModal('分享确认',`
-    <div class="notice-item"><span class="n-dot">1</span><span>应用内容不包含未经授权的敏感信息。</span></div>
-    <div class="notice-item"><span class="n-dot">2</span><span>分享对象符合银行内部管理要求。</span></div>
-    <div class="notice-item"><span class="n-dot">3</span><span>已确认应用适合在当前使用范围内分享。</span></div>
-    <label class="notice-check"><input type="checkbox" id="shareAgree">我已确认上述事项</label>
-  `,()=>{
-    if(!$('#shareAgree').checked){showToast('请先勾选「我已确认上述事项」','warning');return false;}
-    const a=_shareCtx.app;
-    copyText(`https://aiplat.taillonbank.cn/app/${a.id}?src=share`);
-    a.forwards=(a.forwards||0)+1;
-    showToast('链接已复制，可发送给行内同事','success');
-    renderPage();
-  },{okLabel:'确认并复制链接'});
+/* ============ 承诺书签署（首页发送/发布/分享 三入口统一） ============ */
+const PLEDGE_ONCE=false; // true=同一版本仅需签署一次；false=每次操作均需签署（默认，待客户确认）
+function requirePledge(cb){
+  if(PLEDGE_ONCE&&localStorage.getItem('hniu_pledge_v1')){cb();return;}
+  STATE.pledgeCb=cb;
+  $('#pledgeMask').classList.add('open');
+  const b=$('#pledgeBody');
+  b.scrollTop=0;
+  $('#pledgeAgree').checked=false;
+  $('#pledgeAgree').disabled=true;
+  $('#pledgeOkBtn').disabled=true;
+  $('#pledgeHint').textContent='请阅读至承诺书底部后勾选确认。';
+}
+function pledgeScrolled(){
+  const b=$('#pledgeBody');
+  const done=b.scrollTop+b.clientHeight>=b.scrollHeight-4;
+  $('#pledgeAgree').disabled=!done;
+  $('#pledgeHint').textContent=done?'已阅读至底部，可勾选确认。':'请阅读至承诺书底部后勾选确认。';
+}
+function confirmPledge(){
+  localStorage.setItem('hniu_pledge_v1',JSON.stringify({version:'V1.0',time:fmtNow(),result:true}));
+  $('#pledgeMask').classList.remove('open');
+  const cb=STATE.pledgeCb;
+  STATE.pledgeCb=null;
+  if(cb) cb();
+}
+function cancelPledge(){
+  $('#pledgeMask').classList.remove('open');
+  STATE.pledgeCb=null; // 终止本次操作，保留用户已输入内容
 }
 
 function shareCanvas(){
-  const a=STATE.currentApp||{id:'preview-'+(STATE.result?.scene||'app'),name:(AI_SCENES[STATE.result?.scene]||AI_SCENES.event).name,forwards:0,status:'草稿'};
-  openShareConfirm(a,'canvas');
+  const app=STATE.currentApp;
+  if(!app){showToast('请先发布应用后再进行分享','warning');return;}
+  if(app.appStatus!=='已发布'){showToast('请先发布应用后再进行分享','warning');return;}
+  if(mapStatus(app)==='已停用'){showToast('应用已停用，暂不支持分享','warning');return;}
+  const s=app.shareStatus||'none';
+  if(s==='审核中'){showToast('分享申请审核中，请等待管理员审核','warning');return;}
+  const mode=shareModeOf(app);
+  if(mode==='sharing'||mode==='adjusting'){openShareModal(app);return;}
+  requirePledge(()=>openShareModal(app));
+}
+
+/* ============ 分享范围选择与申请 ============ */
+
+
+/* ============ 分享应用弹窗（按分享状态动态渲染） ============ */
+const ORG_TREE={name:'全行',count:200,children:[
+  {name:'杭州分行',count:120,children:[
+    {name:'城东支行',count:36},
+    {name:'城西支行',count:42},
+    {name:'零售金融部',count:42}]},
+  {name:'宁波分行',count:80,children:[
+    {name:'江北支行',count:45},
+    {name:'公司业务部',count:35}]}
+]};
+const SHARE_PEOPLE=[
+  {name:'张晓',org:'城东支行'},{name:'李强',org:'城西支行'},{name:'王芳',org:'零售金融部'},
+  {name:'陈晨',org:'江北支行'},{name:'赵敏',org:'宁波分行'},{name:'刘洋',org:'杭州分行'}
+];
+let _share=null;
+function shareModeOf(app){
+  const s=app.shareStatus||'none';
+  if(s==='none') return 'first';
+  if(s==='分享中') return app.pendingAdjust?'adjusting':'sharing';
+  if(s==='审核驳回') return 'rejected';
+  if(s==='已下架') return 'offshelf';
+  return 'first';
+}
+function shareBtnState(app){
+  if(!app||app.appStatus==='草稿') return {dis:true,tip:'请先发布应用'};
+  if(mapStatus(app)==='已停用') return {dis:true,tip:'应用已停用，暂不支持分享'};
+  const s=app.shareStatus||'none';
+  if(s==='审核中') return {dis:true,tip:'分享申请审核中'};
+  if(s==='分享中') return app.pendingAdjust?{dis:false,tip:'分享范围调整审核中'}:{dis:false,tip:'查看或调整分享范围'};
+  if(s==='审核驳回') return {dis:false,tip:'重新分享'};
+  if(s==='已下架') return {dis:false,tip:'重新分享'};
+  return {dis:false,tip:'分享应用'};
+}
+function openShareModal(app){
+  const mode=shareModeOf(app);
+  _share={app,mode,kw:'',expanded:new Set(['全行','杭州分行']),selOrgs:new Set(),selPeople:new Set()};
+  // 回显范围
+  const pre= mode==='adjusting' ? (app.pendingAdjust?app.pendingAdjust.scope:[]) : (mode==='sharing') ? (app.activeShare?app.activeShare.scope:[]) : (app.lastApply?app.lastApply.scope:[]);
+  (pre||[]).forEach(n=>{
+    if(ORG_TREE_json_has(n)) _share.selOrgs.add(n);
+    else _share.selPeople.add(n);
+  });
+  $('#shareScopeMask').classList.add('open');
+  renderShareModal();
+}
+function ORG_TREE_json_has(n){
+  return JSON.stringify(ORG_TREE).includes('"'+n+'"');
+}
+function renderOrgNode(node,depth,mode){
+  const hasKids=node.children&&node.children.length;
+  const expanded=_share.kw?true:_share.expanded.has(node.name);
+  const match=!_share.kw||node.name.includes(_share.kw)||(hasKids&&JSON.stringify(node).includes(_share.kw));
+  let html='';
+  if(match){
+    html+=`<div class="scope-node" style="padding-left:${depth*16}px">
+      ${hasKids?`<span class="scope-caret" onclick="event.stopPropagation();toggleOrgExpand('${node.name}')">${expanded?'▾':'▸'}</span>`:'<span class="scope-caret"></span>'}
+      <label class="scope-label"><input type="checkbox" ${_share.selOrgs.has(node.name)?'checked':''} ${mode==='adjusting'?'disabled':''} onchange="toggleOrg('${node.name}',this.checked)"><span>${node.name}</span><span class="scope-count">${node.count}人</span></label>
+    </div>`;
+  }
+  if(hasKids&&expanded) html+=node.children.map(c=>renderOrgNode(c,depth+1,mode)).join('');
+  return html;
+}
+function renderShareModal(){
+  const app=_share.app,mode=_share.mode;
+  const head=`<div id="shareAppName" style="font-size:14px;font-weight:600;color:var(--text-1);display:flex;align-items:center;gap:8px;margin-bottom:4px">${app.icon||'📦'} ${app.name} <span class="tag tag-primary">${TYPE_FULL[app.type]||TYPE_LABEL[app.type]}</span>${mode==='adjusting'?'<span class="tag tag-warning">分享范围调整审核中</span>':''}${mode==='rejected'?'<span class="tag tag-danger">审核驳回</span>':''}${mode==='offshelf'?'<span class="tag tag-gray">已下架</span>':''}${mode==='sharing'&&!app.pendingAdjust?'<span class="tag tag-success">分享中</span>':''}</div>`;
+  const tipText={
+    first:'分享申请经管理员审核通过后，所选范围内的员工才可以使用该应用。',
+    sharing:app.pendingAdjust?'分享范围调整审核中，审核通过前原分享范围继续生效。':'分享申请经管理员审核通过后，所选范围内的员工才可以使用该应用。',
+    adjusting:'分享范围调整审核中，审核通过前原分享范围继续生效。',
+    rejected:'分享申请审核驳回，请调整分享范围后重新提交申请。',
+    offshelf:'分享已被下架，重新提交申请并通过审核后可恢复分享。'
+  }[mode];
+  const scopeBlock=`
+    <div class="share-grid">
+      <div class="share-left">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">选择分享范围</div>
+        <div class="proj-search" style="margin-bottom:8px"><span class="s-ico">🔍</span><input id="shareKw" placeholder="搜索组织/人员" value="${_share.kw}" oninput="shareSearch(this.value)" style="width:100%"></div>
+        <div id="shareTree" class="scope-tree"></div>
+        <div style="font-size:13px;font-weight:600;margin:10px 0 6px">具体人员</div>
+        <div id="sharePeople" class="scope-people"></div>
+      </div>
+      <div class="share-right">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px" id="shareSelCount">已选范围（0）</div>
+        <div id="shareChips" class="scope-chips"></div>
+      </div>
+    </div>`;
+  const changed=shareScopeChanged();
+  const est=mode==='sharing'
+    ?`<div style="font-size:12px;color:var(--text-2)">调整后预计分享人数 <strong style="color:var(--primary);font-size:14px">${estimateShareCount()}</strong> 人</div>`
+    :`<div style="font-size:12px;color:var(--text-2)">预计分享人数 <strong style="color:var(--primary);font-size:14px">${estimateShareCount()}</strong> 人</div>`;
+  // 各模式
+  if(mode==='first'){
+    $('#shareScopeBody').innerHTML=head+`<div style="font-size:12px;color:var(--text-3);margin-bottom:12px">${tipText}</div>`+scopeBlock;
+    $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="submitFirstShare()">提交分享申请</button></div>`;
+  }else if(mode==='sharing'){
+    const cur=app.activeShare||{scope:[],count:0,effectiveTime:'—'};
+    $('#shareScopeBody').innerHTML=head
+      +`<div class="cur-share-block">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
+          <div class="di-row"><span>分享状态</span><span class="tag tag-success">分享中</span></div>
+          <div class="di-row"><span>当前分享范围</span><span>${cur.scope.map(s=>`<span class="scope-chip">${s}</span>`).join(' ')}</span></div>
+          <div class="di-row"><span>分享人数</span><span>${cur.count} 人</span></div>
+          <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${cur.effectiveTime}</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">调整分享范围</div>`
+      +scopeBlock
+      +(changed?`<div style="font-size:12px;color:var(--text-3);margin-top:8px">审核通过前，原分享范围继续生效。</div>`:`<div style="font-size:12px;color:var(--text-4);margin-top:8px">分享范围未变化，如需调整请重新选择。</div>`);
+    $('#shareScopeFoot').innerHTML=`${changed?est:''}<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">关闭</button><button class="btn btn-primary" ${changed?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="submitAdjustShare()">提交审核</button></div>`;
+  }else if(mode==='adjusting'){
+    const pa=app.pendingAdjust;
+    $('#shareScopeBody').innerHTML=head
+      +`<div style="font-size:12px;color:#DC6803;background:#FFF7E8;border-radius:8px;padding:8px 12px;margin-bottom:12px">分享范围调整审核中，审核通过前原分享范围继续生效。</div>`
+      +`<div class="cur-share-block">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
+          <div class="di-row"><span>当前分享范围</span><span>${(app.activeShare?app.activeShare.scope:[]).map(s=>`<span class="scope-chip">${s}</span>`).join(' ')}</span></div>
+          <div class="di-row"><span>分享人数</span><span>${app.activeShare?app.activeShare.count:0} 人</span></div>
+          <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${app.activeShare?app.activeShare.effectiveTime:'—'}</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">本次申请调整的分享范围</div>`
+      +scopeBlock.replace(/<input type="checkbox"/g,'<input type="checkbox" disabled')
+      +`<div style="font-size:12px;color:var(--text-2);margin-top:8px">调整后预计分享人数 <strong>${pa?pa.count:0}</strong> 人 · 申请时间 ${pa?pa.applyTime:'—'}</div>`;
+    $('#shareScopeFoot').innerHTML=`<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">关闭</button></div>`;
+  }else if(mode==='rejected'){
+    const ai=app.auditInfo||{};
+    $('#shareScopeBody').innerHTML=head
+      +`<div class="cur-share-block reject">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">审核驳回信息</div>
+          <div class="di-row"><span>审核结果</span><span class="tag tag-danger">审核驳回</span></div>
+          <div class="di-row"><span>驳回原因</span><span style="color:var(--danger)">${app.rejectReason||'—'}</span></div>
+          <div class="di-row" style="margin-bottom:0"><span>审核时间</span><span>${ai.time||'—'}</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">上次申请的分享范围</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${(app.lastApply?app.lastApply.scope:[]).map(s=>`<span class="scope-chip">${s}</span>`).join('')||'—'}</div>`
+      +`<div style="font-size:13px;font-weight:600;margin:14px 0 8px">重新选择分享范围</div>`
+      +scopeBlock;
+    $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="resubmitShare()">重新提交申请</button></div>`;
+  }else if(mode==='offshelf'){
+    $('#shareScopeBody').innerHTML=head
+      +`<div style="font-size:12px;color:var(--text-3);margin-bottom:12px">分享已被下架，重新提交申请并通过审核后可恢复分享。</div>`
+      +(app.lastApply?`<div style="font-size:13px;font-weight:600;margin-bottom:8px">上次已生效的分享范围</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${app.lastApply.scope.map(s=>`<span class="scope-chip">${s}</span>`).join('')}</div>`:'')
+      +`<div style="font-size:13px;font-weight:600;margin:14px 0 8px">重新选择分享范围</div>`
+      +scopeBlock;
+    $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="resubmitShare()">重新提交申请</button></div>`;
+  }
+  // 渲染树/人员/chips
+  $('#shareTree').innerHTML=renderOrgNode(ORG_TREE,0,_share.mode);
+  $('#sharePeople').innerHTML=SHARE_PEOPLE
+    .filter(p=>!_share.kw||p.name.includes(_share.kw)||p.org.includes(_share.kw))
+    .map(p=>`<label class="scope-person"><input type="checkbox" ${_share.selPeople.has(p.name)?'checked':''} ${mode==='adjusting'?'disabled':''} onchange="togglePerson('${p.name}',this.checked)"><span>${p.name}</span><span class="p-org">${p.org}</span></label>`).join('')
+    ||'<div style="font-size:12px;color:var(--text-4);padding:4px 0">无匹配人员</div>';
+  const chips=[..._share.selOrgs,..._share.selPeople].map(n=>`<span class="scope-chip">${n}<span onclick="removeScope('${n}')">×</span></span>`).join('');
+  $('#shareChips').innerHTML=chips||'<span style="font-size:12px;color:var(--text-4)">暂未选择分享范围</span>';
+  $('#shareSelCount').textContent=`已选范围（${_share.selOrgs.size+_share.selPeople.size}）`;
+}
+function shareScopeChanged(){
+  const app=_share.app;
+  const cur=new Set(app.activeShare?app.activeShare.scope:[]);
+  const now=new Set([..._share.selOrgs,..._share.selPeople]);
+  if(cur.size!==now.size) return true;
+  for(const n of now) if(!cur.has(n)) return true;
+  return false;
+}
+function shareSearch(v){if(!_share)return;_share.kw=v.trim();renderShareModal();}
+function toggleOrgExpand(name){if(!_share)return;if(_share.expanded.has(name))_share.expanded.delete(name);else _share.expanded.add(name);renderShareModal();}
+function toggleOrg(name,on){if(!_share)return;if(on)_share.selOrgs.add(name);else _share.selOrgs.delete(name);renderShareModal();}
+function togglePerson(name,on){if(!_share)return;if(on)_share.selPeople.add(name);else _share.selPeople.delete(name);renderShareModal();}
+function removeScope(name){if(!_share)return;_share.selOrgs.delete(name);_share.selPeople.delete(name);renderShareModal();}
+function cancelShareScope(){$('#shareScopeMask').classList.remove('open');_share=null;}
+function estimateShareCount(){
+  const covered=new Set();
+  let total=0;
+  (function walk(node,ancestorSelected){
+    const selfSelected=_share.selOrgs.has(node.name);
+    if(selfSelected&&!ancestorSelected) total+=node.count;
+    const childCovered=ancestorSelected||selfSelected;
+    if(childCovered) covered.add(node.name);
+    (node.children||[]).forEach(c=>walk(c,childCovered));
+  })(ORG_TREE,false);
+  SHARE_PEOPLE.forEach(p=>{
+    if(_share.selPeople.has(p.name)&&!covered.has(p.org)) total+=1;
+  });
+  return total;
+}
+function createShareRecord(app,type,scope,count,prev){
+  SHARE_RECORDS.unshift({
+    id:'SR-'+String(SHARE_RECORDS.length+1).padStart(3,'0'),
+    appId:app.id,type,scope,count,applyTime:fmtNow(),audit:'审核中',auditTime:null,auditor:null,note:null,
+    prevScope:prev?prev.scope:null,prevCount:prev?prev.count:null,
+    preShareStatus:type==='调整分享范围'?null:(app.shareStatus||'none'),
+    timeline:[{op:type==='调整分享范围'?'提交范围调整申请':(type==='首次分享'?'提交分享申请':'重新提交分享申请'),who:'唯安',time:fmtNow(),note:'安全扫描通过'}]
+  });
+}
+function submitFirstShare(){
+  if(!_share.selOrgs.size&&!_share.selPeople.size){showToast('请先选择分享范围','warning');return;}
+  const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
+  openModal('确认分享申请',`
+    <div style="font-size:13px;color:var(--text-2);line-height:1.8">本次分享预计覆盖 <strong style="color:var(--primary)">${count}</strong> 名员工，审核通过后，所选范围内的员工即可使用该应用。是否确认提交？</div>`,
+    ()=>{
+      runScan(app,'canvas',()=>{
+        createShareRecord(app,'首次分享',scope,count,null);
+        app.shareStatus='审核中';
+        app.lastApply={scope,count,time:fmtNow()};
+        showToast('安全扫描通过，分享申请已提交','success');
+        $('#shareScopeMask').classList.remove('open');
+        _share=null;
+        renderPage();
+      });
+    },{okLabel:'确认提交'});
+}
+function submitAdjustShare(){
+  const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
+  requirePledge(()=>runScan(app,'canvas',()=>{
+    createShareRecord(app,'调整分享范围',scope,count,app.activeShare);
+    app.pendingAdjust={scope,count,applyTime:fmtNow()};
+    showToast('安全扫描通过，范围调整申请已提交','success');
+    $('#shareScopeMask').classList.remove('open');
+    _share=null;
+    renderPage();
+  }));
+}
+function resubmitShare(){
+  const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
+  requirePledge(()=>runScan(app,'canvas',()=>{
+    createShareRecord(app,'重新分享',scope,count,null);
+    app.shareStatus='审核中';
+    app.lastApply={scope,count,time:fmtNow()};
+    showToast('安全扫描通过，分享申请已提交','success');
+    $('#shareScopeMask').classList.remove('open');
+    _share=null;
+    renderPage();
+  }));
 }
 
 function forwardApp(){
-  openShareConfirm(STATE.detailApp,'market');
+  // 应用市场转发：直接复制链接，不弹确认框
+  const a=STATE.detailApp;
+  if(!a) return;
+  const status=a.marketStatus||'';
+  if(status==='已下架'||status==='停用'){showToast('该应用已下架或停用，暂不可分享','warning');return;}
+  copyText(`https://aiplat.taillonbank.cn/app/${a.id}?src=share`);
+  a.forwards=(a.forwards||0)+1;
+  showToast('分享链接已复制，可发送给行内同事','success');
+  renderPage();
 }
 
 function openAppInNewTab(){
@@ -1326,14 +1795,30 @@ function reuseApp(){
 
 /* ============ 项目页 ============ */
 function pageProjects(){
+  const tabHead=`<div class="my-tabs">
+    <span class="my-tab ${STATE.myTab==='list'?'active':''}" onclick="setMyTab('list')">应用列表</span>
+    <span class="my-tab ${STATE.myTab==='records'?'active':''}" onclick="setMyTab('records')">分享记录</span>
+  </div>`;
+  if(STATE.myTab==='records') return `<div class="proj-page">${tabHead}${renderRecordsTab()}</div>`;
   return `
   <div class="proj-page">
+    ${tabHead}
     <div class="proj-toolbar">
       <div class="proj-title">我的应用</div>
       ${quotaBadgeHtml()}
       <div class="proj-filter" style="margin-left:auto">
         <select onchange="setProjFilter(this.value)">
           ${[['all','全部'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.filterType===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="proj-filter">
+        <select onchange="setStatusFilter(this.value)">
+          ${[['all','应用状态'],['草稿','草稿'],['已发布','已发布'],['已停用','已停用']].map(([v,l])=>`<option value="${v}" ${STATE.statusFilter===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="proj-filter">
+        <select onchange="setShareFilter(this.value)">
+          ${[['all','分享状态'],['none','未分享'],['审核中','审核中'],['分享中','分享中'],['审核驳回','审核驳回'],['已下架','已下架']].map(([v,l])=>`<option value="${v}" ${STATE.shareFilter===v?'selected':''}>${l}</option>`).join('')}
         </select>
       </div>
       <div class="proj-search">
@@ -1346,13 +1831,45 @@ function pageProjects(){
   </div>`;
 }
 
-function filteredApps(){
-  return DATA.apps.filter(a=>
-    (STATE.filterType==='all'||a.type===STATE.filterType)&&
-    (!STATE.searchKw||a.name.includes(STATE.searchKw))
-  );
+function setMyTab(t){STATE.myTab=t;renderPage();}
+function setStatusFilter(v){STATE.statusFilter=v;refreshProjGrid();}
+function setShareFilter(v){STATE.shareFilter=v;refreshProjGrid();}
+function shieldHtml(a,opt){
+  opt=opt||{};
+  if(!a.scan||!a.scan.result) return '';
+  const fail=a.scan.result==='fail';
+  const cls='scan-shield '+(fail?'fail':'pass')+(opt.cls?' '+opt.cls:'');
+  const on=opt.onclick?`onclick="${opt.onclick}"`:'';
+  return `<span class="${cls}" ${on} data-tip="查看安全扫描结果">
+    ${fail
+      ?'<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#F53F3F" d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><text x="12" y="16" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">!</text></svg>'
+      :'<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#00B42A" d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.3 2.3 4.7-4.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'}
+  </span>`;
 }
 
+function filteredApps(){
+  return DATA.apps.filter(a=>{
+    const st=displayStatus(a);
+    if(STATE.filterType!=='all'&&a.type!==STATE.filterType) return false;
+    if(STATE.statusFilter!=='all'&&st!==STATE.statusFilter) return false;
+    if(STATE.shareFilter!=='all'){
+      const sh=a.shareStatus||'none';
+      if(STATE.shareFilter==='none'){if(sh!=='none') return false;}
+      else if(sh!==STATE.shareFilter) return false;
+    }
+    return !STATE.searchKw||a.name.includes(STATE.searchKw);
+  });
+}
+
+
+function shortDate(t){
+  return (t||'').length>=10?(t||'').slice(5,10):(t||'-');
+}
+function shareTagHtml(a){
+  const s=a.shareStatus;
+  if(!s||s==='none') return '';
+  return `<span class="tag ${SHARE_CLS[s]||'tag-gray'}">${s}</span>`;
+}
 function renderProjGrid(){
   const list=filteredApps();
   if(!list.length) return `<div class="proj-empty"><div class="e-ico">📁</div>暂无匹配的应用</div>`;
@@ -1360,7 +1877,7 @@ function renderProjGrid(){
     <div class="proj-card" onclick="openProject('${a.id}')">
       <div class="proj-cover" style="background:${a.bg||'linear-gradient(135deg,'+(a.color||'#1A66FF')+'22,'+(a.color||'#1A66FF')+'66)'}">
         <span>${a.icon||'📦'}</span>
-        <span class="tag tag-primary">${TYPE_LABEL[a.type]||a.type}</span>
+        ${shieldHtml(a,{cls:'',onclick:`event.stopPropagation();openScanModal('${a.id}','card')`})}
       </div>
       <div class="proj-body">
         ${STATE.renamingAppId===a.id
@@ -1368,11 +1885,158 @@ function renderProjGrid(){
           :`<div class="proj-name">${a.name}</div>`}
         <div class="proj-meta">
           <span class="tag ${STATUS_CLS[displayStatus(a)]||'tag-gray'}">${displayStatus(a)}</span>
-          <span>更新于 ${a.updatedAt||'-'}</span>
+          ${shareTagHtml(a)}
+          <span>更新于 ${shortDate(a.updatedAt)}</span>
         </div>
         <span class="proj-more" onclick="toggleCardMenu(event,'${a.id}')" title="更多操作">⋯</span>
       </div>
     </div>`).join('');
+}
+
+/* ============ 分享记录 Tab ============ */
+function renderRecordsTab(){
+  return `<div class="proj-toolbar">
+      <div class="proj-search" style="margin-left:0"><span class="s-ico">🔍</span><input id="recKwInput" placeholder="搜索应用名称" value="${STATE.recKw}" style="width:180px"></div>
+      <div class="proj-filter">
+        <select id="recTypeSel">
+          ${[['all','全部类型'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.recType===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="proj-filter">
+        <select id="recAuditSel">
+          ${[['all','审核状态'],['审核中','审核中'],['审核通过','审核通过'],['审核驳回','审核驳回'],['已撤销','已撤销']].map(([v,l])=>`<option value="${v}" ${STATE.recAudit===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="rec-date"><input type="date" id="recFrom" value="${STATE.recFrom}"> ~ <input type="date" id="recTo" value="${STATE.recTo}"></div>
+      <button class="btn" onclick="queryRecords()">查询</button>
+      <button class="btn" onclick="resetRecords()">重置</button>
+    </div>
+    <table class="table rec-table">
+      <thead><tr><th style="width:190px">应用名称</th><th>分享范围</th><th style="width:130px">申请时间</th><th style="width:100px">审核状态</th><th style="width:130px">审核时间</th><th style="width:110px">操作</th></tr></thead>
+      <tbody>${renderRecRows()}</tbody>
+    </table>`;
+}
+function queryRecords(){
+  STATE.recKw=($('#recKwInput')?$('#recKwInput').value:'').trim();
+  STATE.recType=$('#recTypeSel')?$('#recTypeSel').value:'all';
+  STATE.recAudit=$('#recAuditSel')?$('#recAuditSel').value:'all';
+  STATE.recFrom=$('#recFrom')?$('#recFrom').value:'';
+  STATE.recTo=$('#recTo')?$('#recTo').value:'';
+  renderPage();
+}
+function resetRecords(){
+  STATE.recKw='';STATE.recType='all';STATE.recAudit='all';STATE.recFrom='';STATE.recTo='';
+  renderPage();
+}
+function recAuditTag(audit){
+  const map={'审核中':'tag-warning','审核通过':'tag-success','审核驳回':'tag-danger','已撤销':'tag-gray'};
+  return `<span class="tag ${map[audit]||'tag-gray'}">${audit}</span>`;
+}
+function scopeCell(r){
+  const show=r.scope.slice(0,2).map(s=>`<span class="scope-chip">${s}</span>`).join('');
+  const rest=r.scope.slice(2);
+  return `<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">${show}${rest.length?`<span class="scope-more" data-tip="${rest.join('、')}">+${rest.length}</span>`:''}</div>`;
+}
+function renderRecRows(){
+  const rows=SHARE_RECORDS.filter(r=>{
+    const a=DATA.apps.find(x=>x.id===r.appId)||{name:'',type:'pc'};
+    if(STATE.recKw&&!a.name.includes(STATE.recKw)) return false;
+    if(STATE.recType!=='all'&&a.type!==STATE.recType) return false;
+    if(STATE.recAudit!=='all'&&r.audit!==STATE.recAudit) return false;
+    const d=(r.applyTime||'').slice(0,10);
+    if(STATE.recFrom&&d<STATE.recFrom) return false;
+    if(STATE.recTo&&d>STATE.recTo) return false;
+    return true;
+  }).sort((x,y)=>(y.applyTime||'').localeCompare(x.applyTime||''));
+  if(!rows.length) return `<tr><td colspan="6" style="text-align:center;color:var(--text-4);padding:40px 0">暂无分享申请记录</td></tr>`;
+  return rows.map(r=>{
+    const a=DATA.apps.find(x=>x.id===r.appId)||{name:'未知应用',type:'pc'};
+    return `<tr>
+      <td><div class="rec-name">${a.name}</div><span class="tag ${TYPE_TAG_CLS[a.type]||'tag-primary'}">${TYPE_LABEL[a.type]||a.type}</span></td>
+      <td>${scopeCell(r)}</td>
+      <td>${(r.applyTime||'—').slice(0,16)}</td>
+      <td>${recAuditTag(r.audit)}</td>
+      <td>${r.auditTime?(r.auditTime||'—').slice(0,16):'—'}</td>
+      <td><a style="color:var(--primary);cursor:pointer;margin-right:8px" onclick="openRecordDrawer('${r.id}')">查看</a>${r.audit==='审核中'?`<a style="color:var(--danger);cursor:pointer" onclick="revokeRecord('${r.id}')">撤销</a>`:''}</td>
+    </tr>`;
+  }).join('');
+}
+/* 撤销分享申请 */
+function revokeRecord(id){
+  const r=SHARE_RECORDS.find(x=>x.id===id);
+  if(!r||r.audit!=='审核中') return;
+  openModal('撤销申请',`
+    <div style="font-size:13px;color:var(--text-2);line-height:1.8">确定撤销本次分享申请吗？撤销后该申请将终止审核。</div>`,
+    ()=>{
+      r.audit='已撤销';
+      r.timeline.push({op:'撤销申请',who:'唯安',time:fmtNow(),note:'创建者主动撤销'});
+      const a=DATA.apps.find(x=>x.id===r.appId);
+      if(a){
+        if(r.type==='调整分享范围'){a.pendingAdjust=null;}
+        else{a.shareStatus=r.preShareStatus||'none';syncStatus(a);}
+      }
+      showToast('分享申请已撤销','success');
+      renderPage();
+    });
+}
+/* 分享记录详情抽屉 */
+function openRecordDrawer(id){
+  STATE.viewRecId=id;
+  renderRecDrawer();
+  $('#recDrawerMask').classList.add('open');
+}
+function closeRecordDrawer(){
+  STATE.viewRecId=null;
+  const d=$('#recDrawerMask');
+  if(d) d.classList.remove('open');
+}
+function renderRecDrawer(){
+  const r=SHARE_RECORDS.find(x=>x.id===STATE.viewRecId);
+  if(!r){$('#recDrawerBody').innerHTML='';return;}
+  const a=DATA.apps.find(x=>x.id===r.appId)||{name:'未知应用',type:'pc'};
+  const isAdjust=r.type==='调整分享范围';
+  const kv=(k,v)=>`<div class="kvr"><dt>${k}</dt><dd>${v}</dd></div>`;
+  const scopeText=(arr)=>arr&&arr.length?arr.join('、'):'—';
+  const compareBlock=isAdjust?`
+    <div class="sec">范围调整对比</div>
+    <div class="drawer-compare">
+      <div class="dc-col"><div class="dc-title">原分享范围</div><div style="margin-top:4px">${scopeText(r.prevScope)}</div><div class="dc-sub" style="margin-top:4px">原分享人数 ${r.prevCount||0} 人</div></div>
+      <div class="dc-col dc-new"><div class="dc-title">申请分享范围</div><div style="margin-top:4px">${scopeText(r.scope)}</div><div class="dc-sub" style="margin-top:4px">本次分享人数 ${r.count} 人</div></div>
+    </div>`:'';
+  const auditBlock=r.audit==='审核中'
+    ?`<div class="kv">
+        ${kv('审核状态',recAuditTag(r.audit))}
+        ${kv('审核时间','—')}
+      </div>`
+    :`<div class="kv">
+        ${kv('审核结果',recAuditTag(r.audit))}
+        ${kv('审核人',r.auditor||'—')}
+        ${kv('审核时间',(r.auditTime||'—').slice(0,16))}
+        ${r.audit==='审核驳回'?kv('驳回原因',`<span style="color:var(--danger)">${r.note||'—'}</span>`):kv('审核意见',r.note||'—')}
+      </div>`;
+  $('#recDrawerBody').innerHTML=`
+    <div class="dhead">
+      <div class="dtitle">分享申请详情</div>
+      <span class="dclose" onclick="closeRecordDrawer()">×</span>
+    </div>
+    <div class="dbody">
+      <div class="sec" style="margin-top:0">应用基本信息</div>
+      <div class="kv">
+        ${kv('应用名称',`<span class="cell-strong">${a.name}</span>`)}
+        ${kv('应用类型',`<span class="tag ${TYPE_TAG_CLS[a.type]||'tag-primary'}">${TYPE_LABEL[a.type]}</span>`)}
+        ${kv('申请类型',r.type)}
+        ${kv('申请时间',(r.applyTime||'—').slice(0,16))}
+        ${kv('分享范围',scopeText(r.scope))}
+        ${kv('分享人数',r.count+' 人')}
+      </div>
+      ${compareBlock}
+      <div class="sec">审核信息</div>
+      ${auditBlock}
+    </div>
+    <div class="drawer-foot">
+      ${r.audit==='审核中'?`<button class="btn" style="color:var(--danger);border-color:var(--danger)" onclick="revokeRecord('${r.id}');closeRecordDrawer()">撤销申请</button>`:''}
+      <button class="btn" onclick="closeRecordDrawer()">关闭</button>
+    </div>`;
 }
 
 function setProjFilter(t){
@@ -1469,6 +2133,7 @@ function confirmDeleteApp(id){
 /* ---- 新建项目弹窗 ---- */
 let _newCover=0,_newType='pc';
 function openNewProjectModal(){
+  if(!requireGuide()) return;
   _newCover=0;
   _newType=STATE.device;
   openModal('新增应用',`
@@ -1612,7 +2277,9 @@ function aiGenerate(){
   const text=inp.value.trim();
   if(!text){showToast('请描述你的需求','warning');return;}
   if(!checkAppQuota()) return;
-  startSpecFlow(text,STATE.device,'home',null);
+  requirePledge(()=>{
+    startSpecFlow(text,STATE.device,'home',null);
+  });
 }
 
 /* ============ 需求说明书页 ============ */
@@ -1841,10 +2508,11 @@ function pageCanvas(){
         <div class="canvas-topbar-left">
           <button class="canvas-back" onclick="canvasBack()">← ${app?'返回我的应用':'返回首页'}</button>
           <div class="canvas-title">${scene?scene.icon+' ':''}${title}</div>
+          ${app?shieldHtml(app,{cls:'topbar-shield',onclick:`openScanModal('${app.id}','canvas')`}):''}
           <button class="ver-switch" onclick="toggleChatView()" title="历史版本">${HIST_MOCK[0].ver} ▾</button>
         </div>
         <div class="canvas-topbar-right">
-          <button class="detail-share" onclick="shareCanvas()" title="分享应用">↗</button>
+          <button class="detail-share" onclick="shareCanvas()" ${(()=>{const b=shareBtnState(app);return b.dis?'disabled style="opacity:.5;cursor:not-allowed"':'';})()} title="${(()=>{const b=shareBtnState(app);return b.tip;})()}">↗</button>
           <button class="canvas-topbar-btn" onclick="saveCanvas()">💾 保存</button>
           <button class="canvas-topbar-btn primary" onclick="doPublish()" ${disabled?'disabled style="opacity:.5;cursor:not-allowed"':''}>🚀 发布</button>
         </div>
@@ -2310,6 +2978,7 @@ function toggleChatCollapse(){
 
 /* ============ 打开应用（所有状态直进开发详情） ============ */
 function openProject(id){
+  if(!requireGuide()) return;
   const a=DATA.apps.find(x=>x.id===id);
   if(!a) return;
   _miniIdx=0;
@@ -2332,54 +3001,90 @@ function openProject(id){
 }
 
 /* ============ 发布 ============ */
+/* ============ 安全扫描 ============ */
+function runScan(app,from,onPass){
+  $('#scanLoadingMask').classList.add('open');
+  setTimeout(()=>{
+    $('#scanLoadingMask').classList.remove('open');
+    const fail=!!(app&&app.scanPresetFail);
+    const target=app||{};
+    target.scan={result:fail?'fail':'pass',time:fmtNow(),version:target.ver||'v1.0.0',failItems:fail?SCAN_FAIL_ITEMS:null};
+    if(fail){openScanModal(app.id||'',from);}
+    else onPass();
+  },3000);
+}
+function scanAppById(id){
+  return DATA.apps.find(a=>a.id===id)||MARKET_APPS.find(a=>a.id===id);
+}
+function openScanModal(id,from){
+  const a=scanAppById(id);
+  if(!a) return;
+  STATE.scanFrom=from||'canvas';
+  const sc=a.scan||{result:null};
+  const pass=sc.result==='pass';
+  const failItems=(sc.failItems||[]).filter(i=>i.result!=='通过');
+  const btns=pass
+    ?`<button class="btn" onclick="closeScanModal()">关闭</button>`
+    :(STATE.scanFrom==='card'
+      ?`<button class="btn" onclick="closeScanModal()">关闭</button><button class="btn btn-primary" onclick="closeScanModal();openProject('${a.id}')">前往修改</button>`
+      :STATE.scanFrom==='canvas'
+        ?`<button class="btn btn-primary" onclick="closeScanModal()">返回修改</button>`
+        :`<button class="btn" onclick="closeScanModal()">关闭</button>`);
+  $('#scanResultBody').innerHTML=`
+    <div class="modal-head">
+      <div class="modal-title">安全扫描结果</div>
+      <span class="modal-close" onclick="closeScanModal()">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="scan-res-head ${pass?'pass':'fail'}">
+        <div style="font-size:16px;font-weight:700">安全扫描${pass?'通过':'未通过'}</div>
+        ${pass?'':`<div style="font-size:12px;margin-top:2px">发现 ${failItems.length} 项安全问题</div>`}
+      </div>
+      <div class="di-row"><span>应用名称</span><strong>${a.name}</strong></div>
+      <div class="di-row"><span>扫描版本</span><span>${sc.version||'—'}</span></div>
+      <div class="di-row"><span>最近扫描时间</span><span>${sc.time||'—'}</span></div>
+      <div class="scan-items">
+        ${(pass?[{name:'敏感信息检查',result:'通过'},{name:'外部资源检查',result:'通过'},{name:'应用权限检查',result:'通过'}]:(sc.failItems||SCAN_FAIL_ITEMS)).map(it=>`
+        <div class="scan-item">
+          <div class="scan-item-row"><span>${it.name}</span><span class="tag ${it.result==='通过'?'tag-success':'tag-danger'}">${it.result}</span></div>
+          ${it.result!=='通过'?`<div class="scan-item-reason">异常原因：${it.reason}</div>`:''}
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="modal-foot">${btns}</div>`;
+  $('#scanResultMask').classList.add('open');
+}
+function closeScanModal(){$('#scanResultMask').classList.remove('open');}
+
 function doPublish(){
   const app=STATE.currentApp;
   if(app&&mapStatus(app)==='已停用'){showToast('该应用已停用，暂不支持发布','warning');return;}
-  // 发布准入确认：功能/数据/合规
-  openModal('发布确认',`
-    <div class="notice-item"><span class="n-dot">1</span><span>应用功能已自行检查和验证，符合业务预期。</span></div>
-    <div class="notice-item"><span class="n-dot">2</span><span>数据使用符合银行数据安全要求，不含违规敏感信息。</span></div>
-    <div class="notice-item"><span class="n-dot">3</span><span>应用发布符合行内合规及管理要求。</span></div>
-    <label class="notice-check"><input type="checkbox" id="pubAgree">我已确认上述事项</label>
-  `,()=>{
-    if(!$('#pubAgree').checked){showToast('请先勾选「我已确认上述事项」','warning');return false;}
-    doPublishGo();
-  },{okLabel:'确认发布'});
+  requirePledge(()=>runScan(app,'canvas',()=>publishNow()));
 }
 
-function doPublishGo(){
+function publishNow(){
   const sceneKey=STATE.result?.scene||'event';
   const scene=AI_SCENES[sceneKey];
-  const deviceLabel=DEVICE_LABEL[STATE.device]||'PC端';
   if(STATE.currentApp){
     STATE.currentApp.appStatus='已发布';
-    STATE.currentApp.promoStatus='none';
+    if(STATE.currentApp.shareStatus!=='分享中'&&STATE.currentApp.shareStatus!=='已下架') STATE.currentApp.shareStatus='none';
     STATE.currentApp.status='已发布';
     STATE.currentApp.type=STATE.device;
     STATE.currentApp.scene=sceneKey;
     STATE.currentApp.updatedAt=fmtNow();
   }else{
     if(!checkAppQuota()) return;
-    DATA.apps.unshift({
+    const app={
       id:'APP-'+String(DATA.apps.length+1).padStart(3,'0'),
-      name:scene.name, ver:'v1.0.0', appStatus:'已发布', promoStatus:'none', status:'已发布', type:STATE.device,
+      name:scene.name, ver:'v1.0.0', appStatus:'已发布', shareStatus:'none', status:'已发布', type:STATE.device,
       icon:scene.icon, color:scene.color, bg:`linear-gradient(135deg,${scene.color}33,${scene.color}88)`,
       updatedAt:fmtNow(), users:1, calls:0, rating:0, desc:scene.desc, scene:sceneKey
-    });
+    };
+    DATA.apps.unshift(app);
+    app.scan={result:'pass',time:fmtNow(),version:'v1.0.0'};
   }
-  openModal('🎉 发布成功',`
-    <div style="text-align:center;padding:16px 0">
-      <div style="font-size:48px;margin-bottom:10px">🎉</div>
-      <div style="font-size:18px;font-weight:600;color:var(--text-1);margin-bottom:6px">发布成功！</div>
-      <div style="font-size:13px;color:var(--text-3);margin-bottom:16px">${scene.name} 已上线</div>
-      <div style="background:#FAFBFC;border-radius:10px;padding:14px;text-align:left;max-width:360px;margin:0 auto">
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--text-3)">应用名称</span><strong>${scene.name}</strong></div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--text-3)">应用类型</span>${deviceLabel}</div>
-        <div style="display:flex;justify-content:space-between"><span style="color:var(--text-3)">版本</span>v1.0.0</div>
-      </div>
-    </div>`,null,true);
-  STATE.page='home';
-  setTimeout(()=>{closeModal();renderPage();},3000);
+  showToast('安全扫描通过，应用发布成功','success');
+  renderPage();
 }
 
 /* ============ 公共 ============ */
@@ -2393,10 +3098,9 @@ function backToHome(){
 }
 
 /* ============ 初始化 ============ */
-// 模拟小鱼泡泡SSO已登录，直接进入平台
-// 演示模式：每次刷新都展示欢迎弹窗（准入提示+新手引导入口）；如需恢复"仅首次展示"，改为 false
-const DEMO_ALWAYS_SHOW_WELCOME=true;
-if(DEMO_ALWAYS_SHOW_WELCOME || !localStorage.getItem('hniu_welcome_shown')){
+// 模拟小鱼泡泡SSO已登录；未完成新手引导的用户进入时强制展示欢迎弹窗与引导
+const DEMO_FORCE_GUIDE=true; // true=每次刷新都强制引导（演示用）；false=完成后不再展示
+if(DEMO_FORCE_GUIDE || localStorage.getItem('hniu_guide_status')!=='completed'){
   $('#welcomeMask').classList.add('open');
 }
 renderPage();
