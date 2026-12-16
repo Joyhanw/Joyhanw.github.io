@@ -264,6 +264,7 @@ th.sortable:hover{color:var(--primary)}
 .sec-tag-bad{background:#FCECEC;color:#CC4B4B}
 .sec-tag-pending{background:#F1F4F9;color:#667085}
 .pcard-more:hover{color:var(--primary)}
+.tpl-badge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);color:#4163F5;font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;line-height:1.5;z-index:2}
 .pcard-body{padding:12px 14px 14px}
 .pcard-name{font-size:14px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard-meta{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -417,6 +418,8 @@ textarea.fin{height:110px;padding:9px 11px;resize:vertical;line-height:1.6}
 .ditem-check{color:var(--primary);flex-shrink:0}
 
 /* ============ 日志详情抽屉内容 ============ */
+.op-tip{position:relative}
+.op-tip:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1D2129;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:150;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .kv{font-size:13px}
 .kv .kvr{display:flex;padding:9px 0;border-bottom:1px dashed #EDF1F7}
 .kv .kvr:last-child{border-bottom:none}
@@ -915,8 +918,8 @@ Object.assign(APPS.find(a=>a.name==='大堂活动登记'),{sec:{status:'未扫�
 
 /* ============ 平台应用（平台自建） ============ */
 const PAPPS=[
- {name:'经营数据看板',type:'PC',ver:'V1.1',status:'已上架',intro:'全行经营指标可视化看板，支持机构、条线多维度下钻分析。',share:12,visits:86,scope:['总行'],owner:'管理员',org:'总行/科技管理部',created:'2026-09-15',updated:'2026-12-08'},
- {name:'移动展业助手',type:'小程序',ver:'V2.0',status:'已上架',intro:'客户经理移动展业工具，集成产品查询、客户预约与任务提醒能力。',share:8,visits:54,scope:['总行','总行/杭州分行'],owner:'管理员',org:'总行/科技管理部',created:'2026-10-08',updated:'2026-12-05'},
+ {name:'经营数据看板',type:'PC',ver:'V1.1',status:'已上架',tpl:true,intro:'全行经营指标可视化看板，支持机构、条线多维度下钻分析。',share:12,visits:86,scope:['总行'],owner:'管理员',org:'总行/科技管理部',created:'2026-09-15',updated:'2026-12-08'},
+ {name:'移动展业助手',type:'小程序',ver:'V2.0',status:'已上架',tpl:true,intro:'客户经理移动展业工具，集成产品查询、客户预约与任务提醒能力。',share:8,visits:54,scope:['总行','总行/杭州分行'],owner:'管理员',org:'总行/科技管理部',created:'2026-10-08',updated:'2026-12-05'},
  {name:'智能审批工作流',type:'PC',ver:'V1.0',status:'草稿',intro:'对公审批流程可视化配置与流转跟踪工具。',share:0,visits:0,scope:['总行/公司金融部'],owner:'管理员',org:'总行/科技管理部',created:'2026-12-09',updated:'2026-12-09'},
  {name:'客户资料查重工具',type:'H5',ver:'V1.2',status:'已下架',intro:'客户资料重复项检测与合并建议工具。',share:5,visits:31,scope:['总行/宁波分行'],owner:'管理员',org:'总行/科技管理部',created:'2026-08-22',updated:'2026-11-28'}
 ];
@@ -947,7 +950,7 @@ function secUpdate(a){
 }
 APPS.forEach(a=>{a.visits=a.share*5+12+nameHash(a.name)%40;a.usersCnt=Math.max(0,Math.round(a.share*0.6)+nameHash(a.name)%6)});
 function secState(a){const st=a.sec.status;if(st==='检查通过')return'扫描通过';if(st==='存在风险')return'扫描未通过';if(st==='扫描失败')return'扫描异常';return'待扫描'}
-function secFilterState(a){const st=a.sec.status;if(st==='检查通过')return'扫描通过';if(st==='存在风险')return'扫描未通过';if(st==='扫描失败')return'扫描异常';if(st==='扫描中')return'待扫描';return'待扫描'}
+function secFilterState(a){const st=a.sec.status;if(st==='检查通过')return'扫描通过';if(st==='存在风险'||st==='扫描失败')return'扫描未通过';return'待扫描'}
 function secReason(a){const bad=a.sec.cats.filter(c=>c.result==='发现风险');if(bad.length)return bad.map(c=>c.name+'检查未通过').join('；');if(a.sec.status==='扫描失败')return'扫描任务执行失败';return'—'}
 function secTagHtml(a){
   const st=secState(a);
@@ -1744,8 +1747,8 @@ function renderUserView(){
       </div>
     </div>
     <div class="info-card"><div class="sec-card-t">应用安全情况</div>
-      <div class="dash-grid" style="grid-template-columns:repeat(4,1fr)">
-        ${[['应用总数',apps.length,'all'],['扫描通过',apps.filter(x=>secFilterState(x)==='扫描通过').length,'pass'],['扫描未通过',apps.filter(x=>secFilterState(x)==='扫描未通过').length,'fail'],['扫描异常',apps.filter(x=>secFilterState(x)==='扫描异常').length,'abn'],['待扫描',apps.filter(x=>secFilterState(x)==='待扫描').length,'pending']].map(([lb,n,f])=>`<div class="dcard${ST.userAppFilter===f?' on':''}" style="cursor:pointer" onclick="ST.userAppFilter='${f}';render()"><div class="lb">${lb}</div><div class="vl">${n}<span class="u">个</span></div></div>`).join('')}
+      <div class="dash-grid" style="grid-template-columns:repeat(3,1fr)">
+        ${[['应用总数',apps.length,'all'],['扫描通过',apps.filter(x=>secFilterState(x)==='扫描通过').length,'pass'],['扫描未通过',apps.filter(x=>secFilterState(x)==='扫描未通过').length,'fail']].map(([lb,n,f])=>`<div class="dcard${ST.userAppFilter===f?' on':''}" style="cursor:pointer" onclick="ST.userAppFilter='${f}';render()"><div class="lb">${lb}</div><div class="vl">${n}<span class="u">个</span></div></div>`).join('')}
       </div>
     </div>
     <div class="info-card">
@@ -1953,14 +1956,14 @@ function goApp(name){ST.appFromUser=null;ST.appDetail=name;ST.appTab='overview';
 /* ===== 平台应用（卡片列表 / 新增 / 更新） ===== */
 function appsTabsHtml(){return `<div class="tabs" style="margin-top:2px">
   <div class="tab${ST.appsTab!=='plat'?' on':''}" onclick="setAppsTab('emp')">员工应用</div>
-  <div class="tab${ST.appsTab==='plat'?' on':''}" onclick="setAppsTab('plat')">平台应用</div></div>`}
+  <div class="tab${ST.appsTab==='plat'?' on':''}" onclick="setAppsTab('plat')">应用市场</div></div>`}
 function platCardsHtml(){
   const q=ST.platQ;
   const list=PAPPS.filter(a=>(!q.kw||a.name.includes(q.kw))&&(!q.status||a.status===q.status));
   return list.map(a=>{
     const items=platMenuItems(a.name);
     return `<div class="pcard" title="查看详情" onclick="goApp('${esc(a.name)}')">
-      <div class="pcard-cover" style="background:${pcardGrad(a.name)}">${esc(a.name.slice(0,4))}${shieldHtml(a,false)}</div>
+      <div class="pcard-cover" style="background:${pcardGrad(a.name)}">${esc(a.name.slice(0,4))}${shieldHtml(a,false)}${a.tpl?'<span class="tpl-badge">模板</span>':''}</div>
       <div class="pcard-body">
         <div class="pcard-name">${esc(a.name)}</div>
         <div class="pcard-meta">${typeTag(a.type)}${secTagHtml(a)}<span style="margin-left:auto">${platStatusTag(a.status)}</span></div>
@@ -2410,13 +2413,14 @@ function renderPromos(){
         <td>${pp.scope.map(s=>`<span class="dt" style="margin:1px 4px 1px 0">${esc(s)}</span>`).join('')}</td>
         <td class="td-sub">${esc(pp.applyTime)}</td>
         <td>${promoStatusTag(pp.status)}${pp.autoPass?'<span class="tag tg-green" style="margin-left:6px">免审</span>':''}</td>
-        <td class="ops-cell"><span class="op" onclick="openPromoDrawer(${pp.id})">查看</span></td>
+        <td class="ops-cell"><span class="op op-tip" data-tip="${PROMO_TIP}" onclick="openPromoDrawer(${pp.id})">查看</span></td>
       </tr>`).join('')}
       ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的推广申请</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'promos')}</div></div>`;
 }
 
 /* ===== 推广审核详情抽屉 ===== */
+const PROMO_TIP='请先与创建者沟通确认后再执行此操作。';
 function openPromoDrawer(id){
   const pp=PROMOS.find(x=>x.id===id);if(!pp)return;
   ST.promoCur=id;
@@ -2456,8 +2460,8 @@ function openPromoDrawer(id){
       ${done?'':`
       <div class="mrow" style="margin-top:16px"><label class="mlabel">审核意见</label><textarea class="fin" id="promoOpinion" style="height:88px" placeholder="驳回时必填，通过时选填"></textarea><div class="merr" id="uFormErr"></div></div>
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
-        <button class="btn btn-dang" onclick="auditPromo(${pp.id},false)">审核驳回</button>
-        <button class="btn btn-pri" onclick="auditPromo(${pp.id},true)">审核通过</button>
+        <button class="btn btn-dang op-tip" data-tip="${PROMO_TIP}" onclick="auditPromo(${pp.id},false)">审核驳回</button>
+        <button class="btn btn-pri op-tip" data-tip="${PROMO_TIP}" onclick="auditPromo(${pp.id},true)">审核通过</button>
       </div>`}
     </div>`;
   $('#drawerMask').classList.add('open');$('#drawerB').classList.add('open');
@@ -2496,10 +2500,10 @@ function renderAppDetail(){
   else if(a.status==='已发布'){
     const base=`<button class="btn btn-pri" onclick="openAccess('${n}')">${I('eye')} 访问应用</button>`;
     const stop=`<button class="btn btn-ghost" onclick="openAppDisable('${n}')">停 用</button>`;
-    if(a.promo==='未推广')tools=base+`<button class="btn btn-ghost" onclick="openPromoScope('${n}')">推广</button>`+stop;
+    if(a.promo==='未推广')tools=base+`<button class="btn btn-ghost op-tip" data-tip="${PROMO_TIP}" onclick="openPromoScope('${n}')">推广</button>`+stop;
     else if(a.promo==='审核中')tools=base;
     else if(a.promo==='推广中')tools=base+`<button class="btn btn-ghost" onclick="openPromoScope('${n}',false,true)">调整推广范围</button><button class="btn btn-ghost" onclick="offPromo('${n}')">下 架</button>`+stop;
-    else if(a.promo==='已驳回')tools=base+`<button class="btn btn-ghost" onclick="openPromoScope('${n}')">重新推广</button>`+stop;
+    else if(a.promo==='已驳回')tools=base+`<button class="btn btn-ghost op-tip" data-tip="${PROMO_TIP}" onclick="openPromoScope('${n}')">重新推广</button>`+stop;
     else if(a.promo==='已下架')tools=base+`<button class="btn btn-ghost" onclick="resubmitPromo('${n}')">重新上架</button>`+stop;
     else tools=base;
   }else if(a.status==='已停用')tools=`<button class="btn btn-ghost" onclick="openAppEnable('${n}')">启 用</button>`;
