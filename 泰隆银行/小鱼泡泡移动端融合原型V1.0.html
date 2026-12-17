@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>小鱼泡泡移动端融合原型 V1.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;background:#1e222b;color:#333;font-size:14px}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+input,textarea,select{font-family:inherit;outline:none;border:none;background:none}
+svg{display:block}
+
+/* ========== 桌面舞台 + 手机壳 ========== */
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 0}
+.phone{position:relative;width:390px;height:844px;background:#f5f7fb;border-radius:46px;overflow:hidden;box-shadow:0 0 0 11px #10131a,0 0 0 13px #3a3f4b,0 30px 80px rgba(0,0,0,.55);display:flex;flex-direction:column}
+@media (max-width:480px){
+  body{background:#f5f7fb}
+  .stage{padding:0}
+  .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+}
+
+/* ========== 状态栏 / 底部安全区 ========== */
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 26px 0 32px;background:transparent;position:relative;z-index:80}
+.sb-time{font-size:15px;font-weight:600;color:#1a1a1a;letter-spacing:.3px}
+.sb-right{display:flex;align-items:center;gap:6px}
+.sb-net{font-size:12px;font-weight:600;color:#1a1a1a}
+.homebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;opacity:.85;z-index:95;pointer-events:none}
+
+/* ========== 视图容器 ========== */
+.appbody{position:relative;flex:1;overflow:hidden}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.active{display:flex}
+
+/* 顶部栏 */
+.topbar{flex:none;height:48px;display:flex;align-items:center;padding:0 16px;background:transparent;position:relative}
+.topbar .tb-title{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;color:#1a1a1a}
+.tb-left,.tb-right{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.tb-left:active,.tb-right:active{background:rgba(0,0,0,.06)}
+.tb-page-title{font-size:20px;font-weight:600;color:#1a1a1a;margin-right:auto}
+.icon-line{stroke:#1a1a1a;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ========== 页面一：对话 ========== */
+.chat-scroll{flex:1;overflow-y:auto;padding:8px 16px 10px}
+.welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:110px}
+.fish-ava{width:64px;height:64px;border-radius:18px;background:#e9f0ff;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.welcome h2{font-size:17px;font-weight:600;color:#1a1a1a;margin-bottom:12px}
+.welcome p{font-size:13px;color:#8a94a6;line-height:1.7;max-width:250px}
+.msg-row{display:flex;margin-bottom:12px}
+.msg-row.user{justify-content:flex-end}
+.msg-bubble{max-width:76%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+.msg-row.bot .msg-bubble{background:#fff;color:#333;border-top-left-radius:4px;box-shadow:0 1px 2px rgba(31,56,120,.06)}
+.msg-row.user .msg-bubble{background:#3369ff;color:#fff;border-top-right-radius:4px}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b9c4d8;animation:tk 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tk{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+
+/* 输入区 */
+.composer{flex:none;padding:8px 14px calc(14px + 66px)}
+.chip-qa{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;background:#fff;border-radius:16px;font-size:13px;color:#3369ff;font-weight:500;box-shadow:0 2px 8px rgba(31,56,120,.08);margin:0 0 8px 2px}
+.input-card{background:#fff;border-radius:18px;padding:12px 14px 10px;box-shadow:0 2px 12px rgba(31,56,120,.07)}
+.input-card .in{width:100%;font-size:15px;color:#333;height:26px;line-height:26px}
+.input-card .in::placeholder{color:#b4bdcc}
+.input-tools{display:flex;align-items:center;margin-top:10px}
+.tool-pill{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:15px;font-size:13px;color:#7a8699;background:#f2f5fa;margin-right:8px}
+.tool-pill.on{background:#edf2ff;color:#3369ff}
+.tool-pill .icon-line{stroke:#7a8699}
+.tool-pill.on .icon-line{stroke:#3369ff}
+.input-icons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.input-icons .icon-line{stroke:#6b7688}
+.send-btn{width:30px;height:30px;border-radius:50%;background:#3369ff;display:none;align-items:center;justify-content:center;margin-left:12px}
+.send-btn.show{display:flex}
+
+/* ========== 底部导航 ========== */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #eef1f6;display:flex;z-index:40;padding-bottom:12px}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tab-item span{font-size:10.5px;color:#86909c}
+.tab-item .ic-off{display:block}.tab-item .ic-on{display:none}
+.tab-item.on span{color:#1a1a1a;font-weight:600}
+.tab-item.on .ic-off{display:none}.tab-item.on .ic-on{display:block}
+.tab-item.on .ic-on svg *{fill:#1a1a1a}
+.tab-item .ic-off svg *{fill:#86909c}
+.tab-item .ic-off svg [fill="none"]{fill:none;stroke:#86909c;stroke-width:1.7}
+
+/* ========== 页面二：收藏 ========== */
+.fav-search{flex:none;margin:6px 16px 4px;height:36px;background:#e9edf5;border-radius:18px;display:flex;align-items:center;padding:0 12px;gap:7px}
+.fav-search input{flex:1;font-size:14px;color:#333}
+.fav-search input::placeholder{color:#9aa4b5}
+.fav-cats{flex:none;display:flex;gap:22px;padding:12px 20px 10px;border-bottom:1px solid #eef1f6}
+.fav-cat{font-size:15px;color:#4e5969;padding-bottom:6px;position:relative}
+.fav-cat.on{color:#1a1a1a;font-weight:600}
+.fav-cat.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:20px;height:3px;border-radius:2px;background:#3369ff}
+.fav-body{flex:1;overflow-y:auto}
+.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#a6afc0;font-size:13px}
+
+/* ========== 页面四：应用列表 ========== */
+.apps-scroll{flex:1;overflow-y:auto;padding:4px 20px 90px}
+.app-search{height:36px;background:#e9edf5;border-radius:18px;display:flex;align-items:center;padding:0 12px;gap:7px;margin-top:6px}
+.app-search input{flex:1;font-size:14px;color:#333}
+.app-search input::placeholder{color:#9aa4b5}
+.app-search .clr{display:none;font-size:16px;color:#9aa4b5;padding:4px}
+.app-group{margin-top:20px}
+.app-group h3{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);row-gap:20px;column-gap:8px}
+.app-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.app-item:active .app-ico{transform:scale(.94)}
+.app-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:transform .12s;box-shadow:0 2px 6px rgba(31,56,120,.10)}
+.app-item b{font-size:12.5px;font-weight:500;color:#333;line-height:1.4;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.app-empty{padding:26px 0 8px;text-align:center;color:#a6afc0;font-size:13px}
+.app-none{padding-top:120px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#a6afc0;font-size:13px}
+
+/* ========== 页面五：应用使用 ========== */
+.appview{z-index:60;background:#f5f7fb}
+.av-top{flex:none;height:52px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #eef1f6;padding:0 8px;position:relative}
+.av-top .av-title{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;color:#1a1a1a;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-back{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.av-body{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.av-pad{padding-bottom:40px}
+
+/* 加载 / 异常 */
+.av-state{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid #dde4f0;border-top-color:#3369ff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.av-state .t1{font-size:15px;font-weight:600;color:#1a1a1a}
+.av-state .t2{font-size:13px;color:#a6afc0}
+.state-err .err-ico{width:56px;height:56px;border-radius:50%;background:#eef1f6;display:flex;align-items:center;justify-content:center}
+
+/* 应用内通用组件 */
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h4{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:14px}
+.stat2{display:flex}
+.stat2>div{flex:1;text-align:center}
+.stat2>div+div{border-left:1px solid #f0f2f7}
+.stat2 .l{font-size:12.5px;color:#8a94a6;margin-bottom:6px}
+.stat2 .v{font-size:30px;font-weight:700;color:#1a1a1a;font-family:DIN Alternate,-apple-system,sans-serif}
+.btn-pri{width:100%;height:44px;border-radius:22px;background:#3369ff;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-pri:active{opacity:.85}
+.btn-ghost{width:100%;height:44px;border-radius:22px;background:#fff;border:1px solid #dcdfe6;color:#4e5969;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.btn-mid{display:flex;gap:12px;margin-top:20px}
+.btn-mid .btn-ghost,.btn-mid .btn-pri{flex:1;width:auto}
+.btn-mini{height:36px;padding:0 18px;border-radius:18px;background:#3369ff;color:#fff;font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.sec-title{font-size:15px;font-weight:600;color:#1a1a1a;margin:18px 0 12px}
+.rec-item{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.rec-item .n{font-size:14.5px;font-weight:600;color:#1a1a1a;margin-bottom:5px}
+.rec-item .m{font-size:12.5px;color:#8a94a6}
+.rec-item .tag{font-size:12px;color:#3369ff;background:#edf2ff;border-radius:4px;padding:3px 8px;flex:none}
+
+/* 表单 */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13.5px;color:#4e5969;margin-bottom:8px}
+.field .req{color:#f53f3f;margin-right:2px}
+.field input,.field select,.field textarea{width:100%;background:#f2f5fa;border-radius:10px;height:44px;padding:0 14px;font-size:14.5px;color:#333}
+.field textarea{height:96px;padding:12px 14px;resize:none;line-height:1.6}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='%239aa4b5' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field .opts{display:flex;flex-wrap:wrap;gap:8px}
+.field .opt{height:36px;padding:0 14px;border-radius:18px;background:#f2f5fa;font-size:13.5px;color:#4e5969;display:flex;align-items:center}
+.field .opt.on{background:#edf2ff;color:#3369ff;font-weight:600}
+.field input::placeholder,.field textarea::placeholder{color:#b4bdcc}
+.err-tip{font-size:12.5px;color:#f53f3f;margin-top:6px;display:none}
+.field.bad .err-tip{display:block}
+.field.bad input,.field.bad textarea{background:#fdeeee}
+
+/* 成功页 */
+.suc-wrap{display:flex;flex-direction:column;align-items:center;padding-top:46px}
+.suc-ico{width:64px;height:64px;border-radius:50%;background:#e8f7ee;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.suc-wrap h3{font-size:18px;font-weight:600;color:#1a1a1a;margin-bottom:8px}
+.suc-wrap p{font-size:13px;color:#8a94a6}
+.suc-code{margin-top:18px;width:100%;background:#fff;border-radius:14px;padding:16px}
+.suc-code .row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0}
+.suc-code .row span{color:#8a94a6}
+.suc-code .row b{color:#1a1a1a;font-weight:500}
+
+/* 活动信息卡 */
+.act-banner{background:linear-gradient(135deg,#3369ff,#5b8fff);border-radius:14px;padding:20px 18px;color:#fff;margin-bottom:14px}
+.act-banner h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.act-banner .li{font-size:12.5px;opacity:.92;margin-top:5px;display:flex;align-items:center;gap:6px}
+.act-meta{display:flex;background:#fff;border-radius:14px;padding:14px 0;margin-bottom:14px}
+.act-meta>div{flex:1;text-align:center}
+.act-meta>div+div{border-left:1px solid #f0f2f7}
+.act-meta .v{font-size:22px;font-weight:700;color:#1a1a1a}
+.act-meta .v.g{color:#00b42a}
+.act-meta .l{font-size:12px;color:#8a94a6;margin-top:4px}
+.check-hero{background:#fff;border-radius:14px;padding:26px 16px;text-align:center}
+.check-btn{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#0fc6c2,#5fe7e4);color:#fff;font-size:17px;font-weight:600;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;box-shadow:0 8px 20px rgba(15,198,194,.35)}
+.check-btn:active{transform:scale(.96)}
+.check-btn.done{background:#f2f5fa;color:#00b42a;box-shadow:none}
+.check-btn .big{font-size:19px}
+.check-time{margin-top:14px;font-size:12.5px;color:#8a94a6}
+
+/* 抽屉 */
+.drawer-mask{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.drawer-mask.show{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:302px;background:#f7f9fc;border-radius:0 20px 20px 0;transform:translateX(-100%);transition:transform .28s cubic-bezier(.3,.8,.3,1);z-index:51;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.dw-head{flex:none;padding:18px 18px 14px;display:flex;align-items:center;gap:10px}
+.dw-head .fish-ava{width:40px;height:40px;border-radius:12px;margin:0}
+.dw-head b{font-size:16px;color:#1a1a1a}
+.dw-new{flex:none;margin:0 18px 14px;height:38px;border-radius:19px;background:#3369ff;color:#fff;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.dw-search{flex:none;margin:0 18px;height:34px;background:#e9edf5;border-radius:17px;display:flex;align-items:center;gap:7px;padding:0 12px}
+.dw-search input{flex:1;font-size:13px}
+.dw-search input::placeholder{color:#9aa4b5}
+.dw-tabs{flex:none;display:flex;gap:24px;padding:14px 22px 0}
+.dw-tab{font-size:15px;color:#4e5969;padding-bottom:8px;position:relative}
+.dw-tab.on{color:#1a1a1a;font-weight:600}
+.dw-tab.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:18px;height:3px;border-radius:2px;background:#3369ff}
+.dw-list{flex:1;overflow-y:auto;padding:4px 22px 20px}
+.dw-date{font-size:12px;color:#a6afc0;margin:16px 0 10px}
+.dw-item{font-size:14.5px;color:#333;padding:9px 10px;margin:0 -10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-item:active{background:#eceff5}
+.dw-more{text-align:center;font-size:12.5px;color:#b4bdcc;padding:18px 0 6px}
+.dw-empty{padding-top:60px;text-align:center;color:#a6afc0;font-size:13px}
+
+/* Toast */
+.toast{position:absolute;left:50%;bottom:130px;transform:translateX(-50%) translateY(8px);background:rgba(26,26,26,.88);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:78%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+
+  <!-- 状态栏 -->
+  <div class="statusbar">
+    <span class="sb-time">15:07</span>
+    <div class="sb-right">
+      <span class="sb-net">5G</span>
+      <svg width="17" height="11" viewBox="0 0 17 11"><g fill="#1a1a1a"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".3"/></g></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1a1a1a" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1a1a1a"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1a1a1a" fill-opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="appbody">
+
+    <!-- ===== 页面一：小鱼Chat对话首页 ===== -->
+    <section class="view active" id="view-chat">
+      <div class="topbar">
+        <button class="tb-left" id="btnHistory" aria-label="历史会话">
+          <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M4 6.5h11M4 12h16M4 17.5h9"/></svg>
+        </button>
+        <span class="tb-title">小鱼Chat</span>
+        <button class="tb-right" style="margin-left:auto" aria-label="关闭">
+          <svg width="19" height="19" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        </button>
+      </div>
+      <div class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="chatWelcome">
+          <div class="fish-ava">
+            <svg width="42" height="42" viewBox="0 0 48 48"><ellipse cx="21" cy="24" rx="13" ry="9.5" fill="#3369ff"/><path d="M32 24l10-7v14z" fill="#3369ff"/><path d="M13 17.5c3-3.5 8-4.5 12-3" stroke="#8fb3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="21.5" r="2" fill="#fff"/><circle cx="15" cy="21.7" r="1" fill="#1a3d8f"/></svg>
+          </div>
+          <h2>HI~我是小鱼Chat，快来找我聊天吧！</h2>
+          <p>欢迎咨询行外通用类信息，适合解答日常问题。</p>
+        </div>
+        <div id="chatMsgs"></div>
+      </div>
+      <div class="composer">
+        <button class="chip-qa">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path class="icon-line" d="M4.5 6a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 19.5 6v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4V15.5A2.5 2.5 0 0 1 4.5 13z" transform="translate(0 -0.5)"/><path class="icon-line" d="M8 7.5h8M8 11h5" transform="translate(0 -0.5)"/></svg>
+          通用问答
+        </button>
+        <div class="input-card">
+          <input class="in" id="chatInput" placeholder="尽管问" autocomplete="off">
+          <div class="input-tools">
+            <button class="tool-pill" id="tgThink">
+              <svg width="14" height="14" viewBox="0 0 24 24"><path class="icon-line" d="M12 3.5l2 5 5 1.7-5 1.8-2 5.5-2-5.5L5 10.2l5-1.7zM19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+              思考
+            </button>
+            <button class="tool-pill" id="tgOpt">
+              <svg width="14" height="14" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 18.5L16 8M14 6l4 4M17.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7zM4.5 5.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4L2.5 7.5 3.9 6.9z"/></svg>
+              优化
+            </button>
+            <div class="input-icons">
+              <svg width="21" height="21" viewBox="0 0 24 24"><circle class="icon-line" cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.1" fill="#6b7688"/><circle cx="15" cy="10" r="1.1" fill="#6b7688"/><path class="icon-line" d="M8.8 14a4.2 4.2 0 0 0 6.4 0"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24"><circle class="icon-line" cx="6" cy="6.5" r="2.4"/><circle class="icon-line" cx="6" cy="17.5" r="2.4"/><path class="icon-line" d="M8 8.2L19.5 18M8 15.8L19.5 6"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24"><rect class="icon-line" x="9" y="3.5" width="6" height="11" rx="3"/><path class="icon-line" d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.7V21"/></svg>
+              <button class="send-btn" id="btnSend" aria-label="发送">
+                <svg width="15" height="15" viewBox="0 0 24 24"><path d="M3.5 11.2L20.5 4l-4.2 16-4.6-5.8-3.4 3-1-5z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 页面二：收藏 ===== -->
+    <section class="view" id="view-fav">
+      <div class="topbar">
+        <span class="tb-page-title">收藏</span>
+        <button class="tb-right" aria-label="关闭">
+          <svg width="19" height="19" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        </button>
+      </div>
+      <div class="fav-search">
+        <svg width="16" height="16" viewBox="0 0 24 24"><circle class="icon-line" cx="10.5" cy="10.5" r="6.5" style="stroke:#9aa4b5"/><path class="icon-line" d="M15.5 15.5l4 4" style="stroke:#9aa4b5"/></svg>
+        <input placeholder="搜索收藏内容">
+      </div>
+      <div class="fav-cats" id="favCats">
+        <button class="fav-cat on">全部</button>
+        <button class="fav-cat">文本</button>
+        <button class="fav-cat">图片及视频</button>
+        <button class="fav-cat">文件</button>
+      </div>
+      <div class="fav-body">
+        <div class="empty">
+          <svg width="54" height="54" viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.5L12 16.8l-6.5 3.7V5A1.5 1.5 0 0 1 7 3.5z" fill="none" stroke="#c9d1de" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          暂无数据
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 页面四：应用列表 ===== -->
+    <section class="view" id="view-apps">
+      <div class="topbar">
+        <span class="tb-page-title">应用</span>
+        <button class="tb-right" aria-label="关闭">
+          <svg width="19" height="19" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        </button>
+      </div>
+      <div class="apps-scroll" id="appsScroll">
+        <div class="app-search">
+          <svg width="16" height="16" viewBox="0 0 24 24"><circle class="icon-line" cx="10.5" cy="10.5" r="6.5" style="stroke:#9aa4b5"/><path class="icon-line" d="M15.5 15.5l4 4" style="stroke:#9aa4b5"/></svg>
+          <input id="appKw" placeholder="搜索应用" autocomplete="off">
+          <button class="clr" id="appKwClr">×</button>
+        </div>
+        <div id="appList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 页面五：应用使用（压栈全屏，含状态加载/异常） ===== -->
+    <section class="view appview" id="view-app">
+      <div class="av-top">
+        <button class="av-back" id="btnBackApps" aria-label="返回">
+          <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M14.5 5l-7 7 7 7" style="stroke-width:2"/></svg>
+        </button>
+        <span class="av-title" id="avTitle"></span>
+      </div>
+      <div class="av-body" id="avBody"></div>
+    </section>
+
+    <!-- ===== 页面三：历史会话抽屉 ===== -->
+    <div class="drawer-mask" id="drawerMask"></div>
+    <aside class="drawer" id="drawer">
+      <div class="dw-head">
+        <div class="fish-ava">
+          <svg width="28" height="28" viewBox="0 0 48 48"><ellipse cx="21" cy="24" rx="13" ry="9.5" fill="#3369ff"/><path d="M32 24l10-7v14z" fill="#3369ff"/><circle cx="14.5" cy="21.5" r="2" fill="#fff"/><circle cx="15" cy="21.7" r="1" fill="#1a3d8f"/></svg>
+        </div>
+        <b>小鱼Chat</b>
+      </div>
+      <button class="dw-new" id="btnNewChat">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+        新建对话
+      </button>
+      <div class="dw-search">
+        <svg width="15" height="15" viewBox="0 0 24 24"><circle class="icon-line" cx="10.5" cy="10.5" r="6.5" style="stroke:#9aa4b5"/><path class="icon-line" d="M15.5 15.5l4 4" style="stroke:#9aa4b5"/></svg>
+        <input placeholder="搜索历史">
+      </div>
+      <div class="dw-tabs">
+        <button class="dw-tab on" data-dt="chat">对话</button>
+        <button class="dw-tab" data-dt="cmd">指令</button>
+      </div>
+      <div class="dw-list" id="dwList"></div>
+    </aside>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab-item on" data-tab="chat">
+      <span class="ic-off"><svg width="23" height="23" viewBox="0 0 24 24"><path fill="none" stroke="#86909c" stroke-width="1.7" stroke-linejoin="round" d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7a2.5 2.5 0 0 1-2.5 2.5h-7L4.5 20z"/></svg></span>
+      <span class="ic-on"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7a2.5 2.5 0 0 1-2.5 2.5h-7L4.5 20z"/></svg></span>
+      <span>对话</span>
+    </button>
+    <button class="tab-item" data-tab="fav">
+      <span class="ic-off"><svg width="23" height="23" viewBox="0 0 24 24"><path fill="none" stroke="#86909c" stroke-width="1.7" stroke-linejoin="round" d="M7 4h10a1 1 0 0 1 1 1v15.2l-6-3.6-6 3.6V5a1 1 0 0 1 1-1z"/></svg></span>
+      <span class="ic-on"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15.2l-6-3.6-6 3.6V5a1 1 0 0 1 1-1z"/></svg></span>
+      <span>收藏</span>
+    </button>
+    <button class="tab-item" data-tab="apps">
+      <span class="ic-off"><svg width="23" height="23" viewBox="0 0 24 24"><g fill="none" stroke="#86909c" stroke-width="1.7"><rect x="4" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.8"/></g></svg></span>
+      <span class="ic-on"><svg width="23" height="23" viewBox="0 0 24 24"><g><rect x="4" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.8"/></g></svg></span>
+      <span>应用</span>
+    </button>
+  </nav>
+
+  <div class="homebar"></div>
+</div>
+</div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* ============ 模拟应用数据（图标/配色沿用PC端） ============ */
+/* demo: ok=正常 | fail-first=首次打开加载失败可重试 | stopped=已停用 | noauth=无使用权限 */
+var APPS=[
+ {id:'visit',  name:'客户拜访管理', group:'mine',  icon:'🏃', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', type:'H5',   demo:'ok'},
+ {id:'enroll', name:'营销活动报名', group:'mine',  icon:'🎪', bg:'linear-gradient(135deg,#00B42A,#4CD975)', type:'小程序', demo:'ok'},
+ {id:'survey', name:'满意度调查',   group:'mine',  icon:'📊', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', type:'H5',   demo:'ok'},
+ {id:'collect',name:'客户信息采集', group:'mine',  icon:'🗂️', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', type:'小程序', demo:'ok'},
+ {id:'loan',   name:'贷款计算器',   group:'added', icon:'🧮', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', type:'H5',   demo:'ok'},
+ {id:'checkin',name:'活动签到',     group:'added', icon:'🎫', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', type:'小程序', demo:'fail-first'},
+ {id:'points', name:'员工积分',     group:'added', icon:'⭐', bg:'linear-gradient(135deg,#A9B4C4,#C9CDD4)', type:'小程序', demo:'stopped'}
+];
+var appById={};APPS.forEach(function(a){appById[a.id]=a});
+
+/* ============ 业务模拟数据 ============ */
+var st={
+  tab:'chat',            // 当前底部导航
+  visits:[               // 客户拜访管理·最近拜访
+    {n:'兴隆商贸有限公司',d:'12月17日',t:'日常客户回访'},
+    {n:'鑫源五金经营部',d:'12月16日',t:'融资需求沟通'},
+    {n:'宏达餐饮经营部',d:'12月15日',t:'客户经营情况了解'}
+  ],
+  visitCnt:28, followCnt:6,
+  enrolled:106,          // 营销活动报名·已报名
+  enrollList:[],
+  collected:[            // 客户信息采集·已采集
+    {n:'百味食品商行',i:'批发零售'},
+    {n:'顺达物流有限公司',i:'交通运输'}
+  ],
+  checkinDone:false, checkinTime:'',
+  checkinCnt:89,
+  surveyDone:false,
+  checkinFailShown:false // 活动签到首次失败是否已演示
+};
+
+/* ============ Toast ============ */
+var toastTimer=null;
+function toast(msg){
+  var t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},1600);
+}
+
+/* ============ 底部导航切换（保留各页状态） ============ */
+var scrollMem={chat:0,fav:0,apps:0};
+function scrollerOf(tab){
+  if(tab==='chat')return $('#chatScroll');
+  if(tab==='fav')return $('.fav-body');
+  return $('#appsScroll');
+}
+function switchTab(tab){
+  if(st.tab===tab && tab!=='apps'){return}
+  var cur=scrollerOf(st.tab);if(cur)scrollMem[st.tab]=cur.scrollTop;
+  st.tab=tab;
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  $('#view-'+tab).classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
+  var sc=scrollerOf(tab);if(sc)sc.scrollTop=scrollMem[tab]||0;
+}
+$('#tabbar').addEventListener('click',function(e){
+  var b=e.target.closest('.tab-item');if(b)switchTab(b.dataset.tab);
+});
+
+/* ============ 对话页 ============ */
+$('#btnHistory').addEventListener('click',openDrawer);
+var replies=[
+  '收到～我已了解您的问题。这里是演示环境，回复为通用问答模拟内容。',
+  '好的，这个问题我可以解答。如需办理业务，可在底部「应用」中打开相关应用。',
+  '已为您查询到参考信息。您也可以新建对话继续提问。'
+];
+var replyIdx=0;
+function pushMsg(role,text){
+  $('#chatWelcome').style.display='none';
+  var row=document.createElement('div');row.className='msg-row '+role;
+  var b=document.createElement('div');b.className='msg-bubble';b.textContent=text;
+  row.appendChild(b);$('#chatMsgs').appendChild(row);
+  $('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;
+  return row;
+}
+function sendMsg(){
+  var inp=$('#chatInput'),v=inp.value.trim();if(!v)return;
+  inp.value='';$('#btnSend').classList.remove('show');
+  pushMsg('user',v);
+  var tp=document.createElement('div');tp.className='msg-row bot';
+  tp.innerHTML='<div class="msg-bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
+  $('#chatMsgs').appendChild(tp);$('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;
+  setTimeout(function(){
+    tp.querySelector('.msg-bubble').textContent=replies[replyIdx++%replies.length];
+    $('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;
+  },700);
+}
+$('#btnSend').addEventListener('click',sendMsg);
+$('#chatInput').addEventListener('input',function(){$('#btnSend').classList.toggle('show',!!this.value.trim())});
+$('#chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')sendMsg()});
+$('#tgThink').addEventListener('click',function(){this.classList.toggle('on')});
+$('#tgOpt').addEventListener('click',function(){this.classList.toggle('on')});
+
+/* ============ 收藏页分类 ============ */
+$('#favCats').addEventListener('click',function(e){
+  var c=e.target.closest('.fav-cat');if(!c)return;
+  document.querySelectorAll('.fav-cat').forEach(function(x){x.classList.remove('on')});
+  c.classList.add('on');
+});
+
+/* ============ 应用列表 ============ */
+function appItem(a){
+  return '<button class="app-item" data-app="'+a.id+'">'+
+    '<span class="app-ico" style="background:'+a.bg+'">'+a.icon+'</span>'+
+    '<b>'+esc(a.name)+'</b></button>';
+}
+function renderApps(){
+  var kw=($('#appKw').value||'').trim().toLowerCase();
+  $('#appKwClr').style.display=kw?'block':'none';
+  var box=$('#appList'),html='';
+  if(!kw){
+    ['mine','added'].forEach(function(g){
+      var list=APPS.filter(function(a){return a.group===g});
+      html+='<div class="app-group"><h3>'+(g==='mine'?'我创建的':'已添加的')+'</h3><div class="grid3">'+
+        list.map(appItem).join('')+'</div></div>';
+    });
+  }else{
+    var hit=false;
+    ['mine','added'].forEach(function(g){
+      var list=APPS.filter(function(a){return a.group===g&&a.name.toLowerCase().indexOf(kw)>-1});
+      if(list.length){hit=true;
+        html+='<div class="app-group"><h3>'+(g==='mine'?'我创建的':'已添加的')+'</h3><div class="grid3">'+
+          list.map(appItem).join('')+'</div></div>';}
+    });
+    if(!hit)html='<div class="app-none"><svg width="54" height="54" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#c9d1de" stroke-width="1.5"/><path d="M15.5 15.5l4 4" stroke="#c9d1de" stroke-width="1.5" stroke-linecap="round"/></svg>未找到相关应用</div>';
+  }
+  box.innerHTML=html;
+}
+$('#appKw').addEventListener('input',renderApps);
+$('#appKwClr').addEventListener('click',function(){$('#appKw').value='';renderApps()});
+$('#appList').addEventListener('click',function(e){
+  var b=e.target.closest('.app-item');if(b)openApp(b.dataset.app);
+});
+renderApps();
+
+/* ============ 应用使用页 ============ */
+var curApp=null,curSub='main';
+function avState(icon,title,sub,btn){ /* 异常/加载状态块 */
+  return '<div class="av-state state-err">'+
+    '<div class="err-ico">'+(icon||'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19z" fill="none" stroke="#a6afc0" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v4.5" stroke="#a6afc0" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="#a6afc0"/></svg>')+'</div>'+
+    '<div class="t1">'+title+'</div>'+(sub?'<div class="t2">'+sub+'</div>':'')+
+    (btn||'')+'</div>';
+}
+function openApp(id){
+  var a=appById[id];if(!a)return;
+  scrollMem.apps=$('#appsScroll').scrollTop;
+  curApp=a;curSub='main';
+  $('#avTitle').textContent=a.name;
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  $('#view-app').classList.add('active');
+  var body=$('#avBody');
+  if(a.demo==='stopped'){
+    body.innerHTML='<div class="av-state state-err"><div class="err-ico"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#a6afc0" stroke-width="1.6"/><path d="M6.5 6.5l11 11" stroke="#a6afc0" stroke-width="1.6" stroke-linecap="round"/></svg></div>'+
+      '<div class="t1">该应用暂不可使用</div><div class="t2">应用已停用或已下架</div>'+
+      '<button class="btn-mini" data-act="back">返回</button></div>';
+    return;
+  }
+  if(a.demo==='noauth'){
+    body.innerHTML=avState('','暂无该应用的使用权限','请联系应用创建者开通权限','<button class="btn-mini" data-act="back">返回</button>');
+    return;
+  }
+  if(a.demo==='fail-first'&&!st.checkinFailShown){
+    st.checkinFailShown=true; /* 仅首次演示失败态，重试后正常加载 */
+    body.innerHTML=avState('','加载失败，请重试','网络异常，应用内容加载失败','<button class="btn-mini" data-act="retry">重试</button>');
+    return;
+  }
+  body.innerHTML='<div class="av-state"><div class="spinner"></div><div class="t2">加载中…</div></div>';
+  setTimeout(function(){
+    if(curApp!==a)return;
+    body.innerHTML=appPage(a);
+    body.scrollTop=0;
+  },380);
+}
+function appPage(a){
+  switch(a.id){
+    case 'visit':return pageVisit();case 'enroll':return pageEnroll();
+    case 'survey':return pageSurvey();case 'collect':return pageCollect();
+    case 'loan':return pageLoan();case 'checkin':return pageCheckin();
+    case 'points':return pagePoints();
+  }
+  return '';
+}
+$('#btnBackApps').addEventListener('click',backToApps);
+function backToApps(){
+  curApp=null;
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  $('#view-apps').classList.add('active');
+  st.tab='apps';
+  document.querySelectorAll('.tab-item').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='apps')});
+  $('#appsScroll').scrollTop=scrollMem.apps||0; /* 恢复列表滚动位置（搜索词保留在输入框） */
+}
+/* 应用内事件委托 */
+$('#avBody').addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var act=el.dataset.act;
+  if(act==='back'){backToApps();return}
+  if(act==='retry'){openApp(curApp.id);return}
+  if(act==='visit-form'){curSub='vform';$('#avBody').innerHTML=visitForm();$('#avBody').scrollTop=0;return}
+  if(act==='visit-cancel'){curSub='main';$('#avBody').innerHTML=pageVisit();return}
+  if(act==='visit-save'){saveVisit();return}
+  if(act==='enroll-form'){curSub='eform';$('#avBody').innerHTML=enrollForm();$('#avBody').scrollTop=0;return}
+  if(act==='enroll-cancel'){curSub='main';$('#avBody').innerHTML=pageEnroll();return}
+  if(act==='enroll-save'){saveEnroll();return}
+  if(act==='enroll-ok'){curSub='main';$('#avBody').innerHTML=pageEnroll();return}
+  if(act==='survey-opt'){
+    el.parentElement.querySelectorAll('.opt').forEach(function(o){o.classList.remove('on')});
+    el.classList.add('on');return}
+  if(act==='survey-save'){saveSurvey();return}
+  if(act==='collect-save'){saveCollect();return}
+  if(act==='opt-picker'){
+    el.parentElement.querySelectorAll('.opt').forEach(function(o){o.classList.remove('on')});
+    el.classList.add('on');return}
+  if(act==='loan-calc'){calcLoan();return}
+  if(act==='checkin-do'){
+    if(st.checkinDone)return;
+    st.checkinDone=true;st.checkinTime='15:09';st.checkinCnt++;
+    $('#avBody').innerHTML=pageCheckin();toast('签到成功');return}
+});
+function fieldBad(id,bad,msg){
+  var f=$(id);f.classList.toggle('bad',bad);
+  if(bad&&msg)f.querySelector('.err-tip').textContent=msg;
+  return bad;
+}
+
+/* ---- 应用1：客户拜访管理（H5，全交互） ---- */
+function pageVisit(){
+  var list=st.visits.map(function(v){
+    return '<div class="rec-item"><div><div class="n">'+esc(v.n)+'</div><div class="m">'+v.d+' · '+esc(v.t)+'</div></div><span class="tag">已记录</span></div>';
+  }).join('');
+  return '<div class="card"><h4>本月拜访情况</h4><div class="stat2">'+
+    '<div><div class="l">拜访客户</div><div class="v">'+st.visitCnt+'</div></div>'+
+    '<div><div class="l">待跟进客户</div><div class="v">'+st.followCnt+'</div></div></div></div>'+
+    '<button class="btn-pri" data-act="visit-form"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>新增拜访记录</button>'+
+    '<div class="sec-title">最近拜访</div>'+list;
+}
+function visitForm(){
+  return '<div class="card"><h4>新增拜访记录</h4>'+
+    '<div class="field" id="fvName"><label><span class="req">*</span>客户名称</label><input id="vName" placeholder="请输入客户名称" maxlength="30"><div class="err-tip"></div></div>'+
+    '<div class="field"><label>拜访类型</label><div class="opts" data-act="opts">'+
+      ['日常客户回访','融资需求沟通','客户经营情况了解','其他'].map(function(t,i){return '<button class="opt'+(i===0?' on':'')+'" data-act="opt-picker" data-v="'+t+'">'+t+'</button>'}).join('')+
+    '</div></div>'+
+    '<div class="field" id="vContentF"><label><span class="req">*</span>沟通内容</label><textarea id="vContent" placeholder="请填写本次拜访沟通的主要内容"></textarea><div class="err-tip"></div></div>'+
+    '</div>'+
+    '<div class="btn-mid"><button class="btn-ghost" data-act="visit-cancel">取消</button><button class="btn-pri" data-act="visit-save">提交</button></div>';
+}
+function saveVisit(){
+  var name=$('#vName').value.trim(),cont=$('#vContent').value.trim();
+  var bad1=fieldBad('#fvName',!name,'请输入客户名称');
+  var bad2=fieldBad('#vContentF',!cont,'请填写沟通内容');
+  if(bad1||bad2)return;
+  var type='日常客户回访';
+  var on=document.querySelector('#avBody .opt.on[data-v]');if(on)type=on.dataset.v;
+  st.visits.unshift({n:name,d:'12月17日',t:type});st.visitCnt++;
+  curSub='main';$('#avBody').innerHTML=pageVisit();$('#avBody').scrollTop=0;
+  toast('提交成功');
+}
+
+/* ---- 应用2：营销活动报名（小程序，全交互） ---- */
+var ACT={n:'2026年四季度客户答谢会',t:'12月25日 14:00',p:'总行三楼多功能厅'};
+function pageEnroll(){
+  var my=st.enrollList.length?'<div class="sec-title">我的报名</div>'+st.enrollList.map(function(r){
+    return '<div class="rec-item"><div><div class="n">'+esc(r.n)+'</div><div class="m">'+r.c+'人 · '+r.time+' 报名</div></div><span class="tag" style="color:#00b42a;background:#e8f7ee">已报名</span></div>';
+  }).join(''):'';
+  return '<div class="act-banner"><h3>'+ACT.n+'</h3>'+
+    '<div class="li"><svg width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'+ACT.t+'</div>'+
+    '<div class="li"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="#fff" stroke-width="1.8"/></svg>'+ACT.p+'</div></div>'+
+    '<div class="act-meta"><div><div class="v">'+st.enrolled+'</div><div class="l">已报名</div></div><div><div class="v g">'+(200-st.enrolled)+'</div><div class="l">剩余名额</div></div></div>'+
+    '<button class="btn-pri" data-act="enroll-form">立即报名</button>'+my;
+}
+function enrollForm(){
+  return '<div class="card"><h4>活动报名</h4><div class="t2" style="font-size:12.5px;color:#8a94a6;margin:-8px 0 14px">'+ACT.n+'</div>'+
+    '<div class="field" id="feName"><label><span class="req">*</span>姓名</label><input id="eName" placeholder="请输入姓名" maxlength="12"><div class="err-tip"></div></div>'+
+    '<div class="field" id="fePhone"><label><span class="req">*</span>手机号</label><input id="ePhone" type="tel" placeholder="请输入11位手机号" maxlength="11"><div class="err-tip"></div></div>'+
+    '<div class="field"><label>携带人数</label><div class="opts">'+
+      ['1人','2人','3人'].map(function(t,i){return '<button class="opt'+(i===0?' on':'')+'" data-act="opt-picker" data-v="'+t+'">'+t+'</button>'}).join('')+
+    '</div></div></div>'+
+    '<div class="btn-mid"><button class="btn-ghost" data-act="enroll-cancel">取消</button><button class="btn-pri" data-act="enroll-save">提交报名</button></div>';
+}
+function saveEnroll(){
+  var n=$('#eName').value.trim(),p=$('#ePhone').value.trim();
+  var bad1=fieldBad('#feName',!n,'请输入姓名');
+  var bad2=fieldBad('#fePhone',!/^1\d{10}$/.test(p),'请输入正确的手机号');
+  if(bad1||bad2)return;
+  var cnt=1,onn=document.querySelector('#avBody .opt.on[data-v]');
+  if(onn)cnt=parseInt(onn.dataset.v);
+  st.enrolled+=cnt;st.enrollList.unshift({n:n,c:cnt,time:'15:09'});
+  $('#avBody').innerHTML=enrollSuc(n,cnt);$('#avBody').scrollTop=0;
+}
+function enrollSuc(n,cnt){
+  var no='YYBM-20261217-'+String(1000+Math.floor(Math.random()*9000));
+  return '<div class="suc-wrap"><div class="suc-ico"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#00b42a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+    '<h3>报名成功</h3><p>'+esc(n)+'，已为您预约 '+cnt+' 个名额</p>'+
+    '<div class="suc-code"><div class="row"><span>活动</span><b>'+ACT.n+'</b></div>'+
+    '<div class="row"><span>时间</span><b>'+ACT.t+'</b></div>'+
+    '<div class="row"><span>报名编号</span><b>'+no+'</b></div></div>'+
+    '<div class="btn-mid" style="width:100%"><button class="btn-ghost" data-act="enroll-ok">返回活动页</button></div></div>';
+}
+
+/* ---- 应用3：满意度调查（H5） ---- */
+function pageSurvey(){
+  if(st.surveyDone)return '<div class="suc-wrap"><div class="suc-ico"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#00b42a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>已收到您的反馈</h3><p>感谢您参与本次满意度调查</p><div class="btn-mid" style="width:100%"><button class="btn-ghost" data-act="back">返回应用列表</button></div></div>';
+  return '<div class="card"><h4>网点服务满意度调查</h4>'+
+    '<div class="field" id="fsQ1"><label><span class="req">*</span>本次服务整体满意度</label><div class="opts" id="svQ1opts">'+
+      ['非常满意','满意','一般','不满意'].map(function(t){return '<button class="opt" data-act="survey-opt" data-v="'+t+'">'+t+'</button>'}).join('')+
+    '</div><div class="err-tip"></div></div>'+
+    '<div class="field"><label>最满意的方面</label><div class="opts">'+
+      ['服务态度','办理效率','专业能力','网点环境'].map(function(t,i){return '<button class="opt'+(i===0?' on':'')+'" data-act="survey-opt" data-v="'+t+'">'+t+'</button>'}).join('')+
+    '</div></div>'+
+    '<div class="field"><label>意见建议</label><textarea placeholder="请写下您的意见或建议（选填）"></textarea></div></div>'+
+    '<button class="btn-pri" data-act="survey-save">提交问卷</button>';
+}
+function saveSurvey(){
+  var q1=document.querySelector('#svQ1opts .opt.on');
+  var f=$('#fsQ1');
+  if(!q1){f.classList.add('bad');f.querySelector('.err-tip').textContent='请选择整体满意度';return}
+  st.surveyDone=true;toast('提交成功');$('#avBody').innerHTML=pageSurvey();$('#avBody').scrollTop=0;
+}
+
+/* ---- 应用4：客户信息采集（小程序） ---- */
+function pageCollect(){
+  var list=st.collected.map(function(r){
+    return '<div class="rec-item"><div><div class="n">'+esc(r.n)+'</div><div class="m">所属行业：'+esc(r.i)+'</div></div><span class="tag">已采集</span></div>';
+  }).join('');
+  return '<div class="card"><h4>客户信息登记</h4>'+
+    '<div class="field" id="fcName"><label><span class="req">*</span>企业名称</label><input id="cName" placeholder="请输入企业名称" maxlength="30"><div class="err-tip"></div></div>'+
+    '<div class="field" id="fcContact"><label><span class="req">*</span>联系人</label><input id="cContact" placeholder="请输入联系人姓名" maxlength="12"><div class="err-tip"></div></div>'+
+    '<div class="field"><label>所属行业</label><select id="cInd"><option>批发零售</option><option>制造业</option><option>餐饮住宿</option><option>交通运输</option><option>建筑地产</option><option>其他</option></select></div>'+
+    '<div class="field"><label>经营年限</label><select id="cYear"><option>1年以内</option><option>1-3年</option><option>3-5年</option><option>5年以上</option></select></div></div>'+
+    '<button class="btn-pri" data-act="collect-save">提交登记</button>'+
+    '<div class="sec-title">已采集信息（'+st.collected.length+'）</div>'+list;
+}
+function saveCollect(){
+  var n=$('#cName').value.trim(),c=$('#cContact').value.trim();
+  var bad1=fieldBad('#fcName',!n,'请输入企业名称');
+  var bad2=fieldBad('#fcContact',!c,'请输入联系人');
+  if(bad1||bad2)return;
+  st.collected.unshift({n:n,i:$('#cInd').value});
+  $('#avBody').innerHTML=pageCollect();$('#avBody').scrollTop=0;toast('提交成功');
+}
+
+/* ---- 应用5：贷款计算器（H5） ---- */
+function pageLoan(res){
+  return '<div class="card"><h4>商业贷款试算</h4>'+
+    '<div class="field" id="flAmt"><label><span class="req">*</span>贷款金额（万元）</label><input id="lAmt" type="number" placeholder="请输入贷款金额" value="100"><div class="err-tip"></div></div>'+
+    '<div class="field"><label>贷款年限</label><select id="lYear"><option value="10">10年</option><option value="20" selected>20年</option><option value="30">30年</option></select></div>'+
+    '<div class="field"><label>年利率（%）</label><input id="lRate" type="number" step="0.01" value="3.6"></div>'+
+    '<div class="field"><label>还款方式</label><div class="opts">'+
+      ['等额本息','等额本金'].map(function(t,i){return '<button class="opt'+(i===0?' on':'')+'" data-act="opt-picker" data-v="'+t+'">'+t+'</button>'}).join('')+
+    '</div></div></div>'+
+    '<button class="btn-pri" data-act="loan-calc">开始计算</button>'+
+    (res||'');
+}
+function fmt(n){return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function calcLoan(){
+  var amt=parseFloat($('#lAmt').value);
+  if(!amt||amt<=0){fieldBad('#flAmt',true,'请输入贷款金额');return}
+  fieldBad('#flAmt',false);
+  var P=amt*10000, y=parseInt($('#lYear').value), r=parseFloat($('#lRate').value)/100/12, n=y*12;
+  var mode='等额本息',onn=document.querySelector('#avBody .opt.on[data-v]');if(onn)mode=onn.dataset.v;
+  var res;
+  if(mode==='等额本息'){
+    var m=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+    res='<div class="card" style="margin-top:14px"><h4>计算结果（等额本息）</h4><div class="stat2">'+
+      '<div><div class="l">每月月供</div><div class="v" style="font-size:24px">¥'+fmt(m)+'</div></div>'+
+      '<div><div class="l">利息总额</div><div class="v" style="font-size:24px">¥'+fmt(m*n-P)+'</div></div></div></div>';
+  }else{
+    var first=P/n+P*r, step=P*r/n;
+    res='<div class="card" style="margin-top:14px"><h4>计算结果（等额本金）</h4><div class="stat2">'+
+      '<div><div class="l">首月月供</div><div class="v" style="font-size:24px">¥'+fmt(first)+'</div></div>'+
+      '<div><div class="l">每月递减</div><div class="v" style="font-size:24px">¥'+fmt(step)+'</div></div></div>'+
+      '<div style="font-size:12.5px;color:#8a94a6;margin-top:12px">利息总额 ¥'+fmt((n+1)*P*r/2)+'</div></div>';
+  }
+  $('#avBody').innerHTML=pageLoan(res);$('#avBody').scrollTop=$('#avBody').scrollHeight;
+}
+
+/* ---- 应用6：活动签到（小程序，首次打开失败→重试） ---- */
+function pageCheckin(){
+  var btn=st.checkinDone?
+    '<div class="check-btn done"><span class="big">已签到</span><span style="font-size:12px">今日 '+st.checkinTime+'</span></div>':
+    '<button class="check-btn" data-act="checkin-do"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M13.5 17h7M17 13.5v7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>扫码签到</button>';
+  return '<div class="card" style="padding:18px"><div style="font-size:12.5px;color:#8a94a6">今日活动</div><div style="font-size:17px;font-weight:700;color:#1a1a1a;margin-top:6px">12月客户答谢会</div></div>'+
+    '<div class="check-hero">'+btn+(st.checkinDone?'':'<div class="check-time">签到时间 14:00-16:30</div>')+'</div>'+
+    '<div class="act-meta" style="margin-top:14px"><div><div class="v">'+st.checkinCnt+'</div><div class="l">已签到</div></div><div><div class="v">'+st.enrolled+'</div><div class="l">总报名</div></div></div>';
+}
+
+/* ---- 应用7：员工积分（小程序） ---- */
+function pagePoints(){
+  return '<div class="card"><h4>我的积分</h4><div class="stat2">'+
+    '<div><div class="l">当前积分</div><div class="v">1,260</div></div>'+
+    '<div><div class="l">本月新增</div><div class="v">180</div></div></div></div>'+
+    '<div class="sec-title">积分明细</div>'+
+    [{t:'客户拜访任务奖励',d:'12月15日',v:'+100'},{t:'营销活动参与奖励',d:'12月12日',v:'+50'},{t:'每日登录奖励',d:'12月10日',v:'+30'},{t:'知识库贡献奖励',d:'12月08日',v:'+60'}].map(function(r){
+      return '<div class="rec-item"><div><div class="n">'+r.t+'</div><div class="m">'+r.d+'</div></div><span class="tag" style="color:#00b42a;background:#e8f7ee">'+r.v+'</span></div>';
+    }).join('');
+}
+
+/* ============ 历史会话抽屉 ============ */
+var dwTab='chat';
+var HIST=[
+  {d:'2026年12月10日',items:['你好']},
+  {d:'2026年12月9日',items:['你好']}
+];
+var CMDS=[
+  {d:'常用指令',items:['周报模板生成','会议纪要整理','产品介绍话术']}
+];
+function renderDrawer(){
+  var data=dwTab==='chat'?HIST:CMDS,html='';
+  if(!data.length){html='<div class="dw-empty">暂无内容</div>'}
+  data.forEach(function(g){
+    html+='<div class="dw-date">'+g.d+'</div>'+g.items.map(function(i){return '<div class="dw-item">'+esc(i)+'</div>'}).join('');
+  });
+  html+='<div class="dw-more">没有更多了</div>';
+  $('#dwList').innerHTML=html;
+}
+function openDrawer(){
+  document.querySelectorAll('.dw-tab').forEach(function(t){t.classList.toggle('on',t.dataset.dt===dwTab)});
+  renderDrawer();
+  $('#drawerMask').classList.add('show');$('#drawer').classList.add('open');
+}
+function closeDrawer(){
+  $('#drawerMask').classList.remove('show');$('#drawer').classList.remove('open');
+}
+$('#drawerMask').addEventListener('click',closeDrawer);
+document.querySelectorAll('.dw-tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    dwTab=t.dataset.dt;
+    document.querySelectorAll('.dw-tab').forEach(function(x){x.classList.toggle('on',x===t)});
+    renderDrawer();
+  });
+});
+$('#btnNewChat').addEventListener('click',function(){
+  $('#chatMsgs').innerHTML='';$('#chatWelcome').style.display='';
+  $('#chatInput').value='';$('#btnSend').classList.remove('show');
+  closeDrawer();switchTab('chat');
+});
+
+/* ============ 调试直达（截图/探针用，正常使用无感知） ============ */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('view'))switchTab(q.get('view'));
+  if(q.get('app')){switchTab('apps');openApp(q.get('app'))}
+  if(q.get('sub')){setTimeout(function(){
+    if(curApp&&$('#avBody [data-act="'+q.get('sub')+'"]'))$('#avBody [data-act="'+q.get('sub')+'"]').click();
+  },600)}
+  if(q.get('kw')){$('#appKw').value=q.get('kw');renderApps()}
+  if(q.get('drawer')){setTimeout(openDrawer,300)}
+})();
+</script>
+</body>
+</html>
