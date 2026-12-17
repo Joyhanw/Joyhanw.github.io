@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小鱼泡泡×AI应用创新平台融合原型v1.1</title>
+<style>
+/* ============ 全局变量（品牌主色 #3369FF） ============ */
+:root{
+  --primary:#3369FF;
+  --primary-dark:#2A55D6;
+  --primary-light:#EDF2FF;
+  --success:#00B42A;
+  --warning:#FF7D00;
+  --danger:#F53F3F;
+  --text-1:#333333;
+  --text-2:#4E5969;
+  --text-3:#86909C;
+  --text-4:#C9CDD4;
+  --bg-page:#F5F6F8;
+  --bg-card:#FFFFFF;
+  --border:#E5E7EB;
+  --border-light:#F0F1F3;
+  --shadow:0 2px 8px rgba(0,0,0,.06);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.12);
+  --radius:8px;
+  --radius-sm:6px;
+  --radius-lg:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:#1B2A4A;color:var(--text-1);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:inherit;font-size:13px;outline:none}
+
+/* ============ 桌面与窗口 ============ */
+.desktop{height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.xy-window{width:100%;height:100%;max-width:1560px;background:#fff;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.xy-titlebar{height:34px;background:#fff;border-bottom:1px solid var(--border-light);display:flex;align-items:center;flex-shrink:0;user-select:none}
+.xy-titlebar-tab{display:flex;align-items:center;gap:6px;padding:0 14px;height:34px;font-size:12px;color:var(--text-2);border-right:1px solid var(--border-light)}
+.xy-titlebar-tab .t-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:inline-flex;align-items:center;justify-content:center;font-size:8px;color:#fff}
+.xy-titlebar-tab .t-close{margin-left:8px;color:var(--text-4);cursor:pointer;font-size:13px}
+.xy-titlebar-tab .t-close:hover{color:var(--text-2)}
+.xy-titlebar-right{margin-left:auto;display:flex;align-items:center;gap:2px;padding-right:8px;color:var(--text-3);font-size:12px}
+.xy-titlebar-right span{width:30px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer}
+.xy-titlebar-right span:hover{background:var(--bg-page);color:var(--text-1)}
+.xy-titlebar-right .t-close2:hover{background:#F53F3F;color:#fff}
+
+.xy-body{flex:1;display:flex;min-height:0}
+
+/* ============ 最左图标导航栏 ============ */
+.xy-rail{width:64px;background:#FAFBFC;border-right:1px solid var(--border-light);display:flex;flex-direction:column;align-items:center;padding:10px 0 12px;flex-shrink:0}
+.xy-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;margin-bottom:14px;flex-shrink:0;box-shadow:0 3px 10px rgba(51,105,255,.3)}
+.xy-rail-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;width:52px;border-radius:8px;cursor:pointer;color:var(--text-2);font-size:11px;transition:.15s;user-select:none;margin-bottom:4px}
+.xy-rail-item svg{width:17px;height:17px}
+.xy-rail-item:hover{background:var(--primary-light);color:var(--primary)}
+.xy-rail-item.active{color:var(--primary);font-weight:500}
+.xy-rail-spacer{flex:1}
+.xy-rail-item .ri-badge{position:absolute;top:2px;right:10px;background:var(--danger);color:#fff;font-size:9px;min-width:14px;height:14px;border-radius:7px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+
+/* ============ 左侧历史记录栏 ============ */
+.xy-side{width:232px;background:#fff;border-right:1px solid var(--border-light);display:flex;flex-direction:column;flex-shrink:0;transition:width .2s}
+.xy-side.collapsed{width:0;overflow:hidden;border-right:none}
+.xy-side-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;flex-shrink:0}
+.xy-side-toggle{width:26px;height:26px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.xy-side-toggle:hover{background:var(--bg-page);color:var(--text-1)}
+.xy-newchat{width:26px;height:26px;border-radius:6px;color:var(--text-3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+.xy-newchat:hover{background:var(--primary-light);color:var(--primary)}
+.xy-search{margin:0 12px 10px;position:relative}
+.xy-search input{width:100%;padding:7px 10px 7px 28px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:var(--bg-page);transition:.15s}
+.xy-search input:focus{background:#fff;border-color:var(--primary)}
+.xy-search .s-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text-4);font-size:12px}
+.xy-hist-tabs{display:flex;gap:18px;padding:0 14px 8px;border-bottom:1px solid var(--border-light)}
+.xy-hist-tab{font-size:13px;color:var(--text-3);cursor:pointer;padding-bottom:7px;border-bottom:2px solid transparent;user-select:none}
+.xy-hist-tab.on{color:var(--text-1);font-weight:600;border-bottom-color:var(--primary)}
+.xy-hist-list{flex:1;overflow-y:auto;padding:6px 8px 10px}
+.xy-hist-date{font-size:11px;color:var(--text-4);padding:10px 8px 4px}
+.xy-hist-item{padding:8px 10px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xy-hist-item:hover{background:var(--bg-page);color:var(--text-1)}
+.xy-hist-end{text-align:center;font-size:11px;color:var(--text-4);padding:14px 0}
+
+/* ============ 主内容区 ============ */
+.xy-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
+.xy-main-top{height:46px;display:flex;align-items:center;padding:0 16px;flex-shrink:0;border-bottom:1px solid var(--border-light);position:relative}
+.xy-side-expand{display:none;width:26px;height:26px;border-radius:6px;color:var(--text-3);align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0}
+.xy-side-expand:hover{background:var(--bg-page);color:var(--text-1)}
+.xy-side-expand.show{display:flex}
+.xy-main-title{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;color:var(--text-1)}
+.xy-watermark{position:fixed;inset:0;pointer-events:none;z-index:2600;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Ctext x='120' y='80' font-size='14' fill='%239AA3AF' fill-opacity='0.16' text-anchor='middle' transform='rotate(-22 120 80)' font-family='-apple-system,PingFang SC,Microsoft YaHei,sans-serif'%3E%E5%94%AF%E5%AE%893673%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+.xy-main-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.xy-app-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:13px;color:var(--text-2);cursor:pointer;transition:.15s}
+.xy-app-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.xy-app-btn svg{width:14px;height:14px}
+.xy-content{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* ---- 对话首页 ---- */
+.chat-scroll{flex:1;overflow-y:auto;padding:28px 40px 12px}
+.chat-welcome{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:860px;margin:0 auto}
+.chat-welcome .cw-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 4px 12px rgba(51,105,255,.3)}
+.chat-welcome .cw-hi{font-size:17px;font-weight:600;color:var(--text-1);margin-top:4px}
+.chat-welcome .cw-sub{font-size:13px;color:var(--text-3)}
+.chat-msgs{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-top:16px}
+.chat-msg{display:flex;gap:10px;max-width:78%}
+.chat-msg.user{align-self:flex-end;flex-direction:row-reverse}
+.chat-msg .cm-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.chat-msg .cm-bubble{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.7}
+.chat-msg.bot .cm-bubble{background:var(--bg-page);color:var(--text-1);border-top-left-radius:4px}
+.chat-msg.user .cm-bubble{background:var(--primary-light);color:var(--primary);border-top-right-radius:4px}
+/* ---- 输入区 ---- */
+.chat-input-wrap{flex-shrink:0;padding:8px 40px 18px;background:#fff}
+.chat-input-card{max-width:860px;margin:0 auto;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(51,105,255,.06);padding:12px 14px 10px;transition:.15s}
+.chat-input-card:focus-within{border-color:var(--primary);box-shadow:0 4px 14px rgba(51,105,255,.12)}
+.chat-mode-row{display:flex;gap:8px;max-width:860px;margin:0 auto 8px}
+.mode-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-2);cursor:pointer;transition:.15s;user-select:none}
+.mode-chip svg{width:13px;height:13px;color:var(--text-3)}
+.mode-chip.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary);font-weight:500}
+.mode-chip.on svg{color:var(--primary)}
+.chat-input-card textarea{width:100%;border:none;resize:none;font-size:14px;line-height:1.7;color:var(--text-1);min-height:44px;background:transparent;display:block}
+.chat-input-card textarea::placeholder{color:var(--text-4)}
+.chat-input-foot{display:flex;align-items:center;margin-top:6px}
+.foot-toggles{display:flex;gap:8px}
+.foot-toggle{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-3);cursor:pointer;transition:.15s;user-select:none}
+.foot-toggle:hover{color:var(--primary);border-color:var(--primary)}
+.foot-toggle.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
+.foot-type{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-3);cursor:pointer;transition:.15s;user-select:none}
+.foot-type svg{width:12px;height:12px}
+.foot-type:hover{color:var(--primary);border-color:var(--primary)}
+.foot-type.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary);font-weight:500}
+.foot-type.on svg{color:var(--primary)}
+.foot-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.foot-ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-3);cursor:pointer;font-size:15px;transition:.15s}
+.foot-ico:hover{background:var(--bg-page);color:var(--text-1)}
+.foot-send{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:.15s}
+.foot-send:hover{background:var(--primary-dark)}
+.foot-send.disabled{opacity:.45;cursor:not-allowed}
+</style>
+<style>
+/* ============ 通用组件（沿用前台原型规范） ============ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius-sm);font-size:13px;background:#fff;color:var(--text-2);border:1px solid var(--border);transition:.15s;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff}
+.btn-sm{padding:4px 10px;font-size:12px}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;font-size:11px;border-radius:4px;line-height:1.5}
+.tag-primary{background:var(--primary-light);color:var(--primary)}
+.tag-success{background:#E8FFEA;color:var(--success)}
+.tag-warning{background:#FFF7E8;color:#DC6803}
+.tag-danger{background:#FFF1F0;color:var(--danger)}
+.tag-gray{background:#F2F3F5;color:var(--text-3)}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{background:#FAFBFC;color:var(--text-3);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-light);font-size:12px;white-space:nowrap}
+.table td{padding:11px 12px;border-bottom:1px solid var(--border-light);color:var(--text-2)}
+.table tr:hover td{background:#FAFBFC}
+.table tr:last-child td{border-bottom:none}
+
+/* ============ 应用抽屉（右侧65%） ============ */
+.dw-mask{position:fixed;inset:0;background:rgba(17,31,61,.35);z-index:900;display:none}
+.dw-mask.open{display:block}
+.dw{position:fixed;top:0;right:0;bottom:0;width:65%;min-width:760px;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column;animation:dwIn .22s ease}
+@keyframes dwIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.dw-head{padding:14px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:16px;flex-shrink:0}
+.dw-title{font-size:15px;font-weight:600;color:var(--text-1)}
+.dw-tabs{display:flex;gap:2px;background:var(--bg-page);border-radius:8px;padding:3px}
+.dw-tab{padding:6px 18px;border-radius:6px;font-size:13px;color:var(--text-2);cursor:pointer;transition:.15s;user-select:none}
+.dw-tab.on{background:#fff;color:var(--primary);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.dw-close{margin-left:auto;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-3);cursor:pointer}
+.dw-close:hover{background:var(--bg-page);color:var(--text-1)}
+.dw-fixed{flex-shrink:0;padding:12px 20px 0;border-bottom:1px solid var(--border-light)}
+.dw-body{flex:1;min-height:0;overflow-y:auto;padding:14px 20px 20px;background:#F7F8FA}
+.dw-body::-webkit-scrollbar{width:6px}
+.dw-body::-webkit-scrollbar-thumb{background:#D0D0D0;border-radius:3px}
+.dw-toolbar{display:flex;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.dw-filter select{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#fff;color:var(--text-2);cursor:pointer;outline:none;font-family:inherit;transition:.15s}
+.dw-filter select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.dw-search{position:relative}
+.dw-search input{width:180px;padding:7px 10px 7px 28px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#fff;transition:.15s;font-family:inherit}
+.dw-search input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.dw-search .s-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text-4);font-size:12px}
+.dw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dw-empty{grid-column:1/-1;text-align:center;color:var(--text-4);padding:60px 0;font-size:13px}
+.quota-tag{font-size:12px;padding:3px 10px;border-radius:999px;line-height:1.5}
+.quota-tag.normal{background:#F2F3F5;color:var(--text-2)}
+.quota-tag.near{background:#FFF7E8;color:#DC6803}
+.quota-tag.full{background:#FFF1F0;color:var(--danger)}
+
+/* ============ 应用卡片（沿用前台原型） ============ */
+.proj-card{border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;border:1px solid var(--border);background:#fff;position:relative}
+.proj-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(51,105,255,.10);border-color:var(--primary)}
+.proj-cover{height:104px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative}
+.proj-cover::before{content:'点击打开';position:absolute;inset:0;background:rgba(17,31,61,.45);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transition:.15s;z-index:1}
+.proj-card:hover .proj-cover::before{opacity:1}
+.proj-cover .tag{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.94);z-index:2}
+.proj-more{position:absolute;right:12px;bottom:10px;width:24px;height:24px;border-radius:6px;background:#F2F3F5;color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;cursor:pointer;transition:.15s}
+.proj-more:hover{background:var(--primary-light);color:var(--primary)}
+.proj-body{padding:10px 14px 12px;position:relative}
+.proj-name{font-size:13px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-meta{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+.proj-desc{font-size:11px;color:var(--text-3);margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;cursor:default}
+.m-creator{white-space:nowrap}
+.m-stats{white-space:nowrap}
+.m-stats .st{margin-right:6px}
+.card-menu{position:fixed;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;min-width:110px;z-index:1400;display:none}
+.card-menu.open{display:block}
+.card-menu-item{padding:8px 12px;border-radius:6px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap;user-select:none}
+.card-menu-item:hover{background:var(--primary-light);color:var(--primary)}
+.card-menu-item.danger{color:var(--danger)}
+.card-menu-item.danger:hover{background:#FFF1F0;color:var(--danger)}
+.card-menu-item.disabled{color:var(--text-4);cursor:not-allowed;background:none}
+.scan-shield{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.94);cursor:pointer;transition:.15s;vertical-align:middle}
+.scan-shield:hover{transform:scale(1.1)}
+.scan-shield:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1D2129;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:80;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.scan-shield.fail{color:#F53F3F}
+.scan-shield.pass{color:#00B42A}
+.proj-cover .scan-shield{position:absolute;top:8px;right:8px}
+.proj-cover .scan-shield:hover::after{left:auto;right:0;transform:none}
+/* 分享状态标签配色 */
+.status-tag-success{background:#E8FFEA;color:var(--success)}
+.status-tag-gray{background:#F2F3F5;color:var(--text-3)}
+/* 安全扫描结果弹窗 */
+.scan-res-head{padding:10px 14px;border-radius:10px;margin-bottom:12px}
+.scan-res-head.pass{background:#E8FFEA;color:#00B42A}
+.scan-res-head.fail{background:#FFF1F0;color:var(--danger)}
+.scan-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.scan-item{border:1px solid var(--border-light);border-radius:10px;padding:10px 12px}
+.scan-item-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-1)}
+.scan-item-reason{font-size:12px;color:var(--text-2);margin-top:6px;line-height:1.6}
+.scan-loading{position:fixed;inset:0;background:rgba(255,255,255,.88);z-index:2000;display:none;align-items:center;justify-content:center}
+.scan-loading.open{display:flex}
+.scan-loading-box{text-align:center;background:#fff;padding:36px 48px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.15)}
+.scan-spinner{width:34px;height:34px;border:3px solid var(--primary-light);border-top-color:var(--primary);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<style>
+/* ============ 分享记录 ============ */
+.rec-table{background:#fff;border-radius:10px;border:1px solid var(--border-light);width:100%}
+.rec-name{font-weight:600;color:var(--text-1);margin-bottom:4px}
+.rec-type-pc{background:var(--primary-light);color:var(--primary)}
+.rec-type-mini{background:#F2EDFF;color:#722ED1}
+.rec-type-h5{background:#E8FFEA;color:#00B42A}
+.rec-date{display:flex;align-items:center;gap:4px}
+.rec-date input{padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit}
+.scope-chip{display:inline-flex;align-items:center;gap:4px;background:var(--primary-light);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.scope-more{position:relative;font-size:11px;color:var(--text-3);cursor:default;font-weight:600}
+.scope-more:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;background:#1D2129;color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:60}
+/* 分享记录详情抽屉 */
+.rec-drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1600;display:none}
+.rec-drawer-mask.open{display:block}
+.rec-drawer{position:fixed;top:0;right:0;bottom:0;width:440px;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column;animation:dwIn .25s ease}
+.dhead{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.dtitle{font-size:15px;font-weight:600;color:var(--text-1);flex:1}
+.dclose{font-size:20px;color:var(--text-3);cursor:pointer;padding:0 4px}
+.dclose:hover{color:var(--text-1)}
+.dbody{flex:1;overflow-y:auto;padding:16px 20px}
+.sec{font-size:13px;font-weight:600;color:var(--text-1);margin:14px 0 6px}
+.kv{font-size:13px}
+.kvr{display:flex;padding:9px 0;border-bottom:1px dashed #EDF1F7}
+.kvr dt{width:90px;color:var(--text-3);flex-shrink:0}
+.kvr dd{color:var(--text-1);flex:1}
+.drawer-compare{display:flex;gap:10px}
+.dc-col{flex:1;border:1px solid var(--border-light);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--text-2)}
+.dc-col.dc-new{border-color:var(--primary);background:#F7F9FF}
+.dc-title{font-size:11px;color:var(--text-3)}
+.dc-sub{font-size:11px;color:var(--text-3)}
+.drawer-foot{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+
+/* ============ 资源使用浮层 ============ */
+.res-panel{position:fixed;left:70px;bottom:120px;width:300px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:16px;z-index:1200;display:none}
+.res-panel.open{display:block}
+.res-panel-title{font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:12px}
+.res-item{margin-bottom:14px}
+.res-item:last-child{margin-bottom:0}
+.res-item-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--text-1)}
+.res-tag{font-size:10px;padding:1px 6px;border-radius:4px}
+.res-tag.near{background:#FFF7E8;color:#DC6803}
+.res-tag.full{background:#FFF1F0;color:var(--danger)}
+.res-bar{height:6px;background:var(--bg-page);border-radius:3px;margin:8px 0 6px;overflow:hidden}
+.res-bar-in{height:100%;border-radius:3px;transition:width .2s}
+.res-nums{font-size:11px;color:var(--text-3);display:flex;justify-content:space-between}
+
+/* ============ 弹窗 / Toast ============ */
+.modal-mask{position:fixed;inset:0;background:rgba(17,31,61,.4);z-index:1500;display:none;align-items:flex-start;justify-content:center;padding-top:10vh}
+.modal-mask.open{display:flex}
+.modal{background:#fff;border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.2);width:480px;max-width:92vw;max-height:80vh;display:flex;flex-direction:column;animation:modalIn .2s ease}
+@keyframes modalIn{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;flex-shrink:0}
+.modal-title{font-size:15px;font-weight:600;color:var(--text-1);flex:1}
+.modal-close{font-size:20px;color:var(--text-3);cursor:pointer;padding:0 4px}
+.modal-close:hover{color:var(--text-1)}
+.modal-body{padding:18px 20px;overflow-y:auto}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);background:#1D2129;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:3000;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;max-width:70vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:#0AA758}
+.toast.warning{background:#DC6803}
+.toast.error{background:#E5484D}
+.help-row{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border-light);border-radius:12px;cursor:pointer;transition:.15s;margin-bottom:10px}
+.help-row:hover{border-color:var(--primary);background:#F7F9FF}
+.hr-ico{width:38px;height:38px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.hr-name{font-size:13px;font-weight:600;color:var(--text-1)}
+.hr-desc{font-size:12px;color:var(--text-3);margin-top:2px}
+.hr-arrow{margin-left:auto;color:var(--text-4);font-size:16px}
+.notice-item{display:flex;gap:10px;font-size:13px;color:var(--text-2);line-height:1.8;margin-bottom:8px}
+.n-dot{width:18px;height:18px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px}
+.guide-steps{display:flex;flex-direction:column;gap:0}
+.gstep{display:flex;gap:12px;position:relative;padding-bottom:18px}
+.gstep:last-child{padding-bottom:0}
+.gstep .g-dot{width:26px;height:26px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.gstep:not(:last-child)::before{content:'';position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--primary-light)}
+.gstep .g-name{font-size:13px;font-weight:600;color:var(--text-1)}
+.gstep .g-desc{font-size:12px;color:var(--text-3);margin-top:2px;line-height:1.7}
+
+/* ============ 应用详情页 ============ */
+.detail-page{display:flex;flex-direction:column;height:100%;padding:16px 24px;gap:12px;background:var(--bg-page)}
+.detail-top{flex-shrink:0;display:flex;align-items:center;gap:10px}
+.canvas-back{padding:6px 12px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;border:1px solid var(--border);background:#fff;display:inline-flex;align-items:center;gap:4px}
+.canvas-back:hover{border-color:var(--primary);color:var(--primary)}
+.detail-body{flex:1;min-height:0;display:flex;gap:16px}
+.detail-preview{flex:1;min-width:0;overflow:auto;background:#fff;border-radius:12px;border:1px solid var(--border-light);padding:16px}
+.detail-preview .canvas-frame{min-height:300px}
+.detail-info{width:320px;flex-shrink:0;background:#fff;border:1px solid var(--border-light);border-radius:12px;padding:20px;display:flex;flex-direction:column;overflow-y:auto}
+.di-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:8px}
+.di-row span:first-child{color:var(--text-3)}
+.detail-stats{display:flex;gap:8px;margin-top:14px}
+.detail-stats .ds{flex:1;background:var(--bg-page);border-radius:10px;padding:10px;text-align:center}
+.ds-val{font-size:14px;font-weight:600;color:var(--text-1)}
+.ds-lbl{font-size:11px;color:var(--text-3);margin-top:2px}
+.detail-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.detail-actions .btn,.detail-actions .btn-primary{width:100%;display:flex;align-items:center;justify-content:center}
+
+/* ============ 应用开发画布 ============ */
+.canvas-layout{display:flex;height:100%;background:var(--bg-page)}
+.canvas-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.canvas-topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#fff;border-bottom:1px solid var(--border);flex-shrink:0}
+.canvas-topbar-left{display:flex;align-items:center;gap:10px}
+.canvas-title{font-size:14px;font-weight:600;color:var(--text-1);display:flex;align-items:center;gap:6px}
+.canvas-topbar-right{display:flex;gap:6px;align-items:center}
+.canvas-topbar-btn{padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--text-2);transition:.15s;display:inline-flex;align-items:center;gap:4px}
+.canvas-topbar-btn:hover{border-color:var(--primary);color:var(--primary)}
+.canvas-topbar-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.canvas-topbar-btn.primary:hover{background:var(--primary-dark)}
+.canvas-area{flex:1;min-height:0;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;align-items:center;position:relative}
+.canvas-frame{width:100%;min-width:max-content;min-height:400px;border-radius:16px;background:#fff;position:relative;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.canvas-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;width:100%}
+.canvas-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;width:100%}
+.ce-ico{font-size:44px;margin-bottom:12px;opacity:.5}
+.ce-title{font-size:16px;font-weight:600;color:var(--text-1);margin-bottom:6px}
+.ce-desc{font-size:13px;color:var(--text-3)}
+.canvas-chat{position:relative;width:360px;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.canvas-chat-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border-light);flex-shrink:0}
+.canvas-chat-title{font-size:13px;font-weight:600;color:var(--text-1)}
+.canvas-chat-msgs{padding:12px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#fff}
+.canvas-chat-msgs::-webkit-scrollbar{width:4px}
+.canvas-chat-msgs::-webkit-scrollbar-thumb{background:#D0D0D0;border-radius:2px}
+.canvas-chat-msg{display:flex}
+.canvas-chat-msg.user{justify-content:flex-end}
+.canvas-chat-msg .canvas-chat-bubble{max-width:85%;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.7}
+.canvas-chat-msg.bot .canvas-chat-bubble{background:none;border:none;padding:2px 0;color:#333}
+.canvas-chat-msg.user .canvas-chat-bubble{background:var(--primary);color:#fff}
+.canvas-chat-think-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--primary);animation:blink 1s infinite;margin-right:6px}
+@keyframes blink{50%{opacity:.2}}
+.canvas-chat-input{display:flex;padding:10px 12px 12px;flex-shrink:0;background:#fff}
+.cci-box{flex:1;position:relative;border:1px solid var(--border);border-radius:12px;background:#F7F8FA;height:120px;min-width:0;transition:border-color .15s}
+.cci-box:focus-within{border-color:var(--primary)}
+.cci-box textarea{width:100%;height:100%;border:none;background:transparent;resize:none;padding:12px 12px 44px;border-radius:12px;font-size:13px;line-height:1.6;font-family:inherit;outline:none;color:#333}
+.cci-doc{position:absolute;left:10px;bottom:10px;width:22px;height:22px;border:none;background:none;padding:0;color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cci-doc:hover{color:var(--primary)}
+.cci-doc svg{width:17px;height:17px}
+.cci-send{position:absolute;right:10px;bottom:8px;width:30px;height:30px;border-radius:50%;border:none;background:#C3D4FF;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:.15s;flex-shrink:0}
+.cci-send svg{width:14px;height:14px}
+.cci-send.ready{background:var(--primary)}
+.cci-send.ready:hover{background:var(--primary-dark)}
+.cci-send:disabled{cursor:default}
+.canvas-chat-send{width:38px;height:38px;border-radius:8px;background:var(--primary);color:#fff;font-size:15px;flex-shrink:0}
+.canvas-chat-send:hover{background:var(--primary-dark)}
+.gen-steps{font-size:12px;color:var(--text-3);line-height:2}
+</style>
+</head>
+<body>
+<div class="desktop">
+<div class="xy-window">
+  <div class="xy-titlebar">
+    <div class="xy-titlebar-tab on" id="winTabChat" onclick="activateChatTab()"><span class="t-dot">🐟</span>小鱼Chat<span class="t-close" title="关闭标签">×</span></div>
+    <div id="winTabs" style="display:flex"></div>
+    <div class="xy-titlebar-right"><span title="语言">🌐</span><span title="更多">⋯</span><span title="最小化">—</span><span title="最大化">□</span><span class="t-close2" title="关闭">×</span></div>
+  </div>
+  <div class="xy-body">
+    <!-- 最左图标导航 -->
+    <div class="xy-rail">
+      <div class="xy-avatar" title="小鱼Chat">🐟</div>
+      <div class="xy-rail-item active" data-nav="chat" onclick="railGo('chat')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>对话</span>
+      </div>
+      <div class="xy-rail-item" onclick="showToast('收藏功能保持小鱼Chat现状，本轮不调整','info')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>收藏</span>
+      </div>
+      <div class="xy-rail-item" data-nav="apps" onclick="railGo('apps')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+        <span>应用</span>
+      </div>
+      <div class="xy-rail-spacer"></div>
+      <div class="xy-rail-item" id="resRailBtn" onclick="toggleResPanel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V6M19 20v-11"/><path d="M3 20h18"/></svg>
+        <span>资源</span>
+      </div>
+      <div class="xy-rail-item" onclick="openHelpTab()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg>
+        <span>帮助</span>
+      </div>
+      <div class="xy-rail-item" onclick="showToast('反馈功能保持小鱼Chat现状，本轮不调整','info')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        <span>反馈</span>
+      </div>
+    </div>
+    <!-- 历史记录栏 / 应用列表栏（JS渲染） -->
+    <div class="xy-side" id="xySide"><div id="sidePanel" style="display:flex;flex-direction:column;height:100%"></div></div>
+    <!-- 主内容区 -->
+    <div class="xy-main">
+      <div class="xy-main-top">
+        <div class="xy-side-expand" id="sideExpandBtn" onclick="toggleSide()" title="展开侧边栏">☰</div>
+        <div class="xy-main-title">小鱼Chat</div>
+        <div class="xy-main-right">
+          <button class="xy-app-btn" onclick="openDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+            应用
+          </button>
+        </div>
+      </div>
+      <div class="xy-content" id="xyContent"></div>
+    </div>
+  </div>
+  <!-- 客户端顶部应用Tab页面（市场-访问应用，与小鱼Chat同级的Tab打开） -->
+  <div class="app-tab-page" id="appTabPage" style="display:none"></div>
+  <!-- 帮助中心Tab页面 -->
+  <div class="help-tab-page" id="helpTabPage" style="display:none"></div>
+</div>
+</div>
+
+<!-- 应用抽屉 -->
+<div class="dw-mask" id="dwMask" onclick="closeDrawerByMask(event)">
+  <div class="dw" onclick="event.stopPropagation()">
+    <div class="dw-head">
+      <div class="dw-title">应用</div>
+      <div class="dw-tabs">
+        <div class="dw-tab on" data-t="my" onclick="setDrawerTab('my')">我的应用</div>
+        <div class="dw-tab" data-t="market" onclick="setDrawerTab('market')">应用市场</div>
+      </div>
+      <div class="dw-close" onclick="closeDrawer()">×</div>
+    </div>
+    <div class="dw-fixed" id="dwFixed"></div>
+    <div class="dw-body" id="dwBody"></div>
+  </div>
+</div>
+
+<!-- 资源使用浮层 -->
+<div class="res-panel" id="resPanel"></div>
+
+<!-- 分享记录详情抽屉 -->
+<div class="rec-drawer-mask" id="recDrawerMask" onclick="closeRecordDrawer()"><div class="rec-drawer" onclick="event.stopPropagation()" id="recDrawerBody"></div></div>
+
+<!-- 卡片更多操作 -->
+<div class="card-menu" id="cardMenu"></div>
+
+<!-- 通用弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">标题</div>
+      <span class="modal-close" onclick="closeModal()">×</span>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- 安全扫描 Loading -->
+<div class="scan-loading" id="scanLoadingMask">
+  <div class="scan-loading-box">
+    <div class="scan-spinner"></div>
+    <div style="font-size:14px;font-weight:600;color:var(--text-1)">安全扫描中</div>
+    <div style="font-size:12px;color:var(--text-3);margin-top:6px">正在对应用进行敏感信息、外部资源与应用权限检查...</div>
+  </div>
+</div>
+
+<!-- 承诺书签署弹窗（沿用原平台） -->
+<div class="modal-mask" id="pledgeMask" style="z-index:1700">
+  <div class="modal" style="width:560px">
+    <div class="modal-head"><div class="modal-title">AI应用平台使用承诺书</div></div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。</div>
+      <div class="pledge-body" id="pledgeBody" onscroll="pledgeScrolled()">
+        <div class="pledge-sec"><div class="pledge-sec-title">一、平台使用规范</div><p>承诺遵守平台各项管理制度与操作流程，仅在授权范围内创建、修改和使用应用，不利用平台从事任何违法违规活动，不妨碍其他用户的正常使用。</p></div>
+        <div class="pledge-sec"><div class="pledge-sec-title">二、数据安全要求</div><p>不违规上传、存储或传播涉密及敏感数据；涉及客户信息的应用须遵循行内数据安全与脱敏规范，确保数据采集、存储和使用环节合法合规。</p></div>
+        <div class="pledge-sec"><div class="pledge-sec-title">三、应用开发与使用要求</div><p>对 AI 生成的内容自行完成检查与验证，确保应用功能符合业务预期；不发布未经确认的应用，不对生成结果进行违规二次传播。</p></div>
+        <div class="pledge-sec"><div class="pledge-sec-title">四、用户责任与义务</div><p>对所创建应用的内容及使用承担相应管理责任；应用的分享与推广严格遵守行内管理要求，未经批准不对范围外人员开放使用。</p></div>
+      </div>
+      <label class="notice-check" style="margin-top:12px"><input type="checkbox" id="pledgeAgree" disabled onchange="document.getElementById('pledgeOkBtn').disabled=!this.checked">我已阅读并同意以上承诺书内容</label>
+      <div style="font-size:11px;color:var(--text-4);margin-top:4px" id="pledgeHint">请阅读至承诺书底部后勾选确认。</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="cancelPledge()">取消</button>
+      <button class="btn btn-primary" id="pledgeOkBtn" disabled onclick="confirmPledge()">确认签署</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分享范围选择弹窗（沿用原平台） -->
+<div class="modal-mask" id="shareScopeMask" style="z-index:1700">
+  <div class="modal" style="width:820px">
+    <div class="modal-head"><div class="modal-title">分享应用</div><span class="modal-close" onclick="cancelShareScope()">×</span></div>
+    <div class="modal-body" id="shareScopeBody" style="padding:14px 20px 6px"></div>
+    <div class="modal-foot" id="shareScopeFoot" style="justify-content:space-between;align-items:center"></div>
+  </div>
+</div>
+
+<!-- 全局水印 -->
+<div class="xy-watermark"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   小鱼泡泡 × AI应用创新平台 融合原型 v1.0
+   首页按小鱼Chat现状，业务功能按Vibe Coding现状保留
+   ===================================================== */
+
+/* ============ 数据（沿用 AI应用创新平台v1.0） ============ */
+const DATA = {
+  apps: [
+    {id:'APP-001', name:'营销活动报名', ver:'v2.0.1', appStatus:'已发布', shareStatus:'审核中', status:'已发布', type:'mini', icon:'🎪', color:'#00B42A', bg:'linear-gradient(135deg,#00B42A,#4CD975)', updatedAt:'2026-12-14 10:20', users:0, calls:0, rating:0, desc:'线上活动报名与签到管理', scene:'event', scan:{result:'pass',time:'2026-12-14 10:18',version:'v2.0.1'}},
+    {id:'APP-002', name:'客户满意度调查', ver:'v0.5.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:'h5', icon:'📝', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-13 17:45', users:0, calls:0, rating:0, desc:'满意度调查与智能分析', scene:'survey', scan:{result:null}},
+    {id:'APP-003', name:'客户拜访管理', ver:'v1.2.0', appStatus:'已发布', shareStatus:'none', status:'已发布', type:'pc', icon:'🏃', color:'#1A66FF', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', updatedAt:'2026-12-12 09:18', users:156, calls:2340, rating:4.6, desc:'记录拜访信息自动生成报告', scene:'visit', scan:{result:'pass',time:'2026-12-12 09:10',version:'v1.2.0'}},
+    {id:'APP-004', name:'活动签到核销工具', ver:'v0.8.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:'mini', icon:'🎫', color:'#0FC6C2', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', updatedAt:'2026-12-14 14:02', users:0, calls:0, rating:0, desc:'活动签到二维码生成与核销', scene:'event', scan:{result:'fail',time:'2026-12-13 18:00',version:'v0.8.0',failItems:[
+      {name:'敏感信息检查',result:'未通过',reason:'检测到应用中存在未脱敏的敏感信息',advice:'请修改相关内容。'},
+      {name:'外部资源检查',result:'未通过',reason:'检测到应用引用未经授权的外部资源',advice:'请移除或替换。'},
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true},
+    {id:'APP-005', name:'客户信息采集助手', ver:'v0.9.0', appStatus:'已发布', shareStatus:'审核驳回', status:'已发布', type:'h5', icon:'📋', color:'#F53F3F', bg:'linear-gradient(135deg,#F53F3F,#F78080)', updatedAt:'2026-12-11 16:40', users:12, calls:96, rating:3.8, desc:'客户信息在线采集与汇总', scene:'survey', scan:{result:'fail',time:'2026-12-11 16:35',version:'v0.9.0',failItems:[
+      {name:'敏感信息检查',result:'未通过',reason:'检测到未脱敏的敏感信息，请修改相关内容。',advice:'请修改相关内容。'},
+      {name:'外部资源检查',result:'未通过',reason:'检测到未经授权的外部资源，请移除或替换。',advice:'请移除或替换。'},
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, rejectReason:'分享范围超出试行范围，请调整分享范围后重新提交', lastApply:{scope:['全行'],count:200,time:'2026-12-11 09:30'}, auditInfo:{time:'2026-12-11 10:00',auditor:'管理员',result:'审核驳回',note:'分享范围超出试行范围，请调整分享范围后重新提交'}},
+    {id:'APP-006', name:'理财到期提醒', ver:'v1.1.0', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'💰', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-12 11:30', users:120, calls:2100, rating:4.5, desc:'到期自动提醒续期推荐', scene:'finance', scan:{result:'pass',time:'2026-12-12 11:20',version:'v1.1.0'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00'}},
+    {id:'APP-007', name:'网点业绩周报看板', ver:'v1.0.2', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'📊', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-14 09:00', users:89, calls:1560, rating:4.7, desc:'网点业绩数据周报汇总', scene:'finance', scan:{result:'pass',time:'2026-12-13 17:00',version:'v1.0.2'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00'}, pendingAdjust:{scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00'}},
+    {id:'APP-008', name:'旧版积分商城', ver:'v1.3.0', appStatus:'已发布', shareStatus:'已下架', status:'已发布', type:'h5', icon:'🛍', color:'#86909C', bg:'linear-gradient(135deg,#86909C,#A9B4C4)', updatedAt:'2026-11-28 09:00', users:210, calls:980, rating:4.0, desc:'旧版积分兑换商城', scene:'event', scan:{result:'pass',time:'2026-11-19 14:00',version:'v1.3.0'}, lastApply:{scope:['宁波分行'],count:80,time:'2026-11-20 14:00'}},
+    {id:'APP-011', name:'贷款资料核验工具', ver:'v1.1.0', appStatus:'已发布', shareStatus:'none', status:'已发布', type:'pc', icon:'📄', color:'#1A66FF', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', updatedAt:'2026-12-17 10:20', users:45, calls:860, rating:4.5, desc:'贷款申请资料在线核验与缺失项检查', scene:'survey', scan:{result:'pass',time:'2026-12-17 10:15',version:'v1.1.0'}, activeShare:{scope:['城东支行'],count:36,effectiveTime:'2026-12-17 10:20'}},
+    {id:'APP-012', name:'客户分群管理', ver:'v1.0.2', appStatus:'已发布', shareStatus:'none', status:'已发布', type:'pc', icon:'🧭', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-17 09:35', users:32, calls:540, rating:4.4, desc:'客户群体分群策略配置与管理', scene:'finance', scan:{result:'pass',time:'2026-12-17 09:30',version:'v1.0.2'}},
+    {id:'APP-009', name:'员工积分工具', ver:'v0.6.0', appStatus:'停用', shareStatus:'none', status:'已停用', type:'mini', icon:'⭐', color:'#86909C', bg:'linear-gradient(135deg,#A9B4C4,#C9CDD4)', updatedAt:'2026-11-15 10:00', users:0, calls:0, rating:0, desc:'员工积分记录小工具（已停用）', scene:'event', scan:{result:'pass',time:'2026-11-10 10:00',version:'v0.6.0'}},
+    {id:'APP-010', name:'员工积分商城', ver:'v1.0.0', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'h5', icon:'🎁', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-13 20:00', users:66, calls:520, rating:4.3, desc:'员工积分兑换商城（新版编辑扫描未通过，线上版本正常）', scene:'event', scan:{result:'fail',time:'2026-12-13 19:50',version:'v1.1.0编辑版',failItems:[
+      {name:'外部资源检查',result:'未通过',reason:'新版本引用未经授权的外部图片资源',advice:'请移除或替换。'},
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, activeShare:{scope:['城东支行'],count:36,effectiveTime:'2026-12-10 15:00'}}
+  ]
+};
+function mapStatus(a){
+  if(a.appStatus==='草稿') return '草稿';
+  if(a.appStatus==='停用') return '已停用';
+  return '已发布';
+}
+function syncStatus(a){a.status=mapStatus(a);}
+function displayStatus(a){
+  return a.appStatus==='草稿'?'草稿':a.appStatus==='停用'?'已停用':'已发布';
+}
+const SHARE_CLS={'审核中':'tag-warning','分享中':'tag-success','审核驳回':'tag-danger','已下架':'tag-gray'};
+const TYPE_TAG_CLS={pc:'rec-type-pc',mini:'rec-type-mini',h5:'rec-type-h5'};
+const TYPE_LABEL={pc:'PC',mini:'小程序',h5:'H5'};
+const TYPE_FULL={pc:'PC应用',mini:'小程序应用',h5:'H5应用'};
+const STATUS_CLS={'草稿':'tag-gray','已发布':'tag-success','已停用':'tag-gray'};
+const COVER_PRESETS=[
+  {icon:'📊',bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)'},
+  {icon:'🎪',bg:'linear-gradient(135deg,#00B42A,#4CD975)'},
+  {icon:'📈',bg:'linear-gradient(135deg,#FF7D00,#FFB65D)'},
+  {icon:'📝',bg:'linear-gradient(135deg,#722ED1,#9254DE)'},
+  {icon:'💬',bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)'},
+  {icon:'📦',bg:'linear-gradient(135deg,#F53F3F,#F78080)'}
+];
+const ICONS={
+  pc:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  mini:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10.5 18h3"/></svg>',
+  h5:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg>'
+};
+
+/* ============ 应用市场数据（沿用） ============ */
+const MARKET_APPS=[
+  {id:'MK-001', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'营销活动报名', icon:'🎪', bg:'linear-gradient(135deg,#00B42A,#4CD975)', category:'工作台', type:'mini', desc:'线上活动报名与签到管理，支持活动发布、报名收集、扫码核销和数据统计。', creator:'唯安', isAdmin:false, views:1206, uses:486, forwards:57, allowReuse:true, marketStatus:'上架', inScope:true, scene:'event'},
+  {id:'MK-002', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'客户拜访管理', icon:'🏃', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', category:'工作台', type:'pc', isTemplate:true, desc:'记录客户拜访信息，自动生成标准化拜访报告与统计分析。', creator:'管理员', isAdmin:true, views:2318, uses:1024, forwards:132, allowReuse:true, marketStatus:'上架', inScope:true, scene:'visit'},
+  {id:'MK-003', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'部门经营数据看板', icon:'📊', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', category:'数据看板', type:'pc', isTemplate:true, desc:'部门核心经营指标可视化看板，支持多维度筛选与趋势分析。', creator:'管理员', isAdmin:true, views:3560, uses:1580, forwards:211, allowReuse:false, marketStatus:'上架', inScope:true, scene:'finance'},
+  {id:'MK-004', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'客户满意度调查', icon:'📝', bg:'linear-gradient(135deg,#722ED1,#9254DE)', category:'小工具', type:'h5', desc:'在线问卷创建与发放，自动回收数据并生成智能分析报告。', creator:'李婷', isAdmin:false, views:862, uses:305, forwards:64, allowReuse:true, marketStatus:'推广', inScope:true, scene:'survey'},
+  {id:'MK-005', scan:{result:'fail',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'会议室预约小工具', icon:'📅', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', category:'小工具', type:'h5', desc:'会议室在线预约与查询，支持时段占用冲突提醒。', creator:'王浩', isAdmin:false, views:655, uses:280, forwards:38, allowReuse:false, marketStatus:'上架', inScope:true, scene:'event'},
+  {id:'MK-006', scan:{result:'pass',time:'2026-12-10 10:00',version:'v1.0.0'}, name:'网点业绩周报看板', icon:'📈', bg:'linear-gradient(135deg,#F53F3F,#F78080)', category:'数据看板', type:'pc', isTemplate:true, desc:'网点业绩数据周报汇总，支持同业对标与排名展示。', creator:'管理员', isAdmin:true, views:1890, uses:760, forwards:96, allowReuse:true, marketStatus:'推广', inScope:true, scene:'finance'},
+  {id:'MK-007', name:'旧版活动签到工具', icon:'🎫', bg:'linear-gradient(135deg,#86909C,#A9B4C4)', category:'小工具', type:'mini', desc:'旧版签到工具，已由新版活动报名应用替代。', creator:'管理员', isAdmin:true, views:420, uses:120, forwards:12, allowReuse:false, marketStatus:'下架', inScope:true, scene:'event'},
+  {id:'MK-008', name:'权限管理驾驶舱', icon:'🔐', bg:'linear-gradient(135deg,#4E5969,#86909C)', category:'工作台', type:'pc', desc:'系统权限配置驾驶舱，仅限管理员范围使用。', creator:'管理员', isAdmin:true, views:780, uses:210, forwards:15, allowReuse:false, marketStatus:'上架', inScope:false, scene:'visit'},
+  {id:'MK-010', scan:{result:'pass',time:'2026-12-12 10:00',version:'v1.2.0'}, name:'贷款计算器', icon:'🧮', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', category:'小工具', type:'h5', desc:'房贷等贷款月供与利息试算，支持等额本息/等额本金。', creator:'李婷', isAdmin:false, views:1520, uses:690, forwards:88, allowReuse:true, marketStatus:'上架', inScope:true, scene:'finance'},
+  {id:'MK-009', name:'贷后提醒助手', icon:'⏰', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', category:'小工具', type:'mini', desc:'贷后到期提醒助手，已停用待下线。', creator:'管理员', isAdmin:true, views:310, uses:88, forwards:9, allowReuse:false, marketStatus:'停用', inScope:true, scene:'finance'}
+];
+/* ============ 分享申请记录（沿用） ============ */
+const SHARE_RECORDS=[
+  {id:'SR-001',appId:'APP-001',type:'首次分享',scope:['杭州分行'],count:120,applyTime:'2026-12-14 10:30',audit:'审核中',auditTime:null,auditor:null,note:null,timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-14 10:30',note:'安全扫描通过'}]},
+  {id:'SR-002',appId:'APP-006',type:'首次分享',scope:['城东支行','零售金融部'],count:36,applyTime:'2026-12-12 10:30',audit:'审核通过',auditTime:'2026-12-12 11:00',auditor:'管理员',note:'范围合理，同意',timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-12 10:30',note:'安全扫描通过'},
+    {op:'审核通过',who:'管理员',time:'2026-12-12 11:00',note:'范围合理，同意'}]},
+  {id:'SR-003',appId:'APP-005',type:'首次分享',scope:['全行'],count:200,applyTime:'2026-12-11 09:30',audit:'审核驳回',auditTime:'2026-12-11 10:00',auditor:'管理员',note:'分享范围超出试行范围，请调整后重新提交',timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-11 09:30',note:'安全扫描未通过，本次未提交成功'},
+    {op:'审核驳回',who:'管理员',time:'2026-12-11 10:00',note:'分享范围超出试行范围'}]},
+  {id:'SR-004',appId:'APP-007',type:'调整分享范围',scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00',audit:'审核中',auditTime:null,auditor:null,note:null,prevScope:['城东支行','零售金融部'],prevCount:36,timeline:[
+    {op:'提交范围调整申请',who:'唯安',time:'2026-12-14 09:00',note:'安全扫描通过'}]},
+  {id:'SR-005',appId:'APP-008',type:'首次分享',scope:['宁波分行'],count:80,applyTime:'2026-11-20 14:00',audit:'审核通过',auditTime:'2026-11-20 15:00',auditor:'管理员',note:'同意',timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-11-20 14:00',note:'安全扫描通过'},
+    {op:'审核通过',who:'管理员',time:'2026-11-20 15:00',note:'同意'}]},
+  {id:'SR-006',appId:'APP-008',type:'首次分享',scope:['宁波分行'],count:80,applyTime:'2026-12-01 10:00',audit:'已撤销',auditTime:null,auditor:null,note:null,timeline:[
+    {op:'提交分享申请',who:'唯安',time:'2026-12-01 10:00',note:'安全扫描通过'},
+    {op:'撤销申请',who:'唯安',time:'2026-12-01 11:00',note:'范围调整，主动撤销'}]},
+  {id:'SR-007',appId:'APP-005',type:'重新分享',scope:['城东支行','零售金融部'],count:36,applyTime:'2026-12-12 09:00',audit:'已撤销',auditTime:null,auditor:null,note:null,timeline:[
+    {op:'重新提交分享申请',who:'唯安',time:'2026-12-12 09:00',note:'安全扫描通过'},
+    {op:'撤销申请',who:'唯安',time:'2026-12-12 10:00',note:'调整范围后重新申请'}]}
+];
+/* ============ 代码开发历史会话（会话↔应用项目一对一关联） ============ */
+const DEV_SESSIONS=[
+  {id:'DS-001',title:'贷款资料核验工具',appId:'APP-011',status:'published',type:'pc',createdAt:'2026-12-17 09:50',updatedAt:'2026-12-17 10:20',msgs:[
+    {role:'user',text:'做一个贷款资料核验工具，客户经理上传贷款申请资料后自动核验完整性和缺失项'},
+    {role:'bot',text:'已生成「贷款资料核验工具」需求说明书，确认后点击立即生成。',specKey:'survey',specDev:'PC应用'},
+    {role:'bot',genBtn:true},
+    {role:'bot',text:'「贷款资料核验工具」（PC应用）已生成完成，已自动保存为草稿。可以在画布中查看效果，也可以继续提出修改需求。'}]},
+  {id:'DS-002',title:'客户分群策略管理',appId:'APP-012',status:'published',type:'pc',createdAt:'2026-12-17 09:00',updatedAt:'2026-12-17 09:35',msgs:[
+    {role:'user',text:'做一个客户分群管理工具，支持按资产、行为等维度配置分群策略'},
+    {role:'bot',text:'已生成「客户分群策略管理」需求说明书，确认后点击立即生成。',specKey:'finance',specDev:'PC应用'},
+    {role:'bot',genBtn:true},
+    {role:'bot',text:'「客户分群策略管理」（PC应用）已生成完成，已自动保存为草稿。可以在画布中查看效果，也可以继续提出修改需求。'}]},
+  {id:'DS-004',title:'个人业绩分析看板',appId:null,status:'analysis',type:'pc',createdAt:'2026-12-17 11:05',updatedAt:'2026-12-17 11:06',msgs:[
+    {role:'user',text:'做一个个人业绩分析看板，展示存款、理财、贷款等业绩指标完成情况和排名'},
+    {role:'bot',text:'正在分析你的需求，请稍候…',thinking:true}]},
+  {id:'DS-003',title:'营销活动报名',appId:'APP-001',status:'published',type:'mini',createdAt:'2026-12-16 15:30',updatedAt:'2026-12-16 16:40',msgs:[
+    {role:'user',text:'做一个营销活动报名小程序，支持在线报名和现场扫码签到'},
+    {role:'bot',text:'已生成「营销活动报名」需求说明书，确认后点击立即生成。',specKey:'event',specDev:'小程序应用'},
+    {role:'bot',genBtn:true},
+    {role:'bot',text:'应用已生成完成，并自动保存为草稿。你可以在画布中查看效果，或继续提出修改需求。'},{role:'bot',text:'应用已发布，可通过左侧应用列表直接使用。'}]}
+];
+/* 已添加的市场应用快捷入口 */
+let ADDED_APPS=['MK-010','MK-001'];
+/* 会话状态 → 点击行为：analysis/analyzed/failed=恢复开发对话；generated/published=进入开发详情；archived=应用已删除 */
+function devSessionStatusLabel(st){
+  return {analysis:'需求分析中',analyzed:'待生成',failed:'生成失败',generated:'已生成初版',published:'已发布',generating:'生成中',archived:'应用已删除'}[st]||st;
+}
+function devDateLabel(t){
+  const d=(t||'').slice(0,10),now=new Date(),p=n=>String(n).padStart(2,'0');
+  const today=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`;
+  const yest=new Date(now.getTime()-86400000);
+  const yd=`${yest.getFullYear()}-${p(yest.getMonth()+1)}-${p(yest.getDate())}`;
+  if(d===today) return '今天';
+  if(d===yd) return '昨天';
+  return d.replace(/-/g,'年',1).replace(/-/g,'月',1)+'日';
+}
+const SCAN_FAIL_ITEMS=[
+  {name:'敏感信息检查',result:'未通过',reason:'检测到应用中存在未脱敏的敏感信息',advice:'请修改相关内容。'},
+  {name:'外部资源检查',result:'未通过',reason:'检测到应用引用未经授权的外部资源',advice:'请移除或替换。'},
+  {name:'应用权限检查',result:'通过',reason:'—'}
+];
+function marketVisible(a){
+  return (a.marketStatus==='上架'||a.marketStatus==='推广')&&a.inScope;
+}
+function marketApps(){return MARKET_APPS.filter(marketVisible);}
+
+/* ============ 资源额度（沿用） ============ */
+const RES_CONFIG={
+  appQuota:15, tokenQuota:8000, tokenUsed:4200, tokenPerCall:500, tokenWarn:0.8,
+  storageQuota:10, storageUsed:8.6, storagePerUpload:0.2, storageWarn:0.8
+};
+function appUsed(){return DATA.apps.length;}
+function resState(used,quota,warn){
+  if(used>=quota) return 'full';
+  if(used>=quota*warn) return 'near';
+  return 'normal';
+}
+function checkAppQuota(){
+  if(appUsed()>=RES_CONFIG.appQuota){
+    showToast('应用数量已达上限，请联系管理员调整资源配置','error');
+    return false;
+  }
+  return true;
+}
+function consumeToken(n){
+  if(RES_CONFIG.tokenUsed>=RES_CONFIG.tokenQuota){
+    showToast('AI使用额度已用尽，请联系管理员调整资源额度','error');
+    return false;
+  }
+  RES_CONFIG.tokenUsed+=n;
+  return true;
+}
+function useStorage(n){
+  if(RES_CONFIG.storageUsed>=RES_CONFIG.storageQuota){
+    showToast('存储空间不足，请清理不再使用的文件，或联系平台管理员调整存储额度','error');
+    return false;
+  }
+  RES_CONFIG.storageUsed=Math.round((RES_CONFIG.storageUsed+n)*10)/10;
+  return true;
+}
+function quotaBadgeHtml(){
+  const used=appUsed(),quota=RES_CONFIG.appQuota;
+  const st=resState(used,quota,0.8);
+  const left=Math.max(quota-used,0);
+  const label=st==='full'?' · 额度已用尽':st==='near'?' · 接近上限':'';
+  return `<span class="quota-tag ${st}">已创建${used}/${quota}个，剩余${left}个${label}</span>`;
+}
+
+/* ============ 应用场景数据（沿用，用于画布/详情预览） ============ */
+const AI_SCENES = {
+  event:{
+    name:'营销活动报名', desc:'线上活动报名与签到管理', level:'L1', color:'#00B42A', icon:'🎪',
+    miniTabs:['首页','报名','签到','我的'],
+    miniPages:[
+      {type:'list',items:[{icon:'🎪',name:'金融知识进社区',sub:'8月10日 · 已报名32人',color:'#00B42A'},{icon:'🎪',name:'理财沙龙',sub:'8月15日 · 已报名18人',color:'#1A66FF'},{icon:'🎪',name:'客户答谢会',sub:'8月20日 · 已报名56人',color:'#FF7D00'}]},
+      {type:'form',fields:[{label:'姓名',placeholder:'请输入'},{label:'手机号',placeholder:'请输入'},{label:'活动场次',type:'select',options:['金融知识进社区','理财沙龙','客户答谢会']},{label:'备注',type:'textarea'}]},
+      {type:'qrcode'},
+      {type:'profile',name:'唯安',role:'运营专员 · 市场部',stats:[{label:'已报名',value:'6'},{label:'已签到',value:'4'}]}
+    ],
+    pcPages:[
+      {title:'活动管理',type:'table',fields:['活动名称','活动时间','地点','已报名','状态','操作'],
+        rows:[
+          {cells:['金融知识进社区','2026-08-10','社区活动中心','32/50','进行中'],act:[{l:'查看',p:'primary'},{l:'编辑'}]},
+          {cells:['理财沙龙','2026-08-15','三楼会议室','18/30','进行中'],act:[{l:'查看',p:'primary'},{l:'编辑'}]},
+          {cells:['客户答谢会','2026-08-20','宴会厅','56/100','进行中'],act:[{l:'查看',p:'primary'},{l:'编辑'}]},
+          {cells:['产品推介会','2026-09-05','路演厅','0/60','未开始'],act:[{l:'查看',p:'primary'},{l:'编辑'}]}
+        ]},
+      {title:'报名管理',type:'table',fields:['报名人','手机号','活动','报名时间','签到状态','操作'],
+        rows:[
+          {cells:['张三','138****1234','金融知识进社区','08-05 10:30'],st:[{l:'已签到',c:'success'}],act:[{l:'详情'}]},
+          {cells:['李四','139****5678','金融知识进社区','08-06 14:20'],st:[{l:'已报名',c:'gray'}],act:[{l:'详情'}]},
+          {cells:['王五','137****9012','理财沙龙','08-07 09:15'],st:[{l:'已签到',c:'success'}],act:[{l:'详情'}]}
+        ]},
+      {title:'签到统计',type:'stats',stats:[{l:'总报名',v:'106'},{l:'已签到',v:'89'},{l:'签到率',v:'84%'},{l:'活动场次',v:'3'}],chart:true,desc:'各活动签到趋势图'},
+      {title:'个人中心',type:'profile'}
+    ]
+  },
+  visit:{
+    name:'客户拜访管理', desc:'记录客户拜访信息与报告', level:'L2', color:'#1A66FF', icon:'🏃',
+    miniTabs:['拜访列表','登记','统计','我的'],
+    miniPages:[
+      {type:'list',items:[{icon:'🏢',name:'台州机械厂',sub:'张总 · 今日上午',color:'#DBEAFE'},{icon:'🏪',name:'临海超市',sub:'李老板 · 昨日下午',color:'#D1FAE5'},{icon:'🏬',name:'温州电器',sub:'王总 · 3天前',color:'#FEF3C7'}]},
+      {type:'form',fields:[{label:'客户名称',placeholder:'请输入'},{label:'拜访类型',type:'select',options:['新客拜访','存量回访','贷后检查']},{label:'沟通记录',type:'textarea'}]},
+      {type:'report',stats:[{label:'本月拜访',value:'28'},{label:'完成率',value:'92%'},{label:'新增客户',value:'6'}]},
+      {type:'profile',name:'唯安',role:'客户经理 · 营业部',stats:[{label:'累计',value:'156'},{label:'本月',value:'28'}]}
+    ],
+    pcPages:[
+      {title:'拜访管理',type:'table',fields:['客户名称','联系人','拜访时间','类型','状态','操作'],
+        rows:[
+          {cells:['台州机械厂','张总','今日 10:00','存量回访'],st:[{l:'已完成',c:'success'}],act:[{l:'查看'}]},
+          {cells:['临海超市','李老板','昨日 14:30','新客拜访'],st:[{l:'已完成',c:'success'}],act:[{l:'查看'}]},
+          {cells:['温州电器','王总','08-01','贷后检查'],st:[{l:'待补录',c:'warning'}],act:[{l:'编辑'}]}
+        ]},
+      {title:'拜访统计',type:'stats',stats:[{l:'本月拜访',v:'28'},{l:'完成率',v:'92%'},{l:'新增客户',v:'6'},{l:'商机数',v:'3'}],chart:true}
+    ]
+  },
+  survey:{
+    name:'客户满意度调查', desc:'线上满意度调查与智能分析', level:'L2', color:'#722ED1', icon:'📝',
+    miniTabs:['首页','问卷','报告','我的'],
+    miniPages:[
+      {type:'list',items:[{icon:'📝',name:'2024Q3满意度',sub:'已收集128份',color:'#1A66FF'},{icon:'📝',name:'服务体验调查',sub:'已收集56份',color:'#00B42A'}]},
+      {type:'form',fields:[{label:'整体满意度',type:'select',options:['非常满意','满意','一般','不满意']},{label:'建议',type:'textarea'}]},
+      {type:'report',stats:[{label:'平均分',value:'4.6'},{label:'参与人数',value:'184'}]},
+      {type:'profile',name:'唯安',role:'运营专员',stats:[{label:'已发起',value:'12'},{label:'已收集',value:'184'}]}
+    ],
+    pcPages:[
+      {title:'调查管理',type:'table',fields:['调查名称','状态','已收集','平均分','创建时间','操作'],
+        rows:[
+          {cells:['2024Q3满意度','进行中','128','4.6','08-01'],act:[{l:'查看'},{l:'分享'}]},
+          {cells:['服务体验调查','已结束','56','4.8','07-15'],act:[{l:'查看'}]}
+        ]},
+      {title:'数据看板',type:'stats',stats:[{l:'平均分',v:'4.6'},{l:'参与人数',v:'184'},{l:'问卷数',v:'2'},{l:'满意率',v:'92%'}],chart:true}
+    ]
+  },
+  finance:{
+    name:'理财到期提醒', desc:'理财产品到期自动提醒', level:'L1', color:'#FF7D00', icon:'💰',
+    miniTabs:['首页','提醒','推荐','我的'],
+    miniPages:[
+      {type:'list',items:[{icon:'💰',name:'稳健理财001',sub:'8月15日到期 · ¥50万',color:'#FF7D00'},{icon:'💰',name:'安享系列',sub:'8月22日到期 · ¥30万',color:'#1A66FF'}]},
+      {type:'report',stats:[{label:'本周到期',value:'8'},{label:'待提醒',value:'3'}]},
+      {type:'list',items:[{icon:'📈',name:'稳健理财002',sub:'预期年化4.2%',color:'#00B42A'}]},
+      {type:'profile',name:'唯安',role:'理财经理',stats:[{label:'已提醒',value:'42'},{label:'续期成功',value:'18'}]}
+    ],
+    pcPages:[
+      {title:'到期管理',type:'table',fields:['产品名称','客户','金额','到期日','提醒状态','操作'],
+        rows:[
+          {cells:['稳健理财001','张三','¥50万','08-15'],st:[{l:'已提醒',c:'success'}],act:[{l:'查看'}]},
+          {cells:['安享系列','李四','¥30万','08-22'],st:[{l:'待提醒',c:'warning'}],act:[{l:'提醒'}]},
+          {cells:['灵活宝','王五','¥20万','09-01'],st:[{l:'待提醒',c:'warning'}],act:[{l:'提醒'}]}
+        ]},
+      {title:'数据看板',type:'stats',stats:[{l:'本周到期',v:'8'},{l:'已提醒',v:'5'},{l:'续期成功',v:'3'},{l:'覆盖率',v:'62.5%'}],chart:true}
+    ]
+  }
+};
+
+/* ============ 状态 ============ */
+let STATE = {
+  user:'唯安',
+  view:'chat',            // chat | canvas | detail
+  mode:'qa',              // qa 通用问答 | code 代码开发
+  codeType:'pc',          // pc | mini | h5
+  thinking:false, optimize:false,
+  chatMsgs:[],            // {role, text}
+  sideCollapsed:false, histTab:'chat',
+  drawerOpen:false, drawerTab:'my', myTab:'list',
+  filterType:'all', statusFilter:'all', shareFilter:'all', searchKw:'',
+  marketKw:'', marketType:'all', marketCat:'all',
+  recKw:'', recType:'all', recAudit:'all', recFrom:'', recTo:'', viewRecId:null,
+  detailApp:null, currentApp:null,
+  generating:false, loadingStep:0, canvasDirty:false, canvasIsMobile:false,
+  chatCollapsed:false, chatMsgsCanvas:[],
+  menuAppId:null,
+  inputVal:''
+};
+
+/* ============ 工具 ============ */
+function $(s){return document.querySelector(s)}
+function fmtNow(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function showToast(msg,type='info'){
+  const t=$('#toast');
+  t.textContent=msg;
+  t.className='toast show '+type;
+  setTimeout(()=>t.className='toast',2500);
+}
+function esc(s){return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function openModal(title,body,cb,options){
+  options=options||{};
+  $('#modalTitle').textContent=title;
+  $('#modalBody').innerHTML=body;
+  $('#modalMask').classList.add('open');
+  $('#modalFoot').innerHTML=options.hideFoot?'':`${cb?`<button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="modalCb()">${options.okLabel||'确定'}</button>`:`<button class="btn" onclick="closeModal()">关闭</button>`}`;
+  window._modalCb=cb||null;
+  $('#modalBox').style.width=options.width||'';
+}
+function closeModal(){ $('#modalMask').classList.remove('open'); }
+function modalCb(){
+  const r=window._modalCb&&window._modalCb();
+  if(r!==false) closeModal();
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).catch(()=>{});
+    return true;
+  }
+  return false;
+}
+function shieldHtml(a,opt){
+  opt=opt||{};
+  if(!a.scan||!a.scan.result) return '';
+  const fail=a.scan.result==='fail';
+  const cls='scan-shield '+(fail?'fail':'pass')+(opt.cls?' '+opt.cls:'');
+  const on=opt.onclick?`onclick="${opt.onclick}"`:'';
+  return `<span class="${cls}" ${on} data-tip="查看安全扫描结果">
+    ${fail
+      ?'<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#F53F3F" d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><text x="12" y="16" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">!</text></svg>'
+      :'<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#00B42A" d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.3 2.3 4.7-4.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'}
+  </span>`;
+}
+function shortDate(t){return (t||'').length>=10?(t||'').slice(5,10):(t||'-')}
+function shareTagHtml(a){
+  const s=a.shareStatus;
+  if(!s||s==='none') return '';
+  return `<span class="tag ${SHARE_CLS[s]||'tag-gray'}">${s}</span>`;
+}
+function statIcons(a){
+  return `<span class="st" title="浏览次数">👁 ${a.views}</span><span class="st" title="使用次数">▶ ${a.uses}</span><span class="st" title="转发次数">↗ ${a.forwards}</span>`;
+}
+function detectScene(text){
+  if(text.includes('拜访')||text.includes('客户管理')) return 'visit';
+  if(text.includes('满意度')||text.includes('调查')||text.includes('问卷')) return 'survey';
+  if(text.includes('理财')||text.includes('到期')||text.includes('提醒')) return 'finance';
+  return 'event';
+}
+
+/* ============ 左侧导航 / 历史栏 ============ */
+const HIST_CHAT=[
+  {date:'2026年12月10日',items:['你好']},
+  {date:'2026年12月9日',items:['你好']}
+];
+const HIST_INST=[
+  {date:'2026年12月10日',items:['帮我生成营销活动报名应用','生成网点周报看板']},
+  {date:'2026年12月9日',items:['做一个客户满意度调查']}
+];
+
+
+function toggleSide(){
+  STATE.sideCollapsed=!STATE.sideCollapsed;
+  $('#xySide').classList.toggle('collapsed',STATE.sideCollapsed);
+  const eb=$('#sideExpandBtn');
+  if(eb) eb.classList.toggle('show',STATE.sideCollapsed);
+}
+
+
+
+/* ============ 主内容渲染 ============ */
+
+
+
+
+/* ---- 对话首页 ---- */
+
+function setMode(m){
+  if(STATE.mode===m) return;
+  /* 切换模式不覆盖用户已输入的内容；切到代码开发且输入为空时内置示例需求句 */
+  const prev=$('#chatInput')?$('#chatInput').value:STATE.inputVal;
+  STATE.mode=m;
+  if(m==='code'&&(!prev||!prev.trim())){
+    const TPL={pc:'生成一个客户拜访管理PC应用，支持拜访信息登记与拜访数据统计',mini:'生成一个营销活动报名小程序，支持在线报名与现场扫码签到',h5:'生成一个客户满意度调查H5应用，支持问卷创建与结果统计'};
+    STATE.inputVal=TPL[STATE.codeType]||'';
+    STATE.inputAuto=true;
+  }else{
+    STATE.inputVal=prev;
+    STATE.inputAuto=false;
+  }
+  renderContent();
+  const inp=$('#chatInput');
+  if(inp){inp.focus();if(inp.value)inp.setSelectionRange(inp.value.length,inp.value.length);}
+}
+function setCodeType(t){
+  STATE.codeType=t;
+  /* 切换应用类型不覆盖用户已输入的内容，仅在输入为空时内置示例需求句 */
+  const cur=$('#chatInput')?$('#chatInput').value:(STATE.inputVal||'');
+  /* 系统内置模板句跟随应用类型切换；用户已键入的内容不覆盖 */
+  if(STATE.inputAuto||!cur.trim()){
+    const TPL={
+      pc:'生成一个客户拜访管理PC应用，支持拜访信息登记与拜访数据统计',
+      mini:'生成一个营销活动报名小程序，支持在线报名与现场扫码签到',
+      h5:'生成一个客户满意度调查H5应用，支持问卷创建与结果统计'
+    };
+    STATE.inputVal=TPL[t]||'';
+    STATE.inputAuto=true;
+  }
+  renderContent();
+  const inp=$('#chatInput');
+  if(inp){inp.focus();}
+}
+
+
+/* ============ 应用抽屉 ============ */
+function openDrawer(){
+  STATE.drawerOpen=true;
+  $('#dwMask').classList.add('open');
+  renderDrawer();
+}
+function closeDrawer(){
+  STATE.drawerOpen=false;
+  $('#dwMask').classList.remove('open');
+}
+function closeDrawerByMask(e){
+  if(e.target===e.currentTarget) closeDrawer();
+}
+function setDrawerTab(t){
+  STATE.drawerTab=t;
+  if(t==='my') STATE.myTab='list';
+  renderDrawer();
+}
+function renderDrawer(){
+  document.querySelectorAll('.dw-tab').forEach(e=>e.classList.toggle('on',e.dataset.t===STATE.drawerTab));
+  const fx=$('#dwFixed'),body=$('#dwBody');
+  if(STATE.drawerTab==='my'){
+    if(STATE.myTab==='records'){
+      fx.innerHTML=myTabsHtml()+recordsToolbarHtml();
+      body.innerHTML=`<div style="overflow-x:auto"><table class="table rec-table"><thead><tr><th style="width:170px">应用名称</th><th>分享范围</th><th style="width:130px">申请时间</th><th style="width:100px">审核状态</th><th style="width:130px">审核时间</th><th style="width:110px">操作</th></tr></thead><tbody>${renderRecRows()}</tbody></table></div>`;
+    }else{
+      fx.innerHTML=myTabsHtml()+`
+        <div class="dw-quota-row">${quotaBadgeHtml()}</div>
+        <div class="dw-toolbar">
+          <div class="dw-filter" style="margin-left:auto"><select onchange="setProjFilter(this.value)">
+            ${[['all','全部类型'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.filterType===v?'selected':''}>${l}</option>`).join('')}
+          </select></div>
+          <div class="dw-filter"><select onchange="setStatusFilter(this.value)">
+            ${[['all','应用状态'],['草稿','草稿'],['已发布','已发布'],['已停用','已停用']].map(([v,l])=>`<option value="${v}" ${STATE.statusFilter===v?'selected':''}>${l}</option>`).join('')}
+          </select></div>
+          <div class="dw-filter"><select onchange="setShareFilter(this.value)">
+            ${[['all','分享状态'],['none','未分享'],['审核中','审核中'],['分享中','分享中'],['审核驳回','审核驳回'],['已下架','已下架']].map(([v,l])=>`<option value="${v}" ${STATE.shareFilter===v?'selected':''}>${l}</option>`).join('')}
+          </select></div>
+          <div class="dw-search"><span class="s-ico">🔍</span><input placeholder="搜索应用名称" value="${esc(STATE.searchKw)}" oninput="setProjSearch(this.value)"></div>
+        </div>`;
+      body.innerHTML=`<div class="dw-grid">${renderProjGrid()}</div>`;
+    }
+  }else{
+    fx.innerHTML=`
+      <div class="dw-toolbar" style="justify-content:flex-end">
+        <div class="dw-filter"><select onchange="setMarketFilter('marketType',this.value)">
+          ${[['all','全部类型'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.marketType===v?'selected':''}>${l}</option>`).join('')}
+        </select></div>
+        <div class="dw-filter"><select onchange="setMarketFilter('marketCat',this.value)">
+          ${[['all','全部分类'],['工作台','工作台'],['数据看板','数据看板'],['小工具','小工具']].map(([v,l])=>`<option value="${v}" ${STATE.marketCat===v?'selected':''}>${l}</option>`).join('')}
+        </select></div>
+        <div class="dw-search"><span class="s-ico">🔍</span><input placeholder="搜索应用名称" value="${esc(STATE.marketKw)}" oninput="setMarketKw(this.value)" style="width:200px"></div>
+      </div>`;
+    body.innerHTML=`<div class="dw-grid">${renderMarketGrid()}</div>`;
+  }
+}
+function myTabsHtml(){
+  return `<div class="dw-subtabs">
+    <div class="dw-subtab ${STATE.myTab==='list'?'on':''}" onclick="setMyTab('list')">应用列表</div>
+    <div class="dw-subtab ${STATE.myTab==='records'?'on':''}" onclick="setMyTab('records')">分享记录</div>
+  </div>`;
+}
+function setMyTab(t){STATE.myTab=t;renderDrawer();}
+
+/* ---- 我的应用：列表 ---- */
+function filteredApps(){
+  return DATA.apps.filter(a=>{
+    const st=displayStatus(a);
+    if(STATE.filterType!=='all'&&a.type!==STATE.filterType) return false;
+    if(STATE.statusFilter!=='all'&&st!==STATE.statusFilter) return false;
+    if(STATE.shareFilter!=='all'){
+      const sh=a.shareStatus||'none';
+      if(STATE.shareFilter==='none'){if(sh!=='none') return false;}
+      else if(sh!==STATE.shareFilter) return false;
+    }
+    return !STATE.searchKw||a.name.includes(STATE.searchKw);
+  });
+}
+
+function setProjFilter(t){STATE.filterType=t;renderDrawer();}
+function setStatusFilter(v){STATE.statusFilter=v;renderDrawer();}
+function setShareFilter(v){STATE.shareFilter=v;renderDrawer();}
+function setProjSearch(v){STATE.searchKw=v.trim();renderDrawer();}
+
+/* ---- 卡片更多操作 ---- */
+function toggleCardMenu(e,id){
+  e.stopPropagation();
+  const menu=$('#cardMenu');
+  if(STATE.menuAppId===id){closeCardMenu();return;}
+  STATE.menuAppId=id;
+  const a=DATA.apps.find(x=>x.id===id);
+  const canDel=a&&(a.status==='草稿'||a.status==='已停用');
+  menu.innerHTML=`
+    <div class="card-menu-item" onclick="menuAction('edit','${id}')">编辑</div>
+    <div class="card-menu-item ${canDel?'danger':'disabled'}" onclick="${canDel?`menuAction('del','${id}')`:''}">删除应用</div>`;
+  const r=e.currentTarget.getBoundingClientRect();
+  menu.classList.add('open');
+  menu.style.top=(r.bottom+6)+'px';
+  menu.style.left=Math.min(r.left,window.innerWidth-130)+'px';
+}
+function closeCardMenu(){
+  STATE.menuAppId=null;
+  const m=$('#cardMenu');
+  if(m) m.classList.remove('open');
+}
+function menuAction(act,id){
+  closeCardMenu();
+  if(act==='edit') openEditAppModal(id);
+  if(act==='del') confirmDeleteApp(id);
+}
+document.addEventListener('click',function(e){
+  if(STATE.menuAppId&&!e.target.closest('.card-menu')&&!e.target.closest('.proj-more')) closeCardMenu();
+  const rp=$('#resPanel');
+  if(rp&&rp.classList.contains('open')&&!e.target.closest('#resPanel')&&!e.target.closest('#resRailBtn')) rp.classList.remove('open');
+});
+
+
+
+/* ---- 新增应用（沿用） ---- */
+let _newCover=0,_newType='pc';
+
+
+
+
+
+/* ============ 分享记录（沿用） ============ */
+function recordsToolbarHtml(){
+  return `<div class="dw-toolbar">
+    <div class="dw-search" style="margin-left:0"><span class="s-ico">🔍</span><input id="recKwInput" placeholder="搜索应用名称" value="${esc(STATE.recKw)}" style="width:170px"></div>
+    <div class="dw-filter"><select id="recTypeSel">
+      ${[['all','全部类型'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.recType===v?'selected':''}>${l}</option>`).join('')}
+    </select></div>
+    <div class="dw-filter"><select id="recAuditSel">
+      ${[['all','审核状态'],['审核中','审核中'],['审核通过','审核通过'],['审核驳回','审核驳回'],['已撤销','已撤销']].map(([v,l])=>`<option value="${v}" ${STATE.recAudit===v?'selected':''}>${l}</option>`).join('')}
+    </select></div>
+    <div class="rec-date"><input type="date" id="recFrom" value="${STATE.recFrom}"> ~ <input type="date" id="recTo" value="${STATE.recTo}"></div>
+    <button class="btn" onclick="queryRecords()">查询</button>
+    <button class="btn" onclick="resetRecords()">重置</button>
+  </div>`;
+}
+function queryRecords(){
+  STATE.recKw=($('#recKwInput')?$('#recKwInput').value:'').trim();
+  STATE.recType=$('#recTypeSel')?$('#recTypeSel').value:'all';
+  STATE.recAudit=$('#recAuditSel')?$('#recAuditSel').value:'all';
+  STATE.recFrom=$('#recFrom')?$('#recFrom').value:'';
+  STATE.recTo=$('#recTo')?$('#recTo').value:'';
+  renderDrawer();
+}
+function resetRecords(){
+  STATE.recKw='';STATE.recType='all';STATE.recAudit='all';STATE.recFrom='';STATE.recTo='';
+  renderDrawer();
+}
+function recAuditTag(audit){
+  const map={'审核中':'tag-warning','审核通过':'tag-success','审核驳回':'tag-danger','已撤销':'tag-gray'};
+  return `<span class="tag ${map[audit]||'tag-gray'}">${audit}</span>`;
+}
+function scopeCell(r){
+  const show=r.scope.slice(0,2).map(s=>`<span class="scope-chip">${s}</span>`).join('');
+  const rest=r.scope.slice(2);
+  return `<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">${show}${rest.length?`<span class="scope-more" data-tip="${esc(rest.join('、'))}">+${rest.length}</span>`:''}</div>`;
+}
+function renderRecRows(){
+  const rows=SHARE_RECORDS.filter(r=>{
+    const a=DATA.apps.find(x=>x.id===r.appId)||{name:'',type:'pc'};
+    if(STATE.recKw&&!a.name.includes(STATE.recKw)) return false;
+    if(STATE.recType!=='all'&&a.type!==STATE.recType) return false;
+    if(STATE.recAudit!=='all'&&r.audit!==STATE.recAudit) return false;
+    const d=(r.applyTime||'').slice(0,10);
+    if(STATE.recFrom&&d<STATE.recFrom) return false;
+    if(STATE.recTo&&d>STATE.recTo) return false;
+    return true;
+  }).sort((x,y)=>(y.applyTime||'').localeCompare(x.applyTime||''));
+  if(!rows.length) return `<tr><td colspan="6" style="text-align:center;color:var(--text-4);padding:40px 0">暂无分享申请记录</td></tr>`;
+  return rows.map(r=>{
+    const a=DATA.apps.find(x=>x.id===r.appId)||{name:'未知应用',type:'pc'};
+    return `<tr>
+      <td><div class="rec-name">${esc(a.name)}</div><span class="tag ${TYPE_TAG_CLS[a.type]||'tag-primary'}">${TYPE_LABEL[a.type]||a.type}</span></td>
+      <td>${scopeCell(r)}</td>
+      <td>${(r.applyTime||'—').slice(0,16)}</td>
+      <td>${recAuditTag(r.audit)}</td>
+      <td>${r.auditTime?(r.auditTime||'—').slice(0,16):'—'}</td>
+      <td><a style="color:var(--primary);cursor:pointer;margin-right:8px" onclick="openRecordDrawer('${r.id}')">查看</a>${r.audit==='审核中'?`<a style="color:var(--danger);cursor:pointer" onclick="revokeRecord('${r.id}')">撤销</a>`:''}</td>
+    </tr>`;
+  }).join('');}
+
+function revokeRecord(id){
+  const r=SHARE_RECORDS.find(x=>x.id===id);
+  if(!r||r.audit!=='审核中') return;
+  openModal('撤销申请',`
+    <div style="font-size:13px;color:var(--text-2);line-height:1.8">确定撤销本次分享申请吗？撤销后该申请将终止审核。</div>`,
+    ()=>{
+      r.audit='已撤销';
+      r.timeline.push({op:'撤销申请',who:STATE.user,time:fmtNow(),note:'创建者主动撤销'});
+      const a=DATA.apps.find(x=>x.id===r.appId);
+      if(a){
+        if(r.type==='调整分享范围'){a.pendingAdjust=null;}
+        else{a.shareStatus=r.preShareStatus||'none';syncStatus(a);}
+      }
+      showToast('分享申请已撤销','success');
+      renderDrawer();
+    });
+}
+function openRecordDrawer(id){
+  STATE.viewRecId=id;
+  renderRecDrawer();
+  $('#recDrawerMask').classList.add('open');
+}
+function closeRecordDrawer(){
+  STATE.viewRecId=null;
+  $('#recDrawerMask').classList.remove('open');
+}
+function renderRecDrawer(){
+  const r=SHARE_RECORDS.find(x=>x.id===STATE.viewRecId);
+  if(!r){$('#recDrawerBody').innerHTML='';return;}
+  const a=DATA.apps.find(x=>x.id===r.appId)||{name:'未知应用',type:'pc'};
+  const isAdjust=r.type==='调整分享范围';
+  const kv=(k,v)=>`<div class="kvr"><dt>${k}</dt><dd>${v}</dd></div>`;
+  const scopeText=(arr)=>arr&&arr.length?arr.map(esc).join('、'):'—';
+  const compareBlock=isAdjust?`
+    <div class="sec">范围调整对比</div>
+    <div class="drawer-compare">
+      <div class="dc-col"><div class="dc-title">原分享范围</div><div style="margin-top:4px">${scopeText(r.prevScope)}</div><div class="dc-sub" style="margin-top:4px">原分享人数 ${r.prevCount||0} 人</div></div>
+      <div class="dc-col dc-new"><div class="dc-title">申请分享范围</div><div style="margin-top:4px">${scopeText(r.scope)}</div><div class="dc-sub" style="margin-top:4px">本次分享人数 ${r.count} 人</div></div>
+    </div>`:'';
+  const auditBlock=r.audit==='审核中'
+    ?`<div class="kv">
+        ${kv('审核状态',recAuditTag(r.audit))}
+        ${kv('审核时间','—')}
+      </div>`
+    :`<div class="kv">
+        ${kv('审核结果',recAuditTag(r.audit))}
+        ${kv('审核人',r.auditor||'—')}
+        ${kv('审核时间',(r.auditTime||'—').slice(0,16))}
+        ${r.audit==='审核驳回'?kv('驳回原因',`<span style="color:var(--danger)">${esc(r.note||'—')}</span>`):kv('审核意见',esc(r.note||'—'))}
+      </div>`;
+  $('#recDrawerBody').innerHTML=`
+    <div class="dhead">
+      <div class="dtitle">分享详情</div>
+      <span class="dclose" onclick="closeRecordDrawer()">×</span>
+    </div>
+    <div class="dbody">
+      <div class="sec" style="margin-top:0">应用基本信息</div>
+      <div class="kv">
+        ${kv('应用名称',`<span style="font-weight:600">${esc(a.name)}</span>`)}
+        ${kv('应用类型',`<span class="tag ${TYPE_TAG_CLS[a.type]||'tag-primary'}">${TYPE_LABEL[a.type]}</span>`)}
+        ${kv('申请类型',r.type)}
+        ${kv('申请时间',(r.applyTime||'—').slice(0,16))}
+        ${kv('分享范围',scopeText(r.scope))}
+        ${kv('分享人数',r.count+' 人')}
+        ${kv('应用简介',esc(a.desc||'—'))}
+      </div>
+      ${compareBlock}
+      <div class="sec">审核信息</div>
+      ${auditBlock}
+    </div>
+    <div class="drawer-foot">
+      ${r.audit==='审核中'?`<button class="btn" style="color:var(--danger);border-color:var(--danger)" onclick="revokeRecord('${r.id}');closeRecordDrawer()">撤销申请</button>`:''}
+      <button class="btn" onclick="closeRecordDrawer()">关闭</button>
+    </div>`;
+}
+
+/* ============ 应用市场（沿用） ============ */
+function filteredMarket(){
+  return marketApps().filter(a=>
+    (STATE.marketType==='all'||a.type===STATE.marketType)&&
+    (STATE.marketCat==='all'||a.category===STATE.marketCat)&&
+    (!STATE.marketKw||a.name.includes(STATE.marketKw))
+  ).sort((x,y)=>y.views-x.views);
+}
+function renderMarketGrid(){
+  const list=filteredMarket();
+  if(!list.length) return `<div class="dw-empty">暂无匹配的应用</div>`;
+  return list.map(a=>`
+    <div class="proj-card" onclick="openMarketApp('${a.id}')">
+      <div class="proj-cover" style="background:${a.bg}">
+        <span>${a.icon}</span>
+        ${a.isTemplate?'<span class="tag tag-primary" style="background:rgba(255,255,255,.94)">模板</span>':''}
+        ${shieldHtml(a,{onclick:`event.stopPropagation();openScanModal('${a.id}','card')`})}
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">${esc(a.name)}</div>
+        <div class="proj-desc" data-tip="${esc(a.desc)}">${esc(a.desc)}</div>
+        <div class="proj-meta">
+          <span class="m-creator">${a.isAdmin?'👤 管理员':'👤 '+esc(a.creator)}</span>
+          <span class="m-stats">${statIcons(a)}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function setMarketFilter(k,v){STATE[k]=v;renderDrawer();}
+function setMarketKw(v){STATE.marketKw=v.trim();renderDrawer();}
+
+/* ---- 应用详情（沿用，承载到主内容区） ---- */
+function openMarketApp(id){
+  const a=MARKET_APPS.find(x=>x.id===id);
+  if(!a) return;
+  _miniIdx=0;
+  STATE.detailApp=a;
+  closeDrawer();
+  /* 进入应用市场详情默认收起侧边列表 */
+  if(!STATE.sideCollapsed) toggleSide();
+  STATE.view='detail';
+  renderAll();
+}
+function backToMarket(){
+  STATE.view='chat';
+  renderAll();
+  openDrawer();
+  STATE.drawerTab='market';
+  renderDrawer();
+}
+
+
+function forwardApp(){
+  const a=STATE.detailApp;
+  if(!a) return;
+  if(a.marketStatus==='下架'||a.marketStatus==='停用'){showToast('该应用已下架或停用，暂不可分享','warning');return;}
+  copyText(`https://aiplat.taillonbank.cn/app/${a.id}?src=share`);
+  a.forwards=(a.forwards||0)+1;
+  showToast('分享链接已复制，可发送给行内同事','success');
+  renderAll();
+}
+
+
+
+/* ============ 应用开发画布（本轮基础版） ============ */
+
+
+
+
+
+
+
+
+
+/* ============ 安全扫描（沿用） ============ */
+function runScan(app,from,onPass){
+  $('#scanLoadingMask').classList.add('open');
+  setTimeout(()=>{
+    $('#scanLoadingMask').classList.remove('open');
+    const fail=!!(app&&app.scanPresetFail);
+    const target=app||{};
+    target.scan={result:fail?'fail':'pass',time:fmtNow(),version:target.ver||'v1.0.0',failItems:fail?SCAN_FAIL_ITEMS:null};
+    if(fail){openScanModal(app.id||'',from);}
+    else onPass();
+  },1500);
+}
+function scanAppById(id){
+  return DATA.apps.find(a=>a.id===id)||MARKET_APPS.find(a=>a.id===id);
+}
+function openScanModal(id,from){
+  const a=scanAppById(id);
+  if(!a) return;
+  const sc=a.scan||{result:null};
+  const pass=sc.result==='pass';
+  const failItems=(sc.failItems||[]).filter(i=>i.result!=='通过');
+  const btns=pass
+    ?`<button class="btn" onclick="closeScanModal()">关闭</button>`
+    :(from==='card'
+      ?`<button class="btn" onclick="closeScanModal()">关闭</button><button class="btn btn-primary" onclick="closeScanModal();openProject('${a.id}')">前往修改</button>`
+      :`<button class="btn btn-primary" onclick="closeScanModal()">返回修改</button>`);
+  openModal('安全扫描结果',`
+    <div class="scan-res-head ${pass?'pass':'fail'}">
+      <div style="font-size:16px;font-weight:700">安全扫描${pass?'通过':'未通过'}</div>
+      ${pass?'':`<div style="font-size:12px;margin-top:2px">发现 ${failItems.length} 项安全问题</div>`}
+    </div>
+    <div class="di-row"><span>应用名称</span><strong>${esc(a.name)}</strong></div>
+    <div class="di-row"><span>扫描版本</span><span>${esc(sc.version||'—')}</span></div>
+    <div class="di-row"><span>最近扫描时间</span><span>${esc(sc.time||'—')}</span></div>
+    <div class="scan-items">
+      ${(pass?[{name:'敏感信息检查',result:'通过'},{name:'外部资源检查',result:'通过'},{name:'应用权限检查',result:'通过'}]:(sc.failItems||SCAN_FAIL_ITEMS)).map(it=>`
+      <div class="scan-item">
+        <div class="scan-item-row"><span>${it.name}</span><span class="tag ${it.result==='通过'?'tag-success':'tag-danger'}">${it.result}</span></div>
+        ${it.result!=='通过'?`<div class="scan-item-reason">异常原因：${esc(it.reason)}</div>`:''}
+      </div>`).join('')}
+    </div>`,null,{hideFoot:false,width:'520px'});
+  $('#modalFoot').innerHTML=btns;
+}
+function closeScanModal(){closeModal();}
+
+/* ============ 资源使用（沿用，挂左栏底部资源按钮） ============ */
+function toggleResPanel(){
+  const p=$('#resPanel');
+  if(p.classList.contains('open')){p.classList.remove('open');return;}
+  renderResPanel();
+  p.classList.add('open');
+}
+function renderResPanel(){
+  const rows=[
+    {name:'应用数量',used:appUsed(),quota:RES_CONFIG.appQuota,unit:'个',warn:0.8,dec:0,usedWord:'已创建'},
+    {name:'Token额度',used:RES_CONFIG.tokenUsed,quota:RES_CONFIG.tokenQuota,unit:'',warn:RES_CONFIG.tokenWarn,dec:0,usedWord:'已使用'},
+    {name:'存储空间',used:RES_CONFIG.storageUsed,quota:RES_CONFIG.storageQuota,unit:'GB',warn:RES_CONFIG.storageWarn,dec:1,usedWord:'已使用'}
+  ];
+  $('#resPanel').innerHTML=`<div class="res-panel-title">资源使用</div>`+rows.map(r=>{
+    const st=resState(r.used,r.quota,r.warn);
+    const pct=Math.min(100,Math.round(r.used/r.quota*100));
+    const left=Math.max(r.quota-r.used,0);
+    const color=st==='full'?'var(--danger)':st==='near'?'#DC6803':'var(--primary)';
+    const tag=st==='full'?'<span class="res-tag full">已用尽</span>':st==='near'?'<span class="res-tag near">接近上限</span>':'';
+    const usedTxt=r.dec?r.used.toFixed(1):r.used;
+    const quotaTxt=r.dec?r.quota.toFixed(1):r.quota;
+    const leftTxt=r.dec?(Math.round(left*10)/10).toFixed(1):left;
+    return `<div class="res-item">
+      <div class="res-item-head"><span>${r.name}</span>${tag}</div>
+      <div class="res-bar"><div class="res-bar-in" style="width:${pct}%;background:${color}"></div></div>
+      <div class="res-nums"><span>${r.usedWord} ${usedTxt}${r.unit?'/'+quotaTxt+r.unit:''}</span><span>剩余 ${leftTxt}${r.unit}</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* ============ 帮助中心（沿用三入口） ============ */
+function noticeItemsHtml(){
+  return `
+    <div class="notice-item"><span class="n-dot">1</span><span>AI生成的应用可能存在功能错误，使用前请检查和验证。</span></div>
+    <div class="notice-item"><span class="n-dot">2</span><span>请遵守银行数据安全要求，不得违规使用敏感信息。</span></div>
+    <div class="notice-item"><span class="n-dot">3</span><span>创建者应对应用的使用和管理履行相应责任。</span></div>
+    <div class="notice-item"><span class="n-dot">4</span><span>分享应用时，请确认分享对象和使用范围符合行内要求。</span></div>`;
+}
+function openNoticeModal(){
+  openModal('使用须知',`
+    ${noticeItemsHtml()}
+    <div style="font-size:11px;color:var(--text-4);margin-top:10px">使用须知 V1.0</div>`,null,{hideFoot:true});
+}
+
+/* ============ 帮助中心（客户端顶部Tab承载；单页连续文档+目录锚点定位） ============ */
+const HELP_SECTIONS=[
+  {id:'notice',name:'使用须知'},
+  {id:'s1',name:'一、创建应用'},
+  {id:'s2',name:'二、修改应用'},
+  {id:'s3',name:'三、历史会话及版本'},
+  {id:'s4',name:'四、发布应用'},
+  {id:'s5',name:'五、分享应用'},
+  {id:'s6',name:'六、我的应用'},
+  {id:'s7',name:'七、应用市场'},
+  {id:'s8',name:'八、使用应用'},
+  {id:'s9',name:'九、资源使用'}
+];
+function openHelpTab(){
+  /* 点击帮助：新增帮助中心Tab（已存在则直接激活） */
+  if(!STATE.helpTabOpen) STATE.helpTabOpen=true;
+  if(STATE.activeWinTab!=='help'){
+    if(STATE.activeWinTab==='chat'){
+      STATE.preTabSnapshot={view:STATE.view,detailApp:STATE.detailApp,runningAppId:STATE.runningAppId,canvasFrom:STATE.canvasFrom,canvasSessionId:STATE.canvasSessionId,currentApp:STATE.currentApp,chatCtx:STATE.chatCtx,sideMode:STATE.sideMode};
+      if(STATE.drawerOpen) closeDrawer();
+    }
+    STATE.activeWinTab='help';
+  }
+  renderAll();
+}
+/* 帮助中心Tab可关闭：点✕移除Tab并返回小鱼Chat */
+function closeHelpTab(){
+  STATE.helpTabOpen=false;
+  if(STATE.activeWinTab==='help') activateChatTab();
+  else renderTitlebar();
+}
+function buildHelpDoc(){
+  return `
+  <div class="hc-doc">
+    <div class="hc-title">代码开发操作说明</div>
+    <div class="hc-sec2" id="help-sec-notice"><h3>使用须知</h3>
+      <p class="hc-p">使用代码开发功能时，请遵守行内应用管理及数据安全规范。</p>
+      <div class="hc-step"><span class="n">1</span><span>AI生成的应用应经过功能检查和验证，确认无误后使用。</span></div>
+      <div class="hc-step"><span class="n">2</span><span>不得违规使用敏感信息及未经授权的数据。</span></div>
+      <div class="hc-step"><span class="n">3</span><span>发布和分享应用时，应按照行内要求完成承诺书签署及安全检查。</span></div>
+    </div>
+    <div class="hc-sec2" id="help-sec-s1"><h3>一、创建应用</h3>
+      <p class="hc-p">通过小鱼Chat代码开发模式创建所需的应用。</p>
+      <div class="hc-step"><span class="n">1</span><span>新建对话，选择代码开发模式。</span></div>
+      <div class="hc-step"><span class="n">2</span><span>选择应用类型并描述开发需求。</span></div>
+      <div class="hc-step"><span class="n">3</span><span>确认需求说明书，点击立即生成。</span></div>
+      <div class="hc-shot">🖼 操作截图示意区域<br>（页面布局示意，正式版替换为实际截图）</div>
+    </div>
+    <div class="hc-sec2" id="help-sec-s2"><h3>二、修改应用</h3><p class="hc-p">在应用开发详情右侧AI助手中描述修改需求，修改成功后系统自动保存。</p></div>
+    <div class="hc-sec2" id="help-sec-s3"><h3>三、历史会话及版本</h3><p class="hc-p">通过代码开发历史记录继续开发应用，通过历史版本查看及恢复之前的应用内容。</p></div>
+    <div class="hc-sec2" id="help-sec-s4"><h3>四、发布应用</h3><p class="hc-p">点击发布，签署承诺书并通过安全扫描后完成发布。</p></div>
+    <div class="hc-sec2" id="help-sec-s5"><h3>五、分享应用</h3><p class="hc-p">签署承诺书、选择分享范围并完成安全扫描后，提交审核申请。</p></div>
+    <div class="hc-sec2" id="help-sec-s6"><h3>六、我的应用</h3><p class="hc-p">通过应用抽屉查看及管理自己创建的应用。</p></div>
+    <div class="hc-sec2" id="help-sec-s7"><h3>七、应用市场</h3><p class="hc-p">查找、访问或复用具有使用权限的应用。</p></div>
+    <div class="hc-sec2" id="help-sec-s8"><h3>八、使用应用</h3><p class="hc-p">通过左侧应用列表打开已发布的应用。</p></div>
+    <div class="hc-sec2" id="help-sec-s9"><h3>九、资源使用</h3><p class="hc-p">通过资源入口查看应用数量、Token额度及存储空间。</p></div>
+  </div>`;
+}
+function renderHelpTabPage(){
+  const host=document.getElementById('helpTabPage');
+  if(!host) return;
+  const on=STATE.activeWinTab==='help';
+  if(!on){
+    /* 离开时记录阅读位置，切回时保留 */
+    const c=document.getElementById('helpContent');
+    if(c) STATE.helpScroll=c.scrollTop;
+    host.style.display='none';
+    return;
+  }
+  /* 内容只构建一次，保留滚动位置 */
+  if(!host.dataset.built){
+    host.innerHTML=`<div class="help-layout">
+      <aside class="help-toc">
+        <div class="help-toc-title">帮助中心</div>
+        <div class="help-toc-item" data-sec="notice" onclick="helpJump('notice')">使用须知</div>
+        <div class="help-toc-grp">操作目录</div>
+        ${HELP_SECTIONS.filter(s=>s.id!=='notice').map(s=>`<div class="help-toc-item" data-sec="${s.id}" onclick="helpJump('${s.id}')">${s.name}</div>`).join('')}
+      </aside>
+      <div class="help-content" id="helpContent" onscroll="helpScrollSync()">${buildHelpDoc()}</div>
+    </div>`;
+    host.dataset.built='1';
+  }
+  host.style.display='block';
+  const c=document.getElementById('helpContent');
+  if(c) c.scrollTop=STATE.helpScroll||0;
+  helpScrollSync();
+}
+function helpJump(id){
+  const c=document.getElementById('helpContent');
+  const el=document.getElementById('help-sec-'+id);
+  if(!c||!el) return;
+  c.scrollTop=Math.max(el.offsetTop-14,0);
+  STATE.helpActive=id;
+  helpSyncToc(id);
+}
+function helpScrollSync(){
+  const c=document.getElementById('helpContent');
+  if(!c||STATE.activeWinTab!=='help') return;
+  let act=HELP_SECTIONS[0].id;
+  HELP_SECTIONS.forEach(s=>{
+    const el=document.getElementById('help-sec-'+s.id);
+    if(el&&el.offsetTop-20<=c.scrollTop+50) act=s.id;
+  });
+  STATE.helpActive=act;
+  helpSyncToc(act);
+}
+function helpSyncToc(act){
+  document.querySelectorAll('#helpTabPage .help-toc-item').forEach(el=>{
+    el.classList.toggle('on',el.dataset.sec===act);
+  });
+}
+</script>
+<style>
+/* ============ 预览渲染（沿用前台原型） ============ */
+.ai-mini-page{width:260px;flex-shrink:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(51,105,255,.08);border:1px solid var(--border)}
+.ai-mp-statusbar{display:flex;justify-content:space-between;padding:6px 14px 2px;font-size:10px;color:var(--text-1)}
+.ai-mp-header{padding:8px 14px;font-size:14px;font-weight:600;color:var(--text-1);text-align:center;border-bottom:1px solid var(--border-light)}
+.ai-mp-body{padding:10px;min-height:400px;background:#FAFAF7}
+.ai-mp-tabbar{display:flex;justify-content:space-around;padding:6px 0;background:#fff;border-top:1px solid var(--border-light);font-size:10px;color:var(--text-3)}
+.ai-mp-tabbar .tab-active{color:var(--primary);font-weight:600}
+.ai-mp-search{background:#F3F3F0;border-radius:8px;padding:6px 10px;font-size:11px;color:var(--text-3);margin-bottom:8px}
+.ai-mp-list-item{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:6px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.ai-mp-item-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+.ai-mp-item-name{font-size:12px;font-weight:500;color:var(--text-1)}
+.ai-mp-item-sub{font-size:10px;color:var(--text-3);margin-top:1px}
+.ai-mp-form-group{margin-bottom:8px}
+.ai-mp-form-label{font-size:11px;color:var(--text-2);margin-bottom:3px;display:block}
+.ai-mp-form-input{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text-1);background:#fff}
+.ai-mp-form-select{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text-1);background:#fff}
+.ai-mp-form-textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text-1);background:#fff;min-height:50px;resize:none}
+.ai-mp-submit{width:100%;padding:10px;border-radius:10px;background:var(--primary);color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;margin-top:6px}
+.ai-mp-stats{display:flex;gap:6px;margin-bottom:8px}
+.ai-mp-stat{flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.ai-mp-stat-val{font-size:18px;font-weight:700;color:var(--text-1)}
+.ai-mp-stat-lbl{font-size:10px;color:var(--text-3);margin-top:2px}
+.ai-mp-qrcode{text-align:center;padding:24px 0}
+.ai-mp-qrcode-box{width:100px;height:100px;background:#F3F3F0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 8px}
+.ai-mp-profile{text-align:center;padding:12px 0}
+.ai-mp-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 6px;font-weight:600}
+.ai-mp-profile-name{font-size:14px;font-weight:600;color:var(--text-1)}
+.ai-mp-profile-role{font-size:11px;color:var(--text-3);margin-top:2px}
+.pc-mock{width:100%;background:#F7F8FA;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.pc-mock-header{background:linear-gradient(135deg,var(--primary),#2A55D6);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.pc-mock-title{font-size:15px;font-weight:600}
+.pc-mock-user{font-size:12px;opacity:.8;display:flex;align-items:center;gap:6px}
+.pc-mock-nav{background:#fff;border-bottom:1px solid var(--border);display:flex;padding:0 16px}
+.pc-mock-nav-item{padding:10px 18px;font-size:12px;color:var(--text-2);cursor:pointer;border-bottom:2px solid transparent;transition:.15s}
+.pc-mock-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:500}
+.pc-mock-body{padding:20px 24px}
+.pc-mock-search{display:flex;gap:8px;margin-bottom:16px}
+.pc-mock-search input{width:220px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:#fff}
+.pc-mock-search select{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:#fff}
+.pc-mock-table{width:100%;border-collapse:collapse;font-size:12px}
+.pc-mock-table th{background:#FAFBFC;color:var(--text-3);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-light);font-size:11px}
+.pc-mock-table td{padding:9px 10px;border-bottom:1px solid var(--border-light);color:var(--text-2)}
+.pc-mock-table tr:hover td{background:#FAFBFC}
+.pc-mock-toolbar{display:flex;gap:6px;margin-bottom:12px}
+.pc-mock-toolbar .btn{padding:5px 12px;font-size:12px}
+.pc-mock-stats{display:flex;gap:12px;margin-bottom:16px}
+.pc-mock-stat{flex:1;background:#fff;border-radius:8px;padding:14px;border:1px solid var(--border-light);text-align:center}
+.pc-mock-stat-val{font-size:20px;font-weight:700;color:var(--text-1)}
+.pc-mock-stat-lbl{font-size:11px;color:var(--text-3);margin-top:2px}
+.stop-banner{background:#FFF1F0;color:var(--danger);font-size:12px;padding:8px 16px;border-radius:8px;margin:0 20px;flex-shrink:0}
+
+/* ============ V1.1 侧栏分组 / 应用列表 / 运行页 ============ */
+.xy-grp-head{display:flex;align-items:center;gap:7px;padding:14px 10px 8px;font-size:13px;font-weight:700;color:#1D2129;cursor:pointer;user-select:none;letter-spacing:.5px}
+.xy-grp-head:hover{color:var(--primary)}
+.xy-grp-head .xy-grp-caret{color:var(--text-3)}
+.xy-grp-caret{font-size:10px;color:var(--text-4);transition:.15s}
+.xy-grp-caret.open{transform:rotate(0)}
+.xy-grp-caret:not(.open){transform:rotate(-90deg)}
+.xy-subtabs{display:flex;gap:16px;padding:4px 10px 8px;border-bottom:1px solid var(--border-light);margin:0 0 4px}
+.xy-hist-date{font-size:11px;color:var(--text-4);padding:12px 10px 5px}
+.xy-hist-item{padding:8px 10px;margin:2px 0;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xy-hist-item:hover{background:var(--bg-page);color:var(--text-1)}
+.app-grp-item{display:flex;align-items:center;gap:9px;padding:9px 10px;margin:2px 0;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap;overflow:hidden}
+.app-grp-item:hover{background:var(--bg-page);color:var(--text-1)}
+.app-grp-item.running{background:var(--primary-light);color:var(--primary);font-weight:600}
+.app-grp-item .agi-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.app-grp-item .agi-name{flex:1;overflow:hidden;text-overflow:ellipsis}
+.app-grp-item .agi-remove{font-size:11px;color:var(--text-4);padding:3px 8px;border-radius:5px;flex-shrink:0;opacity:0;transition:.15s}
+.app-grp-item:hover .agi-remove{opacity:1}
+.app-grp-item .agi-remove:hover{color:var(--danger);background:#FFF1F0}
+.app-add-btn{margin:12px;display:flex;align-items:center;gap:6px;padding:9px 10px;border:1px dashed var(--border);border-radius:8px;font-size:12px;color:var(--text-3);cursor:pointer;justify-content:center}
+.app-add-btn:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-light)}
+.dev-session-item{padding:8px 10px;margin:2px 0;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.dev-session-item:hover{background:var(--bg-page);color:var(--text-1)}
+.dev-session-item .dsi-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dev-session-item.archived{color:var(--text-4)}
+/* 需求说明书卡片 V1.1 样式 */
+.spec-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left;box-shadow:0 2px 10px rgba(51,105,255,.06)}
+.spec-card-head{display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(135deg,#EBF1FF,#F6F9FF);border-bottom:1px solid var(--border-light);cursor:pointer;user-select:none}
+.spec-card-title{font-size:13px;font-weight:700;color:var(--primary)}
+.spec-card-body{padding:4px 16px}
+.spec-row{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--border-light)}
+.spec-row:last-child{border-bottom:none}
+.spec-row .sr-label{width:76px;flex-shrink:0;font-size:12px;font-weight:600;color:var(--text-1);padding-top:1px}
+.spec-row .sr-text{flex:1;font-size:12px;color:var(--text-2);line-height:1.75}
+.spec-card-foot{display:flex;justify-content:flex-end;align-items:center;padding:10px 16px;border-top:1px solid var(--border-light);background:#FAFBFC}
+/* 正式应用运行页 */
+.run-page{display:flex;flex-direction:column;height:100%;background:var(--bg-page)}
+.run-body{flex:1;min-height:0;overflow:auto;background:#fff;display:flex;flex-direction:column}
+.run-pc-body{padding:0;align-items:stretch}
+.run-frame{flex:1;min-width:max-content;min-height:0;background:#fff}
+.run-mini-body{padding:12px 0;align-items:center;justify-content:flex-start}
+.run-blocked{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;gap:10px}
+.run-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;gap:10px}
+/* 画布补充（沿用原平台） */
+.ver-switch{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-2);cursor:pointer;transition:.15s;font-family:inherit;flex-shrink:0}
+.ver-switch:hover{border-color:var(--primary);color:var(--primary)}
+.hist-panel{flex:1;display:flex;flex-direction:column;background:#fff;min-height:0}
+.hist-head{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--primary);color:#fff;flex-shrink:0}
+.hist-back{background:rgba(255,255,255,.22);border:none;color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center}
+.hist-back:hover{background:rgba(255,255,255,.4)}
+.hist-ver{font-weight:700;font-size:14px}
+.hist-title{font-size:12px;opacity:.85}
+.hist-list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.hist-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.hist-item.current{border-color:var(--primary);background:#F7F9FF}
+.hist-item-head{display:flex;justify-content:space-between;align-items:center}
+.hist-v{font-weight:700;font-size:13px;color:var(--text-1)}
+.hist-date{font-size:11px;color:var(--text-3)}
+.hist-note{font-size:12px;color:var(--text-2);margin:6px 0 8px;line-height:1.6}
+.hist-cur{font-size:11px;color:var(--primary)}
+.canvas-toolbar{display:flex;gap:8px;justify-content:flex-end;width:100%;margin-bottom:10px}
+.ct-btn{display:flex;align-items:center;gap:4px;padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-2);cursor:pointer;transition:.15s;font-family:inherit}
+.ct-btn:hover{border-color:var(--primary);color:var(--primary)}
+.ct-btn.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.canvas-chat.chat-collapsed{width:46px}
+.canvas-chat.chat-collapsed .canvas-chat-head{display:none}
+.chat-toggle-btn{width:24px;height:24px;border:none;background:rgba(255,255,255,.22);border-radius:6px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;padding:0;cursor:pointer;font-size:12px}
+.chat-toggle-btn:hover{background:rgba(255,255,255,.4)}
+.chat-collapsed-body{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px;cursor:pointer;background:#FAFAF7;user-select:none;border:none;width:100%;font-family:inherit}
+.chat-collapsed-body:hover{background:#F5F8FF}
+.chat-ai-ico{font-size:18px;opacity:.75}
+.local-edit-pop{position:absolute;z-index:30;width:560px;max-width:calc(100% - 16px);background:#fff;border:1.5px solid var(--primary);border-radius:12px;box-shadow:0 8px 24px rgba(51,105,255,.2);padding:12px 14px}
+.le-head{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.le-head strong{color:var(--primary)}
+.le-close{margin-left:auto;cursor:pointer;color:var(--text-3);font-size:14px;padding:0 4px}
+.le-close:hover{color:var(--danger)}
+.le-row{display:flex;gap:8px}
+.le-row input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none;font-family:inherit}
+.le-row input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.mod-flash{animation:modFlash 1.8s ease}
+@keyframes modFlash{0%{outline:2px solid #FF7D00;outline-offset:-2px;background:#FFF7E8}70%{outline:2px solid #FF7D00;outline-offset:-2px;background:#FFF7E8}100%{}}
+#canvasFrame.pickmode *:hover{outline:1.5px solid #4D8AFF;outline-offset:-1px;cursor:crosshair}
+.topbar-shield{background:rgba(255,255,255,.22)}
+.topbar-shield:hover{background:rgba(255,255,255,.4)}
+.topbar-shield{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.canvas-spec-card{width:300px;padding:0;overflow:hidden}
+/* 分享范围选择（沿用原平台） */
+.share-grid{display:flex;gap:14px}
+.share-left{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:12px}
+.share-right{width:220px;flex-shrink:0;border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column}
+.scope-tree{max-height:230px;overflow-y:auto}
+.scope-node{display:flex;align-items:center;gap:4px;padding:4px 0}
+.scope-caret{width:14px;cursor:pointer;color:var(--text-3);text-align:center;flex-shrink:0;font-size:11px}
+.scope-label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);cursor:pointer}
+.scope-count{font-size:11px;color:var(--text-4)}
+.scope-person{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);padding:4px 0;cursor:pointer}
+.scope-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start;min-height:60px}
+.scope-chip span{cursor:pointer;font-weight:700}
+.scope-chip-in{display:inline-flex;align-items:center;background:var(--primary-light);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.cur-share-block{background:#F7F9FE;border:1px solid var(--border-light);border-radius:10px;padding:12px 14px}
+.cur-share-block.reject{background:#FFF1F0;border-color:#FDCDCB}
+/* 承诺书（沿用原平台） */
+.notice-check{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:13px;color:var(--text-1);cursor:pointer;user-select:none}
+.pledge-body{height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#FAFBFC}
+.pledge-body::-webkit-scrollbar{width:5px}
+.pledge-body::-webkit-scrollbar-thumb{background:var(--text-4);border-radius:3px}
+.pledge-sec{margin-bottom:12px}
+.pledge-sec-title{font-size:13px;font-weight:600;color:var(--text-1);margin-bottom:4px}
+.pledge-sec p{font-size:12px;color:var(--text-2);line-height:1.7;margin:0}
+</style>
+<script>
+function renderCanvasPreview(scene,isMini,titleOverride){return isMini?renderMiniPreview(scene):renderPcPreview(scene,titleOverride)}
+/* ===== 小程序预览（沿用） ===== */
+let _miniIdx=0;
+function renderMiniPreview(scene){
+  const idx=Math.min(_miniIdx,scene.miniPages.length-1);
+  return `<div style="display:flex;justify-content:center;padding:12px 0">
+    ${renderMiniPage(scene,idx)}
+  </div>`;
+}
+function renderMiniPage(scene,idx){
+  const p=scene.miniPages[idx]||scene.miniPages[0];
+  let body='';
+  if(p.type==='list'){
+    body=`<div class="ai-mp-search">🔍 搜索</div>${p.items.map(it=>`
+      <div class="ai-mp-list-item">
+        <div class="ai-mp-item-icon" style="background:${it.color}">${it.icon}</div>
+        <div><div class="ai-mp-item-name">${it.name}</div><div class="ai-mp-item-sub">${it.sub}</div></div>
+      </div>`).join('')}`;
+  }else if(p.type==='form'){
+    body=p.fields.map(f=>{
+      if(f.type==='select') return `<div class="ai-mp-form-group"><label class="ai-mp-form-label">${f.label}</label><select class="ai-mp-form-select">${f.options.map(o=>`<option>${o}</option>`).join('')}</select></div>`;
+      if(f.type==='textarea') return `<div class="ai-mp-form-group"><label class="ai-mp-form-label">${f.label}</label><textarea class="ai-mp-form-textarea" placeholder="${f.placeholder||''}"></textarea></div>`;
+      return `<div class="ai-mp-form-group"><label class="ai-mp-form-label">${f.label}</label><input class="ai-mp-form-input" placeholder="${f.placeholder||''}"></div>`;
+    }).join('')+'<button class="ai-mp-submit">提交</button>';
+  }else if(p.type==='report'){
+    body=`<div class="ai-mp-stats">${p.stats.map(s=>`<div class="ai-mp-stat"><div class="ai-mp-stat-val">${s.value}</div><div class="ai-mp-stat-lbl">${s.label}</div></div>`).join('')}</div><div style="background:#fff;border-radius:10px;padding:40px;text-align:center;color:var(--text-4);font-size:12px">📊 图表区域</div>`;
+  }else if(p.type==='qrcode'){
+    body=`<div class="ai-mp-qrcode"><div class="ai-mp-qrcode-box">▦</div><div style="font-size:13px;font-weight:500;color:var(--text-1)">扫码签到</div><div style="font-size:11px;color:var(--text-3);margin-top:4px">请使用微信扫一扫</div></div>`;
+  }else if(p.type==='profile'){
+    body=`<div class="ai-mp-profile"><div class="ai-mp-avatar">${scene.name[0]}</div><div class="ai-mp-profile-name">${p.name||'用户'}</div><div class="ai-mp-profile-role">${p.role||''}</div></div><div class="ai-mp-stats">${(p.stats||[]).map(s=>`<div class="ai-mp-stat"><div class="ai-mp-stat-val">${s.value}</div><div class="ai-mp-stat-lbl">${s.label}</div></div>`).join('')}</div>`;
+  }
+  return `<div class="ai-mini-page">
+    <div class="ai-mp-statusbar"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="ai-mp-header">${scene.miniTabs[idx]}</div>
+    <div class="ai-mp-body">${body}</div>
+    <div class="ai-mp-tabbar">${scene.miniTabs.map((t,i)=>`<span class="${i===idx?'tab-active':''}" style="cursor:pointer" onclick="switchMiniTab(${i})">${t}</span>`).join('')}</div>
+  </div>`;
+}
+function switchMiniTab(i){
+  _miniIdx=i;
+  renderContent();
+}
+/* ===== PC端预览（沿用） ===== */
+function renderPcPreview(scene,titleOverride){
+  const pages=scene.pcPages||[];
+  return `<div style="padding:16px">
+    <div class="pc-mock">
+      <div class="pc-mock-header">
+        <div class="pc-mock-title">${titleOverride||scene.name}</div>
+        <div class="pc-mock-user">👤 唯安 · ${scene.name.includes('理财')?'理财经理':'运营专员'}</div>
+      </div>
+      <div class="pc-mock-nav">
+        ${pages.map((p,i)=>`<div class="pc-mock-nav-item ${i===0?'active':''}" onclick="switchPcTab(this,'${i}')">${p.title}</div>`).join('')}
+      </div>
+      <div class="pc-mock-body" id="pcMockBody">
+        ${renderPcPage(pages[0]||{})}
+      </div>
+    </div>
+  </div>`;
+}
+function renderPcPage(page){
+  if(!page||!page.type) return '<div style="padding:40px;text-align:center;color:var(--text-4)">页面内容</div>';
+  if(page.type==='table'){
+    const rows=page.rows||[];
+    return `
+      <div class="pc-mock-toolbar">
+        <button class="btn btn-primary">＋ 新增</button>
+        <button class="btn">导出</button>
+      </div>
+      <div class="pc-mock-search">
+        <input placeholder="搜索..."><select><option>全部状态</option></select><button class="btn">查询</button>
+      </div>
+      <table class="pc-mock-table">
+        <thead><tr>${(page.fields||[]).map(f=>`<th>${f}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(r=>`<tr>
+          ${(r.cells||[]).map(c=>`<td>${c}</td>`).join('')}
+          ${r.st?`<td>${r.st.map(s=>`<span class="tag tag-${s.c==='success'?'success':s.c==='warning'?'warning':'gray'}">${s.l}</span>`).join(' ')}</td>`:''}
+          ${r.act?`<td>${r.act.map(a=>`<a style="color:var(--primary);cursor:pointer;margin-right:8px;font-size:12px">${a.l}</a>`).join('')}</td>`:''}
+        </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+  if(page.type==='stats'){
+    return `
+      <div class="pc-mock-stats">${(page.stats||[]).map(s=>`<div class="pc-mock-stat"><div class="pc-mock-stat-val">${s.v}</div><div class="pc-mock-stat-lbl">${s.l}</div></div>`).join('')}</div>
+      ${page.chart?`<div style="background:#fff;border-radius:8px;border:1px solid var(--border-light);padding:40px;text-align:center;color:var(--text-4);font-size:13px">📊 ${page.desc||'图表区域'}</div>`:''}`;
+  }
+  if(page.type==='profile'){
+    return '<div style="padding:40px;text-align:center;color:var(--text-4);font-size:13px">个人中心页面内容</div>';
+  }
+  return '<div style="padding:40px;text-align:center;color:var(--text-4)">页面内容</div>';
+}
+window.switchPcTab=function(el,idxStr){
+  const idx=parseInt(idxStr);
+  const app=STATE.currentApp;
+  const scene=STATE.view==='canvas'
+    ?(app&&app.scene?AI_SCENES[app.scene]:null)
+    :(STATE.detailApp?AI_SCENES[STATE.detailApp.scene]||AI_SCENES.event:null);
+  if(!scene) return;
+  const pages=scene.pcPages||[];
+  document.querySelectorAll('.pc-mock-nav-item').forEach((e,i)=>e.classList.toggle('active',i===idx));
+  const body=$('#pcMockBody');
+  if(body) body.innerHTML=renderPcPage(pages[idx]||{});
+};
+
+/* ============ 初始化 ============ */
+/* v1.1：初始化由末尾覆盖脚本统一执行 */
+</script>
+<script>
+/* =====================================================
+   V1.1 覆盖层：开发会话 / 需求分析 / 完整画布 / 应用列表 / 运行页
+   （后置脚本，函数声明覆盖前脚本同名函数）
+   ===================================================== */
+
+/* ============ 状态扩展 ============ */
+Object.assign(STATE,{
+  sideMode:'chat', gDef:true, gDev:true, gMine:true, gAdded:true,
+  histKw:'', appKw:'', runningAppId:null, chatCtx:null,
+  canvasFrom:'chat', canvasSessionId:null, canvasTab:'preview', runSolo:false, renamingSession:null,
+  appTabs:[], activeWinTab:'chat', activeAppTabId:null, preTabSnapshot:null, docTabOpen:false, helpTabOpen:false, helpActive:'notice', helpScroll:0, inputAuto:false,
+  pickMode:false, pickedEl:null, canvasEdits:[],
+  chatView:'chat', pledgeCb:null
+});
+const PLEDGE_EVERY_OP=true;
+
+/* 演示会话补全需求说明书内容（specMapFor 在后置脚本定义，此处回填供文档卡片/临时文档Tab使用） */
+(function(){
+  const fixDemoSpec=(id,sceneKey)=>{
+    const s=DEV_SESSIONS.find(x=>x.id===id);
+    if(!s) return;
+    const m=s.msgs.find(x=>x.specKey);
+    if(m&&!m.spec) m.spec=specMapFor(TYPE_LABEL[s.type])[sceneKey];
+  };
+  fixDemoSpec('DS-001','survey');
+  fixDemoSpec('DS-002','finance');
+  fixDemoSpec('DS-003','event');
+})();
+
+/* ============ 历史会话数据（对话/指令分组按V1.1说明更新） ============ */
+HIST_CHAT.length=0;
+HIST_CHAT.push({date:'今天',items:['本周工作汇报','你好']});
+HIST_INST.length=0;
+HIST_INST.push({date:'今天',items:['帮我生成营销活动报名应用','生成网点周报看板']});
+
+/* ============ 侧栏渲染（对话历史 / 应用列表 双模式） ============ */
+function renderSide(){
+  const host=$('#sidePanel');
+  if(!host) return;
+  host.innerHTML=STATE.sideMode==='chat'?renderSideChat():renderSideApps();
+}
+function renderSideChat(){
+  return `
+  <div class="xy-side-top">
+    <div class="xy-side-title">对话</div>
+    <div class="xy-side-actions">
+      <div class="xy-side-toggle" onclick="toggleSide()" title="收起侧边栏">☰</div>
+      <button class="xy-newchat-btn" onclick="newChat()" title="新建对话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M12 8.5v6M9 11.5h6"/></svg></button>
+    </div>
+  </div>
+  <div class="xy-search"><span class="s-ico">🔍</span><input placeholder="搜索历史" value="${esc(STATE.histKw)}" oninput="STATE.histKw=this.value;renderSide()"></div>
+  <div class="xy-hist-list" style="padding-top:2px">
+    <div class="xy-grp-head" onclick="STATE.gDef=!STATE.gDef;renderSide()"><span class="xy-grp-caret ${STATE.gDef?'open':''}">▾</span>默认分组</div>
+    ${STATE.gDef?`<div class="xy-subtabs">
+      <div class="xy-hist-tab ${STATE.histTab==='chat'?'on':''}" onclick="setHistTab('chat')">对话</div>
+      <div class="xy-hist-tab ${STATE.histTab==='inst'?'on':''}" onclick="setHistTab('inst')">指令</div>
+    </div>`+renderDefaultHist():''}
+    <div class="xy-grp-head" onclick="STATE.gDev=!STATE.gDev;renderSide()"><span class="xy-grp-caret ${STATE.gDev?'open':''}">▾</span>代码开发</div>
+    ${STATE.gDev?renderDevSessions():''}
+    <div class="xy-hist-end">没有更多了</div>
+  </div>`;
+}
+function renderDefaultHist(){
+  const kw=STATE.histKw.trim();
+  const src=STATE.histTab==='chat'?HIST_CHAT:HIST_INST;
+  let html='';
+  src.forEach(g=>{
+    const items=g.items.filter(i=>!kw||i.includes(kw));
+    if(!items.length) return;
+    html+=`<div class="xy-hist-date">${g.date}</div>`+items.map(i=>`<div class="xy-hist-item" onclick="showToast('演示环境：历史会话仅作展示','info')">${esc(i)}</div>`).join('');
+  });
+  return html;
+}
+function renderDevSessions(){
+  const kw=STATE.histKw.trim();
+  const list=DEV_SESSIONS.filter(x=>!kw||x.title.includes(kw)).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
+  if(!list.length) return '<div class="xy-hist-date" style="padding-left:10px">暂无开发会话</div>';
+  const byDate={};
+  list.forEach(x=>{const d=devDateLabel(x.updatedAt);(byDate[d]=byDate[d]||[]).push(x);});
+  let html='';
+  Object.keys(byDate).forEach(d=>{
+    html+=`<div class="xy-hist-date">${d}</div>`+byDate[d].map(x=>`
+      <div class="dev-session-item ${((STATE.sideMode==='chat')&&(STATE.chatCtx===x.id||STATE.canvasSessionId===x.id))?'on':''} ${x.status==='archived'?'archived':''}" onclick="openDevSession('${x.id}')" title="${devSessionStatusLabel(x.status)}">
+        <span class="dsi-dot" style="background:${x.status==='archived'?'#C9CDD4':(x.status==='published'||x.status==='generated')?'#00B42A':'#FF7D00'}"></span>
+        ${STATE.renamingSession===x.id
+          ?`<input class="dsi-rename" value="${esc(x.title)}" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" onblur="renameSessionSave('${x.id}',this.value)">`
+          :`<span style="overflow:hidden;text-overflow:ellipsis;flex:1">${esc(x.title)}</span>
+            <span class="dsi-more" onclick="event.stopPropagation();startRenameSession('${x.id}')" title="重命名">⋯</span>`}
+      </div>`).join('');
+  });
+  return html;
+}
+/* 开发会话行内重命名：点击⋯进入编辑，点空白处(失焦)或回车保存 */
+function startRenameSession(id){
+  STATE.renamingSession=id;
+  renderSide();
+  setTimeout(()=>{const i=document.querySelector('.dsi-rename');if(i){i.focus();i.select();}},30);
+}
+function renameSessionSave(id,val){
+  const s=DEV_SESSIONS.find(x=>x.id===id);
+  STATE.renamingSession=null;
+  if(s){
+    const t=(val||'').trim();
+    if(t&&t!==s.title){s.title=t;s.updatedAt=fmtNow();}
+  }
+  renderSide();
+}
+function renderSideApps(){
+  const kw=STATE.appKw.trim();
+  const mine=DATA.apps.filter(a=>a.appStatus==='已发布'&&(!kw||a.name.includes(kw)));
+  const added=ADDED_APPS.map(id=>MARKET_APPS.find(x=>x.id===id)).filter(Boolean).filter(a=>!kw||a.name.includes(kw));
+  const cur=STATE.runningAppId;
+  return `
+  <div class="xy-side-top">
+    <div class="xy-side-title">应用</div>
+    <div class="xy-side-actions">
+      <div class="xy-side-toggle" onclick="toggleSide()" title="收起侧边栏">☰</div>
+    </div>
+  </div>
+  <div class="xy-search"><span class="s-ico">🔍</span><input placeholder="搜索应用" value="${esc(STATE.appKw)}" oninput="STATE.appKw=this.value;renderSide()"></div>
+  <div class="xy-hist-list">
+    <div class="xy-grp-head" onclick="STATE.gMine=!STATE.gMine;renderSide()"><span class="xy-grp-caret ${STATE.gMine?'open':''}">▾</span>我创建的</div>
+    ${STATE.gMine?(mine.map(a=>`
+    <div class="app-grp-item ${cur==='own:'+a.id?'running':''}" onclick="runOwnApp('${a.id}')" title="${esc(a.name)}">
+      <span class="agi-ico" style="background:${a.bg}">${a.icon}</span>
+      <span class="agi-name">${esc(a.name)}</span>
+    </div>`).join('')||'<div class="xy-hist-date" style="padding-left:10px">暂无已发布应用</div>'):''}
+    <div class="xy-grp-head" onclick="STATE.gAdded=!STATE.gAdded;renderSide()"><span class="xy-grp-caret ${STATE.gAdded?'open':''}">▾</span>已添加的</div>
+    ${STATE.gAdded?(added.map(a=>`
+    <div class="app-grp-item ${cur==='mkt:'+a.id?'running':''}" onclick="runMarketApp('${a.id}')" title="${esc(a.name)}">
+      <span class="agi-ico" style="background:${a.bg}">${a.icon}</span>
+      <span class="agi-name">${esc(a.name)}</span>
+      <span class="agi-remove" onclick="event.stopPropagation();removeAddedApp('${a.id}')">移除</span>
+    </div>`).join('')||'<div class="xy-hist-date" style="padding-left:10px">暂无添加的应用</div>'):''}
+  </div>
+  <div class="app-add-btn" onclick="addFromMarket()">＋ 从应用市场添加</div>`;
+}
+
+/* ============ 导航 / 路由 ============ */
+function railActive(t){
+  document.querySelectorAll('.xy-rail-item[data-nav]').forEach(e=>e.classList.toggle('active',e.dataset.nav===t));
+}
+function railGo(t){
+  railActive(t);
+  /* 切换左侧导航时恢复侧边栏，避免仍处于收起状态 */
+  if(STATE.sideCollapsed) toggleSide();
+  if(t==='apps'){STATE.sideMode='apps';STATE.view='run';}
+  else{STATE.sideMode='chat';STATE.view='chat';}
+  renderAll();
+}
+function setHistTab(t){STATE.histTab=t;renderSide();}
+function newChat(){
+  STATE.chatMsgs=[];STATE.chatCtx=null;STATE.inputVal='';STATE.view='chat';STATE.sideMode='chat';
+  STATE.mode='qa';
+  railActive('chat');
+  renderAll();
+}
+/* 「去创建应用」：关闭抽屉 → 新建对话并默认选中代码开发模式 */
+function goCreateApp(){
+  closeDrawer();
+  STATE.sideMode='chat';STATE.view='chat';STATE.chatCtx=null;STATE.chatMsgs=[];STATE.inputVal='';
+  railActive('chat');
+  STATE.mode='qa';
+  setMode('code');
+  renderAll();
+  setTimeout(()=>{const i=$('#chatInput');if(i)i.focus();},80);
+  showToast('已切换到代码开发模式，描述你想创建的应用即可','success');
+}
+function openDevSession(id){
+  const x=DEV_SESSIONS.find(y=>y.id===id);
+  if(!x) return;
+  if(x.status==='archived'){showToast('关联应用已删除，该会话不再支持继续开发','warning');return;}
+  if(x.status==='generated'||x.status==='published'){
+    openProject(x.appId,'session',x.id);return;
+  }
+  if(x.status==='generating'){
+    openProject(null,'session',x.id);return;
+  }
+  STATE.sideMode='chat';railActive('chat');
+  STATE.view='chat';STATE.chatCtx=id;
+  renderAll();
+}
+
+/* ============ 渲染主干 ============ */
+function renderAll(){
+  renderTitlebar();
+  renderAppTabPage();
+  renderHelpTabPage();
+  renderSide();
+  renderContent();
+  if(STATE.drawerOpen) renderDrawer();
+}
+function renderContent(){
+  const host=$('#xyContent');
+  if(STATE.view==='chat') host.innerHTML=pageChat();
+  else if(STATE.view==='canvas') host.innerHTML=pageCanvas();
+  else if(STATE.view==='detail') host.innerHTML=pageDetail();
+  else if(STATE.view==='run') host.innerHTML=pageRun();
+  if(STATE.view==='canvas') applyCanvasEdits();
+}
+
+/* ============ 对话区（需求分析会话） ============ */
+let _specOpen={};
+const SPEC_LABELS=['应用概述','目标用户','页面范围','核心功能','数据字段','业务规则','本期不实现','验收重点'];
+function toggleSpecHeader(){_specOpen.header=_specOpen.header===false?true:false;renderContent();}
+function toggleSpecSection(i){const k='s'+i;_specOpen[k]=_specOpen[k]===false?true:false;renderContent();}
+function specCardHtml(m,opts){
+  opts=opts||{};
+  const keys=Object.keys(m.spec);
+  const open=_specOpen.header!==false;
+  const foot=opts.footBtn?`<div class="spec-card-foot"><button class="btn btn-primary" onclick="event.stopPropagation();${opts.footFn||'clickImmediateGenerate()'}">⚡ 立即生成</button></div>`:'';
+  return `<div class="spec-card"${opts.narrow?' style="width:320px"':''}>
+    <div class="spec-card-head" onclick="toggleSpecHeader()">
+      <span style="font-size:14px">📋</span>
+      <span class="spec-card-title">需求说明书</span>
+      ${m.specDev?`<span class="tag tag-primary">${m.specDev}</span>`:''}
+      <span style="margin-left:auto;font-size:11px;color:var(--text-3)">${open?'收起 ▴':'展开 ▾'}</span>
+    </div>
+    ${open?`<div class="spec-card-body">
+      ${keys.map((k,i)=>`<div class="spec-row">
+        <div class="sr-label">${SPEC_LABELS[i]||k}</div>
+        <div class="sr-text">${esc(m.spec[k]||'')}</div>
+      </div>`).join('')}
+    </div>${foot}`:foot}
+  </div>`;
+}
+function renderChatMsg(m,msgs,i){
+  if(m.genBtn&&(!msgs||!msgs[i-1]||!msgs[i-1].spec)) return `<div class="chat-msg bot"><div class="cm-avatar">🐟</div><div class="cm-bubble" style="padding:0;background:none;border:none"><button class="btn btn-primary" onclick="clickImmediateGenerate()">⚡ 立即生成</button></div></div>`;
+  if(m.enterDevBtn) return `<div class="chat-msg bot"><div class="cm-avatar">🐟</div><div class="cm-bubble" style="padding:0;background:none;border:none"><button class="btn btn-primary" onclick="openProject('${m.appId}','session')">⚡ 进入开发详情</button></div></div>`;
+  if(m.spec){
+    const showBtn=!!(msgs&&msgs[i+1]&&msgs[i+1].genBtn);
+    return `<div class="chat-msg bot" style="max-width:78%;width:100%"><div class="cm-avatar">🐟</div><div style="flex:1;min-width:0;max-width:680px">${specCardHtml(m,{footBtn:showBtn})}</div></div>`;
+  }
+  return `<div class="chat-msg ${m.role}">
+    ${m.role==='bot'?'<div class="cm-avatar">🐟</div>':''}
+    <div class="cm-bubble">${esc(m.text)}</div></div>`;
+}
+/* ============ 代码开发首页欢迎语（示例文案由输入框内置模板句承担，切换模式/类型不覆盖已输入内容） ============ */
+function codeWelcome(){
+  return `<div class="chat-welcome">
+    <div class="cw-avatar">🧩</div>
+    <div class="cw-hi">描述你的灵感，一键生成应用</div>
+    <div class="cw-sub">描述你的需求，AI将生成可直接使用的${TYPE_FULL[STATE.codeType]}，支持持续对话修改、预览与发布。</div>
+  </div>`;
+}
+function scrollChatDown(){setTimeout(()=>{const s=$('#chatScroll');if(s)s.scrollTop=s.scrollHeight;},60);}
+function pageChat(){
+  const isCode=STATE.mode==='code';
+  const sess=STATE.chatCtx?DEV_SESSIONS.find(x=>x.id===STATE.chatCtx):null;
+  const msgs=sess?sess.msgs:STATE.chatMsgs;
+  return `
+  <div class="chat-scroll" id="chatScroll">
+    ${msgs.length?`<div class="chat-msgs">${msgs.map((m,i)=>(m.genBtn&&i>0&&msgs[i-1]&&msgs[i-1].spec)?'':renderChatMsg(m,msgs,i)).join('')}</div>`:(isCode?codeWelcome():`
+    <div class="chat-welcome">
+      <div class="cw-avatar">🐟</div>
+      <div class="cw-hi">Hi~我是小鱼Chat，快来找我聊天吧！</div>
+      <div class="cw-sub">欢迎咨询行外通用类信息，适合解答日常问题。</div>
+    </div>`)}
+  </div>
+  <div class="chat-input-wrap">
+    <div class="chat-mode-row">
+      <div class="mode-chip ${!isCode?'on':''}" onclick="setMode('qa')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        通用问答
+      </div>
+      <div class="mode-chip ${isCode?'on':''}" onclick="setMode('code')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+        代码开发
+      </div>
+    </div>
+    <div class="chat-input-card">
+      <textarea id="chatInput" placeholder="${isCode?(sess?'继续补充你的开发需求...':'描述你想创建的应用...'):'尽管问...'}" oninput="STATE.inputVal=this.value;STATE.inputAuto=false" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();chatSend()}">${esc(STATE.inputVal)}</textarea>
+      <div class="chat-input-foot">
+        <div class="foot-toggles">
+          ${isCode
+            ?['pc','mini','h5'].map(t=>`<div class="foot-type ${STATE.codeType===t?'on':''}" onclick="setCodeType('${t}')">${ICONS[t]}${TYPE_FULL[t]}</div>`).join('')
+            :`<div class="foot-toggle ${STATE.thinking?'on':''}" onclick="STATE.thinking=!STATE.thinking;renderContent()">💡 思考</div>
+              <div class="foot-toggle ${STATE.optimize?'on':''}" onclick="STATE.optimize=!STATE.optimize;renderContent()">✨ 优化</div>`}
+        </div>
+        <div class="foot-right">
+          <div class="foot-ico" onclick="showToast('表情功能保持小鱼Chat现状','info')">😊</div>
+          <div class="foot-ico" onclick="showToast('截图功能保持小鱼Chat现状','info')">✂</div>
+          <div class="foot-ico" onclick="showToast('文件功能保持小鱼Chat现状','info')">📁</div>
+          <div class="foot-send" onclick="chatSend()">➤</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function chatSend(){
+  const inp=$('#chatInput');
+  if(!inp) return;
+  const text=inp.value.trim();
+  if(!text){showToast('请输入内容','warning');return;}
+  if(STATE.mode==='qa'){
+    STATE.inputVal='';
+    STATE.chatMsgs.push({role:'user',text});
+    STATE.chatMsgs.push({role:'bot',text:'已收到你的问题。通用问答由小鱼Chat提供服务（演示环境），如需创建应用，请切换到「代码开发」模式描述需求。'});
+    renderContent();
+    scrollChatDown();
+    return;
+  }
+  const sess=STATE.chatCtx?DEV_SESSIONS.find(x=>x.id===STATE.chatCtx):null;
+  if(sess){
+    if(sess.status==='archived'){showToast('关联应用已删除，该会话不再支持继续开发','warning');return;}
+    if(sess.status==='generating'){showToast('应用正在生成中，请稍候','info');return;}
+    if(sess.status==='analysis'){showToast('需求分析中，请稍候','info');return;}
+    if(sess.status==='generated'||sess.status==='published'){
+      STATE.inputVal='';
+      sess.msgs.push({role:'user',text});
+      sess.msgs.push({role:'bot',text:'应用已生成，请在应用开发详情中继续修改。',enterDevBtn:true,appId:sess.appId});
+      sess.updatedAt=fmtNow();
+      renderAll();scrollChatDown();
+      return;
+    }
+    /* analyzed / failed → 补充需求，更新需求分析 */
+    STATE.inputVal='';
+    if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
+    sess.msgs.push({role:'user',text});
+    const sceneKey=detectScene(text+' '+sess.title);
+    sess.scene=sceneKey;
+    sess.status='analyzed';
+    sess.msgs=sess.msgs.filter(m=>!m.genBtn);
+    sess.msgs.push({role:'bot',text:'好的，已结合你的补充需求更新「'+AI_SCENES[sceneKey].name+'」需求说明书，请确认以下内容是否符合预期。',specKey:sceneKey,specDev:TYPE_FULL[sess.type],spec:specMapFor(TYPE_LABEL[sess.type])[sceneKey]});
+    sess.msgs.push({role:'bot',genBtn:true});
+    sess.updatedAt=fmtNow();
+    renderAll();scrollChatDown();
+    return;
+  }
+  /* 首次发送 → 新增开发会话（需求分析中 → 分析完成出需求卡） */
+  if(!checkAppQuota()) return;
+  requirePledge(()=>{
+    const t=text;
+    if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
+    STATE.inputVal='';
+    const ns={
+      id:'DS-'+String(DEV_SESSIONS.length+1).padStart(3,'0'),
+      title:t.slice(0,12), appId:null, status:'analysis', type:STATE.codeType, scene:null,
+      createdAt:fmtNow(), updatedAt:fmtNow(),
+      msgs:[
+        {role:'user',text:t},
+        {role:'bot',text:'正在分析你的需求，请稍候…',thinking:true}
+      ]
+    };
+    DEV_SESSIONS.unshift(ns);
+    STATE.chatCtx=ns.id;
+    renderAll();scrollChatDown();
+    setTimeout(()=>{
+      const sceneKey=detectScene(t);
+      ns.scene=sceneKey;
+      ns.msgs=ns.msgs.filter(m=>!m.thinking);
+      ns.msgs.push({role:'bot',text:'好的，我已理解你的需求，为你生成了'+TYPE_FULL[ns.type]+'「'+AI_SCENES[sceneKey].name+'」的需求说明书，请确认以下内容是否符合预期。',specKey:sceneKey,specDev:TYPE_FULL[ns.type],spec:specMapFor(TYPE_LABEL[ns.type])[sceneKey]});
+      ns.msgs.push({role:'bot',genBtn:true});
+      ns.status='analyzed';ns.updatedAt=fmtNow();
+      renderAll();scrollChatDown();
+    },1000);
+  });
+}
+function clickImmediateGenerate(){
+  const sess=DEV_SESSIONS.find(x=>x.id===STATE.chatCtx);
+  if(!sess) return;
+  if(!checkAppQuota()) return;
+  if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
+  sess.status='generating';
+  sess.msgs=sess.msgs.filter(m=>!m.genBtn);
+  openProject(null,'create',sess.id);
+}
+
+/* ============ 需求说明书内容（沿用原平台 specMapFor） ============ */
+function specMapFor(deviceLabel){
+  deviceLabel=deviceLabel||'PC端';
+  return {
+    'event':{
+      应用概述:'营销活动报名'+deviceLabel+'应用，支持活动发布、在线报名、现场签到、数据统计全流程管理，帮助运营团队高效组织各类营销活动。',
+      目标用户:'活动运营人员（活动创建与管理）、终端客户（活动报名与现场签到）',
+      页面范围:'活动列表页、活动详情页、在线报名页、电子签到页、数据统计看板、个人中心',
+      核心功能:'活动列表展示与多维度筛选、在线报名表单填写与提交、签到码生成与扫码核销、报名数据实时统计、活动状态管理',
+      数据字段:'活动名称、活动时间、活动地点、活动封面、报名人姓名、手机号、报名时间、签到状态、签到时间',
+      业务规则:'同一手机号不可重复报名同一活动、活动开始前24小时可自行取消报名、签到码生成后5分钟内有效、活动名额满后自动关闭报名',
+      本期不实现:'活动评论互动、活动分享裂变、报名费用在线支付、短信群发通知、活动直播功能',
+      验收重点:'报名流程完整可提交、签到码可生成与扫码验证、数据统计准确、手机号重复报名拦截'
+    },
+    'visit':{
+      应用概述:'客户拜访管理'+deviceLabel+'应用，帮助客户经理记录拜访信息、生成标准化拜访报告，并基于拜访数据进行统计分析。',
+      目标用户:'客户经理（拜访信息录入与管理）、销售主管（拜访数据统计分析）',
+      页面范围:'拜访列表页、拜访登记页、拜访报告详情页、数据统计页',
+      核心功能:'拜访信息登记与提交、客户信息快速检索、标准拜访报告自动生成、拜访数据统计与趋势分析',
+      数据字段:'客户名称、联系人、联系电话、拜访时间、拜访类型、沟通记录、下次跟进时间',
+      业务规则:'同一客户24小时内不可重复登记拜访、拜访报告提交后不可删除仅可补充、L2级别应用需遵循数据脱敏规范',
+      本期不实现:'客户画像对接、地图定位打卡、OCR名片识别、语音转文字记录、自动生成工单',
+      验收重点:'拜访登记流程完整、报告自动生成内容准确、数据统计指标正确、客户搜索响应正常'
+    },
+    'survey':{
+      应用概述:'客户满意度调查'+deviceLabel+'应用，支持在线问卷创建、客户填写收集、智能分析报告，帮助运营团队快速获取客户反馈。',
+      目标用户:'运营人员（问卷创建与数据查看）、终端客户（问卷填写与提交）',
+      页面范围:'问卷管理列表页、问卷编辑页、问卷填写页、数据报告页',
+      核心功能:'问卷模板创建与编辑、多题型支持（单选/多选/评分/文本）、问卷自动分发、填写数据实时回收、智能分析报告生成',
+      数据字段:'问卷标题、题目内容、题型、选项、评分、填写人、填写时间、IP地址',
+      业务规则:'同一设备/IP不可重复提交同一问卷、评分题必填、支持匿名填写、问卷发布后不可修改题目',
+      本期不实现:'问卷逻辑跳转、自定义品牌主题、问卷推送渠道管理、报告导出PDF、NLP文本分析',
+      验收重点:'问卷创建与编辑功能正常、填写提交流程完整、数据回收统计准确、多题型支持正常'
+    },
+    'finance':{
+      应用概述:'理财到期提醒'+deviceLabel+'应用，自动跟踪理财产品到期日，向客户经理推送到期提醒，并基于客户持有情况推荐续期方案。',
+      目标用户:'理财经理（到期提醒管理与续期推荐）、客户（到期通知接收）',
+      页面范围:'到期产品列表页、提醒管理页、续期推荐页、统计分析页',
+      核心功能:'理财产品到期自动检测、到期前多节点提醒（7天/3天/当天）、客户续期意向登记、续期产品智能推荐、提醒数据统计',
+      数据字段:'产品名称、产品代码、持有客户、到期日期、持有金额、预期收益、提醒状态、续期意向',
+      业务规则:'产品到期前7天触发首次提醒、到期前3天二次提醒、到期当天三次提醒、客户确认不续期后停止提醒、同一产品不可重复购买',
+      本期不实现:'自动短信/电话提醒、客户自助续期、产品收益计算器、多产品组合推荐、大额到期预警',
+      验收重点:'到期产品自动识别、提醒触发时序正确、续期推荐逻辑合理、数据统计准确'
+    }
+  };
+}
+</script>
+<script>
+/* ============ 应用开发详情（沿用原平台完整画布） ============ */
+const HIST_MOCK=[
+  {ver:'V5',date:'2026-12-14 18:30',note:'通过AI对话调整页面标题与统计指标',current:true},
+  {ver:'V4',date:'2026-12-13 15:20',note:'修改登记表单，增加下拉选项'},
+  {ver:'V3',date:'2026-12-12 10:05',note:'调整统计看板布局'},
+  {ver:'V2',date:'2026-12-11 09:40',note:'新增核销页面与操作按钮'},
+  {ver:'V1',date:'2026-12-10 16:00',note:'初始版本生成'}
+];
+function renderHistoryPanel(){
+  return `<div class="hist-panel">
+    <div class="hist-head">
+      <button class="hist-back" onclick="toggleChatView('chat')" title="返回对话">←</button>
+      <span class="hist-ver">${HIST_MOCK[0].ver}</span>
+      <span class="hist-title">历史版本</span>
+    </div>
+    <div class="hist-list">
+      ${HIST_MOCK.map(h=>`
+      <div class="hist-item ${h.current?'current':''}">
+        <div class="hist-item-head"><span class="hist-v">${h.ver}</span><span class="hist-date">${h.date}</span></div>
+        <div class="hist-note">${h.note}</div>
+        ${h.current?'<div class="hist-cur">当前版本</div>':`<button class="btn btn-sm" onclick="showToast('演示环境暂不支持回滚','info')">回到此版本</button>`}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+function toggleChatView(target){
+  if(target==='chat'||STATE.chatView==='history'){STATE.chatView='chat';}
+  else{STATE.chatCollapsed=false;STATE.chatView='history';}
+  renderContent();
+}
+function toggleChatCollapse(){STATE.chatCollapsed=!STATE.chatCollapsed;renderContent();}
+function renderCanvasLoading(){
+  const app=STATE.currentApp;
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  const devType=app?app.type:(sess?sess.type:'pc');
+  const deviceLabel=TYPE_LABEL[devType]==='小程序'?'小程序':'PC端';
+  const steps=['正在理解你的需求...','正在生成需求卡...','匹配'+deviceLabel+'组件...','生成页面结构...','部署预览中...'];
+  const step=STATE.loadingStep||0;
+  return `<div class="canvas-empty">
+    <div class="scan-spinner" style="margin-bottom:6px"></div>
+    <div class="ce-title">AI正在生成应用</div>
+    <div class="ce-desc">${steps[step]||steps[0]}</div>
+  </div>`;
+}
+function renderCanvasMsg(m){
+  if(m.genBtn) return `<div class="canvas-chat-msg bot"><div class="canvas-chat-bubble" style="width:100%;max-width:100%"><button class="btn btn-primary" style="width:100%;justify-content:center" onclick="generateDraftApp()">⚡ 立即生成</button></div></div>`;
+  if(m.spec) return `<div class="canvas-chat-msg bot" style="background:none;border:none;padding:0"><div class="doc-chip" onclick="openDocTab()"><span class="dc-ico">📄</span><div class="dc-txt"><div class="dc-name">需求说明书</div><div class="dc-meta">V1.0 · 已确认</div></div><span class="dc-view">查看文档 ›</span></div></div>`;
+  return `<div class="canvas-chat-msg ${m.role}"><div class="canvas-chat-bubble">${esc(m.text)}</div></div>`;
+}
+/* ============ 需求说明书临时文档Tab（应用预览为固定Tab，需求说明书为临时Tab） ============ */
+function openDocTab(){
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  if(!sess||!sess.msgs.some(x=>x.spec)){showToast('暂无需求说明书','info');return;}
+  STATE.docTabOpen=true;
+  STATE.canvasTab='doc';renderContent();
+}
+function closeDocTab(){STATE.docTabOpen=false;STATE.canvasTab='preview';renderContent();}
+function switchCanvasTab(t){
+  if(STATE.canvasTab===t) return;
+  STATE.canvasTab=t;renderContent();
+}
+function renderSpecDoc(){
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  const m=sess?sess.msgs.filter(x=>x.spec).pop():null;
+  if(!m) return `<div class="canvas-empty"><div class="ce-ico">📄</div><div class="ce-title">暂无需求说明书</div></div>`;
+  return `<div class="doc-view">${docSheetHtml(m)}</div>`;
+}
+/* 开发详情内的需求说明书文档视图：保留全部字段，无收起/展开，无按钮 */
+function docSheetHtml(m){
+  const keys=Object.keys(m.spec);
+  return `<div class="doc-sheet">
+    <div class="ds-head"><span class="ds-ico">📄</span><span class="ds-title">需求说明书</span>${m.specDev?`<span class="tag tag-primary">${m.specDev}</span>`:''}<span class="ds-ver">V1.0</span></div>
+    <div class="ds-body">${keys.map((k,i)=>`<div class="spec-row"><div class="sr-label">${SPEC_LABELS[i]||k}</div><div class="sr-text">${esc(m.spec[k]||'')}</div></div>`).join('')}</div>
+  </div>`;
+}
+function pageCanvas(){
+  const app=STATE.currentApp;
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  const title=app?app.name:(sess?sess.title:'未命名应用');
+  const sceneKey=app?app.scene:(sess?sess.scene:null);
+  const scene=sceneKey?AI_SCENES[sceneKey]:null;
+  const devType=app?app.type:(sess?sess.type:STATE.codeType);
+  const isMobile=devType!=='pc';
+  STATE.canvasIsMobile=isMobile;
+  const status=app?mapStatus(app):'草稿';
+  const disabled=status==='已停用';
+  const share=shareBtnState(app);
+  const backLbl=STATE.canvasFrom==='drawer'?'返回我的应用':STATE.canvasFrom==='market'?'返回应用市场':'返回对话';
+  const backFn=STATE.canvasFrom==='drawer'?'backToDrawer()':STATE.canvasFrom==='market'?'backToMarketDetail()':'backToChat()';
+  setTimeout(()=>{const m=$('#canvasChatMsgs');if(m)m.scrollTop=m.scrollHeight;},0);
+  return `
+  <div class="canvas-layout">
+    <main class="canvas-main">
+      <div class="canvas-topbar">
+        <div class="canvas-topbar-left">
+          <button class="canvas-back" onclick="${backFn}">← ${backLbl}</button>
+          <div class="canvas-title">${scene?scene.icon+' ':''}${esc(title)}${app?`<span class="app-ver-tag">${esc(app.ver||'')}</span>`:''}</div>
+          ${app?shieldHtml(app,{cls:'topbar-shield',onclick:`openScanModal('${app.id}','canvas')`}):''}
+        </div>
+        <div class="canvas-topbar-right">
+          <button class="canvas-topbar-btn" onclick="shareCanvas()" ${(!app||share.dis)?'disabled style="opacity:.5;cursor:not-allowed"':''} title="${share.tip}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg> 分享</button>
+          <button class="canvas-topbar-btn primary" onclick="doPublish()" ${disabled||!app?'disabled style="opacity:.5;cursor:not-allowed"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> 发布</button>
+        </div>
+      </div>
+      ${disabled?`<div class="stop-banner">⛔ 该应用已停用，暂不支持编辑和发布</div>`:''}
+      <div class="canvas-area" id="canvasArea">
+        <div class="canvas-toolbar-row">
+          <div class="canvas-tabs">
+            <div class="ctab ${STATE.canvasTab!=='doc'?'on':''}" onclick="switchCanvasTab('preview')">▤ 应用预览</div>
+            ${STATE.docTabOpen?`<div class="ctab ${STATE.canvasTab==='doc'?'on':''}" onclick="switchCanvasTab('doc')">📄 需求说明书<span class="ctab-x" onclick="event.stopPropagation();closeDocTab()" title="关闭文档">✕</span></div>`:''}
+          </div>
+          <div class="canvas-toolbar" ${STATE.canvasTab==='doc'?'style="display:none"':''}>
+            <button class="ct-btn ${STATE.pickMode?'active':''}" onclick="togglePickMode()" ${disabled||!scene?'disabled style="opacity:.5;cursor:not-allowed"':''} title="选中画布元素进行局部修改"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg> 对话修改</button>
+          </div>
+        </div>
+        <div class="canvas-frame ${STATE.pickMode?'pickmode':''}" id="canvasFrame">
+          ${STATE.canvasTab==='doc'?renderSpecDoc():(STATE.generating?renderCanvasLoading():(scene?renderCanvasPreview(scene,isMobile,app?app.name:(sess?sess.title:null)):`
+          <div class="canvas-empty">
+            <div class="ce-ico">🧩</div>
+            <div class="ce-title">开始构建你的应用</div>
+            <div class="ce-desc">在右侧 AI 助手描述你的需求，生成应用</div>
+          </div>`))}
+        </div>
+        ${STATE.pickedEl?renderLocalEditPop():''}
+      </div>
+    </main>
+    <div class="canvas-chat ${STATE.chatCollapsed?'chat-collapsed':''}">
+      ${STATE.chatCollapsed?`
+      <button class="chat-collapsed-body" onclick="toggleChatCollapse()" title="展开AI助手">
+        <div class="chat-toggle-btn" onclick="event.stopPropagation();toggleChatCollapse()">«</div>
+        <div class="chat-ai-ico">🤖</div>
+      </button>`
+      :STATE.chatView==='history'?renderHistoryPanel():`
+      <div class="canvas-chat-head">
+        <div class="canvas-chat-title">🤖 AI助手</div>
+        <div style="display:flex;gap:4px;align-items:center">
+          <button class="ver-switch" onclick="toggleChatView()" title="历史版本">${HIST_MOCK[0].ver} ▾</button>
+          <button class="chat-toggle-btn" style="background:var(--bg-page);color:var(--text-3)" onclick="toggleChatCollapse()" title="收起AI助手">»</button>
+        </div>
+      </div>
+      <div class="canvas-chat-msgs" id="canvasChatMsgs">
+        ${STATE.chatMsgsCanvas.map(m=>renderCanvasMsg(m)).join('')}
+        ${STATE.generating?`<div class="canvas-chat-msg bot"><div class="canvas-chat-bubble"><div class="canvas-chat-think-dot"></div> 正在生成...</div></div>`:''}
+      </div>
+      <div class="canvas-chat-input">
+        <div class="cci-box">
+          <textarea id="canvasChatInput" placeholder="${disabled?'该应用已停用，暂不支持修改':'描述你想修改的内容...'}" rows="1" ${disabled?'disabled style="color:var(--text-4)"':''} oninput="canvasInputChanged(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();canvasChatSend()}"></textarea>
+          <button class="cci-doc" onclick="showToast('附件、图片等能力保持小鱼Chat现状','info')" title="上传附件" ${disabled?'disabled style="opacity:.5;cursor:not-allowed"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></button>
+          <button class="cci-send" id="cciSendBtn" onclick="canvasChatSend()" disabled title="发送" ${disabled?'style="opacity:.5"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>`}
+    </div>
+  </div>`;
+}
+
+/* ============ 打开开发详情（来源感知 + 会话恢复 + 自动收起历史栏） ============ */
+function openProject(id,from,sessionId){
+  let sess=sessionId?DEV_SESSIONS.find(x=>x.id===sessionId):null;
+  let app=id?DATA.apps.find(x=>x.id===id):null;
+  if(id&&!app){showToast('应用不存在','error');return;}
+  if(!sess&&app) sess=DEV_SESSIONS.find(x=>x.appId===app.id)||null;
+  if(sess&&sess.status==='archived'){showToast('关联应用已删除，该会话不再支持继续开发','warning');return;}
+  if(app&&mapStatus(app)==='已停用'&&!sess){/* 可查看不可编辑 */}
+  STATE.canvasFrom=from||'drawer';
+  STATE.canvasSessionId=sess?sess.id:null;
+  STATE.canvasTab='preview';STATE.docTabOpen=false;
+  STATE.currentApp=app||null;
+  STATE.canvasDirty=false;STATE.pickMode=false;STATE.pickedEl=null;STATE.canvasEdits=[];
+  STATE.chatCollapsed=false;STATE.chatView='chat';
+  _miniIdx=0;_specOpen={};
+  if(sess){
+    STATE.chatMsgsCanvas=sess.msgs.filter(m=>!m.genBtn&&!m.enterDevBtn).map(m=>Object.assign({},m));
+  }else if(app){
+    const st=mapStatus(app);
+    STATE.chatMsgsCanvas=[{role:'bot',text:st==='已停用'
+      ?`应用「${app.name}」已停用，可查看应用内容，暂不支持编辑和发布。`
+      :`打开「${app.name}」（${st}），可在画布中预览，或在右侧对话框描述修改需求。`}];
+  }else{
+    STATE.chatMsgsCanvas=[];
+  }
+  if(!STATE.sideCollapsed) toggleSide();
+  closeDrawer();
+  STATE.view='canvas';
+  if(!app&&sess){startCanvasGenerate(sess);}
+  else renderAll();
+}
+function backToChat(){
+  STATE.view='chat';STATE.currentApp=null;
+  if(STATE.canvasSessionId) STATE.chatCtx=STATE.canvasSessionId;
+  renderAll();
+}
+function backToDrawer(){
+  STATE.view='chat';STATE.currentApp=null;
+  renderAll();
+  openDrawer();
+}
+/* 画布返回来源市场详情（基于此创建进入的开发详情） */
+function backToMarketDetail(){
+  STATE.view='detail';STATE.currentApp=null;
+  renderAll();
+}
+
+/* ============ 生成流程（点击立即生成 → 开发详情生成 → 自动建草稿） ============ */
+/* AI按场景自动设置封面与图标（初版生成时自动赋值，后续可通过卡片更多操作修改） */
+const SCENE_COVER={
+  event:{icon:'🎪',bg:COVER_PRESETS[1].bg},
+  visit:{icon:'🏃',bg:COVER_PRESETS[0].bg},
+  survey:{icon:'📝',bg:COVER_PRESETS[3].bg},
+  finance:{icon:'💰',bg:COVER_PRESETS[2].bg}
+};
+function startCanvasGenerate(sess){
+  if(STATE.generating) return;
+  STATE.generating=true;STATE.loadingStep=0;
+  const deviceLabel=TYPE_FULL[sess.type]||'PC应用';
+  const sceneKey=sess.scene||detectScene(sess.title);
+  const scene=AI_SCENES[sceneKey]||AI_SCENES.event;
+  /* 生成过程合并为一条动态进度消息，直接基于已确认的需求说明书生成 */
+  const prog={role:'bot',text:'正在根据需求说明书生成'+deviceLabel+'应用...',progress:true};
+  STATE.chatMsgsCanvas.push(prog);
+  renderAll();scrollCanvasDown();
+  const steps=['正在理解需求并读取需求说明书...','生成页面结构与组件...','部署预览中...'];
+  let i=0;
+  (function run(){
+    if(i<steps.length){
+      STATE.loadingStep=i;
+      prog.text='正在根据需求说明书生成'+deviceLabel+'应用：'+steps[i];
+      renderAll();scrollCanvasDown();
+      i++;setTimeout(run,900);
+    }else{
+      const app={
+        id:'APP-'+String(DATA.apps.length+1).padStart(3,'0'),
+        name:sess.title, ver:'v0.1.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:sess.type,
+        icon:(SCENE_COVER[sceneKey]||COVER_PRESETS[0]).icon, color:'#1A66FF', bg:(SCENE_COVER[sceneKey]||COVER_PRESETS[0]).bg,
+        updatedAt:fmtNow(), users:0, calls:0, rating:0, desc:sess.title+'，'+deviceLabel.replace('应用','')+'应用。', scene:sceneKey
+      };
+      DATA.apps.unshift(app);
+      sess.appId=app.id;
+      if(sess.status!=='published') sess.status='generated';
+      sess.updatedAt=fmtNow();
+      const doneMsg='应用已生成完成，并自动保存为草稿。你可以在画布中查看效果，或继续提出修改需求。';
+      sess.msgs.push({role:'bot',text:doneMsg});
+      STATE.currentApp=app;
+      STATE.canvasSessionId=sess.id;
+      STATE.generating=false;STATE.canvasDirty=true;
+      /* 进度消息收起为一条生成结果消息 */
+      prog.text=doneMsg;delete prog.progress;
+      renderAll();scrollCanvasDown();
+    }
+  })();
+}
+function generateDraftApp(){
+  /* 画布内草稿（无场景）通过AI助手补需求后生成 */
+  const app=STATE.currentApp;
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  if(STATE.generating||!app) return;
+  if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
+  STATE.generating=true;STATE.loadingStep=0;
+  const sceneKey=app.scene||detectScene(sess?sess.title:app.name);
+  const deviceLabel=TYPE_FULL[app.type]||'PC应用';
+  const prog={role:'bot',text:'正在根据需求描述生成'+deviceLabel+'应用...',progress:true};
+  STATE.chatMsgsCanvas.push(prog);
+  renderAll();scrollCanvasDown();
+  const steps=['正在理解需求并读取需求描述...','生成页面结构与组件...','部署预览中...'];
+  let i=0;
+  (function run(){
+    if(i<steps.length){
+      STATE.loadingStep=i;
+      prog.text='正在根据需求描述生成'+deviceLabel+'应用：'+steps[i];
+      renderAll();scrollCanvasDown();
+      i++;setTimeout(run,900);
+    }else{
+      STATE.generating=false;STATE.canvasDirty=true;
+      app.scene=sceneKey;app.updatedAt=fmtNow();
+      if(sess){sess.scene=sceneKey;if(sess.status!=='published')sess.status='generated';sess.appId=app.id;sess.updatedAt=fmtNow();}
+      prog.text='应用已生成完成，并自动保存为草稿。你可以在画布中查看效果，或继续提出修改需求。';
+      delete prog.progress;
+      renderAll();scrollCanvasDown();
+    }
+  })();
+}
+
+/* ============ 画布对话（归属同一会话） ============ */
+function canvasChatSend(){
+  const inp=$('#canvasChatInput');
+  if(!inp) return;
+  const text=inp.value.trim();
+  if(!text||STATE.generating) return;
+  const app=STATE.currentApp;
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  if(app&&mapStatus(app)==='已停用'){showToast('该应用已停用，暂不支持修改','warning');return;}
+  if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
+  inp.value='';canvasInputChanged(inp);
+  STATE.chatMsgsCanvas.push({role:'user',text});
+  if(sess){sess.msgs.push({role:'user',text});sess.updatedAt=fmtNow();}
+  if(app&&!app.scene){
+    const sceneKey=detectScene(text);
+    app.scene=sceneKey;
+    if(sess)sess.scene=sceneKey;
+    STATE.chatMsgsCanvas.push({role:'bot',text:'好的，已根据你的描述确定需求方向（'+AI_SCENES[sceneKey].name+'），点击「立即生成」开始生成应用。'});
+    STATE.chatMsgsCanvas.push({role:'bot',genBtn:true});
+    renderAll();scrollCanvasDown();
+    return;
+  }
+  STATE.generating=true;
+  renderAll();scrollCanvasDown();
+  setTimeout(()=>{
+    STATE.generating=false;
+    STATE.canvasDirty=true;
+    if(app) app.updatedAt=fmtNow();
+    const reply='已完成修改，请查看更新后的应用效果。';
+    STATE.chatMsgsCanvas.push({role:'bot',text:reply});
+    if(sess)sess.msgs.push({role:'bot',text:reply});
+    renderAll();scrollCanvasDown();
+  },1200);
+}
+/* 一体化输入框:有内容时发送按钮切换品牌蓝 */
+function canvasInputChanged(el){
+  const box=el.closest('.cci-box');
+  if(!box) return;
+  const btn=box.querySelector('.cci-send');
+  if(!btn) return;
+  const has=!!el.value.trim();
+  btn.disabled=!has;
+  btn.classList.toggle('ready',has);
+}
+function scrollCanvasDown(){
+  setTimeout(()=>{const m=$('#canvasChatMsgs');if(m)m.scrollTop=m.scrollHeight;},50);
+}
+
+/* ============ 对话修改（沿用原平台） ============ */
+function togglePickMode(){
+  STATE.pickMode=!STATE.pickMode;
+  STATE.pickedEl=null;
+  renderContent();
+  if(STATE.pickMode) showToast('已进入元素选择，点击画布中要修改的元素','info');
+}
+function cancelPick(){STATE.pickedEl=null;STATE.pickMode=false;renderContent();}
+function cssPathOf(el,frame){
+  const path=[];
+  while(el&&el!==frame){
+    let sel=el.tagName.toLowerCase();
+    if(el.id){sel+='#'+el.id;}
+    else{
+      const parent=el.parentElement;
+      if(parent){
+        const sibs=[...parent.children].filter(c=>c.tagName===el.tagName);
+        if(sibs.length>1) sel+=':nth-of-type('+[...parent.children].indexOf(el)+1+')';
+      }
+      if(el.className&&typeof el.className==='string'&&el.className.trim()) sel+='.'+el.className.trim().split(/\s+/).join('.');
+    }
+    path.unshift(sel);
+    el=el.parentElement;
+  }
+  return path.join(' ');
+}
+function pickElement(el,frame){
+  const tagNames={BUTTON:'按钮',A:'链接',H1:'标题',H2:'标题',H3:'标题',H4:'标题',TH:'表头',TD:'单元格',INPUT:'输入框',SELECT:'下拉框',LABEL:'标签',SPAN:'文本',P:'段落',LI:'列表项',DIV:'区块'};
+  const text=(el.textContent||'').trim().slice(0,15);
+  const tname=tagNames[el.tagName]||'元素';
+  let page='应用页面';
+  const app=STATE.currentApp;
+  const sceneKey=app?app.scene:(STATE.canvasSessionId?(DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId)||{}).scene:null);
+  const scene=sceneKey?AI_SCENES[sceneKey]:null;
+  if(scene){
+    if(STATE.canvasIsMobile) page=scene.miniTabs?scene.miniTabs[Math.min(_miniIdx,scene.miniTabs.length-1)]:'移动端页面';
+    else page=scene.pcPages?(scene.pcPages[_pcTabIdx]||{}).title||'PC页面':'PC页面';
+  }
+  const area=document.getElementById('canvasArea');
+  let popTop=16,popLeft=16;
+  if(area){
+    const er=el.getBoundingClientRect(),ar=area.getBoundingClientRect();
+    popTop=Math.round(er.bottom-ar.top+area.scrollTop+8);
+    popLeft=Math.round(Math.max(8,Math.min(er.left-ar.left,(ar.width||800)-576)));
+  }
+  STATE.pickedEl={path:cssPathOf(el,frame),desc:tname+'「'+(text||'未命名元素')+'」',page,popTop,popLeft};
+  STATE.pickMode=false;
+  renderContent();
+  const li=$('#localEditInput');
+  if(li) li.focus();
+}
+function renderLocalEditPop(){
+  const el=STATE.pickedEl;
+  return `<div class="local-edit-pop" style="top:${el.popTop||16}px;left:${el.popLeft||16}px">
+    <div class="le-head">已选中 <strong>${esc(el.desc)}</strong> · 页面：${esc(el.page)}<span class="le-close" onclick="cancelPick()" title="取消选择">✕</span></div>
+    <div class="le-row">
+      <input id="localEditInput" placeholder="描述修改要求，如：把按钮名称改成「新增报名」" onkeydown="if(event.key==='Enter'){event.preventDefault();sendLocalEdit()}">
+      <button class="btn btn-primary" onclick="sendLocalEdit()">发送到AI助手</button>
+    </div>
+  </div>`;
+}
+function sendLocalEdit(){
+  const inp=$('#localEditInput');
+  if(!inp) return;
+  const req=inp.value.trim();
+  if(!req){showToast('请描述修改要求','warning');return;}
+  const el=STATE.pickedEl;
+  if(!el) return;
+  if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  STATE.chatMsgsCanvas.push({role:'user',text:'【局部修改｜页面：'+el.page+'｜元素：'+el.desc+'】'+req});
+  if(sess){sess.msgs.push({role:'user',text:'【局部修改】'+req});}
+  STATE.pickedEl=null;STATE.pickMode=false;
+  renderContent();scrollCanvasDown();
+  setTimeout(()=>{
+    const done=applyLocalEdit(el,req);
+    STATE.canvasDirty=true;
+    if(STATE.currentApp) STATE.currentApp.updatedAt=fmtNow();
+    const reply=done
+      ?'已按你的要求完成「'+el.desc+'」的修改：'+req+'。画布已同步更新，可继续调整，或直接修改整个应用。'
+      :'已收到「'+el.desc+'」的修改要求：'+req+'。该类样式级修改正在完善中，当前以标记方式呈现。';
+    STATE.chatMsgsCanvas.push({role:'bot',text:reply});
+    if(sess)sess.msgs.push({role:'bot',text:reply});
+    renderContent();scrollCanvasDown();
+  },900);
+}
+function applyLocalEdit(el,req){
+  const frame=document.getElementById('canvasFrame');
+  if(!frame) return false;
+  let node=null;
+  try{node=frame.querySelector(el.path);}catch(e){node=null;}
+  if(!node) return false;
+  const m=req.match(/[「"']([^」"']+)[」"']/);
+  const newText=(m?m[1]:req.replace(/^.*?(改成|改为|修改为|换成)/,'').trim()||req).slice(0,30);
+  node.textContent=newText;
+  node.classList.add('mod-flash');
+  STATE.canvasEdits.push({path:el.path,newText});
+  return true;
+}
+function applyCanvasEdits(){
+  const frame=document.getElementById('canvasFrame');
+  if(!frame||!STATE.canvasEdits.length) return;
+  STATE.canvasEdits.forEach(e=>{
+    let n=null;
+    try{n=frame.querySelector(e.path);}catch(err){n=null;}
+    if(n){n.textContent=e.newText;n.classList.add('mod-flash');}
+  });
+}
+
+/* ============ 保存 / 发布（沿用原平台） ============ */
+function saveCanvas(){
+  if(!STATE.canvasDirty){showToast('应用暂无修改，无需保存','info');return;}
+  if(!useStorage(0.05)) return;
+  if(STATE.currentApp) STATE.currentApp.updatedAt=fmtNow();
+  STATE.canvasDirty=false;
+  showToast('保存成功','success');
+}
+function doPublish(){
+  const app=STATE.currentApp;
+  if(!app||!app.scene){showToast('请先生成应用','warning');return;}
+  if(mapStatus(app)==='已停用'){showToast('该应用已停用，暂不支持发布','warning');return;}
+  requirePledge(()=>runScan(app,'canvas',()=>publishNow()));
+}
+function publishNow(){
+  const app=STATE.currentApp;
+  const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
+  if(!app) return;
+  app.appStatus='已发布';
+  if(app.shareStatus!=='分享中'&&app.shareStatus!=='已下架') app.shareStatus='none';
+  syncStatus(app);
+  app.updatedAt=fmtNow();
+  if(sess){sess.status='published';sess.updatedAt=fmtNow();sess.msgs.push({role:'bot',text:'应用已发布，可通过左侧应用列表直接使用。'});}
+  showToast('应用已发布，可通过左侧应用列表直接使用','success');
+  renderAll();
+}
+
+/* ============ 承诺书签署（沿用原平台） ============ */
+function requirePledge(cb){
+  /* 发送开发需求、发布、分享分别签署，不因已签署而跳过；取消签署终止本次操作 */
+  STATE.pledgeCb=cb;
+  $('#pledgeMask').classList.add('open');
+  const b=$('#pledgeBody');
+  b.scrollTop=0;
+  $('#pledgeAgree').checked=false;
+  $('#pledgeAgree').disabled=true;
+  $('#pledgeOkBtn').disabled=true;
+  $('#pledgeHint').textContent='请阅读至承诺书底部后勾选确认。';
+}
+function pledgeScrolled(){
+  const b=$('#pledgeBody');
+  const done=b.scrollTop+b.clientHeight>=b.scrollHeight-4;
+  $('#pledgeAgree').disabled=!done;
+  $('#pledgeHint').textContent=done?'已阅读至底部，可勾选确认。':'请阅读至承诺书底部后勾选确认。';
+}
+function confirmPledge(){
+  localStorage.setItem('xy_pledge_v1',JSON.stringify({version:'V1.0',time:fmtNow(),result:true}));
+  $('#pledgeMask').classList.remove('open');
+  const cb=STATE.pledgeCb;
+  STATE.pledgeCb=null;
+  if(cb) cb();
+}
+function cancelPledge(){
+  $('#pledgeMask').classList.remove('open');
+  STATE.pledgeCb=null;
+}
+
+/* ============ 分享（沿用原平台组织树分享弹窗） ============ */
+const ORG_TREE={name:'全行',count:200,children:[
+  {name:'杭州分行',count:120,people:['刘洋'],children:[
+    {name:'城东支行',count:36,people:['张晓']},
+    {name:'城西支行',count:42,people:['李强']},
+    {name:'零售金融部',count:42,people:['王芳']}]},
+  {name:'宁波分行',count:80,people:['赵敏'],children:[
+    {name:'江北支行',count:45,people:['陈晨']},
+    {name:'公司业务部',count:35}]}
+]};
+let _share=null;
+function shareModeOf(app){
+  const s=app.shareStatus||'none';
+  if(s==='none') return 'first';
+  if(s==='分享中') return app.pendingAdjust?'adjusting':'sharing';
+  if(s==='审核驳回') return 'rejected';
+  if(s==='已下架') return 'offshelf';
+  return 'first';
+}
+function shareBtnState(app){
+  if(!app||app.appStatus==='草稿') return {dis:true,tip:'请先发布应用'};
+  if(mapStatus(app)==='已停用') return {dis:true,tip:'应用已停用，暂不支持分享'};
+  const s=app.shareStatus||'none';
+  if(s==='审核中') return {dis:true,tip:'分享申请审核中'};
+  if(s==='分享中') return app.pendingAdjust?{dis:false,tip:'分享范围调整审核中'}:{dis:false,tip:'查看或调整分享范围'};
+  if(s==='审核驳回') return {dis:false,tip:'重新分享'};
+  if(s==='已下架') return {dis:false,tip:'重新分享'};
+  return {dis:false,tip:'分享应用'};
+}
+function ORG_TREE_json_has(n){return JSON.stringify(ORG_TREE).includes('"'+n+'"');}
+function shareCanvas(){
+  const app=STATE.currentApp;
+  if(!app){showToast('请先发布应用后再进行分享','warning');return;}
+  if(app.appStatus!=='已发布'){showToast('请先发布应用后再进行分享','warning');return;}
+  if(mapStatus(app)==='已停用'){showToast('应用已停用，暂不支持分享','warning');return;}
+  const s=app.shareStatus||'none';
+  if(s==='审核中'){showToast('分享申请审核中，请等待管理员审核','warning');return;}
+  const mode=shareModeOf(app);
+  if(mode==='sharing'||mode==='adjusting'){openShareModal(app);return;}
+  requirePledge(()=>openShareModal(app));
+}
+function openShareModal(app){
+  const mode=shareModeOf(app);
+  _share={app,mode,kw:'',expanded:new Set(['全行','杭州分行']),selOrgs:new Set(),selPeople:new Set()};
+  const pre=mode==='adjusting'?(app.pendingAdjust?app.pendingAdjust.scope:[]):(mode==='sharing')?(app.activeShare?app.activeShare.scope:[]):(app.lastApply?app.lastApply.scope:[]);
+  (pre||[]).forEach(n=>{
+    if(ORG_TREE_json_has(n)) _share.selOrgs.add(n);
+    else _share.selPeople.add(n);
+  });
+  $('#shareScopeMask').classList.add('open');
+  renderShareModal();
+}
+function renderOrgNode(node,depth,mode){
+  const hasKids=node.children&&node.children.length;
+  const expanded=_share.kw?true:_share.expanded.has(node.name);
+  const match=!_share.kw||node.name.includes(_share.kw)||(hasKids&&JSON.stringify(node).includes(_share.kw));
+  let html='';
+  if(match){
+    html+=`<div class="scope-node" style="padding-left:${depth*16}px">
+      ${hasKids?`<span class="scope-caret" onclick="event.stopPropagation();toggleOrgExpand('${node.name}')">${expanded?'▾':'▸'}</span>`:'<span class="scope-caret"></span>'}
+      <label class="scope-label"><input type="checkbox" ${_share.selOrgs.has(node.name)?'checked':''} ${mode==='adjusting'?'disabled':''} onchange="toggleOrg('${node.name}',this.checked)"><span>${node.name}</span><span class="scope-count">${node.count}人</span></label>
+    </div>`;
+  }
+  if(hasKids&&expanded) html+=node.children.map(c=>renderOrgNode(c,depth+1,mode)).join('');
+  (node.people||[]).forEach(p=>{
+    const match=!_share.kw||p.includes(_share.kw)||node.name.includes(_share.kw);
+    if(_share.kw&&!match) return;
+    html+=`<div class="scope-node scope-person" style="padding-left:${depth*16+18}px">
+      <span class="scope-caret"></span>
+      <label class="scope-label"><input type="checkbox" ${_share.selPeople.has(p)?'checked':''} ${mode==='adjusting'?'disabled':''} onchange="togglePerson('${p}',this.checked)"><span>👤 ${p}</span></label>
+    </div>`;
+  });
+  return html;
+}
+function renderShareModal(){
+  const app=_share.app,mode=_share.mode;
+  const head=`<div style="font-size:14px;font-weight:600;color:var(--text-1);display:flex;align-items:center;gap:8px;margin-bottom:4px">${app.icon||'📦'} ${esc(app.name)} <span class="tag tag-primary">${TYPE_FULL[app.type]||TYPE_LABEL[app.type]}</span>${mode==='adjusting'?'<span class="tag tag-warning">分享范围调整审核中</span>':''}${mode==='rejected'?'<span class="tag tag-danger">审核驳回</span>':''}${mode==='offshelf'?'<span class="tag tag-gray">已下架</span>':''}${mode==='sharing'&&!app.pendingAdjust?'<span class="tag tag-success">分享中</span>':''}</div>`;
+  const tipText={
+    first:'分享申请经管理员审核通过后，所选范围内的员工才可以使用该应用。',
+    sharing:app.pendingAdjust?'分享范围调整审核中，审核通过前原分享范围继续生效。':'分享申请经管理员审核通过后，所选范围内的员工才可以使用该应用。',
+    adjusting:'分享范围调整审核中，审核通过前原分享范围继续生效。',
+    rejected:'分享申请审核驳回，请调整分享范围后重新提交申请。',
+    offshelf:'分享已被下架，重新提交申请并通过审核后可恢复分享。'
+  }[mode];
+  const scopeBlock=`
+    <div class="share-grid">
+      <div class="share-left">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">选择分享范围</div>
+        <div class="dw-search" style="margin-bottom:8px"><span class="s-ico">🔍</span><input id="shareKw" placeholder="搜索组织/人员" value="${esc(_share.kw)}" oninput="shareSearch(this.value)" style="width:100%"></div>
+        <div id="shareTree" class="scope-tree" style="max-height:280px">${renderOrgNode(ORG_TREE,0,mode)}</div>
+      </div>
+      <div class="share-right">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px" id="shareSelCount">已选范围（${_share.selOrgs.size+_share.selPeople.size}）</div>
+        <div id="shareChips" class="scope-chips">${[..._share.selOrgs,..._share.selPeople].map(n=>`<span class="scope-chip">${n}<span onclick="removeScope('${n}')">×</span></span>`).join('')||'<span style="font-size:12px;color:var(--text-4)">暂未选择分享范围</span>'}</div>
+      </div>
+    </div>`;
+  const changed=shareScopeChanged();
+  const est=`<div style="font-size:12px;color:var(--text-2)">预计分享人数 <strong style="color:var(--primary);font-size:14px">${estimateShareCount()}</strong> 人</div>`;
+  if(mode==='first'){
+    $('#shareScopeBody').innerHTML=head+`<div style="font-size:12px;color:var(--text-3);margin-bottom:12px">${tipText}</div>`+scopeBlock;
+    $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="submitFirstShare()">提交分享申请</button></div>`;
+  }else if(mode==='sharing'){
+    const cur=app.activeShare||{scope:[],count:0,effectiveTime:'—'};
+    $('#shareScopeBody').innerHTML=head
+      +`<div class="cur-share-block">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
+          <div class="di-row"><span>分享状态</span><span class="tag tag-success">分享中</span></div>
+          <div class="di-row"><span>当前分享范围</span><span>${cur.scope.map(s=>`<span class="scope-chip-in">${s}</span>`).join(' ')}</span></div>
+          <div class="di-row"><span>分享人数</span><span>${cur.count} 人</span></div>
+          <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${cur.effectiveTime}</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">调整分享范围</div>`
+      +scopeBlock
+      +(changed?`<div style="font-size:12px;color:var(--text-3);margin-top:8px">审核通过前，原分享范围继续生效。</div>`:`<div style="font-size:12px;color:var(--text-4);margin-top:8px">分享范围未变化，如需调整请重新选择。</div>`);
+    $('#shareScopeFoot').innerHTML=`${changed?est:''}<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">关闭</button><button class="btn btn-primary" ${changed?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="submitAdjustShare()">提交审核</button></div>`;
+  }else if(mode==='adjusting'){
+    const pa=app.pendingAdjust;
+    $('#shareScopeBody').innerHTML=head
+      +`<div style="font-size:12px;color:#DC6803;background:#FFF7E8;border-radius:8px;padding:8px 12px;margin-bottom:12px">分享范围调整审核中，审核通过前原分享范围继续生效。</div>`
+      +`<div class="cur-share-block">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
+          <div class="di-row"><span>当前分享范围</span><span>${(app.activeShare?app.activeShare.scope:[]).map(s=>`<span class="scope-chip-in">${s}</span>`).join(' ')}</span></div>
+          <div class="di-row"><span>分享人数</span><span>${app.activeShare?app.activeShare.count:0} 人</span></div>
+          <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${app.activeShare?app.activeShare.effectiveTime:'—'}</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">本次申请调整的分享范围</div>`
+      +scopeBlock.replace(/<input type="checkbox"/g,'<input type="checkbox" disabled')
+      +`<div style="font-size:12px;color:var(--text-2);margin-top:8px">调整后预计分享人数 <strong>${pa?pa.count:0}</strong> 人 · 申请时间 ${pa?pa.applyTime:'—'}</div>`;
+    $('#shareScopeFoot').innerHTML=`<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">关闭</button></div>`;
+  }else if(mode==='rejected'){
+    const ai=app.auditInfo||{};
+    $('#shareScopeBody').innerHTML=head
+      +`<div class="cur-share-block reject">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">审核驳回信息</div>
+          <div class="di-row"><span>审核结果</span><span class="tag tag-danger">审核驳回</span></div>
+          <div class="di-row"><span>驳回原因</span><span style="color:var(--danger)">${esc(app.rejectReason||'—')}</span></div>
+          <div class="di-row" style="margin-bottom:0"><span>审核时间</span><span>${ai.time||'—'}</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">上次申请的分享范围</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${(app.lastApply?app.lastApply.scope:[]).map(s=>`<span class="scope-chip-in">${s}</span>`).join('')||'—'}</div>
+        <div style="font-size:13px;font-weight:600;margin:14px 0 8px">重新选择分享范围</div>`
+      +scopeBlock;
+    $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="resubmitShare()">重新提交申请</button></div>`;
+  }else if(mode==='offshelf'){
+    $('#shareScopeBody').innerHTML=head
+      +`<div style="font-size:12px;color:var(--text-3);margin-bottom:12px">分享已被下架，重新提交申请并通过审核后可恢复分享。</div>`
+      +(app.lastApply?`<div style="font-size:13px;font-weight:600;margin-bottom:8px">上次已生效的分享范围</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${app.lastApply.scope.map(s=>`<span class="scope-chip-in">${s}</span>`).join('')}</div>`:'')
+      +`<div style="font-size:13px;font-weight:600;margin:14px 0 8px">重新选择分享范围</div>`
+      +scopeBlock;
+    $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="resubmitShare()">重新提交申请</button></div>`;
+  }
+}
+function shareScopeChanged(){
+  const app=_share.app;
+  const cur=new Set(app.activeShare?app.activeShare.scope:[]);
+  const now=new Set([..._share.selOrgs,..._share.selPeople]);
+  if(cur.size!==now.size) return true;
+  for(const n of now) if(!cur.has(n)) return true;
+  return false;
+}
+function shareSearch(v){if(!_share)return;_share.kw=v.trim();renderShareModal();}
+function toggleOrgExpand(name){if(!_share)return;if(_share.expanded.has(name))_share.expanded.delete(name);else _share.expanded.add(name);renderShareModal();}
+function toggleOrg(name,on){if(!_share)return;if(on)_share.selOrgs.add(name);else _share.selOrgs.delete(name);renderShareModal();}
+function togglePerson(name,on){if(!_share)return;if(on)_share.selPeople.add(name);else _share.selPeople.delete(name);renderShareModal();}
+function removeScope(name){if(!_share)return;_share.selOrgs.delete(name);_share.selPeople.delete(name);renderShareModal();}
+function cancelShareScope(){$('#shareScopeMask').classList.remove('open');_share=null;}
+function estimateShareCount(){
+  const covered=new Set();
+  let total=0;
+  (function walk(node,ancestorSelected){
+    const selfSelected=_share.selOrgs.has(node.name);
+    if(selfSelected&&!ancestorSelected) total+=node.count;
+    const childCovered=ancestorSelected||selfSelected;
+    if(childCovered) covered.add(node.name);
+    (node.people||[]).forEach(p=>{
+      if(_share.selPeople.has(p)&&!childCovered) total+=1;
+    });
+    (node.children||[]).forEach(c=>walk(c,childCovered));
+  })(ORG_TREE,false);
+  return total;
+}
+function createShareRecord(app,type,scope,count,prev){
+  SHARE_RECORDS.unshift({
+    id:'SR-'+String(SHARE_RECORDS.length+1).padStart(3,'0'),
+    appId:app.id,type,scope,count,applyTime:fmtNow(),audit:'审核中',auditTime:null,auditor:null,note:null,
+    prevScope:prev?prev.scope:null,prevCount:prev?prev.count:null,
+    preShareStatus:type==='调整分享范围'?null:(app.shareStatus||'none'),
+    timeline:[{op:type==='调整分享范围'?'提交范围调整申请':(type==='首次分享'?'提交分享申请':'重新提交分享申请'),who:STATE.user,time:fmtNow(),note:'安全扫描通过'}]
+  });
+}
+function submitFirstShare(){
+  if(!_share.selOrgs.size&&!_share.selPeople.size){showToast('请先选择分享范围','warning');return;}
+  const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
+  runScan(app,'canvas',()=>{
+    createShareRecord(app,'首次分享',scope,count,null);
+    app.shareStatus='审核中';
+    app.lastApply={scope,count,time:fmtNow()};
+    showToast('分享申请已提交，请等待审核','success');
+    $('#shareScopeMask').classList.remove('open');
+    _share=null;
+    renderAll();
+  });
+}
+function submitAdjustShare(){
+  const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
+  requirePledge(()=>runScan(app,'canvas',()=>{
+    createShareRecord(app,'调整分享范围',scope,count,app.activeShare);
+    app.pendingAdjust={scope,count,applyTime:fmtNow()};
+    showToast('安全扫描通过，范围调整申请已提交','success');
+    $('#shareScopeMask').classList.remove('open');
+    _share=null;
+    renderAll();
+  }));
+}
+function resubmitShare(){
+  const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
+  requirePledge(()=>runScan(app,'canvas',()=>{
+    createShareRecord(app,'重新分享',scope,count,null);
+    app.shareStatus='审核中';
+    app.lastApply={scope,count,time:fmtNow()};
+    showToast('分享申请已提交，请等待审核','success');
+    $('#shareScopeMask').classList.remove('open');
+    _share=null;
+    renderAll();
+  }));
+}
+
+/* ============ 我的应用抽屉联动（来源跳转 / 名称同步 / 删除归档） ============ */
+function renderProjGrid(){
+  const list=filteredApps();
+  if(!DATA.apps.length) return `<div class="dw-empty">暂无应用，快去创建你的第一个应用吧<div style="margin-top:14px"><button class="btn btn-primary" onclick="goCreateApp()">去创建应用</button></div></div>`;
+  if(!list.length) return `<div class="dw-empty">暂无匹配的应用</div>`;
+  return list.map(a=>`
+    <div class="proj-card" onclick="openProject('${a.id}','drawer')">
+      <div class="proj-cover" style="background:${a.bg||'linear-gradient(135deg,#1A66FF22,#1A66FF66)'}">
+        <span>${a.icon||'📦'}</span>
+        ${shieldHtml(a,{onclick:`event.stopPropagation();openScanModal('${a.id}','card')`})}
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">${esc(a.name)}</div>
+        ${a.desc?`<div class="proj-desc" data-tip="${esc(a.desc)}">${esc(a.desc)}</div>`:''}
+        <div class="proj-meta">
+          <span class="tag ${STATUS_CLS[displayStatus(a)]||'tag-gray'}">${displayStatus(a)}</span>
+          ${shareTagHtml(a)}
+          <span>更新于 ${shortDate(a.updatedAt)}</span>
+        </div>
+        <span class="proj-more" onclick="toggleCardMenu(event,'${a.id}')" title="更多操作">⋯</span>
+      </div>
+    </div>`).join('');
+}
+function openEditAppModal(id){
+  const a=DATA.apps.find(x=>x.id===id);
+  if(!a) return;
+  openModal('编辑应用',`
+    <div style="margin-bottom:16px">
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:6px"><span style="color:var(--danger)">*</span> 应用标题</div>
+      <input id="editAppName" value="${esc(a.name)}" placeholder="请输入应用标题" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;outline:none">
+    </div>
+    <div>
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:6px">应用简介</div>
+      <textarea id="editAppDesc" placeholder="请输入应用简介" rows="4" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;resize:vertical;font-family:inherit;outline:none">${esc(a.desc||'')}</textarea>
+    </div>
+  `,()=>{
+    const name=$('#editAppName').value.trim();
+    if(!name){showToast('请输入应用标题','warning');return false;}
+    a.name=name;
+    a.desc=$('#editAppDesc').value.trim();
+    a.updatedAt=fmtNow();
+    /* 名称变更同步关联会话标题 */
+    const sess=DEV_SESSIONS.find(x=>x.appId===a.id);
+    if(sess) sess.title=name;
+    showToast('已保存','success');
+    renderAll();
+  },{width:'520px',okLabel:'保存'});
+}
+function confirmDeleteApp(id){
+  const a=DATA.apps.find(x=>x.id===id);
+  if(!a) return;
+  openModal('删除应用',`
+    <div style="font-size:13px;color:var(--text-2);line-height:1.8">确认删除应用「<strong>${esc(a.name)}</strong>」？<br>删除后不可恢复，请谨慎操作。</div>`,
+    ()=>{
+      DATA.apps=DATA.apps.filter(x=>x.id!==id);
+      const sess=DEV_SESSIONS.find(x=>x.appId===id);
+      if(sess) sess.status='archived';
+      if(STATE.runningAppId==='own:'+id) STATE.runningAppId=null;
+      showToast('应用已删除，关联开发会话已归档','success');
+      renderAll();
+    });
+}
+
+/* ============ 应用市场详情（新增添加到应用列表 / 访问应用→运行页） ============ */
+function pageDetail(){
+  const a=STATE.detailApp;
+  if(!a){STATE.view='chat';return pageChat();}
+  const isMobile=a.type!=='pc';
+  const scene=AI_SCENES[a.scene]||AI_SCENES.event;
+  const added=ADDED_APPS.includes(a.id);
+  return `
+  <div class="detail-page">
+    <div class="detail-top">
+      <button class="canvas-back" onclick="backToMarket()">← 返回应用市场</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-preview">
+        <div class="canvas-frame">${isMobile?renderMiniPreview(scene):renderPcPreview(scene,a.name)}</div>
+      </div>
+      <aside class="detail-info">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:17px;font-weight:700;color:var(--text-1);flex:1;display:flex;align-items:center;gap:8px">${a.icon} ${esc(a.name)} ${shieldHtml(a,{onclick:`openScanModal('${a.id}','marketDetail')`})}</div>
+          <button class="canvas-back" onclick="forwardApp()" title="转发分享" style="padding:6px 10px">↗</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <span class="tag tag-gray">${a.category}</span>
+          <span class="tag tag-primary">${TYPE_FULL[a.type]}</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-top:12px">${esc(a.desc)}</div>
+        <div class="di-row" style="margin-top:14px"><span>创作者</span><strong>${a.isAdmin?'管理员':esc(a.creator)}</strong></div>
+        <div class="detail-stats">
+          <div class="ds"><div class="ds-val">👁 ${a.views}</div><div class="ds-lbl">浏览次数</div></div>
+          <div class="ds"><div class="ds-val">▶ ${a.uses}</div><div class="ds-lbl">使用次数</div></div>
+          <div class="ds"><div class="ds-val">↗ ${a.forwards}</div><div class="ds-lbl">转发次数</div></div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-primary" style="padding:11px 0;font-size:14px" onclick="openAppAsTab('${a.id}')">🚀 访问应用</button>
+          <button class="btn" style="padding:10px 0" onclick="addToAppList('${a.id}')" ${added?'disabled style="opacity:.6;cursor:not-allowed"':''}>${added?'✓ 已添加':'➕ 添加到应用列表'}</button>
+          <button class="btn" style="padding:10px 0" onclick="reuseApp()">📄 基于此创建</button>
+        </div>
+      </aside>
+    </div>
+  </div>`;
+}
+function addToAppList(id){
+  const a=MARKET_APPS.find(x=>x.id===id);
+  if(!a) return;
+  if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可添加','warning');return;}
+  if(ADDED_APPS.includes(id)){showToast('该应用已在应用列表中','info');return;}
+  ADDED_APPS.push(id);
+  showToast('已添加到左侧应用列表','success');
+  renderContent();renderSide();
+}
+function removeAddedApp(id){
+  const a=MARKET_APPS.find(x=>x.id===id);
+  openModal('移除应用',`
+    <div style="font-size:13px;color:var(--text-2);line-height:1.8">确定从应用列表移除「<strong>${esc(a?a.name:id)}</strong>」吗？<br>移除仅删除个人快捷入口，不影响原应用和其他用户使用。</div>`,
+    ()=>{
+      ADDED_APPS=ADDED_APPS.filter(x=>x!==id);
+      if(STATE.runningAppId==='mkt:'+id){STATE.runningAppId=null;STATE.view='run';}
+      showToast('已移除快捷入口','success');
+      renderSide();renderContent();
+    },{okLabel:'移 除'});
+}
+function addFromMarket(){
+  openDrawer();
+  STATE.drawerTab='market';
+  renderDrawer();
+}
+/* ============ 客户端顶部应用Tab（市场-访问应用，与小鱼Chat同级Tab，非外部浏览器窗口） ============ */
+function openAppAsTab(id){
+  const a=MARKET_APPS.find(x=>x.id===id);
+  if(!a) return;
+  if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
+  a.uses=(a.uses||0)+1;
+  /* 相同应用已打开 → 直接激活已有Tab */
+  if(!STATE.appTabs.some(t=>t.appId===id)) STATE.appTabs.push({appId:id,name:a.name});
+  activateAppTab(id);
+}
+function activateAppTab(appId){
+  const a=MARKET_APPS.find(x=>x.id===appId);
+  if(!a||!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
+  if(STATE.activeWinTab==='chat'){
+    /* 离开小鱼Chat前快照主内容区状态，切回时恢复 */
+    STATE.preTabSnapshot={view:STATE.view,detailApp:STATE.detailApp,runningAppId:STATE.runningAppId,canvasFrom:STATE.canvasFrom,canvasSessionId:STATE.canvasSessionId,currentApp:STATE.currentApp,chatCtx:STATE.chatCtx,sideMode:STATE.sideMode};
+    if(STATE.drawerOpen) closeDrawer();
+  }
+  STATE.activeWinTab='app';
+  STATE.activeAppTabId=appId;
+  renderAll();
+}
+function activateChatTab(){
+  STATE.activeWinTab='chat';
+  if(STATE.preTabSnapshot){Object.assign(STATE,STATE.preTabSnapshot);STATE.preTabSnapshot=null;}
+  renderAll();
+}
+function closeAppTab(appId){
+  STATE.appTabs=STATE.appTabs.filter(t=>t.appId!==appId);
+  if(STATE.activeWinTab==='app'&&STATE.activeAppTabId===appId){
+    if(STATE.appTabs.length){activateAppTab(STATE.appTabs[STATE.appTabs.length-1].appId);}
+    else activateChatTab();
+  }else renderTitlebar();
+}
+function renderTitlebar(){
+  const host=document.getElementById('winTabs');
+  const chatTab=document.getElementById('winTabChat');
+  if(!host||!chatTab) return;
+  chatTab.classList.toggle('on',STATE.activeWinTab==='chat');
+  host.innerHTML=STATE.appTabs.map(t=>{
+    const a=MARKET_APPS.find(x=>x.id===t.appId);
+    const on=STATE.activeWinTab==='app'&&STATE.activeAppTabId===t.appId;
+    return `<div class="xy-titlebar-tab app-tab ${on?'on':''}" onclick="activateAppTab('${t.appId}')" title="${esc(a?a.name:t.name)}"><span class="t-app-ico">${a?a.icon:'🧩'}</span><span class="t-name">${esc(t.name)}</span><span class="t-close" onclick="event.stopPropagation();closeAppTab('${t.appId}')" title="关闭应用页签">×</span></div>`;
+  }).join('');
+  if(STATE.helpTabOpen) host.innerHTML+=`<div class="xy-titlebar-tab app-tab ${STATE.activeWinTab==='help'?'on':''}" onclick="openHelpTab()"><span class="t-app-ico">📖</span><span class="t-name">帮助中心</span><span class="t-close" onclick="event.stopPropagation();closeHelpTab()" title="关闭帮助中心">×</span></div>`;
+}
+function renderAppTabPage(){
+  const host=document.getElementById('appTabPage');
+  const body=document.querySelector('.xy-body');
+  if(!host||!body) return;
+  const on=STATE.activeWinTab==='app';
+  host.style.display=on?'block':'none';
+  body.style.display=STATE.activeWinTab==='chat'?'flex':'none';
+  if(!on) return;
+  const a=MARKET_APPS.find(x=>x.id===STATE.activeAppTabId);
+  if(!a||!marketVisible(a)){
+    host.innerHTML='<div class="run-page"><div class="run-body"><div class="run-blocked"><div class="ce-ico">⛔</div><div class="ce-title">应用已下架或停用，暂不可使用</div></div></div></div>';
+    return;
+  }
+  const scene=AI_SCENES[a.scene]||AI_SCENES.event;
+  /* 与左侧应用列表入口统一：无标题栏/返回键/安全标识/外层卡片，直接展示应用本体 */
+  if(a.type==='pc'){
+    host.innerHTML=`<div class="run-page"><div class="run-body run-pc-body"><div class="run-frame">${renderPcPreview(scene,a.name)}</div></div></div>`;
+  }else{
+    host.innerHTML=`<div class="run-page"><div class="run-body run-mini-body">${renderMiniPreview(scene)}</div></div>`;
+  }
+}
+
+/* ============ 基于此创建（生成个人应用 + 关联开发会话） ============ */
+function reuseApp(){
+  const a=STATE.detailApp;
+  if(!a) return;
+  if(!checkAppQuota()) return;
+  const newName=a.name+' 副本';
+  const app={
+    id:'APP-'+String(DATA.apps.length+1).padStart(3,'0'),
+    name:newName, ver:'v0.1.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:a.type,
+    icon:a.icon, color:'#1A66FF', bg:a.bg,
+    updatedAt:fmtNow(), users:0, calls:0, rating:0, desc:a.desc, scene:a.scene
+  };
+  DATA.apps.unshift(app);
+  const ns={
+    id:'DS-'+String(DEV_SESSIONS.length+1).padStart(3,'0'),
+    title:newName, appId:app.id, status:'generated', type:a.type, scene:a.scene,
+    createdAt:fmtNow(), updatedAt:fmtNow(),
+    msgs:[
+      {role:'bot',text:'已基于「'+a.name+'」创建应用「'+newName+'」，模板结构已复制。可在画布中预览，或在右侧对话框描述修改需求。'}
+    ]
+  };
+  DEV_SESSIONS.unshift(ns);
+  showToast('新应用创建成功','success');
+  openProject(app.id,'market',ns.id);
+}
+
+/* ============ 正式应用运行页（纯使用，无开发功能） ============ */
+function runOwnApp(id){
+  const a=DATA.apps.find(x=>x.id===id);
+  if(!a) return;
+  if(a.appStatus!=='已发布'){showToast('该应用未发布，暂不可使用','warning');return;}
+  STATE.runningAppId='own:'+id;
+  if(STATE.sideMode!=='apps'){STATE.sideMode='apps';railActive('apps');}
+  STATE.view='run';
+  renderAll();
+}
+function runMarketApp(id){
+  const a=MARKET_APPS.find(x=>x.id===id);
+  if(!a) return;
+  if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
+  STATE.runningAppId='mkt:'+id;
+  if(STATE.sideMode!=='apps'){STATE.sideMode='apps';railActive('apps');}
+  STATE.view='run';
+  renderAll();
+}
+function clearRun(){
+  if(STATE.runSolo){showToast('演示环境：请回到原页面继续操作','info');return;}
+  STATE.runningAppId=null;renderContent();renderSide();
+}
+function runEmpty(t){
+  return `<div class="run-page"><div class="run-body"><div class="run-empty">
+    <div class="ce-ico">🧩</div><div class="ce-title">${t}</div>
+  </div></div></div>`;
+}
+function runBlocked(a){
+  const reason=(a.appStatus==='停用'||a.appStatus==='已停用')?'应用已停用，暂不可使用':'应用已下架，暂不可使用';
+  return `<div class="run-page"><div class="run-body"><div class="run-blocked">
+    <div class="ce-ico">⛔</div><div class="ce-title">${reason}</div>
+  </div></div></div>`;
+}
+function pageRun(){
+  const ref=STATE.runningAppId;
+  if(!ref) return runEmpty('从左侧选择应用开始使用');
+  const parts=ref.split(':');
+  const kind=parts[0],id=parts[1];
+  let a=null,scene=null,type='pc';
+  if(kind==='own'){
+    a=DATA.apps.find(x=>x.id===id);
+    if(!a) return runEmpty('应用不存在或已删除');
+    if(a.appStatus!=='已发布') return runBlocked(a);
+    scene=a.scene?AI_SCENES[a.scene]:null;
+    type=a.type;
+    if(!scene) return runEmpty('该应用暂无预览内容');
+  }else{
+    a=MARKET_APPS.find(x=>x.id===id);
+    if(!a) return runEmpty('应用不存在');
+    if(!marketVisible(a)) return runBlocked(a);
+    scene=AI_SCENES[a.scene]||AI_SCENES.event;
+    type=a.type;
+  }
+  /* 直接加载应用运行页面：无标题栏/返回键/安全标识/外层卡片 */
+  if(type==='pc'){
+    return `<div class="run-page"><div class="run-body run-pc-body"><div class="run-frame">${renderPcPreview(scene,a.name)}</div></div></div>`;
+  }
+  return `<div class="run-page"><div class="run-body run-mini-body">${renderMiniPreview(scene)}</div></div>`;
+}
+
+/* ============ 初始化 ============ */
+/* 市场「访问应用」打开的新页面：#app=ID 直达运行页，仅展示应用本体 */
+(function(){
+  const m=(location.hash||'').match(/#app=([\w-]+)/);
+  if(!m) return;
+  const a=MARKET_APPS.find(x=>x.id===m[1]);
+  if(!a||!marketVisible(a)) return;
+  STATE.appTabs.push({appId:a.id,name:a.name});
+  STATE.activeWinTab='app';
+  STATE.activeAppTabId=a.id;
+})();
+renderSide();
+renderAll();
+</script>
+<style>
+/* ===== 12/17第二轮：侧栏/抽屉样式统一 + 需求说明书临时文档Tab + 首页示例 ===== */
+.xy-rail-item.active{background:var(--primary-light)}
+.xy-side-title{font-size:14px;font-weight:700;color:#1D2129;flex:1}
+.xy-side-actions{display:flex;align-items:center;gap:6px}
+.xy-newchat-btn{width:30px;height:30px;border:1px solid var(--border);background:#fff;border-radius:50%;color:var(--text-2);cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.xy-newchat-btn svg{width:15px;height:15px}
+.xy-newchat-btn:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-light);transform:scale(1.06)}
+.xy-subtabs{background:var(--bg-page);border-radius:8px;padding:3px;gap:2px;margin:2px 10px 6px;border-bottom:none}
+.xy-subtabs .xy-hist-tab{flex:1;text-align:center;padding:5px 0;border-bottom:none;border-radius:6px;font-size:12px;color:var(--text-3)}
+.xy-subtabs .xy-hist-tab.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);color:var(--text-1);font-weight:600}
+.dev-session-item.on{background:var(--primary-light);color:var(--primary);font-weight:600}
+.dev-session-item .dsi-more{font-size:13px;color:var(--text-4);padding:2px 6px;border-radius:5px;flex-shrink:0;opacity:0;transition:.15s;cursor:pointer;line-height:1}
+.dev-session-item:hover .dsi-more{opacity:1}
+.dev-session-item .dsi-more:hover{color:var(--primary);background:rgba(51,105,255,.12)}
+.dev-session-item .dsi-rename{flex:1;min-width:0;padding:3px 8px;border:1.5px solid var(--primary);border-radius:6px;font-size:13px;color:var(--text-1);background:#fff;outline:none;font-family:inherit}
+/* 文档临时Tab悬浮阴影微调 */
+/* 画布临时文档Tab（应用预览=固定Tab，需求说明书=临时Tab） */
+.canvas-tabs{display:flex;align-items:flex-end;gap:4px;padding:0 16px;width:100%}
+.ctab{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:13px;color:var(--text-3);cursor:pointer;border:1px solid transparent;border-bottom:none;border-radius:9px 9px 0 0;user-select:none;background:transparent}
+.ctab:hover{color:var(--text-1)}
+.ctab.on{background:#fff;border-color:var(--border);color:var(--text-1);font-weight:600}
+.ctab-x{width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-4);margin-left:2px}
+.ctab-x:hover{background:#F2F3F5;color:var(--danger)}
+.doc-view{width:100%;height:100%;overflow:auto;padding:20px 24px;background:var(--bg-page)}
+.doc-view .spec-card{max-width:760px;margin:0 auto;box-shadow:0 4px 16px rgba(21,34,66,.08)}
+.doc-chip{display:flex;align-items:center;gap:10px;width:100%;max-width:330px;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;transition:.15s;text-align:left}
+.doc-chip:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(51,105,255,.12)}
+.doc-chip .dc-ico{font-size:18px}
+.doc-chip .dc-txt{flex:1;min-width:0}
+.doc-chip .dc-name{font-size:13px;font-weight:600;color:var(--text-1)}
+.doc-chip .dc-meta{font-size:11px;color:var(--text-4);margin-top:1px}
+.doc-chip .dc-view{font-size:12px;color:var(--primary);flex-shrink:0}
+/* 代码开发首页示例 */
+/* 抽屉二级Tab与额度行 */
+.dw-subtabs{display:flex;gap:16px;margin-bottom:12px}
+.dw-subtab{font-size:13px;color:var(--text-3);padding:2px 2px 6px;cursor:pointer;border-bottom:2px solid transparent;user-select:none}
+.dw-subtab.on{color:var(--primary);font-weight:600;border-bottom-color:var(--primary)}
+.dw-quota-row{margin-bottom:10px}
+/* 市场访问应用的新页面：仅展示应用本体 */
+body.run-solo .xy-rail,body.run-solo .xy-side{display:none}
+/* ===== 12/17第四轮：客户端顶部应用Tab + 画布工具行合并 + 需求说明书文档视图 ===== */
+.xy-titlebar-tab.on{color:var(--primary);font-weight:600;background:var(--primary-light)}
+.xy-titlebar-tab.app-tab{gap:5px;max-width:230px}
+.xy-titlebar-tab.app-tab .t-app-ico{font-size:11px;line-height:1}
+.xy-titlebar-tab.app-tab .t-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-tab-page{flex:1;min-height:0;background:var(--bg-page)}
+/* 画布工具行合并：内容Tab与对话修改同一行，压缩上下留白 */
+.canvas-toolbar-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 16px;margin-bottom:10px;flex-shrink:0}
+.canvas-toolbar-row .canvas-toolbar{display:flex;gap:8px;margin:0}
+.canvas-toolbar-row .canvas-tabs{padding:0;width:auto}
+/* 需求说明书文档视图（开发详情内）：单层边框、无收起、独立滚动 */
+.doc-view{background:#F7F8FA}
+.doc-sheet{background:#fff;border:1px solid var(--border);border-radius:12px;max-width:760px;margin:0 auto;box-shadow:0 4px 16px rgba(21,34,66,.06)}
+.doc-sheet .ds-head{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--border-light)}
+.doc-sheet .ds-title{font-size:14px;font-weight:700;color:var(--primary)}
+.doc-sheet .ds-ico{font-size:16px}
+.doc-sheet .ds-ver{margin-left:auto;font-size:11px;color:var(--text-4)}
+.doc-sheet .ds-body{padding:2px 20px}
+.app-ver-tag{font-size:11px;color:var(--text-4);font-weight:400;background:var(--bg-page);border-radius:5px;padding:1px 6px}
+/* 按钮图标尺寸与禁止文案换行(顶栏/工具行/内容Tab) */
+.canvas-topbar-btn,.ct-btn,.ctab,.canvas-back{white-space:nowrap;flex-shrink:0}
+.canvas-topbar-btn svg,.ct-btn svg{width:13px;height:13px;flex-shrink:0}
+.canvas-topbar-right{flex-shrink:0}
+.canvas-toolbar-row .ct-btn svg{width:13px;height:13px}
+/* ===== 全局背景色统一：大面积区域白色，灰只用于输入框/悬浮 ===== */
+.xy-rail{background:#fff}
+.canvas-layout,.canvas-main,.canvas-area{background:#fff}
+.doc-view{background:#fff}
+.detail-page{background:#fff}
+.run-page,.run-body{background:#fff}
+.app-tab-page{background:#fff}
+.dw-body{background:#fff}
+.chat-collapsed-body{background:#fff}
+.canvas-frame{box-shadow:0 1px 2px rgba(21,34,66,.03)}
+/* 内容Tab:蓝色文字+底部下划线选中 */
+.canvas-toolbar-row{border-bottom:1px solid var(--border-light)}
+.canvas-toolbar-row .canvas-tabs{gap:18px;border-bottom:none;margin-bottom:-1px}
+.canvas-toolbar-row .ctab{border:none;background:none;border-radius:0;padding:6px 2px;color:var(--text-3);border-bottom:2px solid transparent}
+.canvas-toolbar-row .ctab:hover{color:var(--text-1);background:none}
+.canvas-toolbar-row .ctab.on{color:var(--primary);font-weight:600;border-bottom:2px solid var(--primary);background:none}
+.canvas-toolbar-row .ctab-x:hover{background:var(--bg-page)}
+/* 帮助中心Tab页面（单页连续文档+目录锚点） */
+.help-tab-page{flex:1;min-height:0;background:#fff}
+.help-layout{display:flex;height:100%}
+.help-toc{width:216px;border-right:1px solid var(--border-light);padding:18px 10px;flex-shrink:0;overflow-y:auto}
+.help-toc-title{font-size:16px;font-weight:700;color:#333;padding:0 12px 14px}
+.help-toc-item{padding:9px 12px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;transition:.15s;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.help-toc-item:hover{background:var(--bg-page)}
+.help-toc-item.on{background:var(--primary-light);color:var(--primary);font-weight:600}
+.help-toc-grp{font-size:11px;color:var(--text-4);padding:14px 12px 6px;letter-spacing:.5px}
+.help-content{flex:1;min-width:0;overflow-y:auto;padding:30px 40px;position:relative}
+.hc-doc .hc-title{font-size:18px;font-weight:700;color:#333;margin-bottom:20px}
+.hc-sec2{margin-bottom:28px}
+.hc-sec2 h3{font-size:14px;font-weight:700;color:#333;margin:0 0 8px}
+.hc-p{font-size:13px;color:#333;line-height:1.8;margin:0 0 8px}
+.hc-step{display:flex;gap:10px;padding:6px 0;font-size:13px;color:#333;line-height:1.7;align-items:flex-start}
+.hc-step .n{width:20px;height:20px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;margin-top:2px}
+.hc-shot{margin-top:14px;border:1px dashed var(--border);border-radius:10px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-4);font-size:12px;gap:6px;background:var(--bg-page);text-align:center;line-height:1.8}
+/* 对话框左下角加号 */
+</style>
+</body>
+</html>
