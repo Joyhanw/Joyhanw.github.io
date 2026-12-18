@@ -111,6 +111,39 @@ svg{display:block}
 .app-empty{padding:26px 0 8px;text-align:center;color:#a6afc0;font-size:13px}
 .app-none{padding-top:120px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#a6afc0;font-size:13px}
 
+/* 分组标题行 + 管理按钮 */
+.app-group .gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.app-group .gh h3{margin-bottom:0}
+.mg-btn{color:#3369ff;font-size:13px;font-weight:500;padding:4px 2px 4px 10px}
+
+/* 管理态移除标识（绝对定位，不占宫格空间） */
+.app-ico-wrap{position:relative;display:inline-block;line-height:0}
+.rm-badge{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:#f53f3f;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.rm-badge::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:2px;border-radius:1px;background:#fff}
+
+/* 移除确认弹窗 */
+.dlg-mask{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:70;display:none;align-items:center;justify-content:center;padding:0 42px}
+.dlg-mask.show{display:flex}
+.dlg{background:#fff;border-radius:16px;width:100%;padding:22px 20px 18px;text-align:center}
+.dlg-t{font-size:17px;font-weight:600;color:#1a1a1a}
+.dlg-b{font-size:14px;color:#333;line-height:1.6;margin-top:10px}
+.dlg-hint{font-size:12.5px;color:#8a94a6;margin-top:8px}
+.dlg-btns{display:flex;gap:12px;margin-top:18px}
+.dlg-btns button{flex:1;height:42px;border-radius:21px;font-size:15px}
+.dlg-cancel{background:#f2f5fa;color:#4e5969;font-weight:500}
+.dlg-ok{background:#f53f3f;color:#fff;font-weight:600}
+.dlg-ok:active{opacity:.85}
+
+/* 团队任务看板 */
+.kb-cols{display:flex;gap:8px;align-items:flex-start}
+.kb-col{flex:1;background:#eef1f7;border-radius:10px;padding:8px;min-height:130px}
+.kb-h{font-size:12px;font-weight:600;color:#4e5969;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.kb-h i{font-style:normal;font-size:10.5px;background:#dde3ee;color:#4e5969;border-radius:8px;padding:1px 6px;font-weight:500}
+.kb-card{display:block;width:100%;background:#fff;border-radius:8px;padding:8px 9px;margin-bottom:8px;text-align:left}
+.kb-card:active{background:#f7f9fc}
+.kb-card b{display:block;font-size:12px;color:#1a1a1a;font-weight:600;margin-bottom:3px;line-height:1.35}
+.kb-card span{font-size:10.5px;color:#8a94a6}
+
 /* ========== 页面五：应用使用 ========== */
 .appview{z-index:60;background:#f5f7fb}
 .av-top{flex:none;height:52px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #eef1f6;padding:0 8px;position:relative}
@@ -363,6 +396,19 @@ svg{display:block}
       <div class="dw-list" id="dwList"></div>
     </aside>
 
+    <!-- 移除应用确认弹窗 -->
+    <div class="dlg-mask" id="dlgRemove">
+      <div class="dlg">
+        <div class="dlg-t">移除应用</div>
+        <div class="dlg-b">确认从应用列表移除「<span id="dlgName"></span>」？</div>
+        <div class="dlg-hint">移除后，可通过PC端应用市场重新添加。</div>
+        <div class="dlg-btns">
+          <button class="dlg-cancel" id="dlgCancel">取消</button>
+          <button class="dlg-ok" id="dlgConfirm">确认移除</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast -->
     <div class="toast" id="toast"></div>
   </div>
@@ -402,9 +448,11 @@ var APPS=[
  {id:'enroll', name:'营销活动报名', group:'mine',  icon:'🎪', bg:'linear-gradient(135deg,#00B42A,#4CD975)', type:'小程序', demo:'ok'},
  {id:'survey', name:'满意度调查',   group:'mine',  icon:'📊', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', type:'H5',   demo:'ok'},
  {id:'collect',name:'客户信息采集', group:'mine',  icon:'🗂️', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', type:'小程序', demo:'ok'},
+ {id:'tasks',  name:'团队任务看板', group:'added', icon:'📋', bg:'linear-gradient(135deg,#FF8055,#FA5B5F)', type:'H5',   demo:'ok'},
  {id:'loan',   name:'贷款计算器',   group:'added', icon:'🧮', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', type:'H5',   demo:'ok'},
  {id:'checkin',name:'活动签到',     group:'added', icon:'🎫', bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)', type:'小程序', demo:'fail-first'},
- {id:'points', name:'员工积分',     group:'added', icon:'⭐', bg:'linear-gradient(135deg,#A9B4C4,#C9CDD4)', type:'小程序', demo:'stopped'}
+ {id:'points', name:'员工积分',     group:'added', icon:'⭐', bg:'linear-gradient(135deg,#A9B4C4,#C9CDD4)', type:'小程序', demo:'stopped'},
+ {id:'pcdash', name:'经营数据看板', group:'added', icon:'📈', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', type:'PC',   demo:'ok'} /* PC应用：PC端同步数据存在，移动端不展示 */
 ];
 var appById={};APPS.forEach(function(a){appById[a.id]=a});
 
@@ -426,7 +474,16 @@ var st={
   checkinDone:false, checkinTime:'',
   checkinCnt:89,
   surveyDone:false,
-  checkinFailShown:false // 活动签到首次失败是否已演示
+  checkinFailShown:false, // 活动签到首次失败是否已演示
+  manage:false,           // 已添加分组管理态
+  kanban:[                // 团队任务看板
+    {id:1,t:'季度目标拆解',o:'王莉',d:'12月20日',s:0},
+    {id:2,t:'客户回访计划',o:'李强',d:'12月19日',s:0},
+    {id:3,t:'物料采购清单',o:'赵敏',d:'12月18日',s:1},
+    {id:4,t:'活动方案评审',o:'王莉',d:'12月19日',s:1},
+    {id:5,t:'周例会纪要',o:'陈晨',d:'12月17日',s:2},
+    {id:6,t:'Q4预算初稿',o:'李强',d:'12月16日',s:2}
+  ]
 };
 
 /* ============ Toast ============ */
@@ -445,6 +502,7 @@ function scrollerOf(tab){
 }
 function switchTab(tab){
   if(st.tab===tab && tab!=='apps'){return}
+  if(tab!=='apps')exitManage(); /* 切换底部导航退出管理态 */
   var cur=scrollerOf(st.tab);if(cur)scrollMem[st.tab]=cur.scrollTop;
   st.tab=tab;
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
@@ -499,9 +557,17 @@ $('#favCats').addEventListener('click',function(e){
 
 /* ============ 应用列表 ============ */
 function appItem(a){
+  var rm=(st.manage&&a.group==='added')?'<span class="rm-badge" data-rm="'+a.id+'"></span>':'';
   return '<button class="app-item" data-app="'+a.id+'">'+
-    '<span class="app-ico" style="background:'+a.bg+'">'+a.icon+'</span>'+
+    '<span class="app-ico-wrap"><span class="app-ico" style="background:'+a.bg+'">'+a.icon+'</span>'+rm+'</span>'+
     '<b>'+esc(a.name)+'</b></button>';
+}
+function visApps(g){ /* 类型过滤：仅展示H5及小程序，PC应用不展示 */
+  return APPS.filter(function(a){return a.group===g&&a.type!=='PC'});
+}
+function ghHTML(g,list){
+  var mg=(g==='added'&&list.length)?'<button class="mg-btn" data-mg="1">'+(st.manage?'完成':'管理')+'</button>':'';
+  return '<div class="app-group"><div class="gh"><h3>'+(g==='mine'?'我创建的':'已添加的')+'</h3>'+mg+'</div>';
 }
 function renderApps(){
   var kw=($('#appKw').value||'').trim().toLowerCase();
@@ -509,17 +575,18 @@ function renderApps(){
   var box=$('#appList'),html='';
   if(!kw){
     ['mine','added'].forEach(function(g){
-      var list=APPS.filter(function(a){return a.group===g});
-      html+='<div class="app-group"><h3>'+(g==='mine'?'我创建的':'已添加的')+'</h3><div class="grid3">'+
-        list.map(appItem).join('')+'</div></div>';
+      var list=visApps(g);
+      html+=ghHTML(g,list);
+      if(list.length)html+='<div class="grid3">'+list.map(appItem).join('')+'</div>';
+      else if(g==='added')html+='<div class="app-empty">暂无添加的应用</div>';
+      html+='</div>';
     });
   }else{
     var hit=false;
     ['mine','added'].forEach(function(g){
-      var list=APPS.filter(function(a){return a.group===g&&a.name.toLowerCase().indexOf(kw)>-1});
+      var list=visApps(g).filter(function(a){return a.name.toLowerCase().indexOf(kw)>-1});
       if(list.length){hit=true;
-        html+='<div class="app-group"><h3>'+(g==='mine'?'我创建的':'已添加的')+'</h3><div class="grid3">'+
-          list.map(appItem).join('')+'</div></div>';}
+        html+=ghHTML(g,list)+'<div class="grid3">'+list.map(appItem).join('')+'</div></div>';}
     });
     if(!hit)html='<div class="app-none"><svg width="54" height="54" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#c9d1de" stroke-width="1.5"/><path d="M15.5 15.5l4 4" stroke="#c9d1de" stroke-width="1.5" stroke-linecap="round"/></svg>未找到相关应用</div>';
   }
@@ -528,9 +595,38 @@ function renderApps(){
 $('#appKw').addEventListener('input',renderApps);
 $('#appKwClr').addEventListener('click',function(){$('#appKw').value='';renderApps()});
 $('#appList').addEventListener('click',function(e){
-  var b=e.target.closest('.app-item');if(b)openApp(b.dataset.app);
+  if(e.target.closest('.mg-btn')){st.manage=!st.manage;renderApps();return}
+  var rm=e.target.closest('[data-rm]');
+  if(rm){openRemoveDlg(rm.dataset.rm);return}
+  var b=e.target.closest('.app-item');if(!b)return;
+  var a=appById[b.dataset.app];
+  if(st.manage&&a.group==='added')return; /* 管理态：已添加应用不进入使用页 */
+  openApp(b.dataset.app); /* 我创建的应用管理态下仍可正常打开 */
 });
 renderApps();
+
+/* ============ 已添加分组·管理/移除 ============ */
+function exitManage(){if(st.manage){st.manage=false;renderApps()}}
+var rmTarget=null;
+function openRemoveDlg(id){
+  if(!appById[id])return;
+  rmTarget=id;
+  $('#dlgName').textContent=appById[id].name;
+  $('#dlgRemove').classList.add('show');
+}
+function closeRemoveDlg(){$('#dlgRemove').classList.remove('show');rmTarget=null}
+$('#dlgCancel').addEventListener('click',closeRemoveDlg);
+$('#dlgRemove').addEventListener('click',function(e){if(e.target===this)closeRemoveDlg()});
+$('#dlgConfirm').addEventListener('click',function(){
+  var id=rmTarget;closeRemoveDlg();
+  if(!appById[id])return;
+  var nm=appById[id].name;
+  var i=APPS.indexOf(appById[id]);if(i>-1)APPS.splice(i,1);
+  delete appById[id];
+  if(!APPS.some(function(a){return a.group==='added'&&a.type!=='PC'}))st.manage=false; /* 全部移除→退出管理态 */
+  renderApps(); /* 剩余应用自动重新排列，维持管理态可继续移除 */
+  toast('已移除「'+nm+'」');
+});
 
 /* ============ 应用使用页 ============ */
 var curApp=null,curSub='main';
@@ -543,6 +639,7 @@ function avState(icon,title,sub,btn){ /* 异常/加载状态块 */
 function openApp(id){
   var a=appById[id];if(!a)return;
   scrollMem.apps=$('#appsScroll').scrollTop;
+  exitManage(); /* 离开应用列表（进入使用页）退出管理态 */
   curApp=a;curSub='main';
   $('#avTitle').textContent=a.name;
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
@@ -575,7 +672,7 @@ function appPage(a){
     case 'visit':return pageVisit();case 'enroll':return pageEnroll();
     case 'survey':return pageSurvey();case 'collect':return pageCollect();
     case 'loan':return pageLoan();case 'checkin':return pageCheckin();
-    case 'points':return pagePoints();
+    case 'points':return pagePoints();case 'tasks':return pageTasks();
   }
   return '';
 }
@@ -614,6 +711,12 @@ $('#avBody').addEventListener('click',function(e){
     if(st.checkinDone)return;
     st.checkinDone=true;st.checkinTime='15:09';st.checkinCnt++;
     $('#avBody').innerHTML=pageCheckin();toast('签到成功');return}
+  if(act==='task-adv'){
+    var k=null;st.kanban.forEach(function(x){if(x.id==el.dataset.id)k=x});
+    if(!k)return;
+    if(k.s>=2){toast('该任务已完成');return}
+    k.s++;$('#avBody').innerHTML=pageTasks();
+    toast(k.s===2?'任务已完成':'任务已开始');return}
 });
 function fieldBad(id,bad,msg){
   var f=$(id);f.classList.toggle('bad',bad);
@@ -793,6 +896,23 @@ function pagePoints(){
     }).join('');
 }
 
+/* ---- 应用8：团队任务看板（H5，点击卡片推进任务状态） ---- */
+function pageTasks(){
+  var cols=['待处理','进行中','已完成'];
+  var wip=st.kanban.filter(function(k){return k.s===1}).length;
+  var done=st.kanban.filter(function(k){return k.s===2}).length;
+  var board='<div class="kb-cols">'+cols.map(function(c,ci){
+    var cards=st.kanban.filter(function(k){return k.s===ci});
+    return '<div class="kb-col"><div class="kb-h">'+c+' <i>'+cards.length+'</i></div>'+
+      cards.map(function(k){
+        return '<button class="kb-card" data-act="task-adv" data-id="'+k.id+'"><b>'+esc(k.t)+'</b><span>'+esc(k.o)+' · '+k.d+'</span></button>';
+      }).join('')+'</div>';
+  }).join('')+'</div>';
+  return '<div class="card"><h4>本周任务</h4><div class="stat2">'+
+    '<div><div class="l">进行中</div><div class="v">'+wip+'</div></div>'+
+    '<div><div class="l">已完成</div><div class="v">'+done+'</div></div></div></div>'+board;
+}
+
 /* ============ 历史会话抽屉 ============ */
 var dwTab='chat';
 var HIST=[
@@ -842,6 +962,8 @@ $('#btnNewChat').addEventListener('click',function(){
     if(curApp&&$('#avBody [data-act="'+q.get('sub')+'"]'))$('#avBody [data-act="'+q.get('sub')+'"]').click();
   },600)}
   if(q.get('kw')){$('#appKw').value=q.get('kw');renderApps()}
+  if(q.get('manage')){st.manage=true;renderApps()}
+  if(q.get('dlg')){setTimeout(function(){st.manage=true;renderApps();openRemoveDlg(q.get('dlg'))},400)}
   if(q.get('drawer')){setTimeout(openDrawer,300)}
 })();
 </script>
