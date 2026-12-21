@@ -100,6 +100,13 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .chat-welcome .cw-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 4px 12px rgba(51,105,255,.3)}
 .chat-welcome .cw-hi{font-size:17px;font-weight:600;color:var(--text-1);margin-top:4px}
 .chat-welcome .cw-sub{font-size:13px;color:var(--text-3)}
+.tpl-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tpl-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--bg-page);border:1px solid rgba(51,105,255,.18);font-size:13px;color:var(--text-1);cursor:pointer;transition:all .15s}
+.tpl-pill:hover{background:rgba(51,105,255,.08);border-color:#3369FF;color:#3369FF}
+.tpl-head{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px}
+.tpl-title{font-size:13px;color:var(--text-2)}
+.tpl-more{font-size:13px;color:#3369FF;cursor:pointer}
+.tpl-more:hover{opacity:.8}
 .chat-msgs{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-top:16px}
 .chat-msg{display:flex;gap:10px;max-width:78%}
 .chat-msg.user{align-self:flex-end;flex-direction:row-reverse}
@@ -1263,9 +1270,10 @@ function setMarketFilter(k,v){STATE[k]=v;renderDrawer();}
 function setMarketKw(v){STATE.marketKw=v.trim();renderDrawer();}
 
 /* ---- 应用详情（沿用，承载到主内容区） ---- */
-function openMarketApp(id,fromId){
-  const a=MARKET_APPS.find(x=>x.id===id);
+function openMarketApp(id,fromId,ovr){
+  let a=MARKET_APPS.find(x=>x.id===id);
   if(!a) return;
+  if(ovr) a=Object.assign({},a,ovr);
   if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可查看','warning');return;}
   _miniIdx=0;
   STATE.detailApp=a;
@@ -2095,11 +2103,35 @@ function specWithShare(spec,sess){
 }
 
 /* ============ 代码开发首页欢迎语（示例文案由输入框内置模板句承担，切换模式/类型不覆盖已输入内容） ============ */
+/* 代码开发首页模板胶囊（展示文案与市场模板名解耦，点击查看对应模板详情） */
+const TPL_PILLS=[
+  {id:'MK-011',name:'项目任务看板',icon:'🗂',desc:'项目管理、任务分配、进度跟踪及统计分析。'},
+  {id:'MK-002',name:'客户回访管理',icon:'🤝',desc:'记录客户回访信息，自动生成标准化回访报告与统计分析。'},
+  {id:'MK-006',name:'贷款申请资料检验',icon:'📄',desc:'贷款申请资料在线检验与缺失项检查，自动生成核验报告。'},
+  {id:'MK-003',name:'客户分群策略管理',icon:'🧭',desc:'客户群体分群策略配置与管理，支持多维度客户标签分析。'}
+];
+function openTplPill(i){
+  const p=TPL_PILLS[i];
+  if(!p) return;
+  openMarketApp(p.id,null,{name:p.name,icon:p.icon,desc:p.desc});
+}
+function openTplMore(){
+  openDrawer();
+  STATE.drawerTab='market';
+  renderDrawer();
+}
 function codeWelcome(){
   return `<div class="chat-welcome">
     <div class="cw-avatar">🧩</div>
     <div class="cw-hi">描述你的灵感，一键生成应用</div>
     <div class="cw-sub">描述你的需求，AI将生成可直接使用的应用，支持持续对话修改、预览与发布。</div>
+    <div class="tpl-head">
+      <span class="tpl-title">推荐模板</span>
+      <span class="tpl-more" onclick="openTplMore()">更多模板 ›</span>
+    </div>
+    <div class="tpl-pills">
+      ${TPL_PILLS.map((p,i)=>`<div class="tpl-pill" onclick="openTplPill(${i})"><span>${p.icon}</span><span>${esc(p.name)}</span></div>`).join('')}
+    </div>
   </div>`;
 }
 function scrollChatDown(){setTimeout(()=>{const s=$('#chatScroll');if(s)s.scrollTop=s.scrollHeight;},60);}
@@ -2369,8 +2401,8 @@ function pageCanvas(){
   const status=app?mapStatus(app):'草稿';
   const disabled=status==='已停用';
   const share=shareBtnState(app);
-  const backLbl=STATE.canvasFrom==='drawer'?'返回我的应用':STATE.canvasFrom==='market'?'返回应用市场':STATE.canvasFrom==='relsrc'?'返回来源应用':'返回对话';
-  const backFn=STATE.canvasFrom==='drawer'?'backToDrawer()':STATE.canvasFrom==='market'?'backToMarketDetail()':STATE.canvasFrom==='relsrc'?'backToRelSource()':'backToChat()';
+  const backLbl=STATE.canvasFrom==='drawer'?'返回我的应用':STATE.canvasFrom==='market'?'返回应用市场':'返回对话';
+  const backFn=STATE.canvasFrom==='drawer'?'backToDrawer()':STATE.canvasFrom==='market'?'backToMarketDetail()':'backToChat()';
   setTimeout(()=>{const m=$('#canvasChatMsgs');if(m)m.scrollTop=m.scrollHeight;},0);
   return `
   <div class="canvas-layout">
@@ -2380,7 +2412,6 @@ function pageCanvas(){
           <button class="canvas-back" onclick="${backFn}">← ${backLbl}</button>
           <div class="canvas-title">${scene?scene.icon+' ':''}${esc(title)}${app?`<span class="app-ver-tag">${esc(app.ver||'')}</span>`:''}</div>
           ${app?shieldHtml(app,{cls:'topbar-shield',onclick:`openScanModal('${app.id}','canvas')`}):''}
-          ${app&&!STATE.generating?relEntryHtml(app):''}
         </div>
         <div class="canvas-topbar-right">
           <button class="canvas-topbar-btn" onclick="shareCanvas()" ${(!app||share.dis)?'disabled style="opacity:.5;cursor:not-allowed"':''} title="${share.tip}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg> 分享</button>
@@ -3267,31 +3298,7 @@ function renderAppTabPage(){
   }
 }
 
-/* ============ 基于此创建（生成个人应用 + 关联开发会话） ============ */
-function reuseApp(){
-  const a=STATE.detailApp;
-  if(!a) return;
-  if(!checkAppQuota()) return;
-  const newName=a.name+' 副本';
-  const app={
-    id:'APP-'+String(DATA.apps.length+1).padStart(3,'0'),
-    name:newName, ver:'v0.1.0', appStatus:'草稿', shareStatus:'none', status:'草稿', type:a.type,
-    icon:a.icon, color:'#1A66FF', bg:a.bg,
-    updatedAt:fmtNow(), users:0, calls:0, rating:0, desc:a.desc, scene:a.scene
-  };
-  DATA.apps.unshift(app);
-  const ns={
-    id:'DS-'+String(DEV_SESSIONS.length+1).padStart(3,'0'),
-    title:newName, appId:app.id, status:'generated', type:a.type, scene:a.scene,
-    createdAt:fmtNow(), updatedAt:fmtNow(),
-    msgs:[
-      {role:'bot',text:'已基于「'+a.name+'」创建应用「'+newName+'」，模板结构已复制。可在画布中预览，或在右侧对话框描述修改需求。'}
-    ]
-  };
-  DEV_SESSIONS.unshift(ns);
-  showToast('新应用创建成功','success');
-  openProject(app.id,'market',ns.id);
-}
+/* ============ 基于此创建（生成个人应用 + 关联开发会话，后置实现见文末 doReuseApps） ============ */
 
 /* ============ 正式应用运行页（纯使用，无开发功能） ============ */
 function runOwnApp(id){
@@ -3513,8 +3520,6 @@ body.run-solo .xy-rail,body.run-solo .xy-side{display:none}
 .card-rel-row:hover{color:var(--primary)}
 .card-rel-row .rel-ico{font-size:11px;line-height:1}
 .card-rel-row .rel-ico.add{color:var(--primary);font-weight:700}
-.rel-entry{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-2);cursor:pointer;transition:.15s;font-family:inherit;flex-shrink:0;white-space:nowrap}
-.rel-entry:hover{color:var(--primary);border-color:var(--primary)}
 .di-rels{margin-top:14px;border-top:1px dashed var(--border-light);padding-top:12px}
 .di-rels-head{font-size:13px;font-weight:700;color:var(--text-1)}
 .di-rels-tip{font-size:11px;color:var(--text-3);margin:4px 0 8px}
@@ -3556,21 +3561,15 @@ function linkApps(a,b){
   if(!a.relIds.includes(b.id)) a.relIds.push(b.id);
   if(!b.relIds.includes(a.id)) b.relIds.push(a.id);
 }
-/* 我的卡片/开发详情:关联入口 */
+/* 我的卡片:关联入口（仅存在关联时展示，独立应用不展示） */
 function appRelRow(a){
   const rels=usableRelsOf(a,'DATA');
   return rels.length
     ?`<div class="card-rel-row" onclick="event.stopPropagation();openRelModal('${a.id}')"><span class="rel-ico">🔗</span>关联应用（${rels.length}）</div>`
-    :`<div class="card-rel-row" onclick="event.stopPropagation();openOtherTypeModal('${a.id}')"><span class="rel-ico add">＋</span>创建其他端应用</div>`;
+    :'';
 }
-function relEntryHtml(a){
-  const rels=usableRelsOf(a,'DATA');
-  return rels.length
-    ?`<button class="rel-entry" onclick="openRelModal('${a.id}','canvas')">🔗 关联应用（${rels.length}）</button>`
-    :`<button class="rel-entry" onclick="openOtherTypeModal('${a.id}','canvas')">＋ 创建其他端应用</button>`;
-}
-/* 关联应用弹窗(ctx: drawer=我的应用路径 canvas=开发详情路径) */
-function openRelModal(id,ctx){
+/* 关联应用弹窗(我的应用卡片入口，仅供查看) */
+function openRelModal(id){
   const a=DATA.apps.find(x=>x.id===id);
   if(!a) return;
   const rels=usableRelsOf(a,'DATA');
@@ -3580,52 +3579,17 @@ function openRelModal(id,ctx){
       <span class="sp-name">${esc(relDisplayName(r.name))}</span>
       <span class="tag tag-gray">${TYPE_LABEL[r.type]}</span>
       <span class="tag ${STATUS_CLS[displayStatus(r)]||'tag-gray'}">${displayStatus(r)}</span>
-      <a style="color:var(--primary);cursor:pointer;font-size:12px" onclick="relView('${r.id}','${ctx}','${a.id}')">查看</a>
+      <a style="color:var(--primary);cursor:pointer;font-size:12px" onclick="relView('${r.id}')">查看应用</a>
     </div>`).join('');
   openModal('关联应用（'+rels.length+'）',`
     <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">以下应用与当前应用共享业务数据。</div>
     ${rows}
-    <div style="margin-top:12px"><button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeModal();openOtherTypeModal('${a.id}',${ctx?`'${ctx}'`:'null'})">＋ 创建其他端应用</button></div>
   `,null,{hideFoot:true,width:'480px'});
 }
-function relView(rid,ctx,srcId){
+function relView(rid){
   closeModal();
   closeDrawer();
-  if(ctx==='canvas'){STATE.relSource={id:srcId,from:STATE.canvasFrom};}
-  openProject(rid,ctx==='canvas'?'relsrc':'drawer');
-}
-function backToRelSource(){
-  const rs=STATE.relSource;
-  if(rs&&DATA.apps.find(x=>x.id===rs.id)){openProject(rs.id,rs.from);}
-  else{STATE.view='chat';renderAll();}
-}
-/* 创建其他端应用:类型选择弹窗 */
-let _otherType=null;
-function openOtherTypeModal(id,ctx){
-  const a=DATA.apps.find(x=>x.id===id);
-  if(!a) return;
-  _otherType=null;_otherSrc=id;_otherCtx=ctx||null;
-  const types=['pc','mini','h5'].filter(t=>t!==a.type);
-  openModal('创建其他端应用',`
-    <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">基于「${esc(a.name)}」创建其他端应用，新应用将与当前应用共享业务数据。</div>
-    <div>${types.map(t=>`<div class="reuse-opt ${_otherType===t?'on':''}" onclick="pickOtherType('${t}')"><span class="sp-ico" style="background:${{pc:'linear-gradient(135deg,#1A66FF,#5B8FFF)',mini:'linear-gradient(135deg,#00B42A,#4CD975)',h5:'linear-gradient(135deg,#722ED1,#9254DE)'}[t]}">${ICONS[t]}</span><span class="sp-name">${TYPE_FULL[t]}</span><span class="sp-desc2">${{pc:'适合桌面端查看及业务处理',mini:'适合移动端查看及业务处理',h5:'适合移动端网页访问'}[t]}</span></div>`).join('')}</div>
-  `,()=>{if(!_otherType){showToast('请选择要创建的应用类型','warning');return false;}goCreateOther(id,_otherType);},{okLabel:'开始创建',width:'460px'});
-}
-let _otherSrc=null,_otherCtx=null;
-function pickOtherType(t){_otherType=t;
-  document.querySelectorAll('#modalBody .reuse-opt').forEach(el=>{
-    el.classList.toggle('on',el.getAttribute('onclick').indexOf("'"+t+"'")>=0);
-  });
-}
-function goCreateOther(srcId,type){
-  const src=DATA.apps.find(a=>a.id===srcId);
-  closeModal();closeDrawer();
-  STATE.sideMode='chat';STATE.view='chat';STATE.chatCtx=null;STATE.chatMsgs=[];
-  STATE.sharedAppId=srcId;STATE.sharePopOpen=false;STATE.shareKw='';
-  STATE.codeType=type;STATE.mode='code';STATE.inputVal='';STATE.inputAuto=false;
-  railActive('chat');
-  renderAll();
-  showToast('已基于「'+(src?src.name:'')+'」创建新应用，数据来源已设为共享，请描述新应用需求','success');
+  openProject(rid,'drawer');
 }
 /* 添加到应用列表:多选弹窗 */
 function relAddState(a){
@@ -3701,36 +3665,12 @@ function showRemoveMenu(e,id){
   menu.style.left=Math.min(r.left,window.innerWidth-150)+'px';
 }
 /* 基于此创建:存在关联应用时选择创建方式 */
-let _reuseMode='single',_reuseSel=new Set();
+/* 基于此创建：直接创建单个独立副本（独立数据空间，不继承业务数据；如需共享数据走首页「共享数据」） */
 function reuseApp(){
   const a=STATE.detailApp;
   if(!a) return;
-  const rels=usableRelsOf(a,'MARKET');
-  if(!rels.length){doReuseApps([a]);return;}
-  _reuseMode='single';_reuseSel=new Set();
-  renderReuseModal(a,rels);
+  doReuseApps([a]);
 }
-function renderReuseModal(a,rels){
-  openModal('基于此创建',`
-    <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">该应用存在其他端版本，可选择需要创建的应用。</div>
-    <label class="reuse-opt ${_reuseMode==='single'?'on':''}" onclick="reuseSetMode('single')"><span class="sp-name">仅创建当前应用</span><span class="sp-desc2">基于当前${TYPE_LABEL[a.type]}应用创建个人应用。</span></label>
-    <label class="reuse-opt ${_reuseMode==='multi'?'on':''}" onclick="reuseSetMode('multi')"><span class="sp-name">同时创建关联应用</span><span class="sp-desc2">同时创建不同端的应用，并共享新的业务数据。</span></label>
-    <div id="reuseRels" style="display:${_reuseMode==='multi'?'block':'none'};margin-top:8px">
-      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">选择需要同时创建的关联应用：</div>
-      ${rels.map(r=>`<label class="modal-check-row"><input type="checkbox" data-rid="${r.id}" onchange="_reuseSelSync(this)"><span class="sp-ico" style="background:${r.bg}">${r.icon}</span><span class="sp-name">${esc(relDisplayName(r.name))}</span><span class="sp-type">${TYPE_LABEL[r.type]}</span></label>`).join('')}
-    </div>
-  `,()=>{
-    const targets=[a];
-    if(_reuseMode==='multi'){
-      let any=false;
-      document.querySelectorAll('#reuseRels input[type=checkbox]:checked').forEach(c=>{any=true;const r=rels.find(x=>x.id===c.dataset.rid);if(r)targets.push(r);});
-      if(_reuseMode==='multi'&&!any){showToast('请勾选需要同时创建的关联应用，或选择仅创建当前应用','warning');return false;}
-    }
-    return doReuseApps(targets);
-  },{okLabel:'确认创建',width:'480px'});
-}
-function reuseSetMode(m){_reuseMode=m;const a=STATE.detailApp;const rels=usableRelsOf(a,'MARKET');renderReuseModal(a,rels);}
-function _reuseSelSync(c){if(c.checked)_reuseSel.add(c.dataset.rid);else _reuseSel.delete(c.dataset.rid);}
 function doReuseApps(list){
   if(appUsed()+list.length>RES_CONFIG.appQuota){showToast('应用数量将达到上限，请减少创建数量后重试','warning');return false;}
   const created=[];
