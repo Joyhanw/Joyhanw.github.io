@@ -1,1 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI应用平台安全管理方案V1.0</title>
+<style>
+  :root{
+    --purple:#58258A;
+    --purple-deep:#451C6E;
+    --orange:#DD762A;
+    --bg-purple:#F2EDF9;
+    --bg-orange:#FFF1E5;
+    --text:#3D3D3D;
+    --text-sub:#6B6B76;
+    --line:#E4DEEE;
+    --border:#D8CFE8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:#FAFAFC;color:var(--text);
+  }
+  /* ========== 布局骨架 ========== */
+  .app{display:flex;height:100vh;width:100vw;}
+  .sidebar{
+    width:236px;flex:0 0 236px;background:#fff;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;transition:margin-left .28s ease;z-index:20;position:relative;
+  }
+  .app.no-side .sidebar{margin-left:-236px;}
+  .toggle-side{
+    position:absolute;top:24px;right:-15px;z-index:25;
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:#fff;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-sub);
+    transition:color .15s,border-color .15s,transform .28s ease;font-size:15px;font-weight:700;padding-left:2px;
+  }
+  .toggle-side:hover{border-color:var(--purple);color:var(--purple);}
+  .app.no-side .toggle-side{transform:translateX(15px);}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  /* ========== 侧栏目录 ========== */
+  .brand{padding:22px 20px 18px;border-bottom:1px solid var(--line);}
+  .brand .logo-row{display:flex;align-items:center;gap:10px;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:9px;flex:0 0 34px;
+    background:linear-gradient(135deg,var(--purple) 0%,var(--purple-deep) 100%);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:15px;font-weight:700;letter-spacing:.5px;
+  }
+  .brand h1{font-size:14.5px;color:var(--purple);font-weight:700;line-height:1.4;}
+  .nav{flex:1;padding:14px 10px;overflow-y:auto;}
+  .nav-item{
+    display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;
+    cursor:pointer;color:var(--text);margin-bottom:4px;transition:background .15s,color .15s;
+    border:1px solid transparent;
+  }
+  .nav-item:hover{background:var(--bg-purple);}
+  .nav-item .no{
+    font-size:11px;font-weight:700;color:var(--text-sub);
+    width:22px;height:22px;border-radius:6px;background:#F1EFF6;
+    display:flex;align-items:center;justify-content:center;flex:0 0 22px;
+  }
+  .nav-item .nm{font-size:13.5px;font-weight:600;}
+  .nav-item.active{background:var(--bg-purple);border-color:var(--border);color:var(--purple);}
+  .nav-item.active .no{background:var(--purple);color:#fff;}
+  /* ========== 内容区 ========== */
+  .stage{flex:1;position:relative;overflow:hidden;background:#fff;}
+  .page{position:absolute;inset:0;display:none;flex-direction:column;padding:44px 56px 84px;}
+  .page.show{display:flex;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  /* 页头 */
+  .p-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px;flex:0 0 auto;}
+  .p-head .idx{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:2px;padding-bottom:6px;}
+  .p-head h2{font-size:27px;color:var(--purple);font-weight:700;letter-spacing:1px;}
+  .p-head .rule{flex:1;height:1px;background:var(--line);margin-bottom:10px;}
+  .goal{
+    background:var(--bg-purple);border-left:3px solid var(--purple);
+    padding:11px 16px;border-radius:0 8px 8px 0;font-size:14px;color:var(--text);
+    margin-bottom:22px;flex:0 0 auto;
+  }
+  .goal b{color:var(--purple);margin-right:10px;font-size:13px;letter-spacing:1px;}
+  .diagram{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;}
+  .diagram svg{max-width:100%;max-height:100%;}
+  /* 维度方向条 */
+  .dirs{display:flex;gap:10px;flex-wrap:wrap;flex:0 0 auto;margin-bottom:14px;}
+  .dir-chip{
+    padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
+    background:var(--bg-orange);color:#A2521C;border:1px solid #F3D9C2;
+  }
+  .dir-chip.pu{background:var(--bg-purple);color:var(--purple);border-color:var(--border);}
+  /* 底部预留说明 */
+  .reserve{
+    flex:0 0 auto;border-top:1px dashed var(--border);padding-top:12px;
+    font-size:12.5px;color:#A9A2B8;display:flex;align-items:center;gap:8px;
+  }
+  .reserve .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex:0 0 6px;}
+  /* ===== 人员管理页（左右双栏流程） ===== */
+  .pm-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:0;margin-bottom:16px;}
+  .pm-panel{border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+  .pm-panel.or{border-color:#F3D9C2;}
+  .pm-head{display:flex;align-items:center;gap:9px;padding:12px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;}
+  .pm-head .dot{width:8px;height:8px;border-radius:50%;background:var(--purple);flex:0 0 8px;}
+  .pm-panel.or .pm-head .dot{background:var(--orange);}
+  .pm-head b{font-size:15px;color:var(--purple);letter-spacing:.5px;}
+  .pm-panel.or .pm-head b{color:#B45E1E;}
+  .pm-body{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 12px;min-height:0;}
+  .pm-body svg{max-width:100%;max-height:100%;}
+  .pm-rules{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .prule{display:flex;align-items:center;gap:12px;background:var(--bg-purple);border-radius:10px;padding:12px 16px;font-size:12.5px;color:var(--text);}
+  .prule b{color:var(--purple);font-size:13.5px;flex:0 0 auto;letter-spacing:.5px;}
+  .prule.or{background:var(--bg-orange);}
+  .prule.or b{color:#B45E1E;}
+  /* ===== 应用管理页（横向四阶段） ===== */
+  .am-wrap{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;}
+  .am-head,.am-body-grid{display:grid;grid-template-columns:106fr 554fr 176fr 176fr;gap:16px;}
+  .am-head>*,.am-body-grid>*{min-width:0;}
+  .am-main svg{display:block;}
+  .am-body-grid{flex:1;min-height:0;}
+  .am-h{
+    position:relative;background:var(--bg-purple);border:1px solid var(--border);border-radius:9px;
+    padding:8px 10px;font-size:14px;font-weight:700;color:var(--purple);text-align:center;letter-spacing:1px;
+  }
+  .am-h:not(:last-child)::after{
+    content:'→';position:absolute;right:-17px;top:50%;transform:translateY(-50%);
+    color:#B9A8D6;font-weight:700;font-size:15px;
+  }
+  .am-col{display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .am-app{border-radius:10px;padding:12px 8px;text-align:center;border:1.5px solid #58258A;background:var(--bg-purple);}
+  .am-app b{font-size:14px;color:var(--purple);display:block;}
+  .am-app span{font-size:11.5px;color:#7B5A9E;display:block;margin-top:4px;}
+  .am-app.orb{border-color:#DD762A;background:var(--bg-orange);}
+  .am-app.orb b{color:#B45E1E;}
+  .am-app.orb span{color:#C08450;}
+  .am-main{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;}
+  .am-main svg{max-width:100%;max-height:100%;}
+  .am-card{background:#fff;border:1.5px solid #B9A8D6;border-radius:10px;padding:10px 12px;}
+  .am-card b{font-size:13px;color:var(--purple);display:block;}
+  .am-card span{font-size:11.5px;color:var(--text-sub);display:block;margin-top:4px;}
+  .am-card.orb{border-color:#E0B48C;}
+  .am-card.orb b{color:#B45E1E;}
+  .am-col .am-card{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .am-col .am-card span{margin-top:5px;}
+  .am-note{font-size:10.8px;color:#8B8494;line-height:1.7;padding:2px 4px;}
+  .am-tags{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .am-tag{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:10px 12px;font-size:12.5px;background:var(--bg-purple);border:1px solid var(--border);}
+  .am-tag b{color:var(--purple);font-size:13px;}
+  .am-tag span{color:var(--text-sub);}
+  .am-tag.or{background:var(--bg-orange);border-color:#F3D9C2;}
+  .am-tag.or b{color:#B45E1E;}
+  /* ===== 安全管理页（四阶段+通栏） ===== */
+  .sm-grid{display:grid;grid-template-columns:180fr 300fr 320fr 244fr;gap:16px;}
+  .am-h.or{background:var(--bg-orange);border-color:#F3D9C2;color:#B45E1E;}
+  .sm-grid.sm-body{grid-template-rows:minmax(0,1fr);}
+  .sm-col{display:flex;flex-direction:column;gap:8px;min-height:0;}
+  .sm-col svg{max-height:100%;}
+  .sm-col .am-card{padding:11px 12px;}
+  .fence{border:1.6px dashed #DD762A;border-radius:12px;position:relative;padding:22px 14px 14px;margin-top:8px;}
+  .fence .ftab{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 12px;font-size:13px;font-weight:700;color:#B45E1E;letter-spacing:2px;white-space:nowrap;
+  }
+  .fk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .fk-chip{background:#FFF1E5;border:1px solid #E0B48C;border-radius:8px;padding:13px 4px;font-size:12px;font-weight:600;color:#B45E1E;text-align:center;}
+  .lc-band{
+    flex:0 0 auto;background:var(--bg-purple);border:1px solid var(--border);border-radius:12px;
+    padding:12px 16px;display:flex;gap:14px;align-items:stretch;
+  }
+  .lc-title{flex:0 0 116px;display:flex;align-items:center;}
+  .lc-title b{font-size:14px;color:var(--purple);letter-spacing:1px;line-height:1.5;}
+  .lc-mod{flex:1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0;}
+  .lc-mod b{font-size:12.5px;color:var(--purple);display:block;margin-bottom:8px;}
+  .lc-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .lc-chip{background:var(--bg-purple);border-radius:999px;padding:4px 10px;font-size:10.5px;color:var(--purple);font-weight:600;}
+  /* ===== 运营监管页（三列五组关系图） ===== */
+  .om-wrap{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .om-cap{display:flex;align-items:center;gap:9px;flex:0 0 auto;}
+  .om-cap b{font-size:14px;color:var(--purple);letter-spacing:1px;}
+  .rg-area{flex:1;display:flex;flex-direction:column;min-height:0;}
+  .rg-head,.rg-grid{display:grid;grid-template-columns:20fr 26px 45fr 26px 35fr;gap:10px;}
+  .rg-head{flex:0 0 auto;margin-bottom:8px;}
+  .rg-head b{font-size:13px;color:var(--purple);letter-spacing:1px;align-self:end;}
+  .rg-grid{flex:1;grid-template-rows:repeat(5,1fr);min-height:0;}
+  .rg-grid>*{min-width:0;min-height:0;}
+  .rg-item{
+    background:var(--purple);color:#fff;border-radius:10px;display:flex;align-items:center;
+    justify-content:center;text-align:center;padding:6px 12px;font-size:13.5px;font-weight:700;
+    letter-spacing:1px;line-height:1.4;
+  }
+  .rg-arr{display:flex;align-items:center;justify-content:center;color:#B9A8D6;font-size:15px;font-weight:700;}
+  .rg-base{
+    background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:7px 14px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .rg-base span{font-size:11.5px;color:#7B5A9E;line-height:1.6;}
+  .rg-act{
+    background:var(--bg-orange);border:1.5px solid #E0B48C;border-radius:10px;padding:7px 16px;
+    display:flex;align-items:center;font-size:12.5px;font-weight:600;color:#B45E1E;line-height:1.55;
+  }
+  .om-l3{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .om-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:11px 16px;}
+  .om-box.or{border-color:#F3D9C2;background:var(--bg-orange);}
+  .om-box>b{font-size:13px;display:block;margin-bottom:8px;color:var(--purple);}
+  .om-box.or>b{color:#B45E1E;}
+  .om-chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+  .om-chip{border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:600;background:var(--bg-purple);color:var(--purple);}
+  .om-chip.or{background:#fff;color:#B45E1E;border:1px solid #E0B48C;}
+  /* ========== 通用图形元素 ========== */
+  .flow{display:flex;align-items:stretch;gap:0;}
+  .fnode{
+    background:#fff;border:1.5px solid var(--border);border-radius:12px;
+    padding:16px 18px;text-align:center;min-width:150px;position:relative;
+  }
+  .fnode .t{font-size:15px;font-weight:700;color:var(--purple);}
+  .fnode .d{font-size:11.5px;color:var(--text-sub);margin-top:5px;line-height:1.5;}
+  .fnode.alt{border-color:#E8C9AC;}
+  .fnode.alt .t{color:#B45E1E;}
+  .farrow{display:flex;align-items:center;padding:0 6px;color:#B9A8D6;}
+  /* ========== 第1页 封面 ========== */
+  .cover{align-items:center;justify-content:center;padding:0!important;overflow:hidden;}
+  .cover-inner{position:relative;z-index:2;text-align:center;}
+  .cover h1{font-size:52px;color:var(--purple);font-weight:800;letter-spacing:4px;margin-bottom:22px;}
+  .cover .tagline{
+    display:inline-flex;align-items:center;gap:14px;font-size:17px;color:var(--text-sub);letter-spacing:5px;
+  }
+  .cover .tagline .sep{width:5px;height:5px;border-radius:50%;background:var(--orange);}
+  .geo{position:absolute;pointer-events:none;}
+  .geo svg{display:block;}
+  /* ========== 第2页 辐射图 ========== */
+  .hub-node{cursor:pointer;}
+  .hub-node rect{transition:stroke-width .15s;}
+  .hub-node:hover rect{stroke-width:3;}
+  .hub-node:hover .nt{fill:#451C6E;}
+  /* ========== 底部控制条 ========== */
+  .footbar{
+    position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff;
+    border-top:1px solid var(--line);display:flex;align-items:center;
+    padding:0 56px;gap:14px;z-index:15;flex:0 0 auto;
+  }
+  .pg-ind{font-size:12.5px;color:var(--text-sub);min-width:64px;}
+  .pg-ind b{color:var(--purple);font-size:14px;}
+  .ctrl{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:8px;
+    border:1px solid var(--border);background:#fff;color:var(--text);font-size:12.5px;
+    cursor:pointer;font-family:inherit;transition:all .15s;
+  }
+  .btn:hover:not(:disabled){border-color:var(--purple);color:var(--purple);background:var(--bg-purple);}
+  .btn:disabled{opacity:.35;cursor:not-allowed;}
+  .btn.primary{background:var(--purple);border-color:var(--purple);color:#fff;}
+  .btn.primary:hover{background:var(--purple-deep);color:#fff;}
+  /* 矮窗口紧凑模式：保证 16:9 以下横屏完整展示 */
+  @media (max-height:830px){
+    .page{padding:28px 44px 66px;}
+    .p-head{margin-bottom:14px;}
+    .p-head h2{font-size:23px;}
+    .goal{padding:8px 14px;margin-bottom:12px;}
+    .am-wrap{gap:8px;}
+    .am-h{padding:6px 6px;font-size:12px;white-space:nowrap;letter-spacing:0;}
+    .am-card{padding:9px 11px;}
+    .am-card b{font-size:12.5px;}
+    .am-note{font-size:10px;line-height:1.5;}
+    .fk-chip{padding:9px 4px;font-size:11px;}
+    .fence{padding:18px 12px 10px;}
+    .lc-band{padding:8px 14px;}
+    .lc-mod{padding:8px 12px;}
+    .lc-chip{padding:3px 9px;font-size:10px;}
+    .pm-rules .prule{padding:8px 14px;}
+    .prule span{font-size:11.5px;}
+    .am-tags{gap:12px;}
+    .am-tag{padding:7px 12px;}
+    .pm-grid{gap:16px;margin-bottom:10px;}
+    .pm-head{padding:9px 16px;}
+    .sm-grid{gap:12px;}
+    .am-head,.am-body-grid{gap:12px;}
+    .rg-head b{font-size:11.5px;}
+    .rg-head,.rg-grid{gap:8px;}
+    .rg-item{font-size:12px;padding:5px 10px;}
+    .rg-base{padding:5px 11px;}
+    .rg-base span{font-size:10.2px;line-height:1.45;}
+    .rg-act{font-size:11px;padding:5px 12px;}
+    .om-box{padding:9px 14px;}
+    .om-chip{padding:4px 11px;font-size:10.8px;}
+    .am-tag b{font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== 左侧目录 ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-row">
+        <div class="mark">泰</div>
+        <h1>AI应用平台管理方案</h1>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item" data-page="0"><span class="no">01</span><span class="nm">封面</span></div>
+      <div class="nav-item" data-page="1"><span class="no">02</span><span class="nm">整体管理体系</span></div>
+      <div class="nav-item" data-page="2"><span class="no">03</span><span class="nm">人员管理</span></div>
+      <div class="nav-item" data-page="3"><span class="no">04</span><span class="nm">应用管理</span></div>
+      <div class="nav-item" data-page="4"><span class="no">05</span><span class="nm">资源管理</span></div>
+      <div class="nav-item" data-page="5"><span class="no">06</span><span class="nm">安全管理</span></div>
+      <div class="nav-item" data-page="6"><span class="no">07</span><span class="nm">运营监管</span></div>
+    </nav>
+    <button class="toggle-side" id="btnSide" title="折叠/展开目录">‹</button>
+  </aside>
+
+  <!-- ===== 主内容 ===== -->
+  <div class="main">
+    <div class="stage" id="stage">
+
+      <!-- 第1页 封面 -->
+      <section class="page cover" id="page-0">        <div class="geo" style="top:-40px;left:-40px;">
+          <svg width="360" height="360" viewBox="0 0 360 360" fill="none">
+            <circle cx="120" cy="120" r="150" stroke="#F2EDF9" stroke-width="26"/>
+            <circle cx="120" cy="120" r="150" stroke="#58258A" stroke-width="2" stroke-dasharray="4 8" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="geo" style="bottom:-60px;right:-50px;">
+          <svg width="420" height="420" viewBox="0 0 420 420" fill="none">
+            <circle cx="300" cy="300" r="170" stroke="#FFF1E5" stroke-width="34"/>
+            <circle cx="300" cy="300" r="120" stroke="#DD762A" stroke-width="2" stroke-dasharray="4 8" opacity=".45"/>
+            <line x1="300" y1="40" x2="300" y2="150" stroke="#DD762A" stroke-width="2" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="geo" style="top:120px;right:150px;">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <rect x="20" y="20" width="60" height="60" rx="14" stroke="#58258A" stroke-width="2" opacity=".3" transform="rotate(15 50 50)"/>
+          </svg>
+        </div>
+        <div class="cover-inner">
+          <h1>AI应用平台安全管理方案</h1>
+          <div class="tagline">安全<span class="sep"></span>可控<span class="sep"></span>可追溯</div>
+        </div>
+      </section>
+
+      <!-- 第2页 整体管理体系 -->
+      <section class="page" id="page-1">
+        <div class="p-head">
+          <span class="idx">02</span><h2>整体管理体系</h2><div class="rule"></div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 1000 560" width="960" height="538" role="img" aria-label="整体管理体系辐射图">
+            <!-- 连接线（独立连接中心，无顺序箭头） -->
+            <g stroke="#C6B4DF" stroke-width="1.6" fill="none">
+              <line x1="500" y1="192" x2="500" y2="112"/>
+              <line x1="606" y1="222" x2="662" y2="196"/>
+              <line x1="588" y1="356" x2="652" y2="418"/>
+              <line x1="412" y1="356" x2="348" y2="418"/>
+              <line x1="394" y1="222" x2="338" y2="196"/>
+            </g>
+            <!-- 中心 -->
+            <g>
+              <circle cx="500" cy="280" r="112" fill="#58258A"/>
+              <circle cx="500" cy="280" r="98" fill="none" stroke="#fff" stroke-width="1" opacity=".35" stroke-dasharray="3 5"/>
+              <text x="500" y="266" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" letter-spacing="1">AI应用平台</text>
+              <text x="500" y="296" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" letter-spacing="1">管理体系</text>
+              <line x1="432" y1="314" x2="568" y2="314" stroke="#fff" stroke-width="1" opacity=".4"/>
+              <text x="500" y="336" text-anchor="middle" fill="#EBD9FF" font-size="13" letter-spacing="2">安全 · 可控 · 可追溯</text>
+            </g>
+            <!-- 外围五维度（浅紫/浅橙交替，可点击） -->
+            <g class="hub-node" onclick="gotoPage(2)">
+              <rect x="405" y="42" width="190" height="72" rx="36" fill="#F2EDF9" stroke="#58258A" stroke-width="1.6"/>
+              <text x="500" y="72" text-anchor="middle" class="nt" fill="#58258A" font-size="17" font-weight="700">人员管理</text>
+              <text x="500" y="94" text-anchor="middle" fill="#7B5A9E" font-size="12">准入授权 · 责任管理</text>
+            </g>
+            <g class="hub-node" onclick="gotoPage(3)">
+              <rect x="652" y="162" width="190" height="72" rx="36" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.6"/>
+              <text x="747" y="192" text-anchor="middle" fill="#B45E1E" font-size="17" font-weight="700">应用管理</text>
+              <text x="747" y="214" text-anchor="middle" fill="#C08450" font-size="12">全生命周期管控</text>
+            </g>
+            <g class="hub-node" onclick="gotoPage(4)">
+              <rect x="582" y="416" width="190" height="72" rx="36" fill="#F2EDF9" stroke="#58258A" stroke-width="1.6"/>
+              <text x="677" y="446" text-anchor="middle" fill="#58258A" font-size="17" font-weight="700">资源管理</text>
+              <text x="677" y="468" text-anchor="middle" fill="#7B5A9E" font-size="12">额度配置 · 并发控制</text>
+            </g>
+            <g class="hub-node" onclick="gotoPage(5)">
+              <rect x="228" y="416" width="190" height="72" rx="36" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.6"/>
+              <text x="323" y="446" text-anchor="middle" fill="#B45E1E" font-size="17" font-weight="700">安全管理</text>
+              <text x="323" y="468" text-anchor="middle" fill="#C08450" font-size="12">开发约束 · 安全检查</text>
+            </g>
+            <g class="hub-node" onclick="gotoPage(6)">
+              <rect x="158" y="162" width="190" height="72" rx="36" fill="#F2EDF9" stroke="#58258A" stroke-width="1.6"/>
+              <text x="253" y="192" text-anchor="middle" fill="#58258A" font-size="17" font-weight="700">运营监管</text>
+              <text x="253" y="214" text-anchor="middle" fill="#7B5A9E" font-size="12">监控统计 · 通知留痕</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 第3页 人员管理 -->
+      <section class="page" id="page-2">
+        <div class="p-head">
+          <span class="idx">03</span><h2>人员管理</h2><div class="rule"></div>
+        </div>
+        <div class="goal"><b>管理目标</b>统一人员准入授权，明确应用管理责任，保障人员变动后的业务连续性。</div>
+        <div class="pm-grid">
+          <!-- 左：人员准入与授权 -->
+          <div class="pm-panel">
+            <div class="pm-head"><span class="dot"></span><b>人员准入与授权</b></div>
+            <div class="pm-body">
+              <svg viewBox="0 0 440 356" role="img" aria-label="人员准入与授权流程">
+                <defs>
+                  <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#B9A8D6"/>
+                  </marker>
+                </defs>
+                <g fill="#F2EDF9" stroke="#58258A" stroke-width="1.5">
+                  <rect x="80" y="6" width="220" height="54" rx="10"/>
+                  <rect x="80" y="82" width="220" height="54" rx="10"/>
+                  <rect x="80" y="288" width="220" height="54" rx="10"/>
+                </g>
+                <g text-anchor="middle" font-weight="700" fill="#58258A" font-size="14">
+                  <text x="190" y="29">组织及人员同步</text>
+                  <text x="190" y="105">开发权限授权</text>
+                  <text x="190" y="311">员工自主开发</text>
+                </g>
+                <g text-anchor="middle" fill="#7B5A9E" font-size="11">
+                  <text x="190" y="47">与小鱼泡泡同步</text>
+                  <text x="190" y="123">按组织或个人授权</text>
+                  <text x="190" y="329">在授权范围内开展应用开发</text>
+                </g>
+                <!-- 判断：承诺书确认 -->
+                <polygon points="190,160 295,212 190,264 85,212" fill="#fff" stroke="#58258A" stroke-width="1.5"/>
+                <text x="190" y="207" text-anchor="middle" font-weight="700" fill="#58258A" font-size="14">承诺书确认</text>
+                <text x="190" y="225" text-anchor="middle" fill="#7B5A9E" font-size="11">明确使用规范及责任</text>
+                <!-- 分支：未确认 → 终止 -->
+                <g fill="none" stroke="#B9A8D6" stroke-width="1.5">
+                  <line x1="190" y1="60" x2="190" y2="80" marker-end="url(#arrP)"/>
+                  <line x1="190" y1="136" x2="190" y2="158" marker-end="url(#arrP)"/>
+                  <line x1="190" y1="264" x2="190" y2="286" marker-end="url(#arrP)"/>
+                  <line x1="295" y1="212" x2="316" y2="212" marker-end="url(#arrP)"/>
+                </g>
+                <text x="201" y="281" fill="#8B8494" font-size="10.5">是</text>
+                <text x="298" y="198" text-anchor="middle" fill="#8B8494" font-size="10.5">未确认</text>
+                <rect x="318" y="185" width="116" height="54" rx="10" fill="#FAFAFC" stroke="#C9C4D4" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <text x="376" y="208" text-anchor="middle" fill="#8B8494" font-size="12.5" font-weight="700">终止本次</text>
+                <text x="376" y="226" text-anchor="middle" fill="#8B8494" font-size="12.5" font-weight="700">开发操作</text>
+              </svg>
+            </div>
+          </div>
+          <!-- 右：人员离职与交接 -->
+          <div class="pm-panel or">
+            <div class="pm-head"><span class="dot"></span><b>人员离职与交接</b></div>
+            <div class="pm-body">
+              <svg viewBox="0 0 440 474" role="img" aria-label="人员离职与交接流程">
+                <defs>
+                  <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
+                  </marker>
+                </defs>
+                <g fill="#FFF1E5" stroke="#DD762A" stroke-width="1.5">
+                  <rect x="80" y="4" width="220" height="44" rx="10"/>
+                  <rect x="80" y="62" width="220" height="44" rx="10"/>
+                  <rect x="80" y="120" width="220" height="44" rx="10"/>
+                  <rect x="80" y="306" width="220" height="44" rx="10"/>
+                  <rect x="80" y="364" width="220" height="44" rx="10"/>
+                  <rect x="80" y="422" width="220" height="44" rx="10"/>
+                </g>
+                <g text-anchor="middle" font-weight="700" fill="#B45E1E" font-size="13">
+                  <text x="190" y="31">人员状态同步</text>
+                  <text x="190" y="89">识别离职人员</text>
+                  <text x="190" y="147">自动回收平台使用权限</text>
+                  <text x="190" y="333">通知平台管理员</text>
+                  <text x="190" y="391">应用责任转交</text>
+                  <text x="190" y="449">通知新负责人</text>
+                </g>
+                <!-- 判断：名下是否存在应用 -->
+                <polygon points="80,232 190,178 300,232 190,286" fill="#fff" stroke="#DD762A" stroke-width="1.5"/>
+                <text x="190" y="237" text-anchor="middle" font-weight="700" fill="#B45E1E" font-size="12.5">名下是否存在应用？</text>
+                <!-- 连线 -->
+                <g fill="none" stroke="#E0B48C" stroke-width="1.5">
+                  <line x1="190" y1="48" x2="190" y2="58" marker-end="url(#arrO)"/>
+                  <line x1="190" y1="106" x2="190" y2="116" marker-end="url(#arrO)"/>
+                  <line x1="190" y1="164" x2="190" y2="174" marker-end="url(#arrO)"/>
+                  <line x1="300" y1="232" x2="316" y2="232" marker-end="url(#arrO)"/>
+                  <line x1="190" y1="286" x2="190" y2="302" marker-end="url(#arrO)"/>
+                  <line x1="190" y1="350" x2="190" y2="360" marker-end="url(#arrO)"/>
+                  <line x1="190" y1="408" x2="190" y2="418" marker-end="url(#arrO)"/>
+                </g>
+                <text x="307" y="222" text-anchor="middle" fill="#8B8494" font-size="10.5">无应用</text>
+                <text x="201" y="300" fill="#8B8494" font-size="10.5">存在应用</text>
+                <rect x="318" y="208" width="118" height="48" rx="10" fill="#FAFAFC" stroke="#C9C4D4" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <text x="377" y="237" text-anchor="middle" fill="#8B8494" font-size="12.5" font-weight="700">结束交接流程</text>
+                <!-- 转交口径说明 -->
+                <line x1="300" y1="386" x2="316" y2="386" stroke="#E0B48C" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <rect x="318" y="350" width="118" height="72" rx="10" fill="#fff" stroke="#DD762A" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <g text-anchor="middle" fill="#B45E1E" font-size="10">
+                  <text x="377" y="370">转交后保留原</text>
+                  <text x="377" y="384">创建人信息</text>
+                  <text x="377" y="402">更新当前负责人</text>
+                  <text x="377" y="416">及所属组织</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="pm-rules">
+          <div class="prule"><b>权限可控</b><span>员工获得开发授权并完成承诺书确认后，方可开展应用开发。</span></div>
+          <div class="prule or"><b>责任可追溯</b><span>人员离职后回收平台使用权限，名下应用由管理员进行交接或处置，不自动下架、停用或删除。</span></div>
+        </div>
+      </section>
+
+      <!-- 第4页 应用管理 -->
+      <section class="page" id="page-3">
+        <div class="p-head">
+          <span class="idx">04</span><h2>应用管理</h2><div class="rule"></div>
+        </div>
+        <div class="goal"><b>管理目标</b>建立应用全生命周期管理机制，实现有序推广、持续维护、可控退出。</div>
+        <div class="am-wrap">
+          <div class="am-head">
+            <div class="am-h">① 应用建设</div>
+            <div class="am-h">② 发布与推广</div>
+            <div class="am-h">③ 应用维护</div>
+            <div class="am-h">④ 应用退出</div>
+          </div>
+          <div class="am-body-grid">
+            <!-- 阶段一+二：应用建设与发布推广 -->
+            <div class="am-main" style="grid-column:1/3;">
+              <svg viewBox="0 0 660 470" role="img" aria-label="应用建设与发布推广双泳道流程" style="width:100%;height:100%;" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <marker id="amA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#B9A8D6"/>
+                  </marker>
+                  <marker id="amO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
+                  </marker>
+                  <marker id="amG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#B9B3C6"/>
+                  </marker>
+                </defs>
+                <!-- 员工应用泳道（紫） -->
+                <rect x="0" y="2" width="540" height="250" rx="14" fill="#F2EDF9"/>
+                <rect x="10" y="24" width="96" height="52" rx="10" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                <text x="58" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">员工应用</text>
+                <text x="58" y="62" text-anchor="middle" font-size="9" fill="#7B5A9E">员工自主开发</text>
+                <line x1="106" y1="50" x2="122" y2="50" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <g fill="#fff" stroke="#58258A" stroke-width="1.4">
+                  <rect x="126" y="26" width="84" height="48" rx="9"/>
+                  <rect x="226" y="26" width="64" height="48" rx="9"/>
+                </g>
+                <rect x="306" y="26" width="92" height="48" rx="9" fill="#58258A"/>
+                <g text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">
+                  <text x="168" y="55">安全检查</text>
+                  <text x="258" y="55">发布</text>
+                </g>
+                <text x="352" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">个人使用</text>
+                <g stroke="#B9A8D6" stroke-width="1.5" fill="none">
+                  <line x1="210" y1="50" x2="222" y2="50" marker-end="url(#amA)"/>
+                  <line x1="290" y1="50" x2="302" y2="50" marker-end="url(#amA)"/>
+                </g>
+                <!-- 推广线 -->
+                <rect x="10" y="128" width="128" height="56" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                <text x="74" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#58258A">员工申请分享</text>
+                <text x="74" y="169" text-anchor="middle" font-size="12" font-weight="700" fill="#58258A">管理员主动推广</text>
+                <line x1="138" y1="156" x2="148" y2="156" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <rect x="152" y="132" width="84" height="48" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                <text x="194" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">安全检查</text>
+                <line x1="236" y1="156" x2="252" y2="156" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <polygon points="256,156 310,126 364,156 310,186" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                <text x="310" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">推广审核策略</text>
+                <path d="M344,144 L390,118" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <path d="M342,168 L390,196" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <text x="376" y="106" text-anchor="middle" font-size="10" fill="#8B8494">命中</text>
+                <text x="376" y="214" text-anchor="middle" font-size="10" fill="#8B8494">未命中</text>
+                <rect x="394" y="96" width="88" height="34" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                <text x="438" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#58258A">人工审核</text>
+                <rect x="394" y="182" width="88" height="34" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                <text x="438" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#58258A">免审通过</text>
+                <!-- 驳回 -->
+                <path d="M438,96 V82 H74 V124" fill="none" stroke="#B9B3C6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#amG)"/>
+                <text x="250" y="94" font-size="10" fill="#8B8494">驳回 · 调整后重新申请</text>
+                <!-- 汇合至应用市场 -->
+                <path d="M482,113 H510 V168 H544" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <text x="527" y="160" text-anchor="middle" font-size="9" fill="#58258A">审核通过</text>
+                <path d="M482,199 H510 V216 H544" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#amA)"/>
+                <rect x="548" y="150" width="104" height="84" rx="12" fill="#F2EDF9" stroke="#58258A" stroke-width="1.6"/>
+                <text x="600" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#58258A">应用市场</text>
+                <text x="600" y="200" text-anchor="middle" font-size="9.5" fill="#7B5A9E">授权范围内使用</text>
+                <text x="600" y="214" text-anchor="middle" font-size="9.5" fill="#7B5A9E">优质应用复用</text>
+                <!-- 平台应用泳道（橙） -->
+                <rect x="0" y="264" width="540" height="200" rx="14" fill="#FFF1E5"/>
+                <rect x="10" y="317" width="96" height="56" rx="10" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                <text x="58" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#B45E1E">平台应用</text>
+                <text x="58" y="351" text-anchor="middle" font-size="9" fill="#C08450">平台统一建设、</text>
+                <text x="58" y="363" text-anchor="middle" font-size="9" fill="#C08450">上传应用</text>
+                <line x1="106" y1="345" x2="122" y2="345" stroke="#E0B48C" stroke-width="1.5" marker-end="url(#amO)"/>
+                <g fill="#fff" stroke="#DD762A" stroke-width="1.4">
+                  <rect x="126" y="320" width="84" height="50" rx="9"/>
+                  <rect x="228" y="320" width="84" height="50" rx="9"/>
+                  <rect x="330" y="320" width="104" height="50" rx="9"/>
+                  <rect x="452" y="320" width="80" height="50" rx="9"/>
+                </g>
+                <g text-anchor="middle" font-size="13" font-weight="700" fill="#B45E1E">
+                  <text x="168" y="350">上传应用</text>
+                  <text x="270" y="350">安全检查</text>
+                  <text x="382" y="350">配置适用范围</text>
+                  <text x="492" y="350">发布上架</text>
+                </g>
+                <g stroke="#E0B48C" stroke-width="1.5" fill="none">
+                  <line x1="210" y1="345" x2="224" y2="345" marker-end="url(#amO)"/>
+                  <line x1="312" y1="345" x2="326" y2="345" marker-end="url(#amO)"/>
+                  <line x1="434" y1="345" x2="448" y2="345" marker-end="url(#amO)"/>
+                  <path d="M532,345 H575 V238" marker-end="url(#amO)"/>
+                </g>
+              </svg>
+            </div>
+            <!-- 阶段三：应用维护 -->
+            <div class="am-col">
+              <div class="am-card"><b>版本维护</b><span>应用更新 · 版本管理</span></div>
+              <div class="am-card"><b>维护情况</b><span>长期未使用 · 长期未更新</span></div>
+              <div class="am-card"><b>责任管理</b><span>负责人管理 · 应用转交</span></div>
+            </div>
+            <!-- 阶段四：应用退出 -->
+            <div class="am-col">
+              <div class="am-card orb"><b>下架</b><span>退出应用市场 · 可重新上架 · 不影响负责人个人使用</span></div>
+              <div class="am-card orb"><b>停用</b><span>禁止应用访问 · 可重新启用</span></div>
+              <div class="am-card orb"><b>删除</b><span>按规则删除应用</span></div>
+            </div>
+          </div>
+          <div class="am-tags">
+            <div class="am-tag"><b>推广可控</b><span>按策略审核 · 按范围使用</span></div>
+            <div class="am-tag or"><b>维护有责</b><span>责任明确 · 持续维护</span></div>
+            <div class="am-tag"><b>退出有序</b><span>下架 · 停用 · 删除</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第5页 资源管理 -->
+      <section class="page" id="page-4">
+        <div class="p-head">
+          <span class="idx">05</span><h2>资源管理</h2><div class="rule"></div>
+        </div>
+        <div class="goal"><b>管理目标</b>通过资源额度配置及并发控制，实现资源合理分配、消耗可控，保障平台稳定运行。</div>
+        <div class="pm-grid">
+          <!-- 左：资源额度管理（紫色闭环） -->
+          <div class="pm-panel">
+            <div class="pm-head"><span class="dot"></span><b>资源额度管理</b></div>
+            <div class="pm-body">
+              <svg viewBox="0 0 440 430" role="img" aria-label="资源额度管理闭环">
+                <defs>
+                  <marker id="rmP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#B9A8D6"/>
+                  </marker>
+                </defs>
+                <!-- 1 资源额度配置 -->
+                <rect x="90" y="4" width="260" height="50" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.5"/>
+                <text x="220" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">资源额度配置</text>
+                <text x="220" y="42" text-anchor="middle" font-size="10.5" fill="#7B5A9E">默认配置 · 批量配置 · 个性化调整</text>
+                <!-- 扇出到三维度 -->
+                <g fill="none" stroke="#B9A8D6" stroke-width="1.4">
+                  <path d="M220,54 V64 H74 V72" marker-end="url(#rmP)"/>
+                  <line x1="220" y1="54" x2="220" y2="72" marker-end="url(#rmP)"/>
+                  <path d="M220,64 H366 V72" marker-end="url(#rmP)"/>
+                </g>
+                <!-- 2 资源配置维度 -->
+                <g fill="#F2EDF9" stroke="#58258A" stroke-width="1.4">
+                  <rect x="8" y="76" width="132" height="56" rx="10"/>
+                  <rect x="154" y="76" width="132" height="56" rx="10"/>
+                  <rect x="300" y="76" width="132" height="56" rx="10"/>
+                </g>
+                <g text-anchor="middle" font-size="12.5" font-weight="700" fill="#58258A">
+                  <text x="74" y="100">应用数量</text>
+                  <text x="220" y="100">Token额度</text>
+                  <text x="366" y="100">存储空间</text>
+                </g>
+                <g text-anchor="middle" font-size="10" fill="#7B5A9E">
+                  <text x="74" y="118">控制应用创建规模</text>
+                  <text x="220" y="118">控制模型消耗</text>
+                  <text x="366" y="118">控制存储占用</text>
+                </g>
+                <!-- 汇合到统计 -->
+                <g fill="none" stroke="#B9A8D6" stroke-width="1.4">
+                  <path d="M74,132 V146 H214" marker-end="url(#rmP)"/>
+                  <line x1="220" y1="132" x2="220" y2="152" marker-end="url(#rmP)"/>
+                  <path d="M366,132 V146 H226" marker-end="url(#rmP)"/>
+                </g>
+                <!-- 3 资源使用与消耗统计 -->
+                <rect x="90" y="156" width="260" height="44" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.5"/>
+                <text x="220" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">资源使用与消耗统计</text>
+                <line x1="220" y1="200" x2="220" y2="210" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#rmP)"/>
+                <!-- 4 判断 -->
+                <polygon points="132,247 220,212 308,247 220,282" fill="#fff" stroke="#58258A" stroke-width="1.5"/>
+                <text x="220" y="251" text-anchor="middle" font-size="12" font-weight="700" fill="#58258A">判断资源使用情况</text>
+                <!-- 三分支 -->
+                <path d="M132,247 H60 V296" fill="none" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#rmP)"/>
+                <text x="92" y="240" font-size="10" fill="#8B8494">额度充足</text>
+                <line x1="220" y1="282" x2="220" y2="296" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#rmP)"/>
+                <text x="232" y="294" font-size="10" fill="#8B8494">接近额度上限</text>
+                <path d="M308,247 H380 V296" fill="none" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#rmP)"/>
+                <text x="348" y="240" text-anchor="end" font-size="10" fill="#8B8494">达到额度上限</text>
+                <rect x="18" y="300" width="84" height="36" rx="9" fill="#F7F6FA" stroke="#B9B3C6" stroke-width="1.3"/>
+                <text x="60" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#8B8494">正常使用</text>
+                <rect x="178" y="300" width="84" height="36" rx="9" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.4"/>
+                <text x="220" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#B45E1E">资源预警</text>
+                <rect x="338" y="300" width="84" height="36" rx="9" fill="#B45E1E"/>
+                <text x="380" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">使用限制</text>
+                <!-- 5 按需调整 -->
+                <line x1="220" y1="336" x2="220" y2="364" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#rmP)"/>
+                <path d="M380,336 V380 H354" fill="none" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#rmP)"/>
+                <rect x="90" y="368" width="260" height="46" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.5"/>
+                <text x="220" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">按需调整资源额度</text>
+                <text x="220" y="404" text-anchor="middle" font-size="10.5" fill="#7B5A9E">管理员根据实际情况调整</text>
+                <!-- 管理闭环回路 -->
+                <path d="M90,391 H36 V29 H86" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#rmP)"/>
+              </svg>
+            </div>
+          </div>
+          <!-- 右：并发控制（橙色） -->
+          <div class="pm-panel or">
+            <div class="pm-head"><span class="dot"></span><b>并发控制</b></div>
+            <div class="pm-body">
+              <svg viewBox="0 0 440 360" role="img" aria-label="并发控制流程">
+                <defs>
+                  <marker id="rmO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
+                  </marker>
+                </defs>
+                <!-- 双重管控机制 -->
+                <rect x="16" y="20" width="190" height="76" rx="10" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.5"/>
+                <text x="111" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#B45E1E">单应用并发控制</text>
+                <text x="111" y="72" text-anchor="middle" font-size="10.5" fill="#C08450">按应用适用人数划分档位</text>
+                <text x="111" y="88" text-anchor="middle" font-size="10.5" fill="#C08450">配置对应并发上限</text>
+                <rect x="234" y="20" width="190" height="76" rx="10" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.5"/>
+                <text x="329" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#B45E1E">全局并发控制</text>
+                <text x="329" y="72" text-anchor="middle" font-size="10.5" fill="#C08450">统一配置平台整体</text>
+                <text x="329" y="88" text-anchor="middle" font-size="10.5" fill="#C08450">并发上限</text>
+                <!-- 汇合至并发校验 -->
+                <path d="M111,96 L204,206" fill="none" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#rmO)"/>
+                <path d="M329,96 L236,206" fill="none" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#rmO)"/>
+                <rect x="158" y="136" width="124" height="30" rx="15" fill="#fff" stroke="#C9C4D4" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="220" y="155" text-anchor="middle" font-size="11" fill="#8B8494">应用访问过程</text>
+                <rect x="120" y="210" width="200" height="48" rx="10" fill="#fff" stroke="#DD762A" stroke-width="1.6"/>
+                <text x="220" y="239" text-anchor="middle" font-size="13" font-weight="700" fill="#B45E1E">应用访问并发校验</text>
+                <!-- 结果分支 -->
+                <path d="M220,258 V272 H120 V304" fill="none" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#rmO)"/>
+                <path d="M220,272 H320 V304" fill="none" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#rmO)"/>
+                <text x="152" y="292" text-anchor="middle" font-size="10.5" fill="#8B8494">满足并发限制</text>
+                <text x="292" y="292" text-anchor="middle" font-size="10.5" fill="#8B8494">超出并发上限</text>
+                <rect x="60" y="308" width="120" height="40" rx="9" fill="#F7F6FA" stroke="#B9B3C6" stroke-width="1.3"/>
+                <text x="120" y="333" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8B8494">正常访问</text>
+                <rect x="260" y="308" width="120" height="40" rx="9" fill="#B45E1E"/>
+                <text x="320" y="333" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">限制并发</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="am-tags">
+          <div class="am-tag"><b>分配合理</b></div>
+          <div class="am-tag or"><b>消耗可控</b></div>
+          <div class="am-tag"><b>运行稳定</b></div>
+        </div>
+      </section>
+
+      <!-- 第6页 安全管理 -->
+      <section class="page" id="page-5">
+        <div class="p-head">
+          <span class="idx">06</span><h2>安全管理</h2><div class="rule"></div>
+        </div>
+        <div class="goal"><b>管理目标</b>建立贯穿应用全生命周期的安全管控机制，保障员工在银行安全边界内开展AI应用创新。</div>
+        <div class="am-wrap">
+          <div class="sm-grid">
+            <div class="am-h">① 开发前安全准入</div>
+            <div class="am-h or">② 开发过程安全约束</div>
+            <div class="am-h or">③ 发布与分享安全检查</div>
+            <div class="am-h">④ 上线后安全治理</div>
+          </div>
+          <div class="sm-grid sm-body" style="flex:1;min-height:0;">
+            <!-- 阶段一：开发前安全准入 -->
+            <div class="sm-col">
+              <div class="am-card"><b>身份与开发权限校验</b></div>
+              <div class="am-card"><b>使用承诺书确认</b></div>
+              <div class="am-card"><b>输入内容及上传资料检查</b></div>
+            </div>
+            <!-- 阶段二：开发过程安全约束（AI开发围栏） -->
+            <div class="sm-col">
+              <div class="fence">
+                <span class="ftab">AI 开发围栏</span>
+                <div class="fk-grid">
+                  <div class="fk-chip">组件白名单</div>
+                  <div class="fk-chip">依赖及工具管控</div>
+                  <div class="fk-chip">代码安全约束</div>
+                  <div class="fk-chip">系统连接限制</div>
+                  <div class="fk-chip">内容与数据检查</div>
+                  <div class="fk-chip">开发测试环境隔离</div>
+                </div>
+              </div>
+            </div>
+            <!-- 阶段三：发布与分享安全检查 -->
+            <div class="sm-col">
+              <svg viewBox="0 0 330 296" role="img" aria-label="发布与分享安全检查流程" style="width:100%;">
+                <defs>
+                  <marker id="scO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
+                  </marker>
+                  <marker id="scG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#2E9E6B"/>
+                  </marker>
+                  <marker id="scR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#D64545"/>
+                  </marker>
+                </defs>
+                <rect x="60" y="6" width="210" height="34" rx="9" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.4"/>
+                <text x="165" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">发起发布／分享／版本更新</text>
+                <line x1="165" y1="40" x2="165" y2="54" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#scO)"/>
+                <rect x="60" y="58" width="210" height="34" rx="9" fill="#DD762A"/>
+                <text x="165" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">自动安全扫描</text>
+                <line x1="165" y1="92" x2="165" y2="100" stroke="#E0B48C" stroke-width="1.2"/>
+                <rect x="22" y="102" width="286" height="58" rx="10" fill="#FFF1E5" fill-opacity=".4" stroke="#E8C9AC" stroke-dasharray="3 3"/>
+                <g fill="#fff" stroke="#E0B48C" stroke-width="1">
+                  <rect x="68" y="110" width="58" height="20" rx="10"/>
+                  <rect x="136" y="110" width="58" height="20" rx="10"/>
+                  <rect x="204" y="110" width="58" height="20" rx="10"/>
+                  <rect x="87" y="136" width="88" height="20" rx="10"/>
+                  <rect x="185" y="136" width="58" height="20" rx="10"/>
+                </g>
+                <g text-anchor="middle" font-size="9.5" fill="#B45E1E">
+                  <text x="97" y="124">内容合规</text>
+                  <text x="165" y="124">数据安全</text>
+                  <text x="233" y="124">代码安全</text>
+                  <text x="131" y="150">组件及依赖安全</text>
+                  <text x="214" y="150">权限安全</text>
+                </g>
+                <line x1="165" y1="160" x2="165" y2="174" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#scO)"/>
+                <polygon points="95,206 165,178 235,206 165,234" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                <text x="165" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">是否全部检查通过？</text>
+                <path d="M203,217 L258,246" fill="none" stroke="#2E9E6B" stroke-width="1.4" marker-end="url(#scG)"/>
+                <path d="M127,217 L72,246" fill="none" stroke="#D64545" stroke-width="1.4" marker-end="url(#scR)"/>
+                <text x="246" y="226" text-anchor="middle" font-size="9.5" fill="#1F7A50">全部通过</text>
+                <text x="84" y="226" text-anchor="middle" font-size="9.5" fill="#C03A3A">任一项未通过</text>
+                <rect x="238" y="250" width="86" height="40" rx="9" fill="#E8F6EF" stroke="#2E9E6B" stroke-width="1.4"/>
+                <text x="281" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F7A50">允许进入发布</text>
+                <text x="281" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F7A50">或分享流程</text>
+                <rect x="6" y="250" width="92" height="40" rx="9" fill="#FDEDED" stroke="#D64545" stroke-width="1.4"/>
+                <text x="52" y="266" text-anchor="middle" font-size="9.8" font-weight="700" fill="#C03A3A">阻止本次操作</text>
+                <text x="52" y="280" text-anchor="middle" font-size="9.8" font-weight="700" fill="#C03A3A">修改后重新扫描</text>
+              </svg>
+            </div>
+            <!-- 阶段四：上线后安全治理 -->
+            <div class="sm-col">
+              <svg viewBox="0 0 256 212" role="img" aria-label="上线后安全治理闭环" style="width:100%;">
+                <defs>
+                  <marker id="gvP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#B9A8D6"/>
+                  </marker>
+                </defs>
+                <g fill="#F2EDF9" stroke="#58258A" stroke-width="1.4">
+                  <rect x="28" y="6" width="200" height="30" rx="9"/>
+                  <rect x="28" y="48" width="200" height="30" rx="9" fill="#FFF1E5" stroke="#DD762A"/>
+                  <rect x="28" y="90" width="200" height="30" rx="9"/>
+                  <rect x="28" y="132" width="200" height="30" rx="9"/>
+                  <rect x="28" y="174" width="200" height="30" rx="9"/>
+                </g>
+                <g text-anchor="middle" font-size="11.5" font-weight="700" fill="#58258A">
+                  <text x="128" y="26">持续安全检查</text>
+                  <text x="128" y="68" fill="#B45E1E">发现风险</text>
+                  <text x="128" y="110">通知负责人</text>
+                  <text x="128" y="152">风险整改</text>
+                  <text x="128" y="194">重新检查</text>
+                </g>
+                <g stroke="#B9A8D6" stroke-width="1.4" fill="none">
+                  <line x1="128" y1="36" x2="128" y2="44" marker-end="url(#gvP)"/>
+                  <line x1="128" y1="78" x2="128" y2="86" marker-end="url(#gvP)"/>
+                  <line x1="128" y1="120" x2="128" y2="128" marker-end="url(#gvP)"/>
+                  <line x1="128" y1="162" x2="128" y2="170" marker-end="url(#gvP)"/>
+                  <path d="M28,189 H14 V21 H24" marker-end="url(#gvP)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <!-- 全生命周期安全保障通栏 -->
+          <div class="lc-band">
+            <div class="lc-title"><b>全生命周期<br>安全保障</b></div>
+            <div class="lc-mod">
+              <b>数据防泄漏管控</b>
+              <div class="lc-chips">
+                <span class="lc-chip">敏感信息识别与脱敏</span>
+                <span class="lc-chip">身份认证与访问权限</span>
+                <span class="lc-chip">应用身份水印</span>
+                <span class="lc-chip">数据外发管控</span>
+              </div>
+            </div>
+            <div class="lc-mod">
+              <b>安全审计与追溯</b>
+              <div class="lc-chips">
+                <span class="lc-chip">操作记录</span>
+                <span class="lc-chip">安全扫描记录</span>
+                <span class="lc-chip">应用版本记录</span>
+              </div>
+            </div>
+          </div>
+          <div class="pm-rules">
+            <div class="prule"><b>安全准入</b><span>所有安全检查项全部通过方可进入发布或分享流程，任一项未通过即阻断本次操作。</span></div>
+            <div class="prule or"><b>变更复检</b><span>已发布应用修改后必须重新进行安全扫描，原有安全线上版本不受本次扫描失败影响。</span></div>
+          </div>
+          <div class="am-tags">
+            <div class="am-tag"><b>事前防范</b></div>
+            <div class="am-tag or"><b>事中控制</b></div>
+            <div class="am-tag"><b>事后治理</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第7页 运营监管 -->
+      <section class="page" id="page-6">
+        <div class="p-head">
+          <span class="idx">07</span><h2>运营监管</h2><div class="rule"></div>
+        </div>
+        <div class="goal"><b>管理目标</b>掌握平台运营情况，支撑管理决策，实现问题跟进与行为追溯。</div>
+        <div class="om-wrap">
+          <!-- 运营监管全景图 -->
+          <div class="rg-area">
+            <div class="rg-head"><b>监管事项</b><span></span><b>监管依据</b><span></span><b>管理措施</b></div>
+            <div class="rg-grid">
+              <div class="rg-item">平台参与情况</div>
+              <div class="rg-arr">→</div>
+              <div class="rg-base"><span>授权用户数</span><span>活跃创作者数</span></div>
+              <div class="rg-arr">→</div>
+              <div class="rg-act">评估平台参与情况，优化授权及推广策略</div>
+
+              <div class="rg-item">应用建设与使用</div>
+              <div class="rg-arr">→</div>
+              <div class="rg-base"><span>应用生成趋势</span><span>应用总量及状态分布</span><span>浏览次数、使用人数、分享次数</span></div>
+              <div class="rg-arr">→</div>
+              <div class="rg-act">识别优质应用，促进推广与复用</div>
+
+              <div class="rg-item">应用维护情况</div>
+              <div class="rg-arr">→</div>
+              <div class="rg-base"><span>长期未使用应用数</span><span>长期未更新应用数</span></div>
+              <div class="rg-arr">→</div>
+              <div class="rg-act">评估应用维护及退出</div>
+
+              <div class="rg-item">资源使用情况</div>
+              <div class="rg-arr">→</div>
+              <div class="rg-base"><span>Token消耗</span><span>存储空间使用情况</span></div>
+              <div class="rg-arr">→</div>
+              <div class="rg-act">评估资源使用情况，合理调整资源配置</div>
+
+              <div class="rg-item">安全运行情况</div>
+              <div class="rg-arr">→</div>
+              <div class="rg-base"><span>应扫描应用数 · 风险应用数 · 扫描异常数</span><span>安全问题类别分布</span></div>
+              <div class="rg-arr">→</div>
+              <div class="rg-act">跟进安全整改与问题处置</div>
+            </div>
+          </div>
+          <!-- 运营监管保障 -->
+          <div class="om-cap"><b>运营监管保障</b></div>
+          <div class="om-l3">
+            <div class="om-box"><b>消息通知</b>
+              <div class="om-chips">
+                <span class="om-chip">审核通知</span>
+                <span class="om-chip">安全提醒</span>
+                <span class="om-chip">资源预警</span>
+                <span class="om-chip">应用交接</span>
+              </div>
+            </div>
+            <div class="om-box or"><b>日志审计</b>
+              <div class="om-chips">
+                <span class="om-chip or">平台使用日志</span>
+                <span class="om-chip or">智能体日志</span>
+              </div>
+            </div>
+          </div>
+          <div class="am-tags">
+            <div class="am-tag"><b>运营可视</b></div>
+            <div class="am-tag or"><b>问题可管</b></div>
+            <div class="am-tag"><b>行为可溯</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部控制条 -->
+      <div class="footbar">
+        <div class="pg-ind"><b id="pgNow">01</b> / <span id="pgTotal">07</span></div>
+        <div class="ctrl">
+          <button class="btn" id="btnPrev">← 上一页</button>
+          <button class="btn" id="btnNext">下一页 →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var pages = document.querySelectorAll('.page');
+  var items = document.querySelectorAll('.nav-item');
+  var cur = 0;
+  var total = pages.length;
+
+  document.getElementById('pgTotal').textContent = String(total).padStart(2,'0');
+
+  function render(){
+    pages.forEach(function(p,i){ p.classList.toggle('show', i===cur); });
+    items.forEach(function(it){ it.classList.toggle('active', +it.dataset.page===cur); });
+    document.getElementById('pgNow').textContent = String(cur+1).padStart(2,'0');
+    document.getElementById('btnPrev').disabled = (cur===0);
+    document.getElementById('btnNext').disabled = (cur===total-1);
+  }
+  window.gotoPage = function(i){
+    if(i<0||i>=total) return;
+    cur = i; render();
+  };
+  window.stepPage = function(d){ gotoPage(cur+d); };
+
+  items.forEach(function(it){
+    it.addEventListener('click', function(){ gotoPage(+it.dataset.page); });
+  });
+  document.getElementById('btnPrev').addEventListener('click', function(){ stepPage(-1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ stepPage(1); });
+
+  var btnSide = document.getElementById('btnSide');
+  btnSide.addEventListener('click', function(){
+    document.getElementById('app').classList.toggle('no-side');
+    btnSide.textContent = document.getElementById('app').classList.contains('no-side') ? '›' : '‹';
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); stepPage(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); stepPage(-1); }
+    else if(e.key==='Home'){ gotoPage(0); }
+    else if(e.key==='End'){ gotoPage(total-1); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
 
