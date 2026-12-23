@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>泰隆银行 · 模板预览中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fb;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ---------- 左侧目录 ---------- */
+        .sidebar {
+            width: 280px;
+            background: #ffffff;
+            border-right: 1px solid #e9eef3;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+            z-index: 10;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px 16px;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #0b1f3b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-header h2 i { color: #2a6df4; font-size: 1.5rem; }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: #6b7a8f;
+            margin-top: 6px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        .menu-list {
+            flex: 1;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: transparent;
+            color: #1e2b3c;
+            font-size: 0.98rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+            border: none;
+            text-align: left;
+            width: 100%;
+            font-family: inherit;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            position: relative;
+        }
+
+        .menu-item i {
+            width: 22px;
+            font-size: 1.1rem;
+            color: #68778d;
+            transition: color 0.15s;
+            text-align: center;
+        }
+
+        .menu-item .menu-label { flex: 1; }
+
+        .menu-item.active {
+            background: #eef4fe;
+            color: #1d4ed8;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(42, 109, 244, 0.08);
+        }
+
+        .menu-item.active i { color: #2a6df4; }
+
+        .menu-item:hover:not(.active) {
+            background: #f8fafd;
+            color: #0b1f3b;
+        }
+
+        .menu-item:hover:not(.active) i { color: #2a6df4; }
+
+        .menu-footer {
+            padding: 16px 20px 20px;
+            border-top: 1px solid #eef2f6;
+            font-size: 0.7rem;
+            color: #9aa8b9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-footer i { color: #b2bfd0; }
+
+        /* ---------- 右侧预览区 ---------- */
+        .preview-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: #f5f7fb;
+        }
+
+        .preview-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: #ffffff;
+            border-bottom: 1px solid #e9eef3;
+            min-height: 64px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+
+        .current-file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .current-file-info .badge {
+            background: #eef4fe;
+            color: #2a6df4;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 30px;
+            letter-spacing: 0.2px;
+        }
+
+        .current-file-info .filename {
+            font-weight: 500;
+            color: #1e2b3c;
+            font-size: 0.95rem;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-toggle-btn {
+            background: #ffffff;
+            border: 1px solid #d9e2ec;
+            color: #1e2b3c;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            font-family: inherit;
+        }
+
+        .mobile-toggle-btn i { font-size: 1rem; color: #6b7a8f; }
+
+        .mobile-toggle-btn:hover {
+            background: #f8fafd;
+            border-color: #b8c9dd;
+        }
+
+        .mobile-toggle-btn.active {
+            background: #2a6df4;
+            border-color: #2a6df4;
+            color: white;
+        }
+
+        .mobile-toggle-btn.active i { color: white; }
+
+        .open-new-tab {
+            background: transparent;
+            border: 1px solid #d9e2ec;
+            color: #1e2b3c;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .open-new-tab i { font-size: 0.8rem; color: #6b7a8f; }
+
+        .open-new-tab:hover {
+            background: #f8fafd;
+            border-color: #b8c9dd;
+        }
+
+        .preview-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: auto;
+            background: #f5f7fb;
+            transition: all 0.2s;
+        }
+
+        .iframe-wrapper {
+            width: 100%;
+            height: 100%;
+            max-width: 1400px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid #e2eaf1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            background: #ffffff;
+            flex: 1;
+        }
+
+        .preview-container.mobile-mode { padding: 16px; }
+
+        .preview-container.mobile-mode .iframe-wrapper {
+            max-width: 420px;
+            width: 100%;
+            height: 100%;
+            max-height: 780px;
+            border-radius: 28px;
+            border: 8px solid #1e2b3c;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 8px 20px rgba(0, 0, 0, 0.1);
+            background: #1e2b3c;
+            padding: 6px;
+            margin: 0 auto;
+        }
+
+        .preview-container.mobile-mode .iframe-wrapper iframe {
+            border-radius: 22px;
+            background: #ffffff;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar { width: 220px; }
+            .sidebar-header h2 { font-size: 1.1rem; }
+            .menu-item { padding: 10px 12px; font-size: 0.9rem; }
+            .preview-toolbar { padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+            .mobile-toggle-btn, .open-new-tab { padding: 6px 12px; font-size: 0.8rem; }
+            .preview-container { padding: 12px; }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar { width: 180px; }
+            .sidebar-header h2 i { display: none; }
+            .menu-item i { width: 18px; font-size: 1rem; }
+            .current-file-info .filename { font-size: 0.85rem; }
+        }
+
+        .fa, .fas, .far { pointer-events: none; }
+
+        .sidebar::-webkit-scrollbar,
+        .preview-container::-webkit-scrollbar { width: 5px; height: 5px; }
+
+        .sidebar::-webkit-scrollbar-track,
+        .preview-container::-webkit-scrollbar-track { background: #eef2f6; }
+
+        .sidebar::-webkit-scrollbar-thumb,
+        .preview-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-bank"></i> 泰隆银行</h2>
+            <p>模板预览 · 在线演示</p>
+        </div>
+        <div class="menu-list" id="menuList">
+            <!-- 相对路径，因为 preview.html 就在泰隆银行目录内 -->
+            <button class="menu-item active" data-path="./项目任务跟踪V1.0.html" data-name="项目任务跟踪">
+                <i class="fas fa-tasks"></i>
+                <span class="menu-label">项目任务跟踪</span>
+            </button>
+            <button class="menu-item" data-path="./客户回访管理V1.0.html" data-name="客户回访管理">
+                <i class="fas fa-headset"></i>
+                <span class="menu-label">客户回访管理</span>
+            </button>
+            <button class="menu-item" data-path="./贷款申请资料核验V1.0.html" data-name="贷款申请资料核验">
+                <i class="fas fa-file-invoice"></i>
+                <span class="menu-label">贷款申请资料核验</span>
+            </button>
+            <button class="menu-item" data-path="./个人业务经营看板V1.0.html" data-name="个人业务经营看板">
+                <i class="fas fa-chart-pie"></i>
+                <span class="menu-label">个人业务经营看板</span>
+            </button>
+        </div>
+        <div class="menu-footer">
+            <span><i class="fas fa-code-branch"></i> v1.0</span>
+            <span><i class="fas fa-mouse-pointer"></i> 点击切换</span>
+        </div>
+    </aside>
+
+    <main class="preview-area">
+        <div class="preview-toolbar">
+            <div class="current-file-info">
+                <span class="badge">预览中</span>
+                <span class="filename" id="currentFileName">项目任务跟踪V1.0.html</span>
+            </div>
+            <div class="toolbar-actions">
+                <button class="mobile-toggle-btn" id="mobileToggleBtn">
+                    <i class="fas fa-mobile-alt"></i> 移动端预览
+                </button>
+                <a class="open-new-tab" id="openNewTabBtn" href="./项目任务跟踪V1.0.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-external-link-alt"></i> 新标签打开
+                </a>
+            </div>
+        </div>
+
+        <div class="preview-container" id="previewContainer">
+            <div class="iframe-wrapper" id="iframeWrapper">
+                <iframe id="previewIframe" src="./项目任务跟踪V1.0.html" title="模板预览" loading="lazy"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            const previewIframe = document.getElementById('previewIframe');
+            const currentFileName = document.getElementById('currentFileName');
+            const openNewTabBtn = document.getElementById('openNewTabBtn');
+            const mobileToggleBtn = document.getElementById('mobileToggleBtn');
+            const previewContainer = document.getElementById('previewContainer');
+
+            let isMobileMode = false;
+
+            function updatePreview(path, displayName) {
+                previewIframe.src = path;
+                const fileName = path.split('/').pop() || displayName + 'V1.0.html';
+                currentFileName.textContent = fileName;
+                openNewTabBtn.href = path;
+                document.title = `泰隆银行 · ${displayName}预览`;
+            }
+
+            function setActiveMenu(index) {
+                menuItems.forEach((item, i) => {
+                    item.classList.toggle('active', i === index);
+                });
+            }
+
+            function handleMenuClick(e) {
+                const btn = e.currentTarget;
+                const path = btn.getAttribute('data-path');
+                const name = btn.getAttribute('data-name');
+                const index = Array.from(menuItems).indexOf(btn);
+                setActiveMenu(index);
+                updatePreview(path, name);
+            }
+
+            menuItems.forEach(item => item.addEventListener('click', handleMenuClick));
+
+            mobileToggleBtn.addEventListener('click', function() {
+                isMobileMode = !isMobileMode;
+                if (isMobileMode) {
+                    previewContainer.classList.add('mobile-mode');
+                    mobileToggleBtn.classList.add('active');
+                    mobileToggleBtn.innerHTML = '<i class="fas fa-desktop"></i> 桌面端预览';
+                } else {
+                    previewContainer.classList.remove('mobile-mode');
+                    mobileToggleBtn.classList.remove('active');
+                    mobileToggleBtn.innerHTML = '<i class="fas fa-mobile-alt"></i> 移动端预览';
+                }
+            });
+
+            // 初始化同步
+            const firstItem = menuItems[0];
+            if (firstItem) {
+                const initPath = firstItem.getAttribute('data-path');
+                const initName = firstItem.getAttribute('data-name');
+                if (previewIframe.src !== initPath) {
+                    updatePreview(initPath, initName);
+                }
+                openNewTabBtn.href = initPath;
+                currentFileName.textContent = initPath.split('/').pop() || '项目任务跟踪V1.0.html';
+                document.title = `泰隆银行 · ${initName}预览`;
+            }
+
+            previewIframe.addEventListener('load', function() {
+                console.log('iframe loaded:', previewIframe.src);
+            });
+        })();
+    </script>
+</body>
+</html>
