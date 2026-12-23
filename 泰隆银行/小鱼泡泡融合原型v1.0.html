@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小鱼泡泡×AI应用创新平台融合原型v1.1</title>
+<title>小鱼泡泡×AI应用创新平台融合原型V2.1</title>
 <style>
 /* ============ 全局变量（品牌主色 #3369FF） ============ */
 :root{
@@ -390,38 +390,58 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 <div class="desktop">
 <div class="xy-window">
   <div class="xy-titlebar">
-    <div class="xy-titlebar-tab on" id="winTabChat" onclick="activateChatTab()"><span class="t-dot">🐟</span>小鱼Chat<span class="t-close" title="关闭标签">×</span></div>
-    <div id="winTabs" style="display:flex"></div>
-    <div class="xy-titlebar-right"><span title="语言">🌐</span><span title="更多">⋯</span><span title="最小化">—</span><span title="最大化">□</span><span class="t-close2" title="关闭">×</span></div>
+    <div class="tb-user" onclick="showToast('状态功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="在线状态">
+      <span class="tb-avatar">唯</span>
+      <span class="tb-status"></span>
+    </div>
+    <div class="tb-search">
+      <svg class="tb-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input placeholder="搜索(Ctrl+F)" onkeydown="if(event.key==='Enter')event.preventDefault()">
+    </div>
+    <div class="tb-add" onclick="showToast('新建功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="新建">＋</div>
+    <div class="tb-right">
+      <span class="tb-logo" title="小鱼泡泡"><span class="tb-logo-ico">🐟</span><span class="tb-logo-txt">小鱼泡泡</span></span>
+      <span title="最小化" onclick="showToast('窗口控制为客户端模拟','info')">—</span>
+      <span title="最大化" onclick="showToast('窗口控制为客户端模拟','info')">□</span>
+      <span class="t-close2" title="关闭" onclick="showToast('窗口控制为客户端模拟','info')">×</span>
+    </div>
   </div>
   <div class="xy-body">
-    <!-- 最左图标导航 -->
+    <!-- 最左图标导航：上=消息/工作台/收藏/应用/更多，下=应用消息通知/帮助中心/小程序/反馈 -->
     <div class="xy-rail">
-      <div class="xy-avatar" title="小鱼Chat">🐟</div>
-      <div class="xy-rail-item active" data-nav="chat" onclick="railGo('chat')">
+      <div class="xy-rail-item active" data-nav="chat" onclick="railGo('chat')" title="消息">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>对话</span>
+        <span>消息</span>
       </div>
-      <div class="xy-rail-item" onclick="showToast('收藏功能保持小鱼Chat现状，本轮不调整','info')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <div class="xy-rail-item" onclick="showToast('工作台功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="工作台">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+        <span>工作台</span>
+      </div>
+      <div class="xy-rail-item" onclick="showToast('收藏功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg>
         <span>收藏</span>
       </div>
-      <div class="xy-rail-item" data-nav="apps" onclick="railGo('apps')">
+      <div class="xy-rail-item" data-nav="apps" onclick="railGo('apps')" title="应用">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
         <span>应用</span>
       </div>
+      <div class="xy-rail-item" onclick="showToast('更多功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="更多">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+        <span>更多</span>
+      </div>
       <div class="xy-rail-spacer"></div>
-      <div class="xy-rail-item" id="resRailBtn" onclick="toggleResPanel()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V6M19 20v-11"/><path d="M3 20h18"/></svg>
-        <span>资源</span>
+      <div class="xy-rail-item rail-ico-only rail-tip" id="msgRailBtn" onclick="toggleMsgPanel()" data-tip="应用消息通知">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="msg-badge" id="msgBadge" style="display:none"></span>
       </div>
-      <div class="xy-rail-item" onclick="openHelpTab()">
+      <div class="xy-rail-item rail-ico-only rail-tip" onclick="openHelp()" data-tip="代码开发帮助中心">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg>
-        <span>帮助</span>
       </div>
-      <div class="xy-rail-item" onclick="showToast('反馈功能保持小鱼Chat现状，本轮不调整','info')">
+      <div class="xy-rail-item rail-ico-only rail-tip" onclick="showToast('小程序功能保持小鱼泡泡客户端现状，本轮不调整','info')" data-tip="小程序">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10.5 18h3"/></svg>
+      </div>
+      <div class="xy-rail-item rail-ico-only rail-tip" onclick="showToast('反馈功能保持小鱼泡泡客户端现状，本轮不调整','info')" data-tip="反馈">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-        <span>反馈</span>
       </div>
     </div>
     <!-- 历史记录栏 / 应用列表栏（JS渲染） -->
@@ -430,12 +450,26 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
     <div class="xy-main">
       <div class="xy-main-top">
         <div class="xy-side-expand" id="sideExpandBtn" onclick="toggleSide()" title="展开侧边栏">☰</div>
-        <div class="xy-main-title">小鱼Chat</div>
+        <div class="xy-asst">
+          <span class="asst-avatar" id="asstTopAvatar">🐟</span>
+          <span class="asst-name" id="asstTopName">唯安的智能助手</span>
+        </div>
         <div class="xy-main-right">
           <button class="xy-app-btn" onclick="openDrawer()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
             应用
           </button>
+          <button class="xy-app-btn" onclick="showToast('专家功能仅作入口模拟，本轮不调整','info')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+            专家
+          </button>
+          <button class="xy-app-btn" onclick="showToast('技能功能仅作入口模拟，本轮不调整','info')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 11-14h-8z"/></svg>
+            技能
+          </button>
+          <span class="top-set" onclick="openSetDrawer()" title="设置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
         </div>
       </div>
       <div class="xy-content" id="xyContent"></div>
@@ -446,6 +480,18 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
   <!-- 帮助中心Tab页面 -->
   <div class="help-tab-page" id="helpTabPage" style="display:none"></div>
 </div>
+</div>
+
+<!-- 消息通知浮层 -->
+<div class="msg-mask" id="msgMask" onclick="closeMsgPanel()">
+  <div class="msg-pop" onclick="event.stopPropagation()">
+    <div class="msg-head">
+      <span class="msg-title">消息通知</span>
+      <div class="msg-foot" id="msgFoot"></div>
+      <span class="dw-close" onclick="closeMsgPanel()">×</span>
+    </div>
+    <div class="msg-list" id="msgList"></div>
+  </div>
 </div>
 
 <!-- 应用抽屉 -->
@@ -464,11 +510,19 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
   </div>
 </div>
 
-<!-- 资源使用浮层 -->
-<div class="res-panel" id="resPanel"></div>
-
 <!-- 分享记录详情抽屉 -->
 <div class="rec-drawer-mask" id="recDrawerMask" onclick="closeRecordDrawer()"><div class="rec-drawer" onclick="event.stopPropagation()" id="recDrawerBody"></div></div>
+
+<!-- 设置抽屉（专属助手设置 + 资源使用） -->
+<div class="set-mask" id="setMask" onclick="closeSetDrawerByMask(event)">
+  <div class="set-drawer" onclick="event.stopPropagation()">
+    <div class="set-head">
+      <div class="set-title">设置</div>
+      <div class="set-close" onclick="closeSetDrawer()">×</div>
+    </div>
+    <div class="set-body" id="setBody"></div>
+  </div>
+</div>
 
 <!-- 卡片更多操作 -->
 <div class="card-menu" id="cardMenu"></div>
@@ -497,16 +551,16 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 <!-- 承诺书签署弹窗（沿用原平台） -->
 <div class="modal-mask" id="pledgeMask" style="z-index:1700">
   <div class="modal" style="width:560px">
-    <div class="modal-head"><div class="modal-title">AI应用平台使用承诺书</div></div>
+    <div class="modal-head"><div class="modal-title" id="pledgeTitle">AI应用平台使用承诺书</div></div>
     <div class="modal-body">
-      <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:10px" id="pledgeLead">为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。</div>
       <div class="pledge-body" id="pledgeBody" onscroll="pledgeScrolled()">
         <div class="pledge-sec"><div class="pledge-sec-title">一、平台使用规范</div><p>承诺遵守平台各项管理制度与操作流程，仅在授权范围内创建、修改和使用应用，不利用平台从事任何违法违规活动，不妨碍其他用户的正常使用。</p></div>
         <div class="pledge-sec"><div class="pledge-sec-title">二、数据安全要求</div><p>不违规上传、存储或传播涉密及敏感数据；涉及客户信息的应用须遵循行内数据安全与脱敏规范，确保数据采集、存储和使用环节合法合规。</p></div>
         <div class="pledge-sec"><div class="pledge-sec-title">三、应用开发与使用要求</div><p>对 AI 生成的内容自行完成检查与验证，确保应用功能符合业务预期；不发布未经确认的应用，不对生成结果进行违规二次传播。</p></div>
         <div class="pledge-sec"><div class="pledge-sec-title">四、用户责任与义务</div><p>对所创建应用的内容及使用承担相应管理责任；应用的分享与推广严格遵守行内管理要求，未经批准不对范围外人员开放使用。</p></div>
       </div>
-      <label class="notice-check" style="margin-top:12px"><input type="checkbox" id="pledgeAgree" disabled onchange="document.getElementById('pledgeOkBtn').disabled=!this.checked">我已阅读并同意以上承诺书内容</label>
+      <label class="notice-check" style="margin-top:12px"><input type="checkbox" id="pledgeAgree" disabled onchange="document.getElementById('pledgeOkBtn').disabled=!this.checked"><span id="pledgeAgreeTxt">我已阅读并同意以上承诺书内容</span></label>
       <div style="font-size:11px;color:var(--text-4);margin-top:4px" id="pledgeHint">请阅读至承诺书底部后勾选确认。</div>
     </div>
     <div class="modal-foot">
@@ -576,8 +630,8 @@ function displayStatus(a){
 }
 const SHARE_CLS={'审核中':'tag-warning','分享中':'tag-success','审核驳回':'tag-danger','已下架':'tag-gray'};
 const TYPE_TAG_CLS={pc:'rec-type-pc',mini:'rec-type-mini',h5:'rec-type-h5'};
-const TYPE_LABEL={pc:'PC',mini:'小程序',h5:'H5'};
-const TYPE_FULL={pc:'PC应用',mini:'小程序应用',h5:'H5应用'};
+const TYPE_LABEL={pc:'PC端网页',mini:'泡泡小程序',h5:'移动端网页'};
+const TYPE_FULL={pc:'PC端网页',mini:'泡泡小程序',h5:'移动端网页'};
 const STATUS_CLS={'草稿':'tag-gray','已发布':'tag-success','已停用':'tag-gray'};
 const COVER_PRESETS=[
   {icon:'📊',bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)'},
@@ -635,20 +689,20 @@ const SHARE_RECORDS=[
 const DEV_SESSIONS=[
   {id:'DS-001',title:'贷款资料核验工具',appId:'APP-011',status:'published',type:'pc',createdAt:'2026-12-17 09:50',updatedAt:'2026-12-17 10:20',msgs:[
     {role:'user',text:'做一个贷款资料核验工具，客户经理上传贷款申请资料后自动核验完整性和缺失项'},
-    {role:'bot',text:'已生成「贷款资料核验工具」需求说明书，确认后点击立即生成。',specKey:'survey',specDev:'PC应用'},
+    {role:'bot',text:'已生成「贷款资料核验工具」需求说明书，确认后点击立即生成。',specKey:'survey',specDev:'PC端网页'},
     {role:'bot',genBtn:true},
-    {role:'bot',text:'「贷款资料核验工具」（PC应用）已生成完成，已自动保存为草稿。可以在画布中查看效果，也可以继续提出修改需求。'}]},
+    {role:'bot',text:'「贷款资料核验工具」（PC端网页）已生成完成，已自动保存为草稿。可以在画布中查看效果，也可以继续提出修改需求。'}]},
   {id:'DS-002',title:'客户分群策略管理',appId:'APP-012',status:'published',type:'pc',createdAt:'2026-12-17 09:00',updatedAt:'2026-12-17 09:35',msgs:[
     {role:'user',text:'做一个客户分群管理工具，支持按资产、行为等维度配置分群策略'},
-    {role:'bot',text:'已生成「客户分群策略管理」需求说明书，确认后点击立即生成。',specKey:'finance',specDev:'PC应用'},
+    {role:'bot',text:'已生成「客户分群策略管理」需求说明书，确认后点击立即生成。',specKey:'finance',specDev:'PC端网页'},
     {role:'bot',genBtn:true},
-    {role:'bot',text:'「客户分群策略管理」（PC应用）已生成完成，已自动保存为草稿。可以在画布中查看效果，也可以继续提出修改需求。'}]},
-  {id:'DS-004',title:'个人业绩分析看板',appId:null,status:'analysis',type:'pc',sharedAppId:'APP-001',createdAt:'2026-12-17 11:05',updatedAt:'2026-12-17 11:06',msgs:[
+    {role:'bot',text:'「客户分群策略管理」（PC端网页）已生成完成，已自动保存为草稿。可以在画布中查看效果，也可以继续提出修改需求。'}]},
+  {id:'DS-004',title:'个人业绩分析看板',appId:null,status:'analysis',type:'pc',createdAt:'2026-12-17 11:05',updatedAt:'2026-12-17 11:06',msgs:[
     {role:'user',text:'做一个个人业绩分析看板，展示存款、理财、贷款等业绩指标完成情况和排名'},
     {role:'bot',text:'正在分析你的需求，请稍候…',thinking:true}]},
   {id:'DS-003',title:'营销活动报名',appId:'APP-001',status:'published',type:'mini',createdAt:'2026-12-16 15:30',updatedAt:'2026-12-16 16:40',msgs:[
     {role:'user',text:'做一个营销活动报名小程序，支持在线报名和现场扫码签到'},
-    {role:'bot',text:'已生成「营销活动报名」需求说明书，确认后点击立即生成。',specKey:'event',specDev:'小程序应用'},
+    {role:'bot',text:'已生成「营销活动报名」需求说明书，确认后点击立即生成。',specKey:'event',specDev:'泡泡小程序'},
     {role:'bot',genBtn:true},
     {role:'bot',text:'应用已生成完成，并自动保存为草稿。你可以在画布中查看效果，或继续提出修改需求。'},{role:'bot',text:'应用已发布，可通过左侧应用列表直接使用。'}]}
 ];
@@ -840,7 +894,7 @@ let STATE = {
   thinking:false, optimize:false,
   chatMsgs:[],            // {role, text}
   sideCollapsed:false, histTab:'chat',
-  drawerOpen:false, drawerTab:'my', myTab:'list',
+  drawerOpen:false, drawerTab:'my', myTab:'list', msgOpen:false, runFrom:'apps',
   filterType:'all', statusFilter:'all', shareFilter:'all', searchKw:'',
   marketKw:'', marketType:'all', marketCat:'all',
   recKw:'', recType:'all', recAudit:'all', recFrom:'', recTo:'', viewRecId:null,
@@ -946,7 +1000,7 @@ function setMode(m){
   const prev=$('#chatInput')?$('#chatInput').value:STATE.inputVal;
   STATE.mode=m;
   if(m==='code'&&(!prev||!prev.trim())){
-    const TPL={pc:'生成一个客户拜访管理PC应用，支持拜访信息登记与拜访数据统计',mini:'生成一个营销活动报名小程序，支持在线报名与现场扫码签到',h5:'生成一个客户满意度调查H5应用，支持问卷创建与结果统计'};
+    const TPL={pc:'生成一个客户拜访管理PC端网页应用，支持拜访信息登记与拜访数据统计',mini:'生成一个营销活动报名泡泡小程序，支持在线报名与现场扫码签到',h5:'生成一个客户满意度调查移动端网页应用，支持问卷创建与结果统计'};
     STATE.inputVal=TPL[STATE.codeType]||'';
     STATE.inputAuto=true;
   }else{
@@ -964,9 +1018,9 @@ function setCodeType(t){
   /* 系统内置模板句跟随应用类型切换；用户已键入的内容不覆盖 */
   if(STATE.inputAuto||!cur.trim()){
     const TPL={
-      pc:'生成一个客户拜访管理PC应用，支持拜访信息登记与拜访数据统计',
-      mini:'生成一个营销活动报名小程序，支持在线报名与现场扫码签到',
-      h5:'生成一个客户满意度调查H5应用，支持问卷创建与结果统计'
+      pc:'生成一个客户拜访管理PC端网页应用，支持拜访信息登记与拜访数据统计',
+      mini:'生成一个营销活动报名泡泡小程序，支持在线报名与现场扫码签到',
+      h5:'生成一个客户满意度调查移动端网页应用，支持问卷创建与结果统计'
     };
     STATE.inputVal=TPL[t]||'';
     STATE.inputAuto=true;
@@ -991,22 +1045,25 @@ function closeDrawerByMask(e){
   if(e.target===e.currentTarget) closeDrawer();
 }
 function setDrawerTab(t){
-  STATE.drawerTab=t;
   if(t==='my') STATE.myTab='list';
+  STATE.drawerTab=t;
   renderDrawer();
 }
 function renderDrawer(){
   document.querySelectorAll('.dw-tab').forEach(e=>e.classList.toggle('on',e.dataset.t===STATE.drawerTab));
   const fx=$('#dwFixed'),body=$('#dwBody');
-  if(STATE.drawerTab==='my'){
+  if(STATE.drawerTab!=='market'){
     if(STATE.myTab==='records'){
-      fx.innerHTML=myTabsHtml()+recordsToolbarHtml();
+    fx.innerHTML=myTabsHtml()+recordsToolbarHtml();
       body.innerHTML=`<div style="overflow-x:auto"><table class="table rec-table"><thead><tr><th style="width:170px">应用名称</th><th>分享范围</th><th style="width:130px">申请时间</th><th style="width:100px">审核状态</th><th style="width:130px">审核时间</th><th style="width:110px">操作</th></tr></thead><tbody>${renderRecRows()}</tbody></table></div>`;
-    }else{
+    }else if(STATE.myTab==='board'){
+    fx.innerHTML=myTabsHtml();
+    body.innerHTML=boardHtml();
+  }else{
       fx.innerHTML=myTabsHtml()+`
         <div class="dw-toolbar">
           <div class="dw-filter" style="margin-left:auto"><select onchange="setProjFilter(this.value)">
-            ${[['all','全部类型'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.filterType===v?'selected':''}>${l}</option>`).join('')}
+            ${[['all','全部类型'],['pc','PC端网页'],['mini','泡泡小程序'],['h5','移动端网页']].map(([v,l])=>`<option value="${v}" ${STATE.filterType===v?'selected':''}>${l}</option>`).join('')}
           </select></div>
           <div class="dw-filter"><select onchange="setStatusFilter(this.value)">
             ${[['all','应用状态'],['草稿','草稿'],['已发布','已发布'],['已停用','已停用']].map(([v,l])=>`<option value="${v}" ${STATE.statusFilter===v?'selected':''}>${l}</option>`).join('')}
@@ -1016,13 +1073,13 @@ function renderDrawer(){
           </select></div>
           <div class="dw-search"><span class="s-ico">🔍</span><input placeholder="搜索应用名称" value="${esc(STATE.searchKw)}" data-sk="searchKw" oninput="skInput(this)" oncompositionstart="skComp(this,false)" oncompositionend="skComp(this,true)"></div>
         </div>`;
-      body.innerHTML=`<div class="dw-grid">${renderProjGrid()}</div>`;
+    body.innerHTML=`<div class="dw-grid">${renderProjGrid()}</div>`;
     }
   }else{
     fx.innerHTML=`
       <div class="dw-toolbar" style="justify-content:flex-end">
         <div class="dw-filter"><select onchange="setMarketFilter('marketType',this.value)">
-          ${[['all','全部类型'],['pc','PC'],['mini','小程序'],['h5','H5']].map(([v,l])=>`<option value="${v}" ${STATE.marketType===v?'selected':''}>${l}</option>`).join('')}
+          ${[['all','全部类型'],['pc','PC端网页'],['mini','泡泡小程序'],['h5','移动端网页']].map(([v,l])=>`<option value="${v}" ${STATE.marketType===v?'selected':''}>${l}</option>`).join('')}
         </select></div>
         <div class="dw-filter"><select onchange="setMarketFilter('marketCat',this.value)">
           ${[['all','全部分类'],['工作台','工作台'],['数据看板','数据看板'],['小工具','小工具']].map(([v,l])=>`<option value="${v}" ${STATE.marketCat===v?'selected':''}>${l}</option>`).join('')}
@@ -1032,14 +1089,6 @@ function renderDrawer(){
     body.innerHTML=`<div class="dw-grid">${renderMarketGrid()}</div>`;
   }
 }
-function myTabsHtml(){
-  return `<div class="dw-subtabs">
-    <div class="dw-subtab ${STATE.myTab==='list'?'on':''}" onclick="setMyTab('list')">应用列表</div>
-    <div class="dw-subtab ${STATE.myTab==='records'?'on':''}" onclick="setMyTab('records')">分享记录</div>
-  </div>`;
-}
-function setMyTab(t){STATE.myTab=t;renderDrawer();}
-
 /* ---- 我的应用：列表 ---- */
 function filteredApps(){
   return DATA.apps.filter(a=>{
@@ -1102,6 +1151,14 @@ let _newCover=0,_newType='pc';
 
 
 /* ============ 分享记录（沿用） ============ */
+function myTabsHtml(){
+  return `<div class="dw-subtabs">
+    <div class="dw-subtab ${STATE.myTab==='list'?'on':''}" onclick="setMyTab('list')">应用列表</div>
+    <div class="dw-subtab ${STATE.myTab==='board'?'on':''}" onclick="setMyTab('board')">应用看板</div>
+    <div class="dw-subtab ${STATE.myTab==='records'?'on':''}" onclick="setMyTab('records')">分享记录</div>
+  </div>`;
+}
+function setMyTab(t){STATE.myTab=t;renderDrawer();}
 function recordsToolbarHtml(){
   return `<div class="dw-toolbar">
     <div class="dw-search" style="margin-left:0"><span class="s-ico">🔍</span><input id="recKwInput" placeholder="搜索应用名称" value="${esc(STATE.recKw)}" style="width:170px"></div>
@@ -1260,7 +1317,6 @@ function renderMarketGrid(){
         <div class="proj-desc" data-tip="${esc(a.desc)}">${esc(a.desc)}</div>
         <div class="proj-meta">
           <span class="m-creator">${a.isAdmin?'👤 管理员':'👤 '+esc(a.creator)}</span>
-          ${usableRelsOf(a,'MARKET').length?'<span class="tag tag-primary">多端应用</span>':''}
           <span class="m-stats">${statIcons(a)}</span>
         </div>
       </div>
@@ -1501,7 +1557,7 @@ function helpJump(id){
 }
 function helpScrollSync(){
   const c=document.getElementById('helpContent');
-  if(!c||STATE.activeWinTab!=='help') return;
+  if(!c||STATE.view!=='help') return;
   let act=HELP_SECTIONS[0].id;
   HELP_SECTIONS.forEach(s=>{
     const el=document.getElementById('help-sec-'+s.id);
@@ -1511,7 +1567,7 @@ function helpScrollSync(){
   helpSyncToc(act);
 }
 function helpSyncToc(act){
-  document.querySelectorAll('#helpTabPage .help-toc-item').forEach(el=>{
+  document.querySelectorAll('.help-toc-item').forEach(el=>{
     el.classList.toggle('on',el.dataset.sec===act);
   });
 }
@@ -1798,9 +1854,11 @@ Object.assign(STATE,{
   sideMode:'chat', gDef:true, gDev:true, gMine:true, gAdded:true,
   histKw:'', appKw:'', runningAppId:null, chatCtx:null,
   canvasFrom:'chat', canvasSessionId:null, canvasTab:'preview', runSolo:false, renamingSession:null,
-  appTabs:[], activeWinTab:'chat', activeAppTabId:null, preTabSnapshot:null, docTabOpen:false, helpTabOpen:false, helpActive:'notice', helpScroll:0, inputAuto:false, generatingFor:null, opPledgeOk:false, canvasInput:'', sharedAppId:null, sharePopOpen:false, shareKw:'',
+  appTabs:[], activeWinTab:'chat', activeAppTabId:null, preTabSnapshot:null, docTabOpen:false, helpTabOpen:false, helpActive:'notice', helpScroll:0, inputAuto:false, generatingFor:null, opPledgeOk:false, canvasInput:'',
   pickMode:false, pickedEl:null, canvasEdits:[],
-  chatView:'chat', pledgeCb:null
+  chatView:'chat', pledgeCb:null,
+  sessTab:'all', activeSession:'assistant', setDrawerOpen:false,
+  assistant:{name:'唯安的智能助手',avatar:0,callee:'唯安',style:'简洁高效型'}
 });
 const PLEDGE_EVERY_OP=true;
 
@@ -1810,7 +1868,7 @@ const PLEDGE_EVERY_OP=true;
     const s=DEV_SESSIONS.find(x=>x.id===id);
     if(!s) return;
     const m=s.msgs.find(x=>x.specKey);
-    if(m&&!m.spec) m.spec=specMapFor(TYPE_LABEL[s.type])[sceneKey];
+    if(m&&!m.spec) m.spec=specMapFor(s.type==='mini'?'小程序':'PC端')[sceneKey];
   };
   fixDemoSpec('DS-001','survey');
   fixDemoSpec('DS-002','finance');
@@ -1824,7 +1882,7 @@ HIST_INST.length=0;
 HIST_INST.push({date:'今天',items:['帮我生成营销活动报名应用','生成网点周报看板']});
 
 /* ============ 侧栏渲染（对话历史 / 应用列表 双模式） ============ */
-function renderSide(){
+function renderSessions(){
   const host=$('#sidePanel');
   if(!host) return;
   host.innerHTML=STATE.sideMode==='chat'?renderSideChat():renderSideApps();
@@ -1840,12 +1898,12 @@ function renderSideChat(){
   </div>
   <div class="xy-search"><span class="s-ico">🔍</span><input placeholder="搜索历史" value="${esc(STATE.histKw)}" data-sk="histKw" oninput="skInput(this)" oncompositionstart="skComp(this,false)" oncompositionend="skComp(this,true)"></div>
   <div class="xy-hist-list" style="padding-top:2px">
-    <div class="xy-grp-head" onclick="STATE.gDef=!STATE.gDef;renderSide()"><span class="xy-grp-caret ${STATE.gDef?'open':''}">▾</span>默认分组</div>
+    <div class="xy-grp-head" onclick="STATE.gDef=!STATE.gDef;renderSessions()"><span class="xy-grp-caret ${STATE.gDef?'open':''}">▾</span>默认分组</div>
     ${STATE.gDef?`<div class="xy-subtabs">
       <div class="xy-hist-tab ${STATE.histTab==='chat'?'on':''}" onclick="setHistTab('chat')">对话</div>
       <div class="xy-hist-tab ${STATE.histTab==='inst'?'on':''}" onclick="setHistTab('inst')">指令</div>
     </div>`+renderDefaultHist():''}
-    <div class="xy-grp-head" onclick="STATE.gDev=!STATE.gDev;renderSide()"><span class="xy-grp-caret ${STATE.gDev?'open':''}">▾</span>代码开发</div>
+    <div class="xy-grp-head" onclick="STATE.gDev=!STATE.gDev;renderSessions()"><span class="xy-grp-caret ${STATE.gDev?'open':''}">▾</span>代码开发</div>
     ${STATE.gDev?renderDevSessions():''}
     <div class="xy-hist-end">没有更多了</div>
   </div>`;
@@ -1883,7 +1941,7 @@ function renderDevSessions(){
 /* 开发会话行内重命名：点击⋯进入编辑，点空白处(失焦)或回车保存 */
 function startRenameSession(id){
   STATE.renamingSession=id;
-  renderSide();
+  renderSessions();
   setTimeout(()=>{const i=document.querySelector('.dsi-rename');if(i){i.focus();i.select();}},30);
 }
 function renameSessionSave(id,val){
@@ -1893,7 +1951,7 @@ function renameSessionSave(id,val){
     const t=(val||'').trim();
     if(t&&t!==s.title){s.title=t;s.updatedAt=fmtNow();}
   }
-  renderSide();
+  renderSessions();
 }
 function renderSideApps(){
   const kw=STATE.appKw.trim();
@@ -1909,13 +1967,13 @@ function renderSideApps(){
   </div>
   <div class="xy-search"><span class="s-ico">🔍</span><input placeholder="搜索应用" value="${esc(STATE.appKw)}" data-sk="appKw" oninput="skInput(this)" oncompositionstart="skComp(this,false)" oncompositionend="skComp(this,true)"></div>
   <div class="xy-hist-list">
-    <div class="xy-grp-head" onclick="STATE.gMine=!STATE.gMine;renderSide()"><span class="xy-grp-caret ${STATE.gMine?'open':''}">▾</span>我创建的</div>
+    <div class="xy-grp-head" onclick="STATE.gMine=!STATE.gMine;renderSessions()"><span class="xy-grp-caret ${STATE.gMine?'open':''}">▾</span>我创建的</div>
     ${STATE.gMine?(mine.map(a=>`
     <div class="app-grp-item ${cur==='own:'+a.id?'running':''}" onclick="runOwnApp('${a.id}')" title="${esc(a.name)}">
       <span class="agi-ico" style="background:${a.bg}">${a.icon}</span>
       <span class="agi-name">${esc(a.name)}</span>
     </div>`).join('')||'<div class="xy-hist-date" style="padding-left:10px">暂无已发布应用</div>'):''}
-    <div class="xy-grp-head" onclick="STATE.gAdded=!STATE.gAdded;renderSide()"><span class="xy-grp-caret ${STATE.gAdded?'open':''}">▾</span>已添加的</div>
+    <div class="xy-grp-head" onclick="STATE.gAdded=!STATE.gAdded;renderSessions()"><span class="xy-grp-caret ${STATE.gAdded?'open':''}">▾</span>已添加的</div>
     ${STATE.gAdded?(added.map(a=>`
     <div class="app-grp-item ${cur==='mkt:'+a.id?'running':''}" onclick="runMarketApp('${a.id}')" title="${esc(a.name)}">
       <span class="agi-ico" style="background:${a.bg}">${a.icon}</span>
@@ -1938,11 +1996,10 @@ function railGo(t){
   else{STATE.sideMode='chat';STATE.view='chat';}
   renderAll();
 }
-function setHistTab(t){STATE.histTab=t;renderSide();}
+function setHistTab(t){STATE.histTab=t;renderSessions();}
 function newChat(){
   STATE.chatMsgs=[];STATE.chatCtx=null;STATE.inputVal='';STATE.view='chat';STATE.sideMode='chat';
   STATE.canvasSessionId=null;STATE.docTabOpen=false;STATE.inputAuto=false;
-  STATE.sharedAppId=null;STATE.sharePopOpen=false;STATE.shareKw='';
   STATE.mode='qa';
   railActive('chat');
   renderAll();
@@ -1951,7 +2008,6 @@ function newChat(){
 function goCreateApp(){
   closeDrawer();
   STATE.sideMode='chat';STATE.view='chat';STATE.chatCtx=null;STATE.chatMsgs=[];STATE.inputVal='';
-  STATE.sharedAppId=null;STATE.sharePopOpen=false;STATE.shareKw='';
   railActive('chat');
   STATE.mode='qa';
   setMode('code');
@@ -1962,7 +2018,7 @@ function goCreateApp(){
 function openDevSession(id){
   const x=DEV_SESSIONS.find(y=>y.id===id);
   if(!x) return;
-  if(x.status==='archived'){showToast('关联应用已删除，该会话不再支持继续开发','warning');return;}
+  if(x.status==='archived'){showToast('该应用已删除，该会话不再支持继续开发','warning');return;}
   if(x.status==='generated'||x.status==='published'){
     openProject(x.appId,'session',x.id);return;
   }
@@ -1974,27 +2030,29 @@ function openDevSession(id){
   /* 自动恢复代码开发模式与原会话应用类型 */
   STATE.mode='code';STATE.codeType=x.type||'pc';STATE.inputAuto=false;
   /* 恢复该会话的数据共享配置；来源失效则提示重新选择 */
-  const srcApp=x.sharedAppId?DATA.apps.find(a=>a.id===x.sharedAppId):null;
-  if(x.sharedAppId&&!srcApp){x.sharedAppId=null;showToast('共享数据来源已删除或不可复用，请重新选择','warning');}
-  STATE.sharedAppId=srcApp?srcApp.id:null;
   renderAll();
 }
 
 /* ============ 渲染主干 ============ */
 function renderAll(){
-  renderTitlebar();
   renderAppTabPage();
-  renderHelpTabPage();
-  renderSide();
+  renderSessions();
   renderContent();
   if(STATE.drawerOpen) renderDrawer();
 }
 function renderContent(){
   const host=$('#xyContent');
+  /* 离开帮助中心时记录阅读位置，切回时保留 */
+  if(STATE.view!=='help'){
+    const hc=document.getElementById('helpContent');
+    if(hc) STATE.helpScroll=hc.scrollTop;
+  }
   if(STATE.view==='chat') host.innerHTML=pageChat();
   else if(STATE.view==='canvas') host.innerHTML=pageCanvas();
   else if(STATE.view==='detail') host.innerHTML=pageDetail();
   else if(STATE.view==='run') host.innerHTML=pageRun();
+  else if(STATE.view==='help') host.innerHTML=helpLayoutHtml();
+  else if(STATE.view==='session') host.innerHTML=pageSession();
   if(STATE.view==='canvas') applyCanvasEdits();
 }
 
@@ -2034,74 +2092,6 @@ function renderChatMsg(m,msgs,i){
     ${m.role==='bot'?'<div class="cm-avatar">🐟</div>':''}
     <div class="cm-bubble">${esc(m.text)}</div></div>`;
 }
-/* ============ 共享数据（创建应用时选择数据来源，轻量下拉弹层） ============ */
-/* 关联展示名:去掉尾部括号类型（类型已由独立标签展示,避免重复） */
-function relDisplayName(n){
-  return (n||'').replace(/（(?:H5应用|小程序应用|PC应用|H5|小程序|PC)）$/,'');
-}
-function shareableApps(){
-  return DATA.apps.filter(a=>a.appStatus!=='停用'&&a.appStatus!=='已停用'&&a.scene);
-}
-function shareChipHtml(){
-  let src=STATE.sharedAppId?DATA.apps.find(a=>a.id===STATE.sharedAppId):null;
-  if(STATE.sharedAppId&&!src){STATE.sharedAppId=null;}
-  const label=src?('共享：'+src.name):'共享数据';
-  return `<div class="share-chip ${src?'on':''}" onclick="openSharePop(event)" title="${src?esc(src.name):'选择共享数据'}">${esc(label)}${src?`<span class="share-x" onclick="event.stopPropagation();clearSharedApp()" title="取消共享">✕</span>`:''}</div>${STATE.sharePopOpen?sharePopHtml():''}`;
-}
-function sharePopHtml(){
-  const kw=(STATE.shareKw||'').trim();
-  const list=shareableApps().filter(a=>!kw||a.name.includes(kw));
-  return `<div class="share-pop-mask" onclick="closeSharePop()"></div>
-  <div class="share-pop" onclick="event.stopPropagation()">
-    <div class="sp-title">选择共享数据的应用</div>
-    <div class="sp-desc">新应用与所选应用共用业务数据，功能和页面可独立设计。</div>
-    <input class="sp-search" placeholder="搜索应用名称" value="${esc(STATE.shareKw||'')}" oninput="STATE.shareKw=this.value;shareListRender()" oncompositionstart="this.dataset.composing='1'" oncompositionend="this.dataset.composing='0';STATE.shareKw=this.value;shareListRender()">
-    <div class="sp-item" onclick="clearSharedApp()"><span class="sp-ico sp-none-ico">—</span><span class="sp-name">不共享数据（独立创建）</span></div>
-    <div id="sharePopList">${shareListInner(kw,list)}</div>
-  </div>`;
-}
-function shareListInner(kw,list){
-  kw=kw===undefined?(STATE.shareKw||'').trim():kw;
-  list=list||shareableApps().filter(a=>!kw||a.name.includes(kw));
-  if(!list.length) return '<div class="sp-empty">暂无可共享数据的应用</div>';
-  return list.map(a=>`<div class="sp-item" onclick="shareSelect('${a.id}')"><span class="sp-ico" style="background:${a.bg}">${a.icon}</span><span class="sp-name">${esc(a.name)}</span><span class="sp-type">${TYPE_LABEL[a.type]}</span></div>`).join('');
-}
-function shareListRender(){
-  const lc=document.getElementById('sharePopList');
-  if(lc) lc.innerHTML=shareListInner();
-}
-function openSharePop(){
-  STATE.sharePopOpen=true;STATE.shareKw='';
-  renderContent();
-  setTimeout(()=>{
-    const s=document.querySelector('.sp-search');
-    const l=document.getElementById('sharePopList');
-    if(l) l.scrollTop=0;
-    if(s) s.focus();
-  },60);
-}
-function closeSharePop(){STATE.sharePopOpen=false;renderContent();}
-function shareSelect(id){
-  const a=DATA.apps.find(x=>x.id===id);
-  if(!a||a.appStatus==='停用'||a.appStatus==='已停用'||!a.scene){showToast('该应用暂不具备可共享的数据能力','warning');return;}
-  STATE.sharedAppId=id;STATE.sharePopOpen=false;STATE.shareKw='';
-  renderContent();
-  showToast('已选择共享数据来源「'+a.name+'」','success');
-}
-function clearSharedApp(){
-  STATE.sharedAppId=null;STATE.sharePopOpen=false;STATE.shareKw='';
-  renderContent();
-}
-/* 需求说明书注入数据共享字段（仅在已选共享来源时出现） */
-function specWithShare(spec,sess){
-  if(!sess||!sess.sharedAppId) return spec;
-  const srcApp=DATA.apps.find(a=>a.id===sess.sharedAppId);
-  if(!srcApp) return spec;
-  const s=Object.assign({},spec);
-  s['数据共享']='共享「'+srcApp.name+'（'+TYPE_LABEL[srcApp.type]+'）」，复用已有的业务数据与后端能力，实现多端数据互通。';
-  return s;
-}
-
 /* ============ 代码开发首页欢迎语（示例文案由输入框内置模板句承担，切换模式/类型不覆盖已输入内容） ============ */
 /* 代码开发首页模板胶囊（展示文案与市场模板名解耦，点击查看对应模板详情） */
 const TPL_PILLS=[
@@ -2143,7 +2133,7 @@ function pageChat(){
   <div class="chat-scroll" id="chatScroll">
     ${msgs.length?`<div class="chat-msgs">${msgs.map((m,i)=>(m.genBtn&&i>0&&msgs[i-1]&&msgs[i-1].spec)?'':renderChatMsg(m,msgs,i)).join('')}</div>`:(isCode?codeWelcome():`
     <div class="chat-welcome">
-      <div class="cw-avatar">🐟</div>
+      <div class="cw-avatar" style="background:${asstAva().bg}">${asstAva().e}</div>
       <div class="cw-hi">Hi~我是小鱼Chat，快来找我聊天吧！</div>
       <div class="cw-sub">欢迎咨询行外通用类信息，适合解答日常问题。</div>
     </div>`)}
@@ -2164,9 +2154,9 @@ function pageChat(){
       <div class="chat-input-foot">
         <div class="foot-toggles">
           ${isCode
-            ?['pc','mini','h5'].map(t=>`<div class="foot-type ${STATE.codeType===t?'on':''}" onclick="setCodeType('${t}')">${ICONS[t]}${TYPE_FULL[t]}</div>`).join('')+shareChipHtml()
-            :`<div class="foot-toggle ${STATE.thinking?'on':''}" onclick="STATE.thinking=!STATE.thinking;renderContent()">💡 思考</div>
-              <div class="foot-toggle ${STATE.optimize?'on':''}" onclick="STATE.optimize=!STATE.optimize;renderContent()">✨ 优化</div>`}
+            ?['pc','mini','h5'].map(t=>`<div class="foot-type ${STATE.codeType===t?'on':''}" onclick="setCodeType('${t}')">${ICONS[t]}${TYPE_FULL[t]}</div>`).join('')
+            :`<div class="foot-toggle" onclick="showToast('召唤专家仅作入口模拟，本轮不调整','info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg> 召唤专家</div>
+              <div class="foot-toggle" onclick="showToast('调用技能仅作入口模拟，本轮不调整','info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M13 2L3 14h8l-1 8 11-14h-8z"/></svg> 调用技能</div>`}
         </div>
         <div class="foot-right">
           <div class="foot-ico" onclick="showToast('表情功能保持小鱼Chat现状','info')">😊</div>
@@ -2193,7 +2183,7 @@ function chatSend(){
   }
   const sess=STATE.chatCtx?DEV_SESSIONS.find(x=>x.id===STATE.chatCtx):null;
   if(sess){
-    if(sess.status==='archived'){showToast('关联应用已删除，该会话不再支持继续开发','warning');return;}
+    if(sess.status==='archived'){showToast('该应用已删除，该会话不再支持继续开发','warning');return;}
     if(sess.status==='generating'){showToast('应用正在生成中，请稍候','info');return;}
     if(sess.status==='analysis'){showToast('需求分析中，请稍候','info');return;}
     if(sess.status==='generated'||sess.status==='published'){
@@ -2212,7 +2202,7 @@ function chatSend(){
     sess.scene=sceneKey;
     sess.status='analyzed';
     sess.msgs=sess.msgs.filter(m=>!m.genBtn);
-    sess.msgs.push({role:'bot',text:'好的，已结合你的补充需求更新「'+AI_SCENES[sceneKey].name+'」需求说明书，请确认以下内容是否符合预期。',specKey:sceneKey,specDev:TYPE_FULL[sess.type],spec:specWithShare(specMapFor(TYPE_LABEL[sess.type])[sceneKey],sess)});
+    sess.msgs.push({role:'bot',text:'好的，已结合你的补充需求更新「'+AI_SCENES[sceneKey].name+'」需求说明书，请确认以下内容是否符合预期。',specKey:sceneKey,specDev:TYPE_FULL[sess.type],spec:specMapFor(sess.type==='mini'?'小程序':'PC端')[sceneKey]});
     sess.msgs.push({role:'bot',genBtn:true});
     sess.updatedAt=fmtNow();
     renderAll();scrollChatDown();
@@ -2233,15 +2223,6 @@ function chatSend(){
         {role:'bot',text:'正在分析你的需求，请稍候…',thinking:true}
       ]
     };
-    if(STATE.sharedAppId){
-      const srcApp=DATA.apps.find(a=>a.id===STATE.sharedAppId);
-      if(srcApp&&srcApp.appStatus!=='停用'&&srcApp.appStatus!=='已停用'&&srcApp.scene){
-        ns.sharedAppId=srcApp.id;
-      }else{
-        STATE.sharedAppId=null;
-        showToast('共享数据来源已失效，已按独立数据继续','warning');
-      }
-    }
     DEV_SESSIONS.unshift(ns);
     STATE.chatCtx=ns.id;
     renderAll();scrollChatDown();
@@ -2249,7 +2230,7 @@ function chatSend(){
       const sceneKey=detectScene(t);
       ns.scene=sceneKey;
       ns.msgs=ns.msgs.filter(m=>!m.thinking);
-      ns.msgs.push({role:'bot',text:'好的，我已理解你的需求，为你生成了'+TYPE_FULL[ns.type]+'「'+AI_SCENES[sceneKey].name+'」的需求说明书，请确认以下内容是否符合预期。',specKey:sceneKey,specDev:TYPE_FULL[ns.type],spec:specWithShare(specMapFor(TYPE_LABEL[ns.type])[sceneKey],ns)});
+      ns.msgs.push({role:'bot',text:'好的，我已理解你的需求，为你生成了'+TYPE_FULL[ns.type]+'「'+AI_SCENES[sceneKey].name+'」的需求说明书，请确认以下内容是否符合预期。',specKey:sceneKey,specDev:TYPE_FULL[ns.type],spec:specMapFor(ns.type==='mini'?'小程序':'PC端')[sceneKey]});
       ns.msgs.push({role:'bot',genBtn:true});
       ns.status='analyzed';ns.updatedAt=fmtNow();
       renderAll();scrollChatDown();
@@ -2349,7 +2330,7 @@ function renderCanvasLoading(){
   const app=STATE.currentApp;
   const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
   const devType=app?app.type:(sess?sess.type:'pc');
-  const deviceLabel=TYPE_LABEL[devType]==='小程序'?'小程序':'PC端';
+  const deviceLabel=devType==='mini'?'小程序':'PC端';
   const steps=['正在理解你的需求...','正在生成需求卡...','匹配'+deviceLabel+'组件...','生成页面结构...','部署预览中...'];
   const step=STATE.loadingStep||0;
   return `<div class="canvas-empty">
@@ -2475,7 +2456,7 @@ function openProject(id,from,sessionId){
   let app=id?DATA.apps.find(x=>x.id===id):null;
   if(id&&!app){showToast('应用不存在','error');return;}
   if(!sess&&app) sess=DEV_SESSIONS.find(x=>x.appId===app.id)||null;
-  if(sess&&sess.status==='archived'){showToast('关联应用已删除，该会话不再支持继续开发','warning');return;}
+  if(sess&&sess.status==='archived'){showToast('该应用已删除，该会话不再支持继续开发','warning');return;}
   if(app&&mapStatus(app)==='已停用'&&!sess){/* 可查看不可编辑 */}
   STATE.canvasFrom=from||'drawer';
   STATE.canvasSessionId=sess?sess.id:null;
@@ -2539,7 +2520,7 @@ function skComp(el,ended){
 }
 function skApply(k){
   if(k==='searchKw'){if(STATE.drawerOpen) renderDrawer();else return;}
-  else renderSide();
+  else renderSessions();
   const el=document.querySelector('input[data-sk="'+k+'"]');
   if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){}}
 }
@@ -2559,7 +2540,7 @@ function bumpVer(app){
 function startCanvasGenerate(sess){
   if(STATE.generating) return;
   STATE.generating=true;STATE.generatingFor=sess.id;STATE.loadingStep=0;
-  const deviceLabel=TYPE_FULL[sess.type]||'PC应用';
+  const deviceLabel=TYPE_FULL[sess.type]||'PC端网页';
   const sceneKey=sess.scene||detectScene(sess.title);
   const scene=AI_SCENES[sceneKey]||AI_SCENES.event;
   /* 生成过程合并为一条动态进度消息，直接基于已确认的需求说明书生成 */
@@ -2581,11 +2562,6 @@ function startCanvasGenerate(sess){
         icon:(SCENE_COVER[sceneKey]||COVER_PRESETS[0]).icon, color:'#1A66FF', bg:(SCENE_COVER[sceneKey]||COVER_PRESETS[0]).bg,
         updatedAt:fmtNow(), users:0, calls:0, rating:0, desc:sess.title+'，'+deviceLabel.replace('应用','')+'应用。', scene:sceneKey
       };
-      if(sess.sharedAppId){
-        app.sharedFrom=sess.sharedAppId;
-        const srcApp=DATA.apps.find(a=>a.id===sess.sharedAppId);
-        if(srcApp) linkApps(app,srcApp);
-      }
       DATA.apps.unshift(app);
       sess.appId=app.id;
       if(sess.status!=='published') sess.status='generated';
@@ -2615,7 +2591,7 @@ function generateDraftApp(){
   if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
   STATE.generating=true;STATE.generatingFor=STATE.canvasSessionId;STATE.loadingStep=0;
   const sceneKey=app.scene||detectScene(sess?sess.title:app.name);
-  const deviceLabel=TYPE_FULL[app.type]||'PC应用';
+  const deviceLabel=TYPE_FULL[app.type]||'PC端网页';
   const prog={role:'bot',text:'正在根据需求描述生成'+deviceLabel+'应用...',progress:true};
   STATE.chatMsgsCanvas.push(prog);
   renderAll();scrollCanvasDown();
@@ -2820,7 +2796,7 @@ function doPublish(){
   const app=STATE.currentApp;
   if(!app||!app.scene){showToast('请先生成应用','warning');return;}
   if(mapStatus(app)==='已停用'){showToast('该应用已停用，暂不支持发布','warning');return;}
-  requirePledge(()=>runScan(app,'canvas',()=>publishNow()));
+  requireRisk(()=>runScan(app,'canvas',()=>publishNow()),'继续发布');
 }
 function publishNow(){
   const app=STATE.currentApp;
@@ -2838,25 +2814,37 @@ function publishNow(){
 }
 
 /* ============ 承诺书签署（沿用原平台） ============ */
-function requirePledge(cb){
-  /* 发送开发需求、发布、分享分别签署，不因已签署而跳过；取消签署终止本次操作 */
+const PLEDGE_HTML=`<div class="pledge-sec"><div class="pledge-sec-title">一、平台使用规范</div><p>承诺遵守平台各项管理制度与操作流程，仅在授权范围内创建、修改和使用应用，不利用平台从事任何违法违规活动，不妨碍其他用户的正常使用。</p></div><div class="pledge-sec"><div class="pledge-sec-title">二、数据安全要求</div><p>不违规上传、存储或传播涉密及敏感数据；涉及客户信息的应用须遵循行内数据安全与脱敏规范，确保数据采集、存储和使用环节合法合规。</p></div><div class="pledge-sec"><div class="pledge-sec-title">三、应用开发与使用要求</div><p>对 AI 生成的内容自行完成检查与验证，确保应用功能符合业务预期；不发布未经确认的应用，不对生成结果进行违规二次传播。</p></div><div class="pledge-sec"><div class="pledge-sec-title">四、用户责任与义务</div><p>对所创建应用的内容及使用承担相应管理责任；应用的分享与推广严格遵守行内管理要求，未经批准不对范围外人员开放使用。</p></div>`;
+const RISK_HTML=`<div class="pledge-sec"><div class="pledge-sec-title">一、功能与展示风险</div><p>应用由 AI 辅助生成，可能存在功能缺陷或页面展示偏差，操作前请自行完成功能验证。</p></div><div class="pledge-sec"><div class="pledge-sec-title">二、数据安全风险</div><p>应用涉及客户信息或业务数据时，请确认已按行内规范完成数据脱敏与合规检查。</p></div><div class="pledge-sec"><div class="pledge-sec-title">三、业务影响责任</div><p>操作生效后应用将服务所选范围人员，由此产生的业务影响由应用负责人承担。</p></div><div class="pledge-sec"><div class="pledge-sec-title">四、使用范围要求</div><p>请确保使用范围在授权范围内，未经批准不对范围外人员开放。</p></div>`;
+function requirePledge(cb,opts){
+  /* 生成=承诺书（滚动解锁）；发布/分享=风险提示（勾选即可）；取消均终止本次操作 */
+  opts=opts||{};
+  const risk=opts.mode==='risk';
+  STATE.pledgeMode=risk?'risk':'pledge';
   STATE.pledgeCb=cb;
-  $('#pledgeMask').classList.add('open');
+  $('#pledgeTitle').textContent=risk?'风险提示':'AI应用平台使用承诺书';
+  $('#pledgeLead').textContent=risk?'您即将对 AI 辅助生成的应用执行该操作，请确认以下风险事项：':'为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。';
   const b=$('#pledgeBody');
+  b.innerHTML=risk?RISK_HTML:PLEDGE_HTML;
   b.scrollTop=0;
   $('#pledgeAgree').checked=false;
-  $('#pledgeAgree').disabled=true;
+  $('#pledgeAgree').disabled=!risk;
   $('#pledgeOkBtn').disabled=true;
-  $('#pledgeHint').textContent='请阅读至承诺书底部后勾选确认。';
+  $('#pledgeOkBtn').textContent=risk?(opts.btn||'确认继续'):'确认签署';
+  $('#pledgeAgreeTxt').textContent=risk?'我已知晓上述风险':'我已阅读并同意以上承诺书内容';
+  $('#pledgeHint').textContent=risk?'请确认已知晓上述风险。':'请阅读至承诺书底部后勾选确认。';
+  $('#pledgeMask').classList.add('open');
 }
+function requireRisk(cb,btn){requirePledge(cb,{mode:'risk',btn});}
 function pledgeScrolled(){
+  if(STATE.pledgeMode==='risk')return;
   const b=$('#pledgeBody');
   const done=b.scrollTop+b.clientHeight>=b.scrollHeight-4;
   $('#pledgeAgree').disabled=!done;
   $('#pledgeHint').textContent=done?'已阅读至底部，可勾选确认。':'请阅读至承诺书底部后勾选确认。';
 }
 function confirmPledge(){
-  localStorage.setItem('xy_pledge_v1',JSON.stringify({version:'V1.0',time:fmtNow(),result:true}));
+  localStorage.setItem(STATE.pledgeMode==='risk'?'xy_risk_ack_v1':'xy_pledge_v1',JSON.stringify({version:'V1.0',time:fmtNow(),result:true}));
   $('#pledgeMask').classList.remove('open');
   const cb=STATE.pledgeCb;
   STATE.pledgeCb=null;
@@ -2907,7 +2895,7 @@ function shareCanvas(){
   const mode=shareModeOf(app);
   STATE.opPledgeOk=false;
   if(mode==='sharing'||mode==='adjusting'){openShareModal(app);return;}
-  requirePledge(()=>{STATE.opPledgeOk=true;openShareModal(app);});
+  requireRisk(()=>{STATE.opPledgeOk=true;openShareModal(app);},'继续分享');
 }
 function openShareModal(app){
   const mode=shareModeOf(app);
@@ -3073,7 +3061,7 @@ function submitFirstShare(){
 }
 function submitAdjustShare(){
   const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
-  requirePledge(()=>runScan(app,'canvas',()=>{
+  requireRisk(()=>runScan(app,'canvas',()=>{
     createShareRecord(app,'调整分享范围',scope,count,app.activeShare);
     app.pendingAdjust={scope,count,applyTime:fmtNow()};
     showToast('安全扫描通过，范围调整申请已提交','success');
@@ -3095,7 +3083,7 @@ function resubmitShare(){
     renderAll();
   });
   if(STATE.opPledgeOk){STATE.opPledgeOk=false;run();}
-  else requirePledge(run);
+  else requireRisk(run,'确认继续');
 }
 
 /* ============ 我的应用抽屉联动（来源跳转 / 名称同步 / 删除归档） ============ */
@@ -3117,7 +3105,6 @@ function renderProjGrid(){
           ${shareTagHtml(a)}
           <span>更新于 ${shortDate(a.updatedAt)}</span>
         </div>
-        ${appRelRow(a)}
         <span class="proj-more" onclick="toggleCardMenu(event,'${a.id}')" title="更多操作">⋯</span>
       </div>
     </div>`).join('');
@@ -3174,6 +3161,7 @@ function pageDetail(){
     <div class="detail-top">
       <button class="canvas-back" onclick="${STATE.detailFrom?`openMarketApp('${STATE.detailFrom}')`:`backToMarket()`}">← 返回应用市场</button>
     </div>
+    ${a.isTemplate?`<div class="tpl-notice"><span class="tpl-notice-ic">!</span><span>本模板仅供功能体验与应用创建参考，页面数据均为模拟数据。如需实际使用，请根据业务需求自行创建应用。</span></div>`:''}
     <div class="detail-body">
       <div class="detail-preview">
         <div class="canvas-frame">${isMobile?renderMiniPreview(scene):renderPcPreview(scene,a.name)}</div>
@@ -3186,7 +3174,6 @@ function pageDetail(){
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
           <span class="tag tag-gray">${a.category}</span>
           <span class="tag tag-primary">${TYPE_FULL[a.type]}</span>
-          ${usableRelsOf(a,'MARKET').length?'<span class="tag tag-primary">多端应用</span>':''}
         </div>
         <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-top:12px">${esc(a.desc)}</div>
         <div class="di-row" style="margin-top:14px"><span>创作者</span><strong>${a.isAdmin?'管理员':esc(a.creator)}</strong></div>
@@ -3195,7 +3182,6 @@ function pageDetail(){
           <div class="ds"><div class="ds-val">▶ ${a.uses}</div><div class="ds-lbl">使用次数</div></div>
           <div class="ds"><div class="ds-val">↗ ${a.forwards}</div><div class="ds-lbl">转发次数</div></div>
         </div>
-        ${detailRelsHtml(a)}
         <div class="detail-actions">
           <button class="btn btn-primary" style="padding:11px 0;font-size:14px" onclick="openAppAsTab('${a.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> 访问应用</button>
           ${detailAddBtnHtml(a)}
@@ -3212,7 +3198,7 @@ function addToAppList(id){
   if(ADDED_APPS.includes(id)){showToast('该应用已在应用列表中','info');return;}
   ADDED_APPS.push(id);
   showToast('已添加到左侧应用列表','success');
-  renderContent();renderSide();
+  renderContent();renderSessions();
 }
 function removeAddedApp(id){
   const a=MARKET_APPS.find(x=>x.id===id);
@@ -3222,7 +3208,7 @@ function removeAddedApp(id){
       ADDED_APPS=ADDED_APPS.filter(x=>x!==id);
       if(STATE.runningAppId==='mkt:'+id){STATE.runningAppId=null;STATE.view='run';}
       showToast('已移除','success');
-      renderSide();renderContent();
+      renderSessions();renderContent();
     },{okLabel:'确认移除'});
 }
 function addFromMarket(){
@@ -3230,15 +3216,14 @@ function addFromMarket(){
   STATE.drawerTab='market';
   renderDrawer();
 }
-/* ============ 客户端顶部应用Tab（市场-访问应用，与小鱼Chat同级Tab，非外部浏览器窗口） ============ */
+/* ============ 应用使用（V2.0：顶部应用Tab取消，「访问应用」改在主内容区直接打开运行页；原Tab机制保留备后续梳理） ============ */
 function openAppAsTab(id){
   const a=MARKET_APPS.find(x=>x.id===id);
   if(!a) return;
   if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
   a.uses=(a.uses||0)+1;
-  /* 相同应用已打开 → 直接激活已有Tab */
-  if(!STATE.appTabs.some(t=>t.appId===id)) STATE.appTabs.push({appId:id,name:a.name});
-  activateAppTab(id);
+  runMarketApp(id,'detail');
+  if(!STATE.sideCollapsed) toggleSide();
 }
 function activateAppTab(appId){
   const a=MARKET_APPS.find(x=>x.id===appId);
@@ -3306,22 +3291,24 @@ function runOwnApp(id){
   if(!a) return;
   if(a.appStatus!=='已发布'){showToast('该应用未发布，暂不可使用','warning');return;}
   STATE.runningAppId='own:'+id;
+  STATE.runFrom='apps';
   if(STATE.sideMode!=='apps'){STATE.sideMode='apps';railActive('apps');}
   STATE.view='run';
   renderAll();
 }
-function runMarketApp(id){
+function runMarketApp(id,from){
   const a=MARKET_APPS.find(x=>x.id===id);
   if(!a) return;
   if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
   STATE.runningAppId='mkt:'+id;
+  STATE.runFrom=from||'apps';
   if(STATE.sideMode!=='apps'){STATE.sideMode='apps';railActive('apps');}
   STATE.view='run';
   renderAll();
 }
 function clearRun(){
   if(STATE.runSolo){showToast('演示环境：请回到原页面继续操作','info');return;}
-  STATE.runningAppId=null;renderContent();renderSide();
+  STATE.runningAppId=null;renderContent();renderSessions();
 }
 function runEmpty(t){
   return `<div class="run-page"><div class="run-body"><div class="run-empty">
@@ -3355,13 +3342,22 @@ function pageRun(){
     scene=AI_SCENES[a.scene]||AI_SCENES.event;
     type=a.type;
   }
-  /* 直接加载应用运行页面：无标题栏/返回键/安全标识/外层卡片；渲染已发布的快照版本 */
+  /* 直接加载应用运行页面：无标题栏/安全标识/外层卡片；渲染已发布的快照版本 */
+  /* V2.1 返回栏：仅来源=市场详情时渲染独立一行（应用区域下移不重叠），列表来源靠侧栏目录切换无需返回 */
+  const runBackHtml=STATE.runFrom==='detail'&&STATE.detailApp
+    ?'<div class="run-back-bar"><button class="canvas-back" onclick="runBack()">← 返回应用市场</button></div>'
+    :'';
   const __edits=a.publishedSnap?a.publishedSnap.edits:null;
   setTimeout(()=>{const f=document.querySelector('.run-body .run-frame');if(f)applyEditsIn(f,__edits);},0);
   if(type==='pc'){
-    return `<div class="run-page"><div class="run-body run-pc-body"><div class="run-frame">${renderPcPreview(scene,a.name)}</div></div></div>`;
+    return `<div class="run-page">${runBackHtml}<div class="run-body run-pc-body"><div class="run-frame">${renderPcPreview(scene,a.name)}</div></div></div>`;
   }
-  return `<div class="run-page"><div class="run-body run-mini-body">${renderMiniPreview(scene)}</div></div>`;
+  return `<div class="run-page">${runBackHtml}<div class="run-body run-mini-body">${renderMiniPreview(scene)}</div></div>`;
+}
+/* 运行页返回：来源=市场详情→回详情页（数据仍在）；其余→清空运行态回应用列表空态 */
+function runBack(){
+  if(STATE.runFrom==='detail'&&STATE.detailApp){STATE.view='detail';renderAll();return;}
+  clearRun();
 }
 /* 在运行容器内重放已保存的局部修改 */
 function applyEditsIn(root,edits){
@@ -3372,18 +3368,16 @@ function applyEditsIn(root,edits){
 }
 
 /* ============ 初始化 ============ */
-/* 市场「访问应用」打开的新页面：#app=ID 直达运行页，仅展示应用本体 */
+/* 市场「访问应用」的 #app=ID 直达：V2.0 顶部应用Tab取消，改为主内容区运行页，仅展示应用本体 */
+/* 启动渲染由文末 V2.0 脚本统一执行 */
 (function(){
   const m=(location.hash||'').match(/#app=([\w-]+)/);
   if(!m) return;
   const a=MARKET_APPS.find(x=>x.id===m[1]);
   if(!a||!marketVisible(a)) return;
-  STATE.appTabs.push({appId:a.id,name:a.name});
-  STATE.activeWinTab='app';
-  STATE.activeAppTabId=a.id;
+  STATE.runningAppId='mkt:'+a.id;
+  STATE.view='run';
 })();
-renderSide();
-renderAll();
 </script>
 <style>
 /* ===== 12/17第二轮：侧栏/抽屉样式统一 + 需求说明书临时文档Tab + 首页示例 ===== */
@@ -3488,168 +3482,314 @@ body.run-solo .xy-rail,body.run-solo .xy-side{display:none}
 /* 对话框左下角加号 */
 
 
-/* ===== 共享数据：chip+轻量下拉弹层 ===== */
-.foot-toggles{position:relative;flex-wrap:wrap}
-.share-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-2);cursor:pointer;transition:.15s;max-width:190px;white-space:nowrap;user-select:none}
-.share-chip:hover{color:var(--primary);border-color:var(--primary)}
-.share-chip.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary);font-weight:500}
-.share-chip .share-x{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:inherit;opacity:.7;flex-shrink:0}
-.share-chip .share-x:hover{background:rgba(51,105,255,.15);opacity:1}
-.share-pop-mask{position:fixed;inset:0;z-index:1250}
-.share-pop{position:absolute;bottom:calc(100% + 10px);left:0;width:320px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(21,34,66,.12);z-index:1251;padding:14px;text-align:left}
-.sp-title{font-size:13px;font-weight:700;color:var(--text-1)}
-.sp-desc{font-size:11px;color:var(--text-3);margin:4px 0 10px;line-height:1.6}
-.sp-search{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:var(--bg-page);outline:none;font-family:inherit;margin-bottom:8px;box-sizing:border-box}
-.sp-search:focus{border-color:var(--primary);background:#fff}
-.sp-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}
-.sp-item:hover{background:var(--primary-light)}
-.sp-item .sp-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.sp-item .sp-none-ico{background:var(--bg-page);color:var(--text-4)}
-.sp-item .sp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-1)}
-.sp-item .sp-type{font-size:11px;color:var(--text-4);flex-shrink:0}
-.sp-empty{font-size:12px;color:var(--text-4);text-align:center;padding:16px 0}
-/* 应用列表固定高度:应用多时列表内部下拉,标题/说明/搜索固定可见 */
-#sharePopList{max-height:240px;overflow-y:auto;margin:0 -4px;padding:0 4px}
-#sharePopList::-webkit-scrollbar{width:4px}
-#sharePopList::-webkit-scrollbar-thumb{background:#D0D0D0;border-radius:2px}
+.foot-toggles{flex-wrap:wrap}
 
 
-/* ===== 应用关联及多端使用 ===== */
 .detail-actions .btn svg,.detail-actions .btn-primary svg{width:14px;height:14px;flex-shrink:0}
-.card-rel-row{display:flex;align-items:center;gap:5px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-light);font-size:12px;color:var(--text-2);cursor:pointer}
-.card-rel-row:hover{color:var(--primary)}
-.card-rel-row .rel-ico{font-size:11px;line-height:1}
-.card-rel-row .rel-ico.add{color:var(--primary);font-weight:700}
-.di-rels{margin-top:14px;border-top:1px dashed var(--border-light);padding-top:12px}
-.di-rels-head{font-size:13px;font-weight:700;color:var(--text-1)}
-.di-rels-tip{font-size:11px;color:var(--text-3);margin:4px 0 8px}
-.di-rel-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:12px;color:var(--text-2)}
-.di-rel-item:hover{background:var(--bg-page)}
-.di-rel-item .sp-ico{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
-.di-rel-item .sp-name{flex:1;min-width:0;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.di-rel-item .sp-type{color:var(--text-4);font-size:11px;flex-shrink:0}
-.di-rel-item .hr-arrow{color:var(--text-4)}
 .app-grp-item .agi-more{font-size:13px;color:var(--text-4);padding:2px 7px;border-radius:5px;flex-shrink:0;opacity:0;transition:.15s;cursor:pointer;line-height:1}
 .app-grp-item:hover .agi-more{opacity:1}
 .app-grp-item .agi-more:hover{color:var(--primary);background:rgba(51,105,255,.12)}
-.reuse-opt{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;margin-bottom:10px;transition:.15s}
-.reuse-opt:hover{border-color:var(--primary)}
-.reuse-opt.on{border-color:var(--primary);background:var(--primary-light)}
-.reuse-opt .sp-name{display:block;font-size:13px;font-weight:600;color:var(--text-1)}
-.reuse-opt .sp-desc2{display:block;font-size:11px;color:var(--text-3);margin-top:2px}
-.sp-desc2{font-size:11px;color:var(--text-3)}
-.modal-check-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;font-size:13px;cursor:pointer}
-.modal-check-row:hover{border-color:var(--primary)}
-.modal-check-row.disabled{background:var(--bg-page);border-color:var(--border-light);cursor:default}
-.modal-check-row.disabled:hover{border-color:var(--border-light)}
-.modal-check-row .sp-name{flex:1;min-width:0;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.modal-check-row .sp-type{font-size:11px;color:var(--text-4);flex-shrink:0}
+/* ===== 应用看板 ===== */
+.kb-wrap{padding:4px 2px}
+.kb-sec{margin-bottom:20px}
+.kb-sec-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.kb-sec-t{font-size:14px;font-weight:700;color:var(--text-1)}
+.kb-cards{display:flex;gap:12px;flex-wrap:wrap}
+.kb-card{flex:1;min-width:150px;background:var(--bg-page);border:1px solid var(--border-light);border-radius:10px;padding:12px 16px}
+.kb-card .kv{font-size:24px;font-weight:700;color:var(--text-1)}
+.kb-card .kv small{font-size:12px;font-weight:500;color:var(--text-3);margin-left:3px}
+.kb-card .kl{font-size:12px;color:var(--text-3);margin-top:2px}
+.kb-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.kb-in{padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;outline:none;font-family:inherit;background:#fff;color:var(--text-1)}
+.kb-in:focus{border-color:var(--primary)}
+.kb-date{padding:5px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit;color:var(--text-2);background:#fff}
+.kb-lbl{font-size:11px;color:var(--text-4)}
+.kb-table{width:100%;border-collapse:collapse;font-size:12px}
+.kb-table th{text-align:left;padding:8px 10px;background:var(--bg-page);color:var(--text-2);font-weight:500;white-space:nowrap;cursor:pointer;user-select:none}
+.kb-table th.no-sort{cursor:default}
+.kb-table td{padding:9px 10px;border-bottom:1px solid var(--border-light);color:var(--text-1)}
+.kb-arrow{font-size:10px;color:var(--text-4);margin-left:3px}
+.kb-arrow.on{color:var(--primary);font-weight:700}
+.kb-view{color:var(--primary);cursor:pointer;font-size:12px}
+/* ===== 消息通知浮层 ===== */
+.xy-rail-item{position:relative}
+.msg-badge{position:absolute;top:3px;right:8px;min-width:16px;height:16px;border-radius:999px;background:var(--danger);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:600;line-height:1}
+.msg-mask{position:fixed;inset:0;z-index:1240;display:none}
+.msg-mask.open{display:block}
+.msg-pop{position:fixed;left:62px;top:42px;bottom:16px;width:368px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(21,34,66,.18);z-index:1241;display:flex;flex-direction:column;overflow:hidden}
+.msg-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border-light)}
+.msg-title{font-size:15px;font-weight:700;flex:1}
+.msg-foot{display:flex;align-items:center;gap:8px}
+.msg-cnt{font-size:11px;color:var(--text-4)}
+.msg-readall{font-size:12px;color:var(--primary);cursor:pointer;background:none;border:none;font-family:inherit;padding:0}
+.msg-list{flex:1;overflow-y:auto;padding:6px 8px}
+.msg-item{padding:10px 12px;border-radius:10px;cursor:pointer}
+.msg-item:hover{background:var(--bg-page)}
+.msg-item+.msg-item{margin-top:2px}
+.msg-it-head{display:flex;align-items:center;gap:7px}
+.msg-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);flex-shrink:0;visibility:hidden}
+.msg-item.unread .msg-dot{visibility:visible}
+.msg-t{font-size:13px;font-weight:600;color:var(--text-1);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-item.read .msg-t{font-weight:500;color:var(--text-2)}
+.msg-time{font-size:11px;color:var(--text-4);flex-shrink:0}
+.msg-x{font-size:12px;color:var(--text-2);margin-top:3px;line-height:1.6}
+.msg-empty{text-align:center;color:var(--text-4);font-size:13px;padding:60px 0}
+/* ===== 模板详情提示条 ===== */
+.tpl-notice{display:flex;align-items:flex-start;gap:10px;background:#D6E3FF;border-radius:6px;padding:10px 14px;font-size:14px;line-height:1.6;color:#344B76}
+.tpl-notice-ic{width:18px;height:18px;border-radius:50%;background:#3369FF;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:inherit}
+</style>
+<style>
+/* ===== V2.0 客户端框架：蓝色顶部工具栏 ===== */
+.xy-titlebar{height:46px;background:linear-gradient(90deg,#2B54D8,#3A6BF5);border-bottom:none;padding:0 10px;gap:10px}
+.tb-user{display:flex;align-items:center;cursor:pointer;position:relative;flex-shrink:0;padding:2px}
+.tb-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6E96FF,#3369FF);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:600;border:1.5px solid rgba(255,255,255,.7)}
+.tb-status{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#00E05E;border:2px solid #2F5BE0}
+.tb-user:hover .tb-avatar{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.tb-search{flex:1;max-width:540px;min-width:180px;margin:0 auto;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:0 10px;height:30px;transition:.15s}
+.tb-search:focus-within{background:rgba(255,255,255,.26)}
+.tb-search-ico{width:13px;height:13px;color:rgba(255,255,255,.85);flex-shrink:0}
+.tb-search input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#fff;font-size:12px}
+.tb-search input::placeholder{color:rgba(255,255,255,.75)}
+.tb-add{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:.15s;user-select:none}
+.tb-add:hover{background:rgba(255,255,255,.3)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:2px;color:rgba(255,255,255,.9);font-size:13px;flex-shrink:0}
+.tb-logo{display:flex;align-items:center;gap:5px;margin-right:12px;color:#fff;cursor:default}
+.tb-logo-ico{font-size:15px}
+.tb-logo-txt{font-size:12px;font-weight:600}
+.tb-right>span:not(.tb-logo){width:32px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:5px;cursor:pointer;transition:.15s}
+.tb-right>span:not(.tb-logo):hover{background:rgba(255,255,255,.22);color:#fff}
+.tb-right .t-close2:hover{background:#F53F3F;color:#fff}
+
+/* ===== V2.0 最左导航：底部三入口仅图标 + Tooltip ===== */
+.rail-ico-only{padding:10px 0}
+.rail-ico-only svg{width:18px;height:18px}
+.rail-tip{position:relative}
+.rail-tip:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:#1D2129;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:900;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+
+/* ===== V2.0 消息会话列表 ===== */
+.xy-side{width:248px}
+.sess-tabs{display:flex;gap:18px;padding:12px 16px 0;border-bottom:1px solid var(--border-light);flex-shrink:0}
+.sess-tab{font-size:13px;color:var(--text-3);cursor:pointer;padding-bottom:9px;border-bottom:2px solid transparent;user-select:none}
+.sess-tab.on{color:var(--text-1);font-weight:600;border-bottom-color:var(--primary)}
+.sess-list{flex:1;overflow-y:auto;padding:8px 8px 12px}
+.sess-item{display:flex;gap:9px;padding:10px;border-radius:10px;cursor:pointer;align-items:center;user-select:none}
+.sess-item:hover{background:var(--bg-page)}
+.sess-item.on{background:var(--primary-light)}
+.sess-avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:#fff}
+.sess-avatar.round{border-radius:50%}
+.sess-main{flex:1;min-width:0}
+.sess-row1{display:flex;align-items:center;gap:6px}
+.sess-name{font-size:13px;font-weight:600;color:var(--text-1);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sess-item.on .sess-name{color:var(--primary)}
+.sess-time{font-size:11px;color:var(--text-4);flex-shrink:0;white-space:nowrap}
+.sess-row2{display:flex;align-items:center;gap:6px;margin-top:3px}
+.sess-sub{flex:1;min-width:0;font-size:12px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sess-badge{min-width:16px;height:16px;border-radius:999px;background:var(--danger);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:600;flex-shrink:0;line-height:1}
+.sess-empty{padding:60px 0;text-align:center;color:var(--text-4);font-size:13px}
+
+/* ===== V2.0 主内容区顶部：助手信息 + 应用/专家/技能/设置 ===== */
+.xy-asst{display:flex;align-items:center;gap:8px;min-width:0}
+.asst-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.asst-name{font-size:14px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xy-main-right .xy-app-btn{padding:5px 12px;font-size:12px}
+.top-set{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-3);cursor:pointer;flex-shrink:0;transition:.15s}
+.top-set:hover{background:var(--bg-page);color:var(--text-1)}
+.top-set svg{width:17px;height:17px}
+
+/* ===== V2.0 设置抽屉 ===== */
+.set-mask{position:fixed;inset:0;background:rgba(17,31,61,.35);z-index:1550;display:none}
+.set-mask.open{display:block}
+.set-drawer{position:fixed;top:0;right:0;bottom:0;width:560px;max-width:92vw;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column;animation:dwIn .22s ease}
+.set-head{padding:15px 18px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;flex-shrink:0}
+.set-title{font-size:15px;font-weight:600;color:var(--text-1);flex:1}
+.set-close{font-size:20px;color:var(--text-3);cursor:pointer;padding:0 4px}
+.set-close:hover{color:var(--text-1)}
+.set-body{flex:1;min-height:0;overflow-y:auto;padding:16px 18px}
+.set-body::-webkit-scrollbar{width:6px}
+.set-body::-webkit-scrollbar-thumb{background:#D0D0D0;border-radius:3px}
+.set-card{border:1px solid var(--border-light);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(21,34,66,.04)}
+.set-card-title{font-size:14px;font-weight:700;color:var(--text-1);margin-bottom:14px}
+.set-row{display:flex;align-items:flex-start;margin-bottom:14px}
+.set-row:last-child{margin-bottom:0}
+.set-row .set-label{width:76px;flex-shrink:0;font-size:13px;color:var(--text-2);padding-top:8px}
+.set-avas{display:grid;grid-template-columns:repeat(3,44px);gap:10px}
+.set-ava{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:2px solid transparent;transition:.15s;user-select:none}
+.set-ava:hover{transform:scale(1.06)}
+.set-ava.on{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-light)}
+.set-input{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-1);outline:none;font-family:inherit;transition:.15s}
+.set-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.set-select{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-1);background:#fff;outline:none;font-family:inherit;cursor:pointer;transition:.15s}
+.set-select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+/* 设置抽屉内资源使用行（复用 res-item 样式） */
+.set-card .res-item{padding:2px 0}
+
+/* ===== V2.1 应用消息通知：浮层锚定左侧导航右方，完整显示在可视区域内 ===== */
+.msg-pop{left:70px}
+/* 铃铛角标在纯图标项上的定位微调 */
+.rail-ico-only .msg-badge{top:4px;right:10px}
+/* V2.1 运行页返回栏（独立一行占位，应用区域下移不重叠；仅来源=市场详情时渲染） */
+.run-back-bar{flex-shrink:0;display:flex;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--border)}
 </style>
 
 <script>
-/* ============ 应用关联及多端使用(06方案) ============ */
-/* 关联工具:取可用关联应用 / 双向建立关联 / 版本递增 */
-function usableRelsOf(a,kind){
-  const find=(id)=>kind==='MARKET'?MARKET_APPS.find(x=>x.id===id):DATA.apps.find(x=>x.id===id);
-  const usable=(r)=>kind==='MARKET'?marketVisible(r):(r&&r.appStatus!=='停用'&&r.appStatus!=='已停用');
-  return (a.relIds||[]).map(find).filter(r=>r&&usable(r));
+/* ============ 创作者应用看板 ============ */
+function kbToday(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+function kbAddDays(ds,n){const t=new Date(ds+'T00:00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+function boardBase(){
+  /* 模拟数据：v=近30天浏览次数 u=近30天使用人数 s=近30天分享次数 d=最近使用日期（null=从未使用） */
+  const M={'APP-013':{v:526,u:32,s:12,d:'2026-12-22'},'APP-001':{v:368,u:28,s:8,d:'2026-12-22'},'APP-011':{v:215,u:16,s:3,d:'2026-12-20'},'APP-012':{v:177,u:10,s:2,d:'2026-12-18'},'APP-003':{v:240,u:18,s:6,d:'2026-12-21'},'APP-006':{v:150,u:9,s:4,d:'2026-12-15'},'APP-014':{v:120,u:9,s:0,d:'2026-12-19'},'APP-015':{v:88,u:6,s:0,d:'2026-12-17'},'APP-007':{v:96,u:7,s:2,d:'2026-12-10'},'APP-005':{v:58,u:4,s:2,d:'2026-12-08'},'APP-010':{v:64,u:5,s:1,d:'2026-11-28'},'APP-008':{v:0,u:0,s:0,d:'2026-11-15'},'APP-009':{v:0,u:0,s:0,d:'2026-10-30'},'APP-002':{v:0,u:0,s:0,d:null},'APP-004':{v:0,u:0,s:0,d:null}};
+  return DATA.apps.map(a=>{const m=M[a.id]||{v:(a.users||0)*15,u:(a.users||0),s:0,d:null};
+    return {id:a.id,name:a.name,type:a.type,status:a.appStatus,v:m.v,u:m.u,s:m.s,d:m.d};});
 }
-function linkApps(a,b){
-  if(!a||!b||a.id===b.id) return;
-  (a.relIds=a.relIds||[]);
-  (b.relIds=b.relIds||[]);
-  if(!a.relIds.includes(b.id)) a.relIds.push(b.id);
-  if(!b.relIds.includes(a.id)) b.relIds.push(a.id);
+function boardRows(){
+  const b=STATE.board||(STATE.board={range:'30d',from:'',to:'',kw:'',sortKey:'un',sortDir:'desc'});
+  const today=kbToday();
+  let rows=boardBase().filter(r=>r.status==='已发布');
+  rows.forEach(r=>{
+    let inRange=true;
+    if(b.range==='7d')inRange=!!r.d&&r.d>=kbAddDays(today,-7);
+    else if(b.range==='30d')inRange=!!r.d&&r.d>=kbAddDays(today,-30);
+    else{const f=b.from||'0000-01-01',t2=b.to||'9999-12-31';inRange=!!r.d&&r.d>=f&&r.d<=t2;}
+    const f=b.range==='7d'?0.35:1;
+    r.vw=inRange?Math.round(r.v*f):0;
+    r.un=inRange?(b.range==='7d'?Math.max(0,Math.round(r.u*0.6)):r.u):0;
+    r.sh=inRange?(b.range==='7d'?Math.round(r.s*0.5):r.s):0;
+  });
+  if(b.kw)rows=rows.filter(r=>r.name.toLowerCase().includes(b.kw.toLowerCase()));
+  const k=b.sortKey==='views'?'vw':b.sortKey==='shares'?'sh':'un';
+  const d=b.sortDir==='asc'?1:-1;
+  rows.sort((x,y)=>((x[k]||0)-(y[k]||0))*d);
+  return rows;
 }
-/* 我的卡片:关联入口（仅存在关联时展示，独立应用不展示） */
-function appRelRow(a){
-  const rels=usableRelsOf(a,'DATA');
-  return rels.length
-    ?`<div class="card-rel-row" onclick="event.stopPropagation();openRelModal('${a.id}')"><span class="rel-ico">🔗</span>关联应用（${rels.length}）</div>`
-    :'';
-}
-/* 关联应用弹窗(我的应用卡片入口，仅供查看) */
-function openRelModal(id){
-  const a=DATA.apps.find(x=>x.id===id);
-  if(!a) return;
-  const rels=usableRelsOf(a,'DATA');
-  const rows=rels.map(r=>`
-    <div class="modal-check-row">
-      <span class="sp-ico" style="background:${r.bg}">${r.icon}</span>
-      <span class="sp-name">${esc(relDisplayName(r.name))}</span>
-      <span class="tag tag-gray">${TYPE_LABEL[r.type]}</span>
-      <span class="tag ${STATUS_CLS[displayStatus(r)]||'tag-gray'}">${displayStatus(r)}</span>
-      <a style="color:var(--primary);cursor:pointer;font-size:12px" onclick="relView('${r.id}')">查看应用</a>
-    </div>`).join('');
-  openModal('关联应用（'+rels.length+'）',`
-    <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">以下应用与当前应用共享业务数据。</div>
-    ${rows}
-  `,null,{hideFoot:true,width:'480px'});
-}
-function relView(rid){
-  closeModal();
-  closeDrawer();
-  openProject(rid,'drawer');
-}
-/* 添加到应用列表:多选弹窗 */
-function relAddState(a){
-  const added=ADDED_APPS.includes(a.id);
-  const pending=usableRelsOf(a,'MARKET').filter(r=>!ADDED_APPS.includes(r.id));
-  return {added,pending};
-}
-function detailAddBtnHtml(a){
-  const st=relAddState(a);
-  if(!st.added) return '<button class="btn" style="padding:10px 0" onclick="openAddModal(\''+a.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> 添加到应用列表</button>';
-  if(st.pending.length) return '<button class="btn" style="padding:10px 0" onclick="openAddModal(\''+a.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> 添加关联应用</button>';
-  return '<button class="btn" style="padding:10px 0" disabled>✓ 已添加</button>';
-}
-function detailRelsHtml(a){
-  const rels=usableRelsOf(a,'MARKET');
-  if(!rels.length) return '';
-  return `<div class="di-rels">
-    <div class="di-rels-head">关联应用（${rels.length}）</div>
-    <div class="di-rels-tip">以下应用与当前应用共享业务数据。</div>
-    ${rels.map(r=>`<div class="di-rel-item" onclick="openMarketApp('${r.id}','${a.id}')"><span class="sp-ico" style="background:${r.bg}">${r.icon}</span><span class="sp-name">${esc(relDisplayName(r.name))}</span><span class="sp-type">${TYPE_LABEL[r.type]}</span><span class="hr-arrow">›</span></div>`).join('')}
+function fmtN(n){return (n||0).toLocaleString('en-US');}
+function boardSumHtml(rows){
+  const sum=rows.reduce((a,r)=>{a.v+=r.vw;a.u+=r.un;a.s+=r.sh;return a;},{v:0,u:0,s:0});
+  return `<div class="kb-cards">
+    <div class="kb-card"><div class="kv" id="kbV">${fmtN(sum.v)}<small>次</small></div><div class="kl">应用浏览次数</div></div>
+    <div class="kb-card"><div class="kv" id="kbU">${fmtN(sum.u)}<small>人</small></div><div class="kl">应用使用人数</div></div>
+    <div class="kb-card"><div class="kv" id="kbS">${fmtN(sum.s)}<small>次</small></div><div class="kl">应用分享次数</div></div>
   </div>`;
 }
-function openAddModal(id){
-  const a=MARKET_APPS.find(x=>x.id===id);
-  if(!a) return;
-  if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可添加','warning');return;}
-  const rels=usableRelsOf(a,'MARKET');
-  if(!rels.length){doAddApps([a.id]);return;}
-  const rows=[a].concat(rels).map(r=>{
-    const added=ADDED_APPS.includes(r.id);
-    const isCur=r.id===id;
-    return `<label class="modal-check-row ${added?'disabled':''}">
-      <input type="checkbox" data-aid="${r.id}" ${added?'disabled':'checked'} onchange="addModalCount()">
-      <span class="sp-ico" style="background:${r.bg}">${r.icon}</span>
-      <span class="sp-name">${esc(relDisplayName(r.name))}${isCur?' · 当前应用':''}</span>
-      <span class="sp-type">${TYPE_LABEL[r.type]}</span>
-      ${added?'<span class="tag tag-gray">已添加</span>':''}
-    </label>`;
-  }).join('');
-  openModal('添加到应用列表',`
-    <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">该应用提供多个端的版本，可选择需要添加的应用。</div>
-    ${rows}
-    <div style="font-size:12px;color:var(--primary);margin-top:6px" id="addCount"></div>
-  `,()=>{
-    const sel=[...document.querySelectorAll('#modalBody input[type=checkbox][data-aid]:checked')].map(c=>c.dataset.aid);
-    if(!sel.length){showToast('请至少选择一个尚未添加的应用','warning');return false;}
-    doAddApps(sel);
-  },{okLabel:'确认添加',width:'480px'});
-  addModalCount();
+function kbRowsHtml(rows){
+  if(!rows.length) return `<tr><td colspan="6" style="text-align:center;color:var(--text-4);padding:28px 0">未找到匹配的应用</td></tr>`;
+  return rows.map(r=>`<tr>
+    <td><div class="cell-strong">${esc(r.name)}</div><div style="margin-top:3px"><span class="tag tag-gray">${TYPE_LABEL[r.type]}</span></div></td>
+    <td>${fmtN(r.vw)}</td><td>${fmtN(r.un)}</td><td>${fmtN(r.sh)}</td>
+    <td>${r.d?shortDate(r.d):'—'}</td>
+    <td><span class="kb-view" onclick="openProject('${r.id}','drawer')">查看</span></td>
+  </tr>`).join('');
 }
-function addModalCount(){
-  const n=document.querySelectorAll('#modalBody input[type=checkbox][data-aid]:checked').length;
-  const el=document.getElementById('addCount');
-  if(el) el.textContent='已选择 '+n+' 个应用';
+function boardHtml(){
+  const b=STATE.board||(STATE.board={range:'30d',from:'',to:'',kw:'',sortKey:'un',sortDir:'desc'});
+  const base=boardBase();
+  const total=base.length;
+  const pub=DATA.apps.filter(a=>a.appStatus==='已发布').length;
+  const shared=DATA.apps.filter(a=>(a.shareStatus||'none')==='分享中').length;
+  const rows=boardRows();
+  const sk=k=>{const on=b.sortKey===k;const ar=on?(b.sortDir==='desc'?'↓':'↑'):'↕';return `<span class="kb-arrow${on?' on':''}">${ar}</span>`;};
+  return `<div class="kb-wrap">
+    <div class="kb-sec">
+      <div class="kb-sec-h"><span class="kb-sec-t">应用概览</span></div>
+      <div class="kb-cards">
+        <div class="kb-card"><div class="kv">${fmtN(total)}<small>个</small></div><div class="kl">应用总数</div></div>
+        <div class="kb-card"><div class="kv">${fmtN(pub)}<small>个</small></div><div class="kl">已发布应用数</div></div>
+        <div class="kb-card"><div class="kv">${fmtN(shared)}<small>个</small></div><div class="kl">已分享应用数</div></div>
+      </div>
+    </div>
+    <div class="kb-sec">
+      <div class="kb-sec-h"><span class="kb-sec-t">使用情况</span>
+        <div class="kb-tools">
+          <span class="kb-lbl">统计范围</span>
+          <select class="kb-in" style="width:104px" onchange="kbRange(this.value)">
+            ${[['7d','近7天'],['30d','近30天'],['custom','自定义']].map(([v,l])=>`<option value="${v}"${b.range===v?' selected':''}>${l}</option>`).join('')}
+          </select>
+          ${b.range==='custom'?`<input type="date" class="kb-date" value="${esc(b.from)}" onchange="kbFrom(this.value)"><span class="kb-lbl">至</span><input type="date" class="kb-date" value="${esc(b.to)}" onchange="kbTo(this.value)">`:''}
+        </div>
+      </div>
+      ${boardSumHtml(rows)}
+    </div>
+    <div class="kb-sec">
+      <div class="kb-sec-h"><span class="kb-sec-t">应用使用明细</span>
+        <div class="kb-tools">
+          <input class="kb-in" style="width:180px" placeholder="搜索应用名称" value="${esc(b.kw)}" oninput="kbSearch(this.value)">
+        </div>
+      </div>
+      <table class="kb-table">
+        <thead><tr>
+          <th class="no-sort">应用名称</th>
+          <th onclick="kbSort('views')">浏览次数${sk('views')}</th>
+          <th onclick="kbSort('users')">使用人数${sk('users')}</th>
+          <th onclick="kbSort('shares')">分享次数${sk('shares')}</th>
+          <th class="no-sort">最近使用时间</th>
+          <th class="no-sort" style="width:60px">操作</th>
+        </tr></thead>
+        <tbody id="kbRows">${kbRowsHtml(rows)}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+function kbRange(v){STATE.board.range=v;renderDrawer();}
+function kbFrom(v){STATE.board.from=v;renderDrawer();}
+function kbTo(v){STATE.board.to=v;renderDrawer();}
+function kbSort(k){const b=STATE.board;if(b.sortKey===k)b.sortDir=b.sortDir==='asc'?'desc':'asc';else{b.sortKey=k;b.sortDir='desc';}renderDrawer();}
+function kbSearch(v){STATE.board.kw=v.trim();const rows=boardRows();const tb=$('#kbRows');if(tb)tb.innerHTML=kbRowsHtml(rows);}
+
+/* ============ 消息通知 ============ */
+const MSGS=[
+ {id:'M01',title:'分享审核通过',text:'你的「项目任务看板」分享申请已审核通过。',time:'2026-12-22 10:25',read:false,jump:{k:'records'}},
+ {id:'M02',title:'分享审核驳回',text:'你的「客户回访管理」分享申请未通过，请查看审核原因。',time:'2026-12-22 09:40',read:false,jump:{k:'records'}},
+ {id:'M03',title:'分享范围调整通过',text:'「项目任务看板」的分享范围调整已审核通过。',time:'2026-12-21 17:05',read:false,jump:{k:'records'}},
+ {id:'M04',title:'分享范围调整驳回',text:'「客户分群管理」的分享范围调整未通过，原分享范围保持不变。',time:'2026-12-21 15:12',read:false,jump:{k:'records'}},
+ {id:'M05',title:'应用安全提醒',text:'「客户资料查询」安全扫描未通过，请及时修改。',time:'2026-12-20 14:30',read:false,jump:null},
+ {id:'M06',title:'应用下架通知',text:'「员工积分工具」已被管理员下架，请查看下架原因。',time:'2026-12-20 11:02',read:false,jump:{k:'app',id:'APP-009'}},
+ {id:'M07',title:'应用停用通知',text:'「客户资料查询」已被管理员停用。',time:'2026-12-19 16:48',read:false,jump:null},
+ {id:'M14',title:'离职应用交接提醒',text:'员工张明已离职，名下仍有3个应用待处理，请联系平台管理员进行交接。',time:'2026-12-18 14:20',read:false,jump:null},
+ {id:'M10',title:'资源额度提醒',text:'你的应用创建额度即将用尽。',time:'2026-12-17 09:30',read:false,jump:{k:'res'}},
+ {id:'M11',title:'资源配置调整',text:'管理员已调整你的资源使用额度。',time:'2026-12-16 15:20',read:false,jump:{k:'res'}},
+ {id:'M12',title:'应用转交通知',text:'「贷款资料核验工具」已转交至你的名下，请及时查看。',time:'2026-12-15 10:05',read:false,jump:{k:'app',id:'APP-011'}}
+];
+function msgUnread(){return MSGS.filter(m=>!m.read).length;}
+function renderMsgBadge(){const b=document.getElementById('msgBadge');if(!b)return;const n=msgUnread();b.style.display=n?'flex':'none';b.textContent=n>99?'99+':n;}
+function openMsgPanel(){STATE.msgOpen=true;const mk=$('#msgMask');if(mk){mk.classList.add('open');renderMsgPanel();}}
+function closeMsgPanel(){STATE.msgOpen=false;const mk=$('#msgMask');if(mk)mk.classList.remove('open');}
+function toggleMsgPanel(){if(STATE.msgOpen)closeMsgPanel();else openMsgPanel();}
+function msgJump(m){
+  if(m.jump&&m.jump.k==='app'){closeMsgPanel();openProject(m.jump.id,'drawer');}
+  else if(m.jump&&m.jump.k==='records'){closeMsgPanel();openDrawer();STATE.drawerTab='my';STATE.myTab='records';renderDrawer();}
+  else if(m.jump&&m.jump.k==='res'){closeMsgPanel();openSetDrawer();}
+  else renderMsgPanel();
+}
+function msgClick(id){
+  const m=MSGS.find(x=>x.id===id);
+  if(!m)return;
+  m.read=true;
+  renderMsgPanel();
+  msgJump(m);
+}
+function msgReadAll(){MSGS.forEach(m=>m.read=true);renderMsgPanel();}
+function renderMsgPanel(){
+  const list=$('#msgList');if(!list)return;
+  list.innerHTML=MSGS.length?MSGS.map(m=>`
+    <div class="msg-item ${m.read?'read':'unread'}" onclick="msgClick('${m.id}')">
+      <div class="msg-it-head"><span class="msg-dot"></span><span class="msg-t">${esc(m.title)}</span><span class="msg-time">${m.time.slice(5)}</span></div>
+      <div class="msg-x">${esc(m.text)}</div>
+    </div>`).join(''):'<div class="msg-empty">暂无消息通知</div>';
+  const n=msgUnread();
+  $('#msgFoot').innerHTML=n?`<button class="msg-readall" onclick="msgReadAll()">全部已读</button><span class="msg-cnt">未读 ${n} 条</span>`:'<span class="msg-cnt">已全部读完</span>';
+  renderMsgBadge();
+}
+renderMsgBadge();
+/* 添加到应用列表（单应用） */
+
+function detailAddBtnHtml(a){
+  if(!ADDED_APPS.includes(a.id)) return '<button class="btn" style="padding:10px 0" onclick="doAddApps([\''+a.id+'\'])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> 添加到应用列表</button>';
+  return '<button class="btn" style="padding:10px 0" disabled>✓ 已添加</button>';
 }
 function doAddApps(ids){
   ids.forEach(id=>{if(!ADDED_APPS.includes(id))ADDED_APPS.push(id);});
   closeModal();
-  showToast('已成功添加'+ids.length+'个应用，可在对应终端的应用列表中使用。','success');
-  renderContent();renderSide();
+  showToast(ids.length>1?('已成功添加'+ids.length+'个应用，可在对应终端的应用列表中使用。'):'已添加到应用列表，可在对应终端的应用列表中使用。','success');
+  renderContent();renderSessions();
 }
 /* 移除菜单(已添加项⋯) */
 function showRemoveMenu(e,id){
@@ -3680,7 +3820,6 @@ function doReuseApps(list){
     DATA.apps.unshift(app);
     created.unshift(app);
   });
-  for(let i=0;i<created.length;i++)for(let j=0;j<created.length;j++){if(i!==j)linkApps(created[i],created[j]);}
   created.forEach(app=>{
     DEV_SESSIONS.unshift({id:'DS-'+String(DEV_SESSIONS.length+1).padStart(3,'0'),title:app.name,appId:app.id,status:'generated',type:app.type,scene:app.scene,createdAt:fmtNow(),updatedAt:fmtNow(),msgs:[{role:'bot',text:'已基于模板创建应用「'+app.name+'」，模板结构已复制。可在画布中预览，或在右侧对话框描述修改需求。'}]});
   });
@@ -3690,6 +3829,228 @@ function doReuseApps(list){
   openProject(first.id,'market',fs.id);
   return true;
 }
+</script>
+<script>
+/* =====================================================
+   V2.0 客户端框架层：消息会话列表 / 智能助手嵌入 / 设置抽屉 /
+   帮助中心主内容区承载（后置脚本，覆盖前置同名函数）
+   ===================================================== */
+
+/* ============ 助手头像与消息会话数据 ============ */
+const ASSISTANT_AVAS=[
+  {e:'🐟',bg:'linear-gradient(135deg,#3369FF,#6E96FF)'},
+  {e:'🐠',bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)'},
+  {e:'🦀',bg:'linear-gradient(135deg,#F53F3F,#F78080)'},
+  {e:'🐡',bg:'linear-gradient(135deg,#FF7D00,#FFB65D)'},
+  {e:'🐙',bg:'linear-gradient(135deg,#722ED1,#9254DE)'},
+  {e:'🐳',bg:'linear-gradient(135deg,#00B42A,#4CD975)'}
+];
+function asstAva(){return ASSISTANT_AVAS[STATE.assistant.avatar]||ASSISTANT_AVAS[0];}
+/* 智能助手会话固定顶部；其他会话仅模拟客户端环境（点击展示暂无数据） */
+const SESSIONS=[
+  {id:'assistant',name:'唯安的智能助手',sub:'你好，我是你的私人专属AI助手',time:'刚刚',badge:0,asst:true,mention:true},
+  {id:'S02',name:'办公系统',sub:'验收提醒：生产数据变更通知',time:'9:30',badge:0,ico:'🏢',bg:'linear-gradient(135deg,#00B42A,#4CD975)'},
+  {id:'S03',name:'每日一练',sub:'每日一练通知',time:'7:30',badge:0,ico:'📚',bg:'linear-gradient(135deg,#FF7D00,#FFB65D)'},
+  {id:'S04',name:'小鱼管家',sub:'您有一条新的业务消息',time:'昨天',badge:1,ico:'管家',bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)'},
+  {id:'S05',name:'文件小助手',sub:'文件传输助手',time:'昨天',badge:0,ico:'📁',bg:'linear-gradient(135deg,#0FC6C2,#5FE7E4)'},
+  {id:'S06',name:'泰隆人力',sub:'自助福利申请提醒',time:'昨天',badge:0,ico:'👥',bg:'linear-gradient(135deg,#722ED1,#9254DE)'},
+  {id:'S07',name:'泰有财',sub:'智慧财务通知',time:'周一',badge:0,ico:'💰',bg:'linear-gradient(135deg,#2A55D6,#5B8FFF)'},
+  {id:'S08',name:'泰享学',sub:'您有一项培训任务待完成',time:'周一',badge:0,ico:'🎓',bg:'linear-gradient(135deg,#DC6803,#FFB65D)'}
+];
+function sessName(s){return s.asst?STATE.assistant.name:s.name;}
+
+/* ============ 会话列表渲染（应用模式复用原应用列表，其余为消息会话列表） ============ */
+function renderSessions(){
+  const host=$('#sidePanel');
+  if(!host) return;
+  if(STATE.sideMode==='apps'){host.innerHTML=renderSideApps();return;}
+  const list=SESSIONS.filter(s=>{
+    if(STATE.sessTab==='mention') return !!s.mention;
+    if(STATE.sessTab==='flag') return !!s.flag;
+    return true;
+  });
+  const items=list.map(s=>{
+    const ava=s.asst
+      ?`<span class="sess-avatar round" style="background:${asstAva().bg}">${asstAva().e}</span>`
+      :`<span class="sess-avatar" style="background:${s.bg}">${s.ico}</span>`;
+    const badge=s.badge?`<span class="sess-badge">${s.badge}</span>`:'';
+    const on=STATE.activeSession===s.id?'on':'';
+    return `<div class="sess-item ${on}" onclick="openSession('${s.id}')">
+      ${ava}
+      <div class="sess-main">
+        <div class="sess-row1"><span class="sess-name">${esc(sessName(s))}</span><span class="sess-time">${s.time}</span></div>
+        <div class="sess-row2"><span class="sess-sub">${esc(s.sub)}</span>${badge}</div>
+      </div>
+    </div>`;
+  }).join('');
+  host.innerHTML=`
+    <div class="sess-tabs">
+      <div class="sess-tab ${STATE.sessTab==='all'?'on':''}" onclick="setSessTab('all')">全部</div>
+      <div class="sess-tab ${STATE.sessTab==='mention'?'on':''}" onclick="setSessTab('mention')">@我</div>
+      <div class="sess-tab ${STATE.sessTab==='flag'?'on':''}" onclick="setSessTab('flag')">标记</div>
+    </div>
+    <div class="sess-list">${items||'<div class="sess-empty">暂无会话</div>'}</div>`;
+}
+function setSessTab(t){STATE.sessTab=t;renderSessions();}
+function openSession(id){
+  const s=SESSIONS.find(x=>x.id===id);
+  if(!s) return;
+  STATE.activeSession=id;
+  if(s.badge){s.badge=0;}
+  if(STATE.sideCollapsed) toggleSide();
+  if(id==='assistant'){
+    /* 智能助手：主内容区展示现有AI对话首页，直接嵌入不开独立窗口 */
+    STATE.view='chat';STATE.sideMode='chat';
+  }else{
+    STATE.view='session';
+  }
+  renderAll();
+}
+/* 模拟会话空态（不实现完整聊天功能） */
+function pageSession(){
+  const s=SESSIONS.find(x=>x.id===STATE.activeSession);
+  return `<div class="run-page"><div class="run-body"><div class="run-empty">
+    <div class="ce-ico">💬</div><div class="ce-title">${esc(s?sessName(s):'会话')}</div>
+    <div class="ce-desc">暂无数据</div>
+  </div></div></div>`;
+}
+
+/* ============ 应用消息通知角标（铃铛图标，沿用原MSGS未读口径与更新逻辑） ============ */
+function renderMsgBadge(){
+  const b=document.getElementById('msgBadge');
+  if(!b) return;
+  const n=msgUnread();
+  b.style.display=n?'flex':'none';
+  b.textContent=n>99?'99+':n;
+}
+
+/* ============ 设置抽屉：专属助手设置 + 资源使用 ============ */
+const ASST_STYLES=['简洁高效型','温和周到型','幽默风趣型'];
+function openSetDrawer(){
+  if(STATE.drawerOpen) closeDrawer();
+  STATE.setDrawerOpen=true;
+  renderSetDrawer();
+  $('#setMask').classList.add('open');
+}
+function closeSetDrawer(){
+  STATE.setDrawerOpen=false;
+  $('#setMask').classList.remove('open');
+}
+function closeSetDrawerByMask(e){
+  if(e.target===e.currentTarget) closeSetDrawer();
+}
+function renderSetDrawer(){
+  const a=STATE.assistant;
+  $('#setBody').innerHTML=`
+  <div class="set-card">
+    <div class="set-card-title">专属助手设置</div>
+    <div class="set-row">
+      <div class="set-label">助手头像</div>
+      <div class="set-avas">
+        ${ASSISTANT_AVAS.map((v,i)=>`<span class="set-ava ${i===a.avatar?'on':''}" style="background:${v.bg}" onclick="setAssistant('avatar',${i})">${v.e}</span>`).join('')}
+      </div>
+    </div>
+    <div class="set-row">
+      <div class="set-label">助手名称</div>
+      <input class="set-input" value="${esc(a.name)}" placeholder="请输入助手名称" onchange="setAssistant('name',this.value)">
+    </div>
+    <div class="set-row">
+      <div class="set-label">对我的称呼</div>
+      <input class="set-input" value="${esc(a.callee)}" placeholder="请输入对我的称呼" onchange="setAssistant('callee',this.value)">
+    </div>
+    <div class="set-row">
+      <div class="set-label">相处风格</div>
+      <select class="set-select" onchange="setAssistant('style',this.value)">
+        ${ASST_STYLES.map(s=>`<option ${a.style===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>
+  </div>
+  <div class="set-card">
+    <div class="set-card-title">资源使用</div>
+    ${resRowsHtml()}
+  </div>`;
+}
+function setAssistant(k,v){
+  const a=STATE.assistant;
+  if(k==='avatar'){a.avatar=v;}
+  else if(k==='name'){a.name=(v||'').trim()||'唯安的智能助手';}
+  else if(k==='callee'){a.callee=(v||'').trim()||'唯安';}
+  else if(k==='style'){a.style=v;}
+  /* 名称/头像修改后同步：消息列表 + 主内容区顶部 + 抽屉内选中态 */
+  syncAssistant();
+  renderSetDrawer();
+  showToast('设置已保存','success');
+}
+function syncAssistant(){
+  const t=$('#asstTopAvatar'),n=$('#asstTopName');
+  if(t){t.textContent=asstAva().e;t.style.background=asstAva().bg;}
+  if(n) n.textContent=STATE.assistant.name;
+  renderSessions();
+}
+/* 资源使用行（沿用原资源浮层数据与规则：进度条/预警/超限提示） */
+function resRowsHtml(){
+  const rows=[
+    {name:'应用数量',used:appUsed(),quota:RES_CONFIG.appQuota,unit:'个',warn:0.8,dec:0,usedWord:'已创建'},
+    {name:'Token额度',used:RES_CONFIG.tokenUsed,quota:RES_CONFIG.tokenQuota,unit:'',warn:RES_CONFIG.tokenWarn,dec:0,usedWord:'已使用'},
+    {name:'存储空间',used:RES_CONFIG.storageUsed,quota:RES_CONFIG.storageQuota,unit:'GB',warn:RES_CONFIG.storageWarn,dec:1,usedWord:'已使用'}
+  ];
+  return rows.map(r=>{
+    const st=resState(r.used,r.quota,r.warn);
+    const pct=Math.min(100,Math.round(r.used/r.quota*100));
+    const left=Math.max(r.quota-r.used,0);
+    const color=st==='full'?'var(--danger)':st==='near'?'#DC6803':'var(--primary)';
+    const tag=st==='full'?'<span class="res-tag full">已用尽</span>':st==='near'?'<span class="res-tag near">接近上限</span>':'';
+    const usedTxt=r.dec?r.used.toFixed(1):r.used;
+    const quotaTxt=r.dec?r.quota.toFixed(1):r.quota;
+    const leftTxt=r.dec?(Math.round(left*10)/10).toFixed(1):left;
+    return `<div class="res-item">
+      <div class="res-item-head"><span>${r.name}</span>${tag}</div>
+      <div class="res-bar"><div class="res-bar-in" style="width:${pct}%;background:${color}"></div></div>
+      <div class="res-nums"><span>${r.usedWord} ${usedTxt}${r.unit?'/'+quotaTxt+r.unit:''}</span><span>剩余 ${leftTxt}${r.unit}</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* ============ 帮助中心：主内容区承载（保留左侧目录+右侧手册及滚动联动） ============ */
+function helpLayoutHtml(){
+  return `<div class="help-layout">
+    <aside class="help-toc">
+      <div class="help-toc-title">帮助中心</div>
+      <div class="help-toc-item" data-sec="notice" onclick="helpJump('notice')">使用须知</div>
+      <div class="help-toc-grp">操作目录</div>
+      ${HELP_SECTIONS.filter(s=>s.id!=='notice').map(s=>`<div class="help-toc-item" data-sec="${s.id}" onclick="helpJump('${s.id}')">${s.name}</div>`).join('')}
+    </aside>
+    <div class="help-content" id="helpContent" onscroll="helpScrollSync()">${buildHelpDoc()}</div>
+  </div>`;
+}
+function openHelp(){
+  /* 直接在主内容区打开帮助中心：不开弹窗/抽屉，不新增顶部Tab，保留顶部工具栏与最左导航 */
+  STATE.helpTabOpen=true;
+  STATE.view='help';
+  renderAll();
+  const c=document.getElementById('helpContent');
+  if(c){c.scrollTop=STATE.helpScroll||0;}
+  helpScrollSync();
+}
+
+/* ============ 对话气泡头像跟随助手设置（覆盖前置同名函数） ============ */
+function renderChatMsg(m,msgs,i){
+  const ava=`<div class="cm-avatar" style="background:${asstAva().bg}">${asstAva().e}</div>`;
+  if(m.genBtn&&(!msgs||!msgs[i-1]||!msgs[i-1].spec)) return `<div class="chat-msg bot">${ava}<div class="cm-bubble" style="padding:0;background:none;border:none"><button class="btn btn-primary" onclick="clickImmediateGenerate()">⚡ 立即生成</button></div></div>`;
+  if(m.enterDevBtn) return `<div class="chat-msg bot">${ava}<div class="cm-bubble" style="padding:0;background:none;border:none"><button class="btn btn-primary" onclick="openProject('${m.appId}','session')">⚡ 进入开发详情</button></div></div>`;
+  if(m.spec){
+    const showBtn=!!(msgs&&msgs[i+1]&&msgs[i+1].genBtn);
+    return `<div class="chat-msg bot" style="max-width:78%;width:100%">${ava}<div style="flex:1;min-width:0;max-width:680px">${specCardHtml(m,{footBtn:showBtn})}</div></div>`;
+  }
+  return `<div class="chat-msg ${m.role}">
+    ${m.role==='bot'?ava:''}
+    <div class="cm-bubble">${esc(m.text)}</div></div>`;
+}
+
+/* ============ V2.0 启动 ============ */
+syncAssistant();
+renderMsgBadge();
+renderAll();
 </script>
 </body>
 </html>
