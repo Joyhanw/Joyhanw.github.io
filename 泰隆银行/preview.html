@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
-    <title>泰隆银行 · 模板预览中心</title>
+    <title>应用模版</title>
+    <!-- Font Awesome 5 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -18,7 +19,7 @@
 
         /* ---------- 左侧目录 ---------- */
         .sidebar {
-            width: 280px;
+            width: 260px;
             background: #ffffff;
             border-right: 1px solid #e9eef3;
             display: flex;
@@ -31,8 +32,23 @@
         }
 
         .sidebar-header {
-            padding: 24px 20px 16px;
+            padding: 28px 20px 22px;
             border-bottom: 1px solid #eef2f6;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2a6df4 0%, #1a4fd6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(42, 109, 244, 0.25);
         }
 
         .sidebar-header h2 {
@@ -43,16 +59,6 @@
             align-items: center;
             gap: 8px;
             letter-spacing: -0.01em;
-        }
-
-        .sidebar-header h2 i { color: #2a6df4; font-size: 1.5rem; }
-
-        .sidebar-header p {
-            font-size: 0.8rem;
-            color: #6b7a8f;
-            margin-top: 6px;
-            font-weight: 400;
-            letter-spacing: 0.2px;
         }
 
         .menu-list {
@@ -110,18 +116,6 @@
 
         .menu-item:hover:not(.active) i { color: #2a6df4; }
 
-        .menu-footer {
-            padding: 16px 20px 20px;
-            border-top: 1px solid #eef2f6;
-            font-size: 0.7rem;
-            color: #9aa8b9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .menu-footer i { color: #b2bfd0; }
-
         /* ---------- 右侧预览区 ---------- */
         .preview-area {
             flex: 1;
@@ -130,45 +124,18 @@
             height: 100vh;
             overflow: hidden;
             background: #f5f7fb;
+            position: relative;
         }
 
-        .preview-toolbar {
+        /* 右上角悬浮操作按钮组 */
+        .floating-actions {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            z-index: 20;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 12px 24px;
-            background: #ffffff;
-            border-bottom: 1px solid #e9eef3;
-            min-height: 64px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
-        }
-
-        .current-file-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .current-file-info .badge {
-            background: #eef4fe;
-            color: #2a6df4;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 30px;
-            letter-spacing: 0.2px;
-        }
-
-        .current-file-info .filename {
-            font-weight: 500;
-            color: #1e2b3c;
-            font-size: 0.95rem;
-        }
-
-        .toolbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .mobile-toggle-btn {
@@ -184,7 +151,7 @@
             gap: 8px;
             cursor: pointer;
             transition: all 0.15s;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
             font-family: inherit;
         }
 
@@ -204,7 +171,7 @@
         .mobile-toggle-btn.active i { color: white; }
 
         .open-new-tab {
-            background: transparent;
+            background: #ffffff;
             border: 1px solid #d9e2ec;
             color: #1e2b3c;
             border-radius: 40px;
@@ -218,6 +185,7 @@
             transition: all 0.15s;
             text-decoration: none;
             font-family: inherit;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
         .open-new-tab i { font-size: 0.8rem; color: #6b7a8f; }
@@ -283,18 +251,17 @@
 
         @media (max-width: 800px) {
             .sidebar { width: 220px; }
-            .sidebar-header h2 { font-size: 1.1rem; }
             .menu-item { padding: 10px 12px; font-size: 0.9rem; }
-            .preview-toolbar { padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+            .floating-actions { top: 14px; right: 14px; }
             .mobile-toggle-btn, .open-new-tab { padding: 6px 12px; font-size: 0.8rem; }
             .preview-container { padding: 12px; }
         }
 
         @media (max-width: 600px) {
             .sidebar { width: 180px; }
-            .sidebar-header h2 i { display: none; }
+            .brand-logo { width: 38px; height: 38px; font-size: 1.3rem; border-radius: 10px; }
+            .sidebar-header h2 { font-size: 1.15rem; }
             .menu-item i { width: 18px; font-size: 1rem; }
-            .current-file-info .filename { font-size: 0.85rem; }
         }
 
         .fa, .fas, .far { pointer-events: none; }
@@ -312,11 +279,10 @@
 <body>
     <aside class="sidebar">
         <div class="sidebar-header">
-            <h2><i class="fas fa-bank"></i> 泰隆银行</h2>
-            <p>模板预览 · 在线演示</p>
+            <div class="brand-logo">泰</div>
+            <h2>应用模版</h2>
         </div>
         <div class="menu-list" id="menuList">
-            <!-- 相对路径，因为 preview.html 就在泰隆银行目录内 -->
             <button class="menu-item active" data-path="./项目任务跟踪V1.0.html" data-name="项目任务跟踪">
                 <i class="fas fa-tasks"></i>
                 <span class="menu-label">项目任务跟踪</span>
@@ -325,7 +291,7 @@
                 <i class="fas fa-headset"></i>
                 <span class="menu-label">客户回访管理</span>
             </button>
-            <button class="menu-item" data-path="./贷款申请资料核验V1.0.html" data-name="贷款申请资料核验">
+            <button class="menu-item" data-path="./贷款申请资料检验V1.0.html" data-name="贷款申请资料核验">
                 <i class="fas fa-file-invoice"></i>
                 <span class="menu-label">贷款申请资料核验</span>
             </button>
@@ -334,28 +300,20 @@
                 <span class="menu-label">个人业务经营看板</span>
             </button>
         </div>
-        <div class="menu-footer">
-            <span><i class="fas fa-code-branch"></i> v1.0</span>
-            <span><i class="fas fa-mouse-pointer"></i> 点击切换</span>
-        </div>
     </aside>
 
     <main class="preview-area">
-        <div class="preview-toolbar">
-            <div class="current-file-info">
-                <span class="badge">预览中</span>
-                <span class="filename" id="currentFileName">项目任务跟踪V1.0.html</span>
-            </div>
-            <div class="toolbar-actions">
-                <button class="mobile-toggle-btn" id="mobileToggleBtn">
-                    <i class="fas fa-mobile-alt"></i> 移动端预览
-                </button>
-                <a class="open-new-tab" id="openNewTabBtn" href="./项目任务跟踪V1.0.html" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-external-link-alt"></i> 新标签打开
-                </a>
-            </div>
+        <!-- 右上角悬浮按钮（已移除顶部导航栏） -->
+        <div class="floating-actions">
+            <button class="mobile-toggle-btn" id="mobileToggleBtn">
+                <i class="fas fa-mobile-alt"></i> 移动端预览
+            </button>
+            <a class="open-new-tab" id="openNewTabBtn" href="./项目任务跟踪V1.0.html" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> 新标签打开
+            </a>
         </div>
 
+        <!-- 预览区 -->
         <div class="preview-container" id="previewContainer">
             <div class="iframe-wrapper" id="iframeWrapper">
                 <iframe id="previewIframe" src="./项目任务跟踪V1.0.html" title="模板预览" loading="lazy"></iframe>
@@ -367,7 +325,6 @@
         (function() {
             const menuItems = document.querySelectorAll('.menu-item');
             const previewIframe = document.getElementById('previewIframe');
-            const currentFileName = document.getElementById('currentFileName');
             const openNewTabBtn = document.getElementById('openNewTabBtn');
             const mobileToggleBtn = document.getElementById('mobileToggleBtn');
             const previewContainer = document.getElementById('previewContainer');
@@ -376,10 +333,8 @@
 
             function updatePreview(path, displayName) {
                 previewIframe.src = path;
-                const fileName = path.split('/').pop() || displayName + 'V1.0.html';
-                currentFileName.textContent = fileName;
                 openNewTabBtn.href = path;
-                document.title = `泰隆银行 · ${displayName}预览`;
+                document.title = `应用模版 · ${displayName}`;
             }
 
             function setActiveMenu(index) {
@@ -412,7 +367,7 @@
                 }
             });
 
-            // 初始化同步
+            // 初始化
             const firstItem = menuItems[0];
             if (firstItem) {
                 const initPath = firstItem.getAttribute('data-path');
@@ -421,13 +376,8 @@
                     updatePreview(initPath, initName);
                 }
                 openNewTabBtn.href = initPath;
-                currentFileName.textContent = initPath.split('/').pop() || '项目任务跟踪V1.0.html';
-                document.title = `泰隆银行 · ${initName}预览`;
+                document.title = `应用模版 · ${initName}`;
             }
-
-            previewIframe.addEventListener('load', function() {
-                console.log('iframe loaded:', previewIframe.src);
-            });
         })();
     </script>
 </body>
