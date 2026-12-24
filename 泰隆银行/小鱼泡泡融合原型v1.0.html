@@ -966,7 +966,7 @@ let STATE = {
   aiNavKw:'', appListCollapsed:false, preCanvas:null, noticeTab:'all',
   drawerOpen:false, drawerTab:'my', myTab:'list', msgOpen:false, runFrom:'apps',
   filterType:'all', statusFilter:'all', shareFilter:'all', searchKw:'',
-  marketKw:'', marketType:'all', marketCat:'all',
+  marketKw:'', marketType:'all',
   recKw:'', recType:'all', recAudit:'all', recFrom:'', recTo:'', viewRecId:null,
   detailApp:null, currentApp:null,
   generating:false, loadingStep:0, canvasDirty:false, canvasIsMobile:false,
@@ -1139,9 +1139,6 @@ function renderDrawer(){
       <div class="dw-toolbar" style="justify-content:flex-end">
         <div class="dw-filter"><select onchange="setMarketFilter('marketType',this.value)">
           ${[['all','全部类型'],['pc','PC端网页'],['mini','泡泡小程序'],['h5','移动端网页']].map(([v,l])=>`<option value="${v}" ${STATE.marketType===v?'selected':''}>${l}</option>`).join('')}
-        </select></div>
-        <div class="dw-filter"><select onchange="setMarketFilter('marketCat',this.value)">
-          ${[['all','全部分类'],['工作台','工作台'],['小工具','小工具'],['数据看板','数据看板']].map(([v,l])=>`<option value="${v}" ${STATE.marketCat===v?'selected':''}>${l}</option>`).join('')}
         </select></div>
         <div class="dw-search"><span class="s-ico">🔍</span><input placeholder="搜索应用名称" value="${esc(STATE.marketKw)}" oninput="setMarketKw(this.value)" style="width:200px"></div>
       </div>`;
@@ -1357,7 +1354,6 @@ function renderRecDrawer(){
 function filteredMarket(){
   return marketApps().filter(a=>
     (STATE.marketType==='all'||a.type===STATE.marketType)&&
-    (STATE.marketCat==='all'||a.category===STATE.marketCat)&&
     (!STATE.marketKw||a.name.includes(STATE.marketKw))
   ).sort((x,y)=>y.views-x.views);
 }
@@ -3171,7 +3167,6 @@ function pageDetail(){
           <button class="canvas-back" onclick="forwardApp()" title="转发分享" style="padding:6px 10px">↗</button>
         </div>
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-          <span class="tag tag-gray">${a.category}</span>
           <span class="tag tag-primary">${TYPE_FULL[a.type]}</span>
         </div>
         <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-top:12px">${esc(a.desc)}</div>
@@ -4096,7 +4091,6 @@ function syncAssistant(){
 function resRowsHtml(){
   const rows=[
     {name:'应用数量',used:appUsed(),quota:RES_CONFIG.appQuota,unit:'个',warn:0.8,dec:0,usedWord:'已创建'},
-    {name:'Token额度',used:RES_CONFIG.tokenUsed,quota:RES_CONFIG.tokenQuota,unit:'',warn:RES_CONFIG.tokenWarn,dec:0,usedWord:'已使用'},
     {name:'存储空间',used:RES_CONFIG.storageUsed,quota:RES_CONFIG.storageQuota,unit:'GB',warn:RES_CONFIG.storageWarn,dec:1,usedWord:'已使用'}
   ];
   return rows.map(r=>{
