@@ -178,7 +178,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .res-mini-bar i.dang{background:var(--danger)}
 .v-red{color:var(--danger)}
 .v-orange{color:var(--warning)}
-.ures-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ures-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .ures{border:1px solid var(--border);border-radius:8px;padding:14px 16px;background:#FAFBFE}
 .ures-t{font-size:13px;color:var(--text-2);margin-bottom:10px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
 .ures-l{font-size:13px;color:var(--text-1);line-height:2}
@@ -917,12 +917,6 @@ const AUDIT_POLICY={cntOn:true,cnt:50,orgOn:true,orgs:['风险管理部','法律
 const POLICY_ROLES=['总行管理层','分行管理层','网点负责人','风险管理岗'];
 const userUsed=name=>+APPS.filter(a=>a.owner===name).reduce((s,a)=>s+a.size,0).toFixed(1);
 const userApps=name=>APPS.filter(a=>a.owner===name);
-/* 应用维度 Token 消耗：按各应用存储占比分摊，合计=用户已用 Token */
-USERS.forEach(u=>{
-  const as=userApps(u.name);if(!as.length||!u.tokUsed)return;
-  const sum=as.reduce((s,a)=>s+a.size,0);let acc=0;
-  as.forEach((a,i)=>{const v=i===as.length-1?Math.max(0,u.tokUsed-acc):Math.round(u.tokUsed*a.size/sum/100)*100;a.atk=v;acc+=v});
-});
 
 /* ============ 应用详情扩展：版本 / 简介 / 推广时间 / 安全检查（模拟数据） ============ */
 const APP_INTROS={
@@ -1329,6 +1323,8 @@ function render(){
 function opts(arr,cur){return arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('')}
 function typeOpts(cur){return ['PC','H5','小程序'].map(v=>`<option value="${v}"${v===cur?' selected':''}>${PLAT_TYPE_LABEL[v]}</option>`).join('')}
 const CAT_OPTS=['工作台','小工具','数据看板'];
+/* 组织架构全路径扁平列表（所属组织下拉用） */
+const ORG_OPTIONS=(()=>{const out=[];(function walk(nodes,pre){nodes.forEach(n=>{const p=pre?pre+'/'+n.name:n.name;out.push(p);if(n.children)walk(n.children,p)})})(ORG_TREE,'');return out})();
 const catOpts=cur=>CAT_OPTS.map(v=>`<option value="${v}"${v===cur?' selected':''}>${v}</option>`).join('');
 const catTag=c=>c?`<span class="tag tag-cat">${esc(c)}</span>`:'';
 function backHead(title){return `<div class="form-head"><button class="back-btn" onclick="go('${PARENT[ST.page]}')">${I('left')}</button><h1>${esc(title)}</h1></div>`}
@@ -1446,7 +1442,6 @@ function renderDash(){
     ['已停用',apps.filter(x=>x.status==='已停用').length,'#64748B']];
   const promoting=dist[2][1];
   const offed=dist[3][1];
-  const tokTotal=R.cur.ti+R.cur.to;
   const stoTotal=us.reduce((s,u)=>s+u.storeQuota,0);
   const stoUsed=+us.reduce((s,u)=>s+userUsed(u.name),0).toFixed(1);
   const stoPct=stoTotal?Math.min(100,Math.round(stoUsed/stoTotal*100)):0;
@@ -1535,12 +1530,14 @@ function renderDash(){
       </div>
       <div class="dash-sec" style="margin-top:0;display:flex;flex-direction:column">
         <div class="dash-sec-t"><h3>资源使用情况</h3></div>
-        <div class="dash-kv" style="flex:1">
-          <div><div class="lb">Token消耗</div><div class="vl">${tokTotal.toLocaleString('zh-CN')}</div></div>
-          <div><div class="lb">存储空间</div><div class="vl">${fmtGB(stoUsed)}<span style="font-size:14px;font-weight:400;color:var(--text-3)">GB</span></div>
-            <div class="sub">已用 ${fmtGB(stoUsed)} GB / 总量 ${fmtGB(stoTotal)} GB</div>
-            <div class="prog" style="height:6px;background:#EDF1F7;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:${stoPct}%;background:var(--primary);border-radius:3px"></i></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:12.5px;color:var(--text-3);margin-bottom:6px">存储空间</div>
+          <div style="font-size:30px;font-weight:700;color:var(--text-1);line-height:1.2">${fmtGB(stoUsed)}<span style="font-size:14px;font-weight:400;color:var(--text-3);margin-left:4px">GB</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px">
+            <span style="color:var(--text-2)">使用率 <b style="color:var(--text-1)">${stoPct}%</b></span>
+            <span style="color:var(--text-3)">总量 ${fmtGB(stoTotal)} GB · 剩余 ${fmtGB(Math.max(0,stoTotal-stoUsed))} GB</span>
           </div>
+          <div class="prog" style="height:6px;background:#EDF1F7;border-radius:3px;overflow:hidden;margin-top:10px"><i style="display:block;height:100%;width:${stoPct}%;background:var(--primary);border-radius:3px"></i></div>
         </div>
       </div>
     </div>
@@ -1595,7 +1592,7 @@ const miniRes=(used,total,fmt)=>{
 };
 function userResStat(u){
   const n=userApps(u.name).length,used=userUsed(u.name);
-  const ps=[u.appsMax?n/u.appsMax*100:0,u.tokQuota?u.tokUsed/u.tokQuota*100:0,u.storeQuota?used/u.storeQuota*100:0];
+  const ps=[u.appsMax?n/u.appsMax*100:0,u.storeQuota?used/u.storeQuota*100:0];
   if(ps.some(x=>x>=100))return '已达上限';
   if(ps.some(x=>x>=PLATFORM_WARN))return '预警';
   return '正常';
@@ -1655,13 +1652,12 @@ function renderUsers(){
       <button class="btn btn-pri" onclick="openAuthModal()">${I('user')} 授权使用</button>
       <button class="btn btn-ghost" id="batchCfgBtn" ${selN?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="openBatchCfg()">批量配置</button>
     </div>
-    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:1040px"><thead><tr>
+    <div class="tcard"><div class="twrap"><table class="tb" style="min-width:920px"><thead><tr>
       <th style="width:40px"><input type="checkbox" ${allSel?'checked':''} onclick="toggleUserSelAll()"></th>
-      <th>用户信息</th><th>所属组织</th><th>使用权限</th><th>应用数量</th><th>Token使用</th><th>存储空间</th><th>操作</th></tr></thead><tbody>
+      <th>用户信息</th><th>所属组织</th><th>使用权限</th><th>应用数量</th><th>存储空间</th><th>操作</th></tr></thead><tbody>
       ${list.map(u=>{
-        const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+        const used=userUsed(u.name),n=userApps(u.name).length;
         const appCell=u.authed?miniRes(n,u.appsMax,v=>v+'个'):'<span class="td-sub">—</span>';
-        const tokCell=u.authed?miniRes(tu,u.tokQuota,fmtK):'<span class="td-sub">—</span>';
         const stoCell=u.authed?miniRes(used,u.storeQuota,v=>fmtGB(v)+'GB'):'<span class="td-sub">—</span>';
         const uTags=uLeaved(u)?`<span class="tag tg-red">离职</span>${n?'<span class="tag tg-orange">待交接</span>':''}`:'';
         const opsCell=uLeaved(u)
@@ -1672,10 +1668,10 @@ function renderUsers(){
         <td><div class="u-cell">${avatarHtml(u.name)}<div><div style="display:flex;align-items:center;gap:6px"><span class="cell-strong">${esc(u.name)}</span>${uTags}</div><div class="u-sub">${esc(u.empNo)}</div></div></div></td>
         <td>${esc(u.org)}</td>
         <td><span class="tag ${u.authed?'tg-green':'tg-gray'}">${u.authed?'已授权':'未授权'}</span></td>
-        <td>${appCell}</td><td>${tokCell}</td><td>${stoCell}</td>
+        <td>${appCell}</td><td>${stoCell}</td>
         <td class="ops-cell">${opsCell}</td>
       </tr>`}).join('')}
-      ${list.length===0?'<tr><td colspan="8"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
+      ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的用户</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'users')}</div></div>`;
 }
 /* ===== 列表复选框 / 批量配置 ===== */
@@ -1695,12 +1691,11 @@ function toggleUserSelAll(){
 function openBatchCfg(){
   const sel=ST.userSel.map(id=>USERS.find(u=>u.id===id)).filter(u=>u&&u.authed);
   if(!sel.length)return;
-  ST.batchDraft={appsMax:'',tokQuota:'',storeQuota:''};
+  ST.batchDraft={appsMax:'',storeQuota:''};
   openModal(`${mHead('批量配置')}
     <div class="mbody">
       <div class="ibar" style="padding:9px 12px">已选择 <b>${sel.length}</b> 名用户</div>
       <div class="mrow"><label class="mlabel">最大应用数量</label><input class="fin" id="bcApps" type="number" min="1" style="width:140px" oninput="ST.batchDraft.appsMax=this.value"><span class="td-sub">个</span></div>
-      <div class="mrow"><label class="mlabel">Token额度上限</label><input class="fin" id="bcTok" type="number" min="1" style="width:140px" oninput="ST.batchDraft.tokQuota=this.value"><span class="td-sub">Token</span></div>
       <div class="mrow"><label class="mlabel">存储空间总额度</label><input class="fin" id="bcStore" type="number" min="1" step="0.5" style="width:140px" oninput="ST.batchDraft.storeQuota=this.value"><span class="td-sub">GB</span></div>
       <div class="merr" id="uFormErr"></div>
     </div>
@@ -1708,23 +1703,22 @@ function openBatchCfg(){
 }
 function confirmBatchCfg(){
   const d=ST.batchDraft;
-  const am=+d.appsMax||0,tq=+d.tokQuota||0,sq=+d.storeQuota||0;
+  const am=+d.appsMax||0,sq=+d.storeQuota||0;
   const errEl=$('#uFormErr');
   const showErr=lines=>{errEl.style.display='block';errEl.innerHTML=lines.join('<br>')};
-  if(!(am>=1)||!(tq>=1)||!(sq>=1))return showErr(['请完整填写三项资源额度']);
+  if(!(am>=1)||!(sq>=1))return showErr(['请完整填写两项资源额度']);
   const sel=ST.userSel.map(id=>USERS.find(u=>u.id===id)).filter(u=>u&&u.authed);
   const bad=[];
   sel.forEach(u=>{
-    const n=userApps(u.name).length,tu=u.tokUsed,used=userUsed(u.name);
+    const n=userApps(u.name).length,used=userUsed(u.name);
     const rs=[];
     if(am<n)rs.push(`已创建 ${n} 个应用，超过上限`);
-    if(tq<tu)rs.push(`已使用 Token ${fmtK(tu)}，超过上限`);
     if(sq<used)rs.push(`已使用空间 ${fmtGB(used)} GB，超过上限`);
     if(rs.length)bad.push(`<b>${esc(u.name)}</b>：${rs.join('；')}`);
   });
   if(bad.length)return showErr(bad);
-  sel.forEach(u=>Object.assign(u,{appsMax:am,tokQuota:tq,storeQuota:sq}));
-  addLog('批量配置资源',1,`为 ${sel.length} 名用户统一配置资源额度（应用 ${am} 个 / Token ${tq.toLocaleString('zh-CN')} / 存储 ${sq} GB）：${sel.slice(0,3).map(u=>u.name).join('、')}${sel.length>3?' 等':''}`);
+  sel.forEach(u=>Object.assign(u,{appsMax:am,storeQuota:sq}));
+  addLog('批量配置资源',1,`为 ${sel.length} 名用户统一配置资源额度（应用 ${am} 个 / 存储 ${sq} GB）：${sel.slice(0,3).map(u=>u.name).join('、')}${sel.length>3?' 等':''}`);
   ST.userSel=[];
   closeModal();
   toast(`已成功为 ${sel.length} 名用户配置资源`,'success');
@@ -1856,11 +1850,10 @@ function resTagHtml(p){return p>=PLATFORM_WARN?`<span class="tag ${resTagCls(p)}
 function renderUserView(){
   const u=USERS.find(x=>x.id===ST.userDetail);
   if(!u){go('users');return}
-  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed,apps=userApps(u.name);
+  const used=userUsed(u.name),n=userApps(u.name).length,apps=userApps(u.name);
   const backTo=ST.userFrom||'users';
   const backTxt=backTo==='apps'?'应用列表':'用户列表';
   const ap=u.appsMax?Math.min(100,Math.round(n/u.appsMax*100)):0;
-  const tp=u.tokQuota?Math.min(100,Math.round(tu/u.tokQuota*100)):0;
   const sp=u.storeQuota?Math.min(100,Math.round(used/u.storeQuota*100)):0;
   const shownApps=apps.filter(x=>ST.userAppFilter==='all'||!ST.userAppFilter||secFilterState(x)===ST.userAppFilter);
   const selApps=(ST.userAppSel||[]).filter(nm=>shownApps.some(x=>x.name===nm));
@@ -1892,13 +1885,6 @@ function renderUserView(){
           <div class="ures-bar"><i class="${resBarCls(ap)}" style="width:${ap}%"></i></div>
         </div>
         <div class="ures">
-          <div class="ures-t">Token${resTagHtml(tp)}</div>
-          <div class="ures-l">已使用 <b>${fmtK(tu)}</b> / 上限 ${fmtK(u.tokQuota)}</div>
-          <div class="ures-l">剩余 <b>${fmtK(Math.max(0,u.tokQuota-tu))}</b></div>
-          <div class="ures-l">使用比例 <b class="${resPctCls(tp)}">${tp}%</b></div>
-          <div class="ures-bar"><i class="${resBarCls(tp)}" style="width:${tp}%"></i></div>
-        </div>
-        <div class="ures">
           <div class="ures-t">存储空间${resTagHtml(sp)}</div>
           <div class="ures-l">已使用 <b>${fmtGB(used)}</b> GB / 总额度 ${fmtGB(u.storeQuota)} GB</div>
           <div class="ures-l">剩余 <b>${fmtGB(Math.max(0,u.storeQuota-used))}</b> GB</div>
@@ -1914,20 +1900,19 @@ function renderUserView(){
     </div>
     <div class="info-card">
       <div class="sec-card-t">负责的应用<button class="btn btn-pri" style="margin-left:auto;padding:5px 14px;font-size:12.5px" ${selApps.length?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="openBatchTransfer()">批量转交</button></div>
-      <div class="twrap"><table class="tb" style="min-width:820px"><thead><tr>
+      <div class="twrap"><table class="tb" style="min-width:700px"><thead><tr>
         <th style="width:40px"><input type="checkbox" ${allSel?'checked':''} onclick="toggleUserAppSelAll()"></th>
-        <th>应用名称</th><th>应用状态</th><th>推广状态</th><th>Token消耗</th><th>存储占用</th><th>最近使用时间</th><th>操作</th></tr></thead><tbody>
+        <th>应用名称</th><th>应用状态</th><th>推广状态</th><th>存储占用</th><th>最近使用时间</th><th>操作</th></tr></thead><tbody>
         ${shownApps.map(a=>`<tr>
           <td><input type="checkbox" ${(ST.userAppSel||[]).includes(a.name)?'checked':''} onclick="toggleUserAppSel('${esc(a.name)}')"></td>
           <td><div style="display:flex;align-items:center;gap:6px">${shieldHtml(a,false)||'<span style="width:13px;flex-shrink:0"></span>'}<div><div class="cell-strong">${esc(a.name)}</div><div class="u-sub" style="margin-top:2px">${typeTag(a.type)}</div></div></div></td>
           <td>${statusTag(a.status)}</td>
           <td>${promoTag(a.promo)}</td>
-          <td>${fmtK(a.atk||0)}</td>
           <td>${fmtGB(a.size)} GB</td>
           <td class="td-sub">${esc(a.lastUse||'—')}</td>
           <td class="ops-cell"><span class="op" onclick="goAppFromUser('${esc(a.name)}',${u.id})">查看</span></td>
         </tr>`).join('')}
-        ${shownApps.length===0?'<tr><td colspan="8"><div class="empty">暂无符合条件的应用</div></td></tr>':''}
+        ${shownApps.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的应用</div></td></tr>':''}
       </tbody></table></div>
     </div>
     </div>
@@ -2048,9 +2033,9 @@ function saveUserEdit(){
 function renderUserCfg(){
   const u=USERS.find(x=>x.id===ST.userDetail);
   if(!u){go('users');return}
-  if(!ST.userCfgDraft||ST.userCfgDraft.id!==u.id)ST.userCfgDraft={id:u.id,appsMax:u.appsMax,tokQuota:u.tokQuota,storeQuota:u.storeQuota};
+  if(!ST.userCfgDraft||ST.userCfgDraft.id!==u.id)ST.userCfgDraft={id:u.id,appsMax:u.appsMax,storeQuota:u.storeQuota};
   const d=ST.userCfgDraft;
-  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+  const used=userUsed(u.name),n=userApps(u.name).length;
   const backTo=ST.userCfgFrom||'users';
   const backTxt=backTo==='userView'?'用户详情':'用户列表';
   $('#mainHost').innerHTML=`<div class="page">
@@ -2067,7 +2052,6 @@ function renderUserCfg(){
         <div class="twrap"><table class="tb" style="min-width:560px"><thead><tr>
           <th style="width:110px">资源类型</th><th style="width:130px">已使用</th><th>配置上限</th><th style="width:120px">剩余</th></tr></thead><tbody>
           <tr><td class="cell-strong">应用数量</td><td>${n} 个</td><td><input class="fin" id="cfgApps" type="number" min="1" style="width:120px" value="${d.appsMax}" oninput="ST.userCfgDraft.appsMax=+this.value||0;updUserCfgCalc()"> 个</td><td id="cfgAppsRemain">${Math.max(0,d.appsMax-n)} 个</td></tr>
-          <tr><td class="cell-strong">Token</td><td>${fmtK(tu)}</td><td><input class="fin" id="cfgTok" type="number" min="1" step="1000" style="width:140px" value="${d.tokQuota}" oninput="ST.userCfgDraft.tokQuota=+this.value||0;updUserCfgCalc()"> Token</td><td id="cfgTokRemain">${fmtK(Math.max(0,d.tokQuota-tu))}</td></tr>
           <tr><td class="cell-strong">存储空间</td><td>${fmtGB(used)} GB</td><td><input class="fin" id="cfgStore" type="number" min="1" step="0.5" style="width:120px" value="${d.storeQuota}" oninput="ST.userCfgDraft.storeQuota=+this.value||0;updUserCfgCalc()"> GB</td><td id="cfgStoreRemain">${fmtGB(Math.max(0,d.storeQuota-used))} GB</td></tr>
         </tbody></table></div>
         <div style="margin-top:14px;font-size:13px;color:var(--text-1)">资源预警阈值<span class="help-ic" data-tip="当用户资源使用达到平台预设比例时，系统将触发资源预警。目前平台默认预警比例为80%。">?</span>：平台默认 <b>${PLATFORM_WARN}%</b></div>
@@ -2078,29 +2062,24 @@ function renderUserCfg(){
 }
 function updUserCfgCalc(){
   const u=USERS.find(x=>x.id===ST.userDetail);if(!u)return;
-  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+  const used=userUsed(u.name),n=userApps(u.name).length;
   const am=+($('#cfgApps')?$('#cfgApps').value:0)||0;
-  const tq=+($('#cfgTok')?$('#cfgTok').value:0)||0;
   const sq=+($('#cfgStore')?$('#cfgStore').value:0)||0;
-  Object.assign(ST.userCfgDraft,{appsMax:am,tokQuota:tq,storeQuota:sq});
+  Object.assign(ST.userCfgDraft,{appsMax:am,storeQuota:sq});
   $('#cfgAppsRemain').textContent=Math.max(0,am-n)+' 个';
-  $('#cfgTokRemain').textContent=fmtK(Math.max(0,tq-tu));
   $('#cfgStoreRemain').textContent=fmtGB(Math.max(0,sq-used))+' GB';
 }
 function saveUserCfg(){
   const u=USERS.find(x=>x.id===ST.userDetail);if(!u)return;
   const d=ST.userCfgDraft;
-  const used=userUsed(u.name),n=userApps(u.name).length,tu=u.tokUsed;
+  const used=userUsed(u.name),n=userApps(u.name).length;
   if(!(d.appsMax>=1))return toast('请输入最大应用数量','error');
   if(!(d.appsMax>=n))return toast(`最大应用数量不能低于已创建的 ${n} 个`,'error');
-  if(!(d.tokQuota>=1))return toast('请输入Token额度上限','error');
-  if(!(d.tokQuota>=tu))return toast(`Token额度上限不能低于已使用的 ${fmtK(tu)}`,'error');
   if(!(d.storeQuota>=1))return toast('请输入存储空间总额度','error');
   if(!(d.storeQuota>=used))return toast(`存储空间总额度不能低于已使用的 ${fmtGB(used)} GB`,'error');
   if(d.appsMax!==u.appsMax)addLog('调整应用数量额度',1,`将${u.name}最大应用数量调整为 ${d.appsMax} 个`);
-  if(d.tokQuota!==u.tokQuota)addLog('调整Token额度',1,`将${u.name}Token额度上限调整为 ${d.tokQuota.toLocaleString('zh-CN')}`);
   if(d.storeQuota!==u.storeQuota)addLog('调整存储空间额度',1,`将${u.name}存储空间总额度调整为 ${d.storeQuota} GB`);
-  Object.assign(u,{appsMax:d.appsMax,tokQuota:d.tokQuota,storeQuota:d.storeQuota});
+  Object.assign(u,{appsMax:d.appsMax,storeQuota:d.storeQuota});
   ST.userCfgDraft=null;
   toast('资源配置已保存','success');
   go(ST.userCfgFrom||'users');
@@ -2295,7 +2274,7 @@ function openPlatModal(mode,name){
   ST.platForm={mode,name:name||''};
   ST.platUpFile=null;
   ST.platSel={orgs:a?[...a.scope]:[]};
-  ST.platDraft=a?{name:a.name,intro:a.intro,type:a.type,cat:a.cat||''}:{name:'',intro:'',type:'PC',cat:''};
+  ST.platDraft=a?{name:a.name,intro:a.intro,type:a.type,org:a.org||''}:{name:'',intro:'',type:'PC',org:''};
   openModal(`${mHead(mode==='edit'?'编辑应用':'新增平台应用')}
     <div class="mbody" id="platModalBody">${platModalBodyHtml()}</div>
     <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="savePlatForm()">${mode==='edit'?'保 存':'保存草稿'}</button></div>`,true);
@@ -2305,9 +2284,10 @@ function platModalBodyHtml(){
   const info=`<div class="sec" style="margin-top:0">应用信息</div>
     <div class="mrow"><label class="mlabel"><span class="req">*</span>应用名称</label><input class="fin" style="flex:1;min-width:0" value="${esc(d.name)}" placeholder="请输入应用名称" oninput="ST.platDraft.name=this.value"></div>
     <div class="mrow"><label class="mlabel"><span class="req">*</span>应用简介</label><textarea class="fin" style="height:72px;flex:1;min-width:0;resize:vertical" placeholder="请输入应用简介" oninput="ST.platDraft.intro=this.value">${esc(d.intro)}</textarea></div>
-    <div class="mrow" style="display:flex;align-items:center;gap:14px"><div style="display:flex;align-items:center;gap:10px"><label class="mlabel" style="margin-bottom:0"><span class="req">*</span>应用类型</label>${m==='edit'?`<span class="fin" style="border:none;background:none;padding:0;width:auto;color:var(--text-1)">${PLAT_TYPE_LABEL[d.type]||esc(d.type)}</span>`:`<select class="fin" style="width:140px" onchange="ST.platDraft.type=this.value">${typeOpts(d.type)}</select>`}</div><div style="display:flex;align-items:center;gap:10px"><label class="mlabel" style="margin-bottom:0">应用分类</label><select class="fin" style="width:150px" onchange="ST.platDraft.cat=this.value"><option value="">请选择应用分类</option>${catOpts(d.cat)}</select></div></div>
+    <div class="mrow" style="display:flex;align-items:center;gap:14px"><div style="display:flex;align-items:center;gap:10px"><label class="mlabel" style="margin-bottom:0"><span class="req">*</span>应用类型</label>${m==='edit'?`<span class="fin" style="border:none;background:none;padding:0;width:auto;color:var(--text-1)">${PLAT_TYPE_LABEL[d.type]||esc(d.type)}</span>`:`<select class="fin" style="width:140px" onchange="ST.platDraft.type=this.value">${typeOpts(d.type)}</select>`}</div></div>
     <div class="mrow"><label class="mlabel">应用封面</label><div style="display:flex;align-items:center;gap:10px"><button class="btn btn-ghost btn-sm" ${m==='edit'?'disabled style="opacity:.5;cursor:not-allowed"':'onclick="toast(\'已选择封面图片 cover_demo.png\',\'success\')"'}>${I('plus')} 上传封面</button><span class="td-sub">不上传使用平台默认封面</span></div></div>
-    <div class="mrow" style="align-items:flex-start"><label class="mlabel" style="padding-top:6px"><span class="req">${m==='new'?'*':''}</span>适用范围</label><div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;flex:1;min-width:0"><div id="platScopeChips" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0">${platScopeChipsHtml()}</div>${m==='new'?'<button class="btn btn-ghost btn-sm" onclick="openPlatScope()">'+I('search','width:14px;height:14px')+' 选择组织</button>':''}</div></div>`;
+    <div class="mrow" style="align-items:flex-start"><label class="mlabel" style="padding-top:6px"><span class="req">${m==='new'?'*':''}</span>适用范围</label><div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;flex:1;min-width:0"><div id="platScopeChips" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0">${platScopeChipsHtml()}</div>${m==='new'?'<button class="btn btn-ghost btn-sm" onclick="openPlatScope()">'+I('search','width:14px;height:14px')+' 选择组织</button>':''}</div></div>
+    <div class="mrow"><label class="mlabel"><span class="req">*</span>所属组织</label><select class="fin" style="width:220px" onchange="ST.platDraft.org=this.value"><option value="">请选择所属组织</option>${ORG_OPTIONS.map(o=>`<option value="${esc(o)}"${o===d.org?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
   const pkg=m==='new'?`<div class="sec">上传应用包</div>${upBoxHtml(ST.platUpFile,true,'点击上传')}`:'';
   return info+pkg+`<div class="merr" id="uFormErr"></div>`;
 }
@@ -2338,12 +2318,13 @@ function savePlatForm(){
   const err=t=>{errEl.style.display='block';errEl.textContent=t};
   if(!d.name.trim())return err('请填写应用名称');
   if(!d.intro.trim())return err('请填写应用简介');
+  if(!d.org)return err('请选择所属组织');
   if(!ST.platSel.orgs.length)return err('请选择适用范围');
   if(m==='new'&&!(ST.platUpFile&&ST.platUpFile.state==='ok'))return err('请上传应用压缩包');
   const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
   if(m==='edit'){
     const a=findApp(ST.platForm.name);
-    Object.assign(a,{name:d.name.trim(),intro:d.intro.trim(),cat:d.cat||'',scope:[...ST.platSel.orgs],updated:today});
+    Object.assign(a,{name:d.name.trim(),intro:d.intro.trim(),org:d.org,scope:[...ST.platSel.orgs],updated:today});
     addLog('编辑应用',1,`编辑平台应用「${a.name}」`);
     ST.platForm=null;ST.platSel={orgs:[]};
     closeModal();
@@ -2351,7 +2332,7 @@ function savePlatForm(){
     render();
     return;
   }
-  const app={name:d.name.trim(),type:d.type,cat:d.cat||'',ver:'V1.0',status:'草稿',intro:d.intro.trim(),share:0,visits:0,scope:[...ST.platSel.orgs],owner:'管理员',org:'总行/科技管理部',created:today,updated:today,source:'平台自建',pkg:{...ST.platUpFile},link:null};
+  const app={name:d.name.trim(),type:d.type,ver:'V1.0',status:'草稿',intro:d.intro.trim(),share:0,visits:0,scope:[...ST.platSel.orgs],owner:'管理员',org:d.org,created:today,updated:today,source:'平台自建',pkg:{...ST.platUpFile},link:null};
   PAPPS.push(app);
   addLog('新建应用',1,`新增平台应用「${app.name}」（平台自建）`);
   secUpdate(app);
@@ -2766,7 +2747,7 @@ function appHeadStrip(a,isPlat,dept){
         <span class="tag tg-blue">当前版本 ${esc(a.ver)}</span>
 
       </div>
-      <div class="u-sub" style="margin-top:7px;display:flex;align-items:center;gap:6px">${isPlat?'创建人':'当前负责人'} ${avatarHtml(a.owner,22)} <span style="color:var(--text-1)">${esc(a.owner)}</span>${lv?'<span class="tag tg-red">离职</span>':''} · 所属组织 ${esc(a.org||dept)}</div>
+      <div class="u-sub" style="margin-top:7px;display:flex;align-items:center;gap:6px">${isPlat?(a.tpl?`所属组织 ${esc(a.org||dept)}`:`创建人 ${avatarHtml(a.owner,22)} <span style="color:var(--text-1)">${esc(a.owner)}</span> · 所属组织 ${esc(a.org||dept)}`):`当前负责人 ${avatarHtml(a.owner,22)} <span style="color:var(--text-1)">${esc(a.owner)}</span>${lv?'<span class="tag tg-red">离职</span>':''} · 所属组织 ${esc(a.org||dept)}`}</div>
     </div>
   </div>`;
 }
@@ -2794,7 +2775,6 @@ function appInfoSection(a,isPlat){
     <div class="info-g">
       ${isPlat?'':`<div class="ig"><label>创建人</label><div class="v normal">${esc(a.creator||a.owner)}</div></div>`}
       <div class="ig"><label>创建时间</label><div class="v normal">${esc(a.created)}</div></div>
-      ${isPlat?`<div class="ig"><label>应用分类</label><div class="v">${a.cat?esc(a.cat):'—'}</div></div>`:''}
       ${isPlat?'':`<div class="ig"><label>存储占用</label><div class="v">${fmtGB(a.size)} GB</div></div>`}
       ${isPlat?`<div class="ig"><label>累计浏览次数</label><div class="v">${a.visits||0}</div></div>`:''}
       ${isPlat?`<div class="ig"><label>累计分享次数</label><div class="v">${a.share}</div></div>`:`<div class="ig"><label>累计浏览次数</label><div class="v">${a.visits||0}</div></div>`}
