@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
-<title>小鱼泡泡移动端融合原型 V1.0</title>
+<title>小鱼泡泡移动端融合原型 V2.0</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -22,7 +22,7 @@ svg{display:block}
 }
 
 /* ========== 状态栏 / 底部安全区 ========== */
-.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 26px 0 32px;background:transparent;position:relative;z-index:80}
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 26px 0 32px;background:#fff;position:relative;z-index:80}
 .sb-time{font-size:15px;font-weight:600;color:#1a1a1a;letter-spacing:.3px}
 .sb-right{display:flex;align-items:center;gap:6px}
 .sb-net{font-size:12px;font-weight:600;color:#1a1a1a}
@@ -33,20 +33,24 @@ svg{display:block}
 .view{position:absolute;inset:0;display:none;flex-direction:column}
 .view.active{display:flex}
 
-/* 顶部栏 */
-.topbar{flex:none;height:48px;display:flex;align-items:center;padding:0 16px;background:transparent;position:relative}
-.topbar .tb-title{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;color:#1a1a1a}
-.tb-left,.tb-right{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px}
-.tb-left:active,.tb-right:active{background:rgba(0,0,0,.06)}
-.tb-page-title{font-size:20px;font-weight:600;color:#1a1a1a;margin-right:auto}
+/* ========== 顶部导航（白底） ========== */
+.nb{flex:none;height:50px;background:#fff;display:flex;align-items:center;padding:0 10px;position:relative;z-index:5}
+.nb-title{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:17px;font-weight:600;color:#1a1a1a}
+.sec-badge{font-size:10.5px;font-weight:500;color:#ff7d00;background:#fff3e8;border-radius:4px;padding:2px 6px;white-space:nowrap}
+.nb-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;flex:none}
+.nb-btn:active{background:rgba(0,0,0,.05)}
+.nb-right{margin-left:auto;display:flex;align-items:center;gap:2px}
 .icon-line{stroke:#1a1a1a;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ========== 页面一：对话 ========== */
+/* ========== 页面一：小鱼Chat首页 ========== */
 .chat-scroll{flex:1;overflow-y:auto;padding:8px 16px 10px}
-.welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:110px}
-.fish-ava{width:64px;height:64px;border-radius:18px;background:#e9f0ff;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:56px}
+.fish-ava{width:56px;height:56px;border-radius:16px;background:#e9f0ff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .welcome h2{font-size:17px;font-weight:600;color:#1a1a1a;margin-bottom:12px}
-.welcome p{font-size:13px;color:#8a94a6;line-height:1.7;max-width:250px}
+.welcome p{font-size:13px;color:#8a94a6;line-height:1.7;max-width:270px}
+.q-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:300px;margin-top:20px}
+.q-chip{height:34px;padding:0 14px;border-radius:17px;background:#eef3ff;color:#3369ff;font-size:13px;display:flex;align-items:center;gap:6px;transition:transform .12s}
+.q-chip:active{transform:scale(.95)}
 .msg-row{display:flex;margin-bottom:12px}
 .msg-row.user{justify-content:flex-end}
 .msg-bubble{max-width:76%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
@@ -57,46 +61,24 @@ svg{display:block}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tk{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 
-/* 输入区 */
-.composer{flex:none;padding:8px 14px calc(14px + 66px)}
-.chip-qa{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;background:#fff;border-radius:16px;font-size:13px;color:#3369ff;font-weight:500;box-shadow:0 2px 8px rgba(31,56,120,.08);margin:0 0 8px 2px}
-.input-card{background:#fff;border-radius:18px;padding:12px 14px 10px;box-shadow:0 2px 12px rgba(31,56,120,.07)}
-.input-card .in{width:100%;font-size:15px;color:#333;height:26px;line-height:26px}
-.input-card .in::placeholder{color:#b4bdcc}
-.input-tools{display:flex;align-items:center;margin-top:10px}
-.tool-pill{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:15px;font-size:13px;color:#7a8699;background:#f2f5fa;margin-right:8px}
-.tool-pill.on{background:#edf2ff;color:#3369ff}
-.tool-pill .icon-line{stroke:#7a8699}
-.tool-pill.on .icon-line{stroke:#3369ff}
-.input-icons{margin-left:auto;display:flex;align-items:center;gap:14px}
-.input-icons .icon-line{stroke:#6b7688}
-.send-btn{width:30px;height:30px;border-radius:50%;background:#3369ff;display:none;align-items:center;justify-content:center;margin-left:12px}
-.send-btn.show{display:flex}
+/* 底部消息输入区 */
+.composer{flex:none;padding:10px 14px calc(16px + 20px)}
+.fn-row{display:flex;gap:10px;margin:0 0 10px 2px}
+.fn-pill{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;background:#fff;border-radius:16px;font-size:13px;color:#4e5969;box-shadow:0 1px 4px rgba(31,56,120,.06)}
+.fn-pill:active{transform:scale(.96)}
+.fn-pill .icon-line{stroke:#7a8699}
+.input-bar{background:#fff;border-radius:24px;height:48px;display:flex;align-items:center;padding:0 8px 0 14px;gap:8px;box-shadow:0 2px 10px rgba(31,56,120,.07)}
+.input-bar .in{flex:1;font-size:15px;color:#333;height:100%;min-width:0}
+.input-bar .in::placeholder{color:#b4bdcc}
+.ib-ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none}
+.ib-ico .icon-line{stroke:#6b7688}
+.plus-btn{width:34px;height:34px;border-radius:50%;background:#f2f5fa;display:flex;align-items:center;justify-content:center;flex:none}
+.plus-btn:active{background:#e6eaf2}
+.send-btn{width:34px;height:34px;border-radius:50%;background:#3369ff;display:flex;align-items:center;justify-content:center;flex:none}
+.send-btn:active{opacity:.85}
 
-/* ========== 底部导航 ========== */
-.tabbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #eef1f6;display:flex;z-index:40;padding-bottom:12px}
-.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.tab-item span{font-size:10.5px;color:#86909c}
-.tab-item .ic-off{display:block}.tab-item .ic-on{display:none}
-.tab-item.on span{color:#1a1a1a;font-weight:600}
-.tab-item.on .ic-off{display:none}.tab-item.on .ic-on{display:block}
-.tab-item.on .ic-on svg *{fill:#1a1a1a}
-.tab-item .ic-off svg *{fill:#86909c}
-.tab-item .ic-off svg [fill="none"]{fill:none;stroke:#86909c;stroke-width:1.7}
-
-/* ========== 页面二：收藏 ========== */
-.fav-search{flex:none;margin:6px 16px 4px;height:36px;background:#e9edf5;border-radius:18px;display:flex;align-items:center;padding:0 12px;gap:7px}
-.fav-search input{flex:1;font-size:14px;color:#333}
-.fav-search input::placeholder{color:#9aa4b5}
-.fav-cats{flex:none;display:flex;gap:22px;padding:12px 20px 10px;border-bottom:1px solid #eef1f6}
-.fav-cat{font-size:15px;color:#4e5969;padding-bottom:6px;position:relative}
-.fav-cat.on{color:#1a1a1a;font-weight:600}
-.fav-cat.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:20px;height:3px;border-radius:2px;background:#3369ff}
-.fav-body{flex:1;overflow-y:auto}
-.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#a6afc0;font-size:13px}
-
-/* ========== 页面四：应用列表 ========== */
-.apps-scroll{flex:1;overflow-y:auto;padding:4px 20px 90px}
+/* ========== 应用中心页 ========== */
+.apps-scroll{flex:1;overflow-y:auto;padding:4px 20px 30px}
 .app-search{height:36px;background:#e9edf5;border-radius:18px;display:flex;align-items:center;padding:0 12px;gap:7px;margin-top:6px}
 .app-search input{flex:1;font-size:14px;color:#333}
 .app-search input::placeholder{color:#9aa4b5}
@@ -110,13 +92,9 @@ svg{display:block}
 .app-item b{font-size:12.5px;font-weight:500;color:#333;line-height:1.4;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .app-empty{padding:26px 0 8px;text-align:center;color:#a6afc0;font-size:13px}
 .app-none{padding-top:120px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#a6afc0;font-size:13px}
-
-/* 分组标题行 + 管理按钮 */
 .app-group .gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .app-group .gh h3{margin-bottom:0}
 .mg-btn{color:#3369ff;font-size:13px;font-weight:500;padding:4px 2px 4px 10px}
-
-/* 管理态移除标识（绝对定位，不占宫格空间） */
 .app-ico-wrap{position:relative;display:inline-block;line-height:0}
 .rm-badge{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:#f53f3f;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .rm-badge::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:2px;border-radius:1px;background:#fff}
@@ -144,15 +122,12 @@ svg{display:block}
 .kb-card b{display:block;font-size:12px;color:#1a1a1a;font-weight:600;margin-bottom:3px;line-height:1.35}
 .kb-card span{font-size:10.5px;color:#8a94a6}
 
-/* ========== 页面五：应用使用 ========== */
+/* ========== 应用使用页 ========== */
 .appview{z-index:60;background:#f5f7fb}
 .av-top{flex:none;height:52px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #eef1f6;padding:0 8px;position:relative}
 .av-top .av-title{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;color:#1a1a1a;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .av-back{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
 .av-body{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
-.av-pad{padding-bottom:40px}
-
-/* 加载 / 异常 */
 .av-state{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .spinner{width:34px;height:34px;border-radius:50%;border:3px solid #dde4f0;border-top-color:#3369ff;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -179,8 +154,6 @@ svg{display:block}
 .rec-item .n{font-size:14.5px;font-weight:600;color:#1a1a1a;margin-bottom:5px}
 .rec-item .m{font-size:12.5px;color:#8a94a6}
 .rec-item .tag{font-size:12px;color:#3369ff;background:#edf2ff;border-radius:4px;padding:3px 8px;flex:none}
-
-/* 表单 */
 .field{margin-bottom:16px}
 .field label{display:block;font-size:13.5px;color:#4e5969;margin-bottom:8px}
 .field .req{color:#f53f3f;margin-right:2px}
@@ -194,8 +167,6 @@ svg{display:block}
 .err-tip{font-size:12.5px;color:#f53f3f;margin-top:6px;display:none}
 .field.bad .err-tip{display:block}
 .field.bad input,.field.bad textarea{background:#fdeeee}
-
-/* 成功页 */
 .suc-wrap{display:flex;flex-direction:column;align-items:center;padding-top:46px}
 .suc-ico{width:64px;height:64px;border-radius:50%;background:#e8f7ee;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .suc-wrap h3{font-size:18px;font-weight:600;color:#1a1a1a;margin-bottom:8px}
@@ -204,8 +175,6 @@ svg{display:block}
 .suc-code .row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0}
 .suc-code .row span{color:#8a94a6}
 .suc-code .row b{color:#1a1a1a;font-weight:500}
-
-/* 活动信息卡 */
 .act-banner{background:linear-gradient(135deg,#3369ff,#5b8fff);border-radius:14px;padding:20px 18px;color:#fff;margin-bottom:14px}
 .act-banner h3{font-size:18px;font-weight:700;margin-bottom:10px}
 .act-banner .li{font-size:12.5px;opacity:.92;margin-top:5px;display:flex;align-items:center;gap:6px}
@@ -222,31 +191,39 @@ svg{display:block}
 .check-btn .big{font-size:19px}
 .check-time{margin-top:14px;font-size:12.5px;color:#8a94a6}
 
-/* 抽屉 */
+/* ========== AI会话抽屉 ========== */
 .drawer-mask{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 .drawer-mask.show{opacity:1;pointer-events:auto}
-.drawer{position:absolute;top:0;bottom:0;left:0;width:302px;background:#f7f9fc;border-radius:0 20px 20px 0;transform:translateX(-100%);transition:transform .28s cubic-bezier(.3,.8,.3,1);z-index:51;display:flex;flex-direction:column}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:80%;background:#fff;transform:translateX(-100%);transition:transform .28s cubic-bezier(.3,.8,.3,1);z-index:51;display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
-.dw-head{flex:none;padding:18px 18px 14px;display:flex;align-items:center;gap:10px}
-.dw-head .fish-ava{width:40px;height:40px;border-radius:12px;margin:0}
-.dw-head b{font-size:16px;color:#1a1a1a}
-.dw-new{flex:none;margin:0 18px 14px;height:38px;border-radius:19px;background:#3369ff;color:#fff;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
-.dw-search{flex:none;margin:0 18px;height:34px;background:#e9edf5;border-radius:17px;display:flex;align-items:center;gap:7px;padding:0 12px}
-.dw-search input{flex:1;font-size:13px}
-.dw-search input::placeholder{color:#9aa4b5}
-.dw-tabs{flex:none;display:flex;gap:24px;padding:14px 22px 0}
-.dw-tab{font-size:15px;color:#4e5969;padding-bottom:8px;position:relative}
-.dw-tab.on{color:#1a1a1a;font-weight:600}
-.dw-tab.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:18px;height:3px;border-radius:2px;background:#3369ff}
-.dw-list{flex:1;overflow-y:auto;padding:4px 22px 20px}
-.dw-date{font-size:12px;color:#a6afc0;margin:16px 0 10px}
-.dw-item{font-size:14.5px;color:#333;padding:9px 10px;margin:0 -10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dw-item:active{background:#eceff5}
-.dw-more{text-align:center;font-size:12.5px;color:#b4bdcc;padding:18px 0 6px}
-.dw-empty{padding-top:60px;text-align:center;color:#a6afc0;font-size:13px}
+.d2-head{flex:none;display:flex;align-items:center;padding:16px 12px 12px 18px}
+.d2-title{font-size:18px;font-weight:700;color:#1a1a1a}
+.d2-head .nb-btn{margin-left:auto}
+.d2-search{flex:none;margin:0 16px;height:36px;background:#f2f5fa;border-radius:18px;display:flex;align-items:center;gap:7px;padding:0 12px}
+.d2-search input{flex:1;font-size:13.5px;color:#333}
+.d2-search input::placeholder{color:#9aa4b5}
+.d2-quick{flex:none;padding:12px 16px 4px}
+.d2-q{display:flex;align-items:center;gap:12px;padding:9px 4px;border-radius:10px;width:100%;text-align:left}
+.d2-q:active{background:#f5f7fb}
+.d2-q .qi{width:34px;height:34px;border-radius:10px;background:#edf2ff;display:flex;align-items:center;justify-content:center;flex:none}
+.d2-q span{font-size:15px;color:#1a1a1a}
+.d2-groups{flex:1;overflow-y:auto;padding:4px 16px 16px}
+.d2-gh{display:flex;align-items:center;gap:6px;padding:10px 4px;color:#4e5969;font-size:13.5px;width:100%;text-align:left}
+.d2-gh .cnt{margin-left:auto;font-size:12px;color:#a6afc0;background:#f2f5fa;border-radius:8px;padding:1px 7px}
+.d2-gh .arr{transition:transform .2s;flex:none}
+.d2-gh.closed .arr{transform:rotate(-90deg)}
+.d2-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;font-size:14.5px;color:#333;width:100%;text-align:left}
+.d2-item .icon-line{stroke:#8a94a6;flex:none}
+.d2-item.on{background:#edf2ff;color:#3369ff;font-weight:500}
+.d2-item.on .icon-line{stroke:#3369ff}
+.d2-item:active{background:#eceff5}
+.d2-empty{padding-top:60px;text-align:center;color:#a6afc0;font-size:13px}
+.d2-foot{flex:none;padding:12px 16px calc(16px + 20px)}
+.dw-new{width:100%;height:42px;border-radius:21px;background:#3369ff;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.dw-new:active{opacity:.85}
 
 /* Toast */
-.toast{position:absolute;left:50%;bottom:130px;transform:translateX(-50%) translateY(8px);background:rgba(26,26,26,.88);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:78%;text-align:center}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(8px);background:rgba(26,26,26,.88);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:78%;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -266,90 +243,76 @@ svg{display:block}
 
   <div class="appbody">
 
-    <!-- ===== 页面一：小鱼Chat对话首页 ===== -->
+    <!-- ===== 页面一：小鱼Chat首页 ===== -->
     <section class="view active" id="view-chat">
-      <div class="topbar">
-        <button class="tb-left" id="btnHistory" aria-label="历史会话">
-          <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M4 6.5h11M4 12h16M4 17.5h9"/></svg>
+      <div class="nb">
+        <button class="nb-btn" aria-label="返回">
+          <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M14.5 5l-7 7 7 7" style="stroke-width:2"/></svg>
         </button>
-        <span class="tb-title">小鱼Chat</span>
-        <button class="tb-right" style="margin-left:auto" aria-label="关闭">
-          <svg width="19" height="19" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
-        </button>
+        <span class="nb-title">小鱼Chat<span class="sec-badge">安全管控</span></span>
+        <div class="nb-right">
+          <button class="nb-btn" aria-label="客服">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path class="icon-line" d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect class="icon-line" x="3.5" y="12.5" width="3.6" height="6" rx="1.8"/><rect class="icon-line" x="16.9" y="12.5" width="3.6" height="6" rx="1.8"/><path class="icon-line" d="M19.5 18.5a3 3 0 0 1-3 3h-2"/></svg>
+          </button>
+          <button class="nb-btn" aria-label="主题切换">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path class="icon-line" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+          </button>
+          <button class="nb-btn" id="btnMenu" aria-label="AI会话菜单">
+            <svg width="21" height="21" viewBox="0 0 24 24"><rect class="icon-line" x="3.5" y="4" width="17" height="16" rx="2.5"/><path class="icon-line" d="M9.5 4v16M13 9h4M13 13h4"/></svg>
+          </button>
+        </div>
       </div>
       <div class="chat-scroll" id="chatScroll">
         <div class="welcome" id="chatWelcome">
           <div class="fish-ava">
-            <svg width="42" height="42" viewBox="0 0 48 48"><ellipse cx="21" cy="24" rx="13" ry="9.5" fill="#3369ff"/><path d="M32 24l10-7v14z" fill="#3369ff"/><path d="M13 17.5c3-3.5 8-4.5 12-3" stroke="#8fb3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="21.5" r="2" fill="#fff"/><circle cx="15" cy="21.7" r="1" fill="#1a3d8f"/></svg>
+            <svg width="36" height="36" viewBox="0 0 48 48"><ellipse cx="21" cy="24" rx="13" ry="9.5" fill="#3369ff"/><path d="M32 24l10-7v14z" fill="#3369ff"/><path d="M13 17.5c3-3.5 8-4.5 12-3" stroke="#8fb3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="21.5" r="2" fill="#fff"/><circle cx="15" cy="21.7" r="1" fill="#1a3d8f"/></svg>
           </div>
-          <h2>HI~我是小鱼Chat，快来找我聊天吧！</h2>
-          <p>欢迎咨询行外通用类信息，适合解答日常问题。</p>
+          <h2>我是你的私人专属 AI 助手</h2>
+          <p>无论是写材料、查数据、改文案，还是处理日常事务，我都在你的工作场里随时待命。挑一个问题试试：</p>
+          <div class="q-chips" id="qChips"></div>
         </div>
         <div id="chatMsgs"></div>
       </div>
       <div class="composer">
-        <button class="chip-qa">
-          <svg width="15" height="15" viewBox="0 0 24 24"><path class="icon-line" d="M4.5 6a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 19.5 6v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4V15.5A2.5 2.5 0 0 1 4.5 13z" transform="translate(0 -0.5)"/><path class="icon-line" d="M8 7.5h8M8 11h5" transform="translate(0 -0.5)"/></svg>
-          通用问答
-        </button>
-        <div class="input-card">
-          <input class="in" id="chatInput" placeholder="尽管问" autocomplete="off">
-          <div class="input-tools">
-            <button class="tool-pill" id="tgThink">
-              <svg width="14" height="14" viewBox="0 0 24 24"><path class="icon-line" d="M12 3.5l2 5 5 1.7-5 1.8-2 5.5-2-5.5L5 10.2l5-1.7zM19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-              思考
-            </button>
-            <button class="tool-pill" id="tgOpt">
-              <svg width="14" height="14" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 18.5L16 8M14 6l4 4M17.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7zM4.5 5.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4L2.5 7.5 3.9 6.9z"/></svg>
-              优化
-            </button>
-            <div class="input-icons">
-              <svg width="21" height="21" viewBox="0 0 24 24"><circle class="icon-line" cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.1" fill="#6b7688"/><circle cx="15" cy="10" r="1.1" fill="#6b7688"/><path class="icon-line" d="M8.8 14a4.2 4.2 0 0 0 6.4 0"/></svg>
-              <svg width="21" height="21" viewBox="0 0 24 24"><circle class="icon-line" cx="6" cy="6.5" r="2.4"/><circle class="icon-line" cx="6" cy="17.5" r="2.4"/><path class="icon-line" d="M8 8.2L19.5 18M8 15.8L19.5 6"/></svg>
-              <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
-              <svg width="21" height="21" viewBox="0 0 24 24"><rect class="icon-line" x="9" y="3.5" width="6" height="11" rx="3"/><path class="icon-line" d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.7V21"/></svg>
-              <button class="send-btn" id="btnSend" aria-label="发送">
-                <svg width="15" height="15" viewBox="0 0 24 24"><path d="M3.5 11.2L20.5 4l-4.2 16-4.6-5.8-3.4 3-1-5z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </div>
+        <div class="fn-row">
+          <button class="fn-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24"><circle class="icon-line" cx="12" cy="8" r="3.5"/><path class="icon-line" d="M5 20a7 7 0 0 1 14 0"/></svg>
+            专家
+          </button>
+          <button class="fn-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path class="icon-line" d="M12 3.5l2 5 5 1.7-5 1.8-2 5.5-2-5.5L5 10.2l5-1.7z"/></svg>
+            技能
+          </button>
+          <button class="fn-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path class="icon-line" d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path class="icon-line" d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>
+            知识库
+          </button>
+        </div>
+        <div class="input-bar">
+          <button class="ib-ico" aria-label="语音">
+            <svg width="20" height="20" viewBox="0 0 24 24"><rect class="icon-line" x="9" y="3" width="6" height="11" rx="3"/><path class="icon-line" d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+          </button>
+          <input class="in" id="chatInput" placeholder="发消息…" autocomplete="off">
+          <button class="ib-ico" aria-label="表情">
+            <svg width="20" height="20" viewBox="0 0 24 24"><circle class="icon-line" cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.1" fill="#6b7688"/><circle cx="15" cy="10" r="1.1" fill="#6b7688"/><path class="icon-line" d="M8.8 14a4.2 4.2 0 0 0 6.4 0"/></svg>
+          </button>
+          <button class="plus-btn" id="btnPlus" aria-label="更多">
+            <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15" stroke="#6b7688" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="send-btn" id="btnSend" aria-label="发送" style="display:none">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M3.5 11.2L20.5 4l-4.2 16-4.6-5.8-3.4 3-1-5z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ===== 页面二：收藏 ===== -->
-    <section class="view" id="view-fav">
-      <div class="topbar">
-        <span class="tb-page-title">收藏</span>
-        <button class="tb-right" aria-label="关闭">
-          <svg width="19" height="19" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
-        </button>
-      </div>
-      <div class="fav-search">
-        <svg width="16" height="16" viewBox="0 0 24 24"><circle class="icon-line" cx="10.5" cy="10.5" r="6.5" style="stroke:#9aa4b5"/><path class="icon-line" d="M15.5 15.5l4 4" style="stroke:#9aa4b5"/></svg>
-        <input placeholder="搜索收藏内容">
-      </div>
-      <div class="fav-cats" id="favCats">
-        <button class="fav-cat on">全部</button>
-        <button class="fav-cat">文本</button>
-        <button class="fav-cat">图片及视频</button>
-        <button class="fav-cat">文件</button>
-      </div>
-      <div class="fav-body">
-        <div class="empty">
-          <svg width="54" height="54" viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.5L12 16.8l-6.5 3.7V5A1.5 1.5 0 0 1 7 3.5z" fill="none" stroke="#c9d1de" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          暂无数据
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 页面四：应用列表 ===== -->
+    <!-- ===== 页面二：应用中心 ===== -->
     <section class="view" id="view-apps">
-      <div class="topbar">
-        <span class="tb-page-title">应用</span>
-        <button class="tb-right" aria-label="关闭">
-          <svg width="19" height="19" viewBox="0 0 24 24"><path class="icon-line" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+      <div class="nb" style="border-bottom:1px solid #eef1f6">
+        <button class="nb-btn" id="btnBackChat" aria-label="返回">
+          <svg width="21" height="21" viewBox="0 0 24 24"><path class="icon-line" d="M14.5 5l-7 7 7 7" style="stroke-width:2"/></svg>
         </button>
+        <span class="nb-title">应用中心</span>
       </div>
       <div class="apps-scroll" id="appsScroll">
         <div class="app-search">
@@ -361,7 +324,7 @@ svg{display:block}
       </div>
     </section>
 
-    <!-- ===== 页面五：应用使用（压栈全屏，含状态加载/异常） ===== -->
+    <!-- ===== 页面三：应用使用（压栈全屏，含状态加载/异常） ===== -->
     <section class="view appview" id="view-app">
       <div class="av-top">
         <button class="av-back" id="btnBackApps" aria-label="返回">
@@ -372,28 +335,47 @@ svg{display:block}
       <div class="av-body" id="avBody"></div>
     </section>
 
-    <!-- ===== 页面三：历史会话抽屉 ===== -->
+    <!-- ===== AI会话抽屉 ===== -->
     <div class="drawer-mask" id="drawerMask"></div>
     <aside class="drawer" id="drawer">
-      <div class="dw-head">
-        <div class="fish-ava">
-          <svg width="28" height="28" viewBox="0 0 48 48"><ellipse cx="21" cy="24" rx="13" ry="9.5" fill="#3369ff"/><path d="M32 24l10-7v14z" fill="#3369ff"/><circle cx="14.5" cy="21.5" r="2" fill="#fff"/><circle cx="15" cy="21.7" r="1" fill="#1a3d8f"/></svg>
-        </div>
-        <b>小鱼Chat</b>
+      <div class="d2-head">
+        <span class="d2-title">AI 会话</span>
+        <button class="nb-btn" id="d2New" aria-label="新建会话">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path class="icon-line" d="M12 5v14M5 12h14" style="stroke-width:2"/></svg>
+        </button>
+        <button class="nb-btn" id="d2Close" aria-label="收起">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path class="icon-line" d="M14.5 5.5l-6.5 6.5 6.5 6.5" style="stroke-width:2"/><path class="icon-line" d="M20 4v16" style="stroke-width:2"/></svg>
+        </button>
       </div>
-      <button class="dw-new" id="btnNewChat">
-        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
-        新建对话
-      </button>
-      <div class="dw-search">
+      <div class="d2-search">
         <svg width="15" height="15" viewBox="0 0 24 24"><circle class="icon-line" cx="10.5" cy="10.5" r="6.5" style="stroke:#9aa4b5"/><path class="icon-line" d="M15.5 15.5l4 4" style="stroke:#9aa4b5"/></svg>
-        <input placeholder="搜索历史">
+        <input id="d2Kw" placeholder="搜索会话" autocomplete="off">
       </div>
-      <div class="dw-tabs">
-        <button class="dw-tab on" data-dt="chat">对话</button>
-        <button class="dw-tab" data-dt="cmd">指令</button>
+      <div class="d2-quick">
+        <button class="d2-q" data-act="new">
+          <span class="qi"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v6a2.5 2.5 0 0 1-2.5 2.5h-7L4.5 19z" fill="none" stroke="#3369ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8.5v5M9.5 11h5" stroke="#3369ff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span>新建会话</span>
+        </button>
+        <button class="d2-q" data-act="timer">
+          <span class="qi"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="none" stroke="#3369ff" stroke-width="1.7"/><path d="M12 9.5V13l2.5 1.5M9.5 3h5" fill="none" stroke="#3369ff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span>定时任务</span>
+        </button>
+        <button class="d2-q" data-act="kb">
+          <span class="qi"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" fill="none" stroke="#3369ff" stroke-width="1.7"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="#3369ff" stroke-width="1.7"/></svg></span>
+          <span>知识库</span>
+        </button>
+        <button class="d2-q" data-act="apps">
+          <span class="qi"><svg width="18" height="18" viewBox="0 0 24 24"><g fill="none" stroke="#3369ff" stroke-width="1.7"><rect x="4" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.8"/></g></svg></span>
+          <span>应用中心</span>
+        </button>
       </div>
-      <div class="dw-list" id="dwList"></div>
+      <div class="d2-groups" id="d2Groups"></div>
+      <div class="d2-foot">
+        <button class="dw-new" id="d2NewBtm">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          新建会话
+        </button>
+      </div>
     </aside>
 
     <!-- 移除应用确认弹窗 -->
@@ -412,25 +394,6 @@ svg{display:block}
     <!-- Toast -->
     <div class="toast" id="toast"></div>
   </div>
-
-  <!-- 底部导航 -->
-  <nav class="tabbar" id="tabbar">
-    <button class="tab-item on" data-tab="chat">
-      <span class="ic-off"><svg width="23" height="23" viewBox="0 0 24 24"><path fill="none" stroke="#86909c" stroke-width="1.7" stroke-linejoin="round" d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7a2.5 2.5 0 0 1-2.5 2.5h-7L4.5 20z"/></svg></span>
-      <span class="ic-on"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7a2.5 2.5 0 0 1-2.5 2.5h-7L4.5 20z"/></svg></span>
-      <span>对话</span>
-    </button>
-    <button class="tab-item" data-tab="fav">
-      <span class="ic-off"><svg width="23" height="23" viewBox="0 0 24 24"><path fill="none" stroke="#86909c" stroke-width="1.7" stroke-linejoin="round" d="M7 4h10a1 1 0 0 1 1 1v15.2l-6-3.6-6 3.6V5a1 1 0 0 1 1-1z"/></svg></span>
-      <span class="ic-on"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15.2l-6-3.6-6 3.6V5a1 1 0 0 1 1-1z"/></svg></span>
-      <span>收藏</span>
-    </button>
-    <button class="tab-item" data-tab="apps">
-      <span class="ic-off"><svg width="23" height="23" viewBox="0 0 24 24"><g fill="none" stroke="#86909c" stroke-width="1.7"><rect x="4" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.8"/></g></svg></span>
-      <span class="ic-on"><svg width="23" height="23" viewBox="0 0 24 24"><g><rect x="4" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.8"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.8"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.8"/></g></svg></span>
-      <span>应用</span>
-    </button>
-  </nav>
 
   <div class="homebar"></div>
 </div>
@@ -458,25 +421,24 @@ var appById={};APPS.forEach(function(a){appById[a.id]=a});
 
 /* ============ 业务模拟数据 ============ */
 var st={
-  tab:'chat',            // 当前底部导航
-  visits:[               // 客户拜访管理·最近拜访
+  visits:[
     {n:'兴隆商贸有限公司',d:'12月17日',t:'日常客户回访'},
     {n:'鑫源五金经营部',d:'12月16日',t:'融资需求沟通'},
     {n:'宏达餐饮经营部',d:'12月15日',t:'客户经营情况了解'}
   ],
   visitCnt:28, followCnt:6,
-  enrolled:106,          // 营销活动报名·已报名
+  enrolled:106,
   enrollList:[],
-  collected:[            // 客户信息采集·已采集
+  collected:[
     {n:'百味食品商行',i:'批发零售'},
     {n:'顺达物流有限公司',i:'交通运输'}
   ],
   checkinDone:false, checkinTime:'',
   checkinCnt:89,
   surveyDone:false,
-  checkinFailShown:false, // 活动签到首次失败是否已演示
-  manage:false,           // 已添加分组管理态
-  kanban:[                // 团队任务看板
+  checkinFailShown:false,
+  manage:false,
+  kanban:[
     {id:1,t:'季度目标拆解',o:'王莉',d:'12月20日',s:0},
     {id:2,t:'客户回访计划',o:'李强',d:'12月19日',s:0},
     {id:3,t:'物料采购清单',o:'赵敏',d:'12月18日',s:1},
@@ -493,33 +455,35 @@ function toast(msg){
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},1600);
 }
 
-/* ============ 底部导航切换（保留各页状态） ============ */
-var scrollMem={chat:0,fav:0,apps:0};
-function scrollerOf(tab){
-  if(tab==='chat')return $('#chatScroll');
-  if(tab==='fav')return $('.fav-body');
-  return $('#appsScroll');
-}
-function switchTab(tab){
-  if(st.tab===tab && tab!=='apps'){return}
-  if(tab!=='apps')exitManage(); /* 切换底部导航退出管理态 */
-  var cur=scrollerOf(st.tab);if(cur)scrollMem[st.tab]=cur.scrollTop;
-  st.tab=tab;
+/* ============ 视图切换 ============ */
+var scrollMem={chat:0,apps:0};
+function setView(id){
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
-  $('#view-'+tab).classList.add('active');
-  document.querySelectorAll('.tab-item').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
-  var sc=scrollerOf(tab);if(sc)sc.scrollTop=scrollMem[tab]||0;
+  $(id).classList.add('active');
 }
-$('#tabbar').addEventListener('click',function(e){
-  var b=e.target.closest('.tab-item');if(b)switchTab(b.dataset.tab);
+function openApps(){
+  exitManage();
+  setView('#view-apps');
+  $('#appsScroll').scrollTop=scrollMem.apps||0;
+}
+$('#btnBackChat').addEventListener('click',function(){
+  scrollMem.chat=$('#chatScroll').scrollTop;
+  setView('#view-chat');
+  $('#chatScroll').scrollTop=scrollMem.chat||0;
 });
 
 /* ============ 对话页 ============ */
-$('#btnHistory').addEventListener('click',openDrawer);
+var QCHIPS=['写本周工作汇报','分析支行业绩数据','润色产品介绍','查询我的日程','查询我的工单情况','打卡'];
+$('#qChips').innerHTML=QCHIPS.map(function(q){return '<button class="q-chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('');
+$('#qChips').addEventListener('click',function(e){
+  var c=e.target.closest('.q-chip');if(!c)return;
+  $('#chatInput').value=c.dataset.q;
+  syncSend();sendMsg();
+});
 var replies=[
   '收到～我已了解您的问题。这里是演示环境，回复为通用问答模拟内容。',
-  '好的，这个问题我可以解答。如需办理业务，可在底部「应用」中打开相关应用。',
-  '已为您查询到参考信息。您也可以新建对话继续提问。'
+  '好的，这个问题我可以解答。这里是演示环境，回复为模拟内容。',
+  '已为您查询到参考信息。您也可以新建会话继续提问。'
 ];
 var replyIdx=0;
 function pushMsg(role,text){
@@ -532,7 +496,7 @@ function pushMsg(role,text){
 }
 function sendMsg(){
   var inp=$('#chatInput'),v=inp.value.trim();if(!v)return;
-  inp.value='';$('#btnSend').classList.remove('show');
+  inp.value='';syncSend();
   pushMsg('user',v);
   var tp=document.createElement('div');tp.className='msg-row bot';
   tp.innerHTML='<div class="msg-bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
@@ -542,20 +506,24 @@ function sendMsg(){
     $('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;
   },700);
 }
+function syncSend(){
+  var has=!!$('#chatInput').value.trim();
+  $('#btnSend').style.display=has?'flex':'none';
+  $('#btnPlus').style.display=has?'none':'flex';
+}
 $('#btnSend').addEventListener('click',sendMsg);
-$('#chatInput').addEventListener('input',function(){$('#btnSend').classList.toggle('show',!!this.value.trim())});
+$('#chatInput').addEventListener('input',syncSend);
 $('#chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')sendMsg()});
-$('#tgThink').addEventListener('click',function(){this.classList.toggle('on')});
-$('#tgOpt').addEventListener('click',function(){this.classList.toggle('on')});
-
-/* ============ 收藏页分类 ============ */
-$('#favCats').addEventListener('click',function(e){
-  var c=e.target.closest('.fav-cat');if(!c)return;
-  document.querySelectorAll('.fav-cat').forEach(function(x){x.classList.remove('on')});
-  c.classList.add('on');
+$('#btnPlus').addEventListener('click',function(){toast('演示环境暂未开放')});
+document.querySelectorAll('.fn-pill').forEach(function(b){
+  b.addEventListener('click',function(){toast('演示环境暂未开放')});
 });
+document.querySelectorAll('.ib-ico').forEach(function(b){
+  b.addEventListener('click',function(){toast('演示环境暂未开放')});
+});
+$('#btnMenu').addEventListener('click',openDrawer);
 
-/* ============ 应用列表 ============ */
+/* ============ 应用中心 ============ */
 function appItem(a){
   var rm=(st.manage&&a.group==='added')?'<span class="rm-badge" data-rm="'+a.id+'"></span>':'';
   return '<button class="app-item" data-app="'+a.id+'">'+
@@ -601,7 +569,7 @@ $('#appList').addEventListener('click',function(e){
   var b=e.target.closest('.app-item');if(!b)return;
   var a=appById[b.dataset.app];
   if(st.manage&&a.group==='added')return; /* 管理态：已添加应用不进入使用页 */
-  openApp(b.dataset.app); /* 我创建的应用管理态下仍可正常打开 */
+  openApp(b.dataset.app);
 });
 renderApps();
 
@@ -623,14 +591,14 @@ $('#dlgConfirm').addEventListener('click',function(){
   var nm=appById[id].name;
   var i=APPS.indexOf(appById[id]);if(i>-1)APPS.splice(i,1);
   delete appById[id];
-  if(!APPS.some(function(a){return a.group==='added'&&a.type!=='PC'}))st.manage=false; /* 全部移除→退出管理态 */
-  renderApps(); /* 剩余应用自动重新排列，维持管理态可继续移除 */
+  if(!APPS.some(function(a){return a.group==='added'&&a.type!=='PC'}))st.manage=false;
+  renderApps();
   toast('已移除「'+nm+'」');
 });
 
 /* ============ 应用使用页 ============ */
 var curApp=null,curSub='main';
-function avState(icon,title,sub,btn){ /* 异常/加载状态块 */
+function avState(icon,title,sub,btn){
   return '<div class="av-state state-err">'+
     '<div class="err-ico">'+(icon||'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19z" fill="none" stroke="#a6afc0" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v4.5" stroke="#a6afc0" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="#a6afc0"/></svg>')+'</div>'+
     '<div class="t1">'+title+'</div>'+(sub?'<div class="t2">'+sub+'</div>':'')+
@@ -639,11 +607,10 @@ function avState(icon,title,sub,btn){ /* 异常/加载状态块 */
 function openApp(id){
   var a=appById[id];if(!a)return;
   scrollMem.apps=$('#appsScroll').scrollTop;
-  exitManage(); /* 离开应用列表（进入使用页）退出管理态 */
+  exitManage();
   curApp=a;curSub='main';
   $('#avTitle').textContent=a.name;
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
-  $('#view-app').classList.add('active');
+  setView('#view-app');
   var body=$('#avBody');
   if(a.demo==='stopped'){
     body.innerHTML='<div class="av-state state-err"><div class="err-ico"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#a6afc0" stroke-width="1.6"/><path d="M6.5 6.5l11 11" stroke="#a6afc0" stroke-width="1.6" stroke-linecap="round"/></svg></div>'+
@@ -656,7 +623,7 @@ function openApp(id){
     return;
   }
   if(a.demo==='fail-first'&&!st.checkinFailShown){
-    st.checkinFailShown=true; /* 仅首次演示失败态，重试后正常加载 */
+    st.checkinFailShown=true;
     body.innerHTML=avState('','加载失败，请重试','网络异常，应用内容加载失败','<button class="btn-mini" data-act="retry">重试</button>');
     return;
   }
@@ -679,13 +646,8 @@ function appPage(a){
 $('#btnBackApps').addEventListener('click',backToApps);
 function backToApps(){
   curApp=null;
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
-  $('#view-apps').classList.add('active');
-  st.tab='apps';
-  document.querySelectorAll('.tab-item').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='apps')});
-  $('#appsScroll').scrollTop=scrollMem.apps||0; /* 恢复列表滚动位置（搜索词保留在输入框） */
+  openApps(); /* 返回应用中心，恢复滚动位置 */
 }
-/* 应用内事件委托 */
 $('#avBody').addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act;
@@ -913,26 +875,45 @@ function pageTasks(){
     '<div><div class="l">已完成</div><div class="v">'+done+'</div></div></div></div>'+board;
 }
 
-/* ============ 历史会话抽屉 ============ */
-var dwTab='chat';
-var HIST=[
-  {d:'2026年12月10日',items:['你好']},
-  {d:'2026年12月9日',items:['你好']}
+/* ============ AI会话抽屉 ============ */
+var dwGroups=[
+  {name:'默认分组',open:true,items:['小鱼chat']},
+  {name:'日常办公',open:true,items:['本周工作汇报','客户拜访总结']},
+  {name:'专题研究',open:true,items:['三季度经营数据解读','信贷制度问答']}
 ];
-var CMDS=[
-  {d:'常用指令',items:['周报模板生成','会议纪要整理','产品介绍话术']}
-];
+var dwSel={g:0,i:0}; /* 当前选中会话：默认分组-小鱼chat */
 function renderDrawer(){
-  var data=dwTab==='chat'?HIST:CMDS,html='';
-  if(!data.length){html='<div class="dw-empty">暂无内容</div>'}
-  data.forEach(function(g){
-    html+='<div class="dw-date">'+g.d+'</div>'+g.items.map(function(i){return '<div class="dw-item">'+esc(i)+'</div>'}).join('');
+  var kw=($('#d2Kw').value||'').trim();
+  var html='';
+  dwGroups.forEach(function(g,gi){
+    var items=g.items.map(function(t,ii){return {t:t,ii:ii}}).filter(function(x){return !kw||x.t.indexOf(kw)>-1});
+    if(kw&&!items.length)return;
+    var open=kw?true:g.open;
+    html+='<button class="d2-gh'+(open?'':' closed')+'" data-g="'+gi+'">'+
+      '<svg class="arr" width="14" height="14" viewBox="0 0 24 24"><path d="M6.5 9l5.5 5.5L17.5 9" fill="none" stroke="#8a94a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+      '<span>'+esc(g.name)+'</span><span class="cnt">'+g.items.length+'</span></button>';
+    if(open)html+=items.map(function(x){
+      var on=(dwSel.g===gi&&dwSel.i===x.ii);
+      return '<button class="d2-item'+(on?' on':'')+'" data-sel="'+gi+':'+x.ii+'">'+
+        '<svg width="16" height="16" viewBox="0 0 24 24"><path class="icon-line" d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v6a2.5 2.5 0 0 1-2.5 2.5h-7L4.5 19z"/></svg>'+
+        esc(x.t)+'</button>';
+    }).join('');
   });
-  html+='<div class="dw-more">没有更多了</div>';
-  $('#dwList').innerHTML=html;
+  $('#d2Groups').innerHTML=html||'<div class="d2-empty">暂无会话</div>';
+}
+$('#d2Groups').addEventListener('click',function(e){
+  var gh=e.target.closest('.d2-gh');
+  if(gh){var g=dwGroups[+gh.dataset.g];g.open=!g.open;renderDrawer();return}
+  var it=e.target.closest('.d2-item');
+  if(it){var p=it.dataset.sel.split(':');dwSel={g:+p[0],i:+p[1]};renderDrawer();return}
+});
+$('#d2Kw').addEventListener('input',renderDrawer);
+function newChat(){
+  $('#chatMsgs').innerHTML='';$('#chatWelcome').style.display='';
+  $('#chatInput').value='';syncSend();
+  closeDrawer();setView('#view-chat');
 }
 function openDrawer(){
-  document.querySelectorAll('.dw-tab').forEach(function(t){t.classList.toggle('on',t.dataset.dt===dwTab)});
   renderDrawer();
   $('#drawerMask').classList.add('show');$('#drawer').classList.add('open');
 }
@@ -940,30 +921,29 @@ function closeDrawer(){
   $('#drawerMask').classList.remove('show');$('#drawer').classList.remove('open');
 }
 $('#drawerMask').addEventListener('click',closeDrawer);
-document.querySelectorAll('.dw-tab').forEach(function(t){
-  t.addEventListener('click',function(){
-    dwTab=t.dataset.dt;
-    document.querySelectorAll('.dw-tab').forEach(function(x){x.classList.toggle('on',x===t)});
-    renderDrawer();
+$('#d2Close').addEventListener('click',closeDrawer);
+$('#d2New').addEventListener('click',newChat);
+$('#d2NewBtm').addEventListener('click',newChat);
+document.querySelectorAll('.d2-q').forEach(function(b){
+  b.addEventListener('click',function(){
+    var act=b.dataset.act;
+    if(act==='new'){newChat();return}
+    if(act==='apps'){closeDrawer();openApps();return}
+    toast('演示环境暂未开放');
   });
-});
-$('#btnNewChat').addEventListener('click',function(){
-  $('#chatMsgs').innerHTML='';$('#chatWelcome').style.display='';
-  $('#chatInput').value='';$('#btnSend').classList.remove('show');
-  closeDrawer();switchTab('chat');
 });
 
 /* ============ 调试直达（截图/探针用，正常使用无感知） ============ */
 (function(){
   var q=new URLSearchParams(location.search);
-  if(q.get('view'))switchTab(q.get('view'));
-  if(q.get('app')){switchTab('apps');openApp(q.get('app'))}
+  if(q.get('view')==='apps')openApps();
+  if(q.get('app')){openApps();openApp(q.get('app'))}
   if(q.get('sub')){setTimeout(function(){
     if(curApp&&$('#avBody [data-act="'+q.get('sub')+'"]'))$('#avBody [data-act="'+q.get('sub')+'"]').click();
   },600)}
   if(q.get('kw')){$('#appKw').value=q.get('kw');renderApps()}
-  if(q.get('manage')){st.manage=true;renderApps()}
-  if(q.get('dlg')){setTimeout(function(){st.manage=true;renderApps();openRemoveDlg(q.get('dlg'))},400)}
+  if(q.get('manage')){openApps();st.manage=true;renderApps()}
+  if(q.get('dlg')){setTimeout(function(){openApps();st.manage=true;renderApps();openRemoveDlg(q.get('dlg'))},400)}
   if(q.get('drawer')){setTimeout(openDrawer,300)}
 })();
 </script>
