@@ -393,59 +393,63 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
     <div class="tb-user" onclick="showToast('状态功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="在线状态">
       <span class="tb-avatar">唯</span>
       <span class="tb-status"></span>
+      <span class="tb-name">唯安</span>
     </div>
     <div class="tb-search">
       <svg class="tb-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input placeholder="搜索(Ctrl+F)" onkeydown="if(event.key==='Enter')event.preventDefault()">
     </div>
-    <div class="tb-add" onclick="showToast('新建功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="新建">＋</div>
     <div class="tb-right">
-      <span class="tb-logo" title="小鱼泡泡"><span class="tb-logo-ico">🐟</span><span class="tb-logo-txt">小鱼泡泡</span></span>
+      <span title="新建" onclick="showToast('新建功能保持小鱼泡泡客户端现状，本轮不调整','info')">＋</span>
       <span title="最小化" onclick="showToast('窗口控制为客户端模拟','info')">—</span>
       <span title="最大化" onclick="showToast('窗口控制为客户端模拟','info')">□</span>
       <span class="t-close2" title="关闭" onclick="showToast('窗口控制为客户端模拟','info')">×</span>
     </div>
   </div>
   <div class="xy-body">
-    <!-- 最左图标导航：上=消息/工作台/收藏/应用/更多，下=应用消息通知/帮助中心/小程序/反馈 -->
+    <!-- 最左图标导航：上=消息/小鱼chat/文档/会议/任务/日程/更多，下=收藏/便签（应用消息通知在AI会话导航栏底部） -->
     <div class="xy-rail">
-      <div class="xy-rail-item active" data-nav="chat" onclick="railGo('chat')" title="消息">
+      <div class="xy-rail-item active" data-nav="msg" onclick="railGo('msg')" title="消息">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>消息</span>
+        <span class="ri-badge" id="chatRailBadge" style="display:none"></span>
       </div>
-      <div class="xy-rail-item" onclick="showToast('工作台功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="工作台">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
-        <span>工作台</span>
+      <div class="xy-rail-item" data-nav="xy" onclick="railGo('xy')" title="小鱼chat">
+        <span class="rail-xy-ava" id="railXyAva">🐟</span>
+        <span>小鱼chat</span>
       </div>
-      <div class="xy-rail-item" onclick="showToast('收藏功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="收藏">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg>
-        <span>收藏</span>
+      <div class="xy-rail-item" onclick="showToast('文档功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span>文档</span>
       </div>
-      <div class="xy-rail-item" data-nav="apps" onclick="railGo('apps')" title="应用">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
-        <span>应用</span>
+      <div class="xy-rail-item" onclick="showToast('会议功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="会议">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span>会议</span>
+      </div>
+      <div class="xy-rail-item" onclick="showToast('任务功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="任务">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+        <span>任务</span>
+      </div>
+      <div class="xy-rail-item" onclick="showToast('日程功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="日程">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+        <span>日程</span>
       </div>
       <div class="xy-rail-item" onclick="showToast('更多功能保持小鱼泡泡客户端现状，本轮不调整','info')" title="更多">
         <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
         <span>更多</span>
       </div>
       <div class="xy-rail-spacer"></div>
-      <div class="xy-rail-item rail-ico-only rail-tip" id="msgRailBtn" onclick="toggleMsgPanel()" data-tip="应用消息通知">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-        <span class="msg-badge" id="msgBadge" style="display:none"></span>
+      <div class="xy-rail-item rail-ico-only rail-tip" onclick="showToast('收藏功能保持小鱼泡泡客户端现状，本轮不调整','info')" data-tip="收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg>
       </div>
-      <div class="xy-rail-item rail-ico-only rail-tip" onclick="openHelp()" data-tip="代码开发帮助中心">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg>
-      </div>
-      <div class="xy-rail-item rail-ico-only rail-tip" onclick="showToast('小程序功能保持小鱼泡泡客户端现状，本轮不调整','info')" data-tip="小程序">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10.5 18h3"/></svg>
-      </div>
-      <div class="xy-rail-item rail-ico-only rail-tip" onclick="showToast('反馈功能保持小鱼泡泡客户端现状，本轮不调整','info')" data-tip="反馈">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <div class="xy-rail-item rail-ico-only rail-tip" onclick="showToast('便签功能保持小鱼泡泡客户端现状，本轮不调整','info')" data-tip="便签">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12l-6 6H6a2 2 0 0 1-2-2z"/><path d="M14 22v-4a2 2 0 0 1 2-2h4"/><path d="M8 8h8M8 12h5"/></svg>
       </div>
     </div>
     <!-- 历史记录栏 / 应用列表栏（JS渲染） -->
     <div class="xy-side" id="xySide"><div id="sidePanel" style="display:flex;flex-direction:column;height:100%"></div></div>
+    <!-- AI会话导航栏（小鱼chat侧栏：会话分组/应用中心/帮助中心，JS渲染） -->
+    <div class="ainav ainav-collapsed" id="aiNav"></div>
     <!-- 主内容区 -->
     <div class="xy-main">
       <div class="xy-main-top">
@@ -715,15 +719,6 @@ let ADDED_APPS=['MK-010','MK-001','MK-002','MK-003','MK-006'];
 function devSessionStatusLabel(st){
   return {analysis:'需求分析中',analyzed:'待生成',failed:'生成失败',generated:'已生成初版',published:'已发布',generating:'生成中',archived:'应用已删除'}[st]||st;
 }
-function devDateLabel(t){
-  const d=(t||'').slice(0,10),now=new Date(),p=n=>String(n).padStart(2,'0');
-  const today=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`;
-  const yest=new Date(now.getTime()-86400000);
-  const yd=`${yest.getFullYear()}-${p(yest.getMonth()+1)}-${p(yest.getDate())}`;
-  if(d===today) return '今天';
-  if(d===yd) return '昨天';
-  return d.replace(/-/g,'年',1).replace(/-/g,'月',1)+'日';
-}
 const SCAN_FAIL_ITEMS=[
   {name:'敏感信息检查',result:'未通过',reason:'检测到应用中存在未脱敏的敏感信息',advice:'请修改相关内容。'},
   {name:'外部资源检查',result:'未通过',reason:'检测到应用引用未经授权的外部资源',advice:'请移除或替换。'},
@@ -966,7 +961,9 @@ let STATE = {
   codeType:'pc',          // pc | mini | h5
   thinking:false, optimize:false,
   chatMsgs:[],            // {role, text}
-  sideCollapsed:false, histTab:'chat',
+  railView:'msg',         // msg 消息入口 | xy 小鱼chat入口
+  aiNavCollapsed:true,    // AI会话导航栏收起状态（入口一默认收起，入口二默认展开）
+  aiNavKw:'', appListCollapsed:false, preCanvas:null, noticeTab:'all',
   drawerOpen:false, drawerTab:'my', myTab:'list', msgOpen:false, runFrom:'apps',
   filterType:'all', statusFilter:'all', shareFilter:'all', searchKw:'',
   marketKw:'', marketType:'all', marketCat:'all',
@@ -1041,21 +1038,10 @@ function detectScene(text){
 }
 
 /* ============ 左侧导航 / 历史栏 ============ */
-const HIST_CHAT=[
-  {date:'2026年12月10日',items:['你好']},
-  {date:'2026年12月9日',items:['你好']}
-];
-const HIST_INST=[
-  {date:'2026年12月10日',items:['帮我生成营销活动报名应用','生成网点周报看板']},
-  {date:'2026年12月9日',items:['做一个客户满意度调查']}
-];
-
-
 function toggleSide(){
-  STATE.sideCollapsed=!STATE.sideCollapsed;
-  $('#xySide').classList.toggle('collapsed',STATE.sideCollapsed);
-  const eb=$('#sideExpandBtn');
-  if(eb) eb.classList.toggle('show',STATE.sideCollapsed);
+  /* 应用中心列表的展开/收起（收起后主内容区左上角显示展开按钮） */
+  STATE.appListCollapsed=!STATE.appListCollapsed;
+  applyChrome();
 }
 
 
@@ -1408,8 +1394,6 @@ function openMarketApp(id,fromId,ovr){
   STATE.detailApp=a;
   STATE.detailFrom=fromId||null;
   closeDrawer();
-  /* 进入应用市场详情默认收起侧边列表 */
-  if(!STATE.sideCollapsed) toggleSide();
   STATE.view='detail';
   renderAll();
 }
@@ -1924,8 +1908,9 @@ window.switchPcTab=function(el,idxStr){
 
 /* ============ 状态扩展 ============ */
 Object.assign(STATE,{
-  sideMode:'chat', gDef:true, gDev:true, gMine:true, gAdded:true,
-  histKw:'', appKw:'', runningAppId:null, chatCtx:null,
+  sideMode:'ai', railView:'msg', aiNavCollapsed:true, aiNavKw:'', appListCollapsed:false, preCanvas:null,
+  gAiDef:true, gAiDev:true, gAiTopic:true, gMine:true, gAdded:true,
+  appKw:'', runningAppId:null, chatCtx:null,
   canvasFrom:'chat', canvasSessionId:null, canvasTab:'preview', runSolo:false, renamingSession:null,
   appTabs:[], activeWinTab:'chat', activeAppTabId:null, preTabSnapshot:null, docTabOpen:false, helpTabOpen:false, helpActive:'notice', helpScroll:0, inputAuto:false, generatingFor:null, opPledgeOk:false, canvasInput:'',
   pickMode:false, pickedEl:null, canvasEdits:[],
@@ -1948,69 +1933,7 @@ const PLEDGE_EVERY_OP=true;
   fixDemoSpec('DS-003','event');
 })();
 
-/* ============ 历史会话数据（对话/指令分组按V1.1说明更新） ============ */
-HIST_CHAT.length=0;
-HIST_CHAT.push({date:'今天',items:['本周工作汇报','你好']});
-HIST_INST.length=0;
-HIST_INST.push({date:'今天',items:['帮我生成营销活动报名应用','生成网点周报看板']});
-
-/* ============ 侧栏渲染（对话历史 / 应用列表 双模式） ============ */
-function renderSessions(){
-  const host=$('#sidePanel');
-  if(!host) return;
-  host.innerHTML=STATE.sideMode==='chat'?renderSideChat():renderSideApps();
-}
-function renderSideChat(){
-  return `
-  <div class="xy-side-top">
-    <div class="xy-side-title">对话</div>
-    <div class="xy-side-actions">
-      <div class="xy-side-toggle" onclick="toggleSide()" title="收起侧边栏">☰</div>
-      <button class="xy-newchat-btn" onclick="newChat()" title="新建对话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M12 8.5v6M9 11.5h6"/></svg></button>
-    </div>
-  </div>
-  <div class="xy-search"><span class="s-ico">🔍</span><input placeholder="搜索历史" value="${esc(STATE.histKw)}" data-sk="histKw" oninput="skInput(this)" oncompositionstart="skComp(this,false)" oncompositionend="skComp(this,true)"></div>
-  <div class="xy-hist-list" style="padding-top:2px">
-    <div class="xy-grp-head" onclick="STATE.gDef=!STATE.gDef;renderSessions()"><span class="xy-grp-caret ${STATE.gDef?'open':''}">▾</span>默认分组</div>
-    ${STATE.gDef?`<div class="xy-subtabs">
-      <div class="xy-hist-tab ${STATE.histTab==='chat'?'on':''}" onclick="setHistTab('chat')">对话</div>
-      <div class="xy-hist-tab ${STATE.histTab==='inst'?'on':''}" onclick="setHistTab('inst')">指令</div>
-    </div>`+renderDefaultHist():''}
-    <div class="xy-grp-head" onclick="STATE.gDev=!STATE.gDev;renderSessions()"><span class="xy-grp-caret ${STATE.gDev?'open':''}">▾</span>代码开发</div>
-    ${STATE.gDev?renderDevSessions():''}
-    <div class="xy-hist-end">没有更多了</div>
-  </div>`;
-}
-function renderDefaultHist(){
-  const kw=STATE.histKw.trim();
-  const src=STATE.histTab==='chat'?HIST_CHAT:HIST_INST;
-  let html='';
-  src.forEach(g=>{
-    const items=g.items.filter(i=>!kw||i.includes(kw));
-    if(!items.length) return;
-    html+=`<div class="xy-hist-date">${g.date}</div>`+items.map(i=>`<div class="xy-hist-item" onclick="showToast('演示环境：历史会话仅作展示','info')">${esc(i)}</div>`).join('');
-  });
-  return html;
-}
-function renderDevSessions(){
-  const kw=STATE.histKw.trim();
-  const list=DEV_SESSIONS.filter(x=>!kw||x.title.includes(kw)).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
-  if(!list.length) return '<div class="xy-hist-date" style="padding-left:10px">暂无开发会话</div>';
-  const byDate={};
-  list.forEach(x=>{const d=devDateLabel(x.updatedAt);(byDate[d]=byDate[d]||[]).push(x);});
-  let html='';
-  Object.keys(byDate).forEach(d=>{
-    html+=`<div class="xy-hist-date">${d}</div>`+byDate[d].map(x=>`
-      <div class="dev-session-item ${((STATE.sideMode==='chat')&&(STATE.chatCtx===x.id||STATE.canvasSessionId===x.id))?'on':''} ${x.status==='archived'?'archived':''}" onclick="openDevSession('${x.id}')" title="${devSessionStatusLabel(x.status)}">
-        <span class="dsi-dot" style="background:${x.status==='archived'?'#C9CDD4':(x.status==='published'||x.status==='generated')?'#00B42A':'#FF7D00'}"></span>
-        ${STATE.renamingSession===x.id
-          ?`<input class="dsi-rename" value="${esc(x.title)}" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" onblur="renameSessionSave('${x.id}',this.value)">`
-          :`<span style="overflow:hidden;text-overflow:ellipsis;flex:1">${esc(x.title)}</span>
-            <span class="dsi-more" onclick="event.stopPropagation();startRenameSession('${x.id}')" title="重命名">⋯</span>`}
-      </div>`).join('');
-  });
-  return html;
-}
+/* ============ 侧栏渲染（消息会话列表 / AI会话导航栏 / 应用中心列表：见文末 V2.2 客户端框架层） ============ */
 /* 开发会话行内重命名：点击⋯进入编辑，点空白处(失焦)或回车保存 */
 function startRenameSession(id){
   STATE.renamingSession=id;
@@ -2033,7 +1956,8 @@ function renderSideApps(){
   const cur=STATE.runningAppId;
   return `
   <div class="xy-side-top">
-    <div class="xy-side-title">应用</div>
+    <div class="xy-side-back" onclick="backToAiNav()" title="返回AI会话">‹ 返回AI会话</div>
+    <div class="xy-side-title">应用中心</div>
     <div class="xy-side-actions">
       <div class="xy-side-toggle" onclick="toggleSide()" title="收起侧边栏">☰</div>
     </div>
@@ -2062,26 +1986,21 @@ function railActive(t){
   document.querySelectorAll('.xy-rail-item[data-nav]').forEach(e=>e.classList.toggle('active',e.dataset.nav===t));
 }
 function railGo(t){
-  railActive(t);
-  /* 切换左侧导航时恢复侧边栏，避免仍处于收起状态 */
-  if(STATE.sideCollapsed) toggleSide();
-  if(t==='apps'){STATE.sideMode='apps';STATE.view='run';}
-  else{STATE.sideMode='chat';STATE.view='chat';}
-  renderAll();
+  /* 导航切换由文末 V2.2 客户端框架层接管 */
+  railGoV22(t);
 }
-function setHistTab(t){STATE.histTab=t;renderSessions();}
 function newChat(){
-  STATE.chatMsgs=[];STATE.chatCtx=null;STATE.inputVal='';STATE.view='chat';STATE.sideMode='chat';
+  STATE.chatMsgs=[];STATE.chatCtx=null;STATE.inputVal='';STATE.view='chat';STATE.sideMode='ai';
   STATE.canvasSessionId=null;STATE.docTabOpen=false;STATE.inputAuto=false;
-  STATE.mode='qa';
-  railActive('chat');
+  STATE.mode='qa';STATE.activeSession='assistant';
+  railActive(STATE.railView);
   renderAll();
 }
 /* 「去创建应用」：关闭抽屉 → 新建对话并默认选中代码开发模式 */
 function goCreateApp(){
   closeDrawer();
-  STATE.sideMode='chat';STATE.view='chat';STATE.chatCtx=null;STATE.chatMsgs=[];STATE.inputVal='';
-  railActive('chat');
+  STATE.sideMode='ai';STATE.view='chat';STATE.chatCtx=null;STATE.chatMsgs=[];STATE.inputVal='';
+  STATE.activeSession='assistant';railActive(STATE.railView);
   STATE.mode='qa';
   setMode('code');
   renderAll();
@@ -2098,7 +2017,7 @@ function openDevSession(id){
   if(x.status==='generating'){
     openProject(null,'session',x.id);return;
   }
-  STATE.sideMode='chat';railActive('chat');
+  STATE.sideMode='ai';STATE.activeSession='assistant';railActive(STATE.railView);
   STATE.view='chat';STATE.chatCtx=id;
   /* 自动恢复代码开发模式与原会话应用类型 */
   STATE.mode='code';STATE.codeType=x.type||'pc';STATE.inputAuto=false;
@@ -2125,6 +2044,7 @@ function renderContent(){
   else if(STATE.view==='detail') host.innerHTML=pageDetail();
   else if(STATE.view==='run') host.innerHTML=pageRun();
   else if(STATE.view==='help') host.innerHTML=helpLayoutHtml();
+  else if(STATE.view==='notice') host.innerHTML=pageNotice();
   else if(STATE.view==='session') host.innerHTML=pageSession();
   if(STATE.view==='canvas') applyCanvasEdits();
 }
@@ -2455,8 +2375,8 @@ function pageCanvas(){
   const status=app?mapStatus(app):'草稿';
   const disabled=status==='已停用';
   const share=shareBtnState(app);
-  const backLbl=STATE.canvasFrom==='drawer'?'返回我的应用':STATE.canvasFrom==='market'?'返回应用市场':'返回对话';
-  const backFn=STATE.canvasFrom==='drawer'?'backToDrawer()':STATE.canvasFrom==='market'?'backToMarketDetail()':'backToChat()';
+  const backLbl=STATE.canvasFrom==='notice'?'返回消息通知':STATE.canvasFrom==='drawer'?'返回我的应用':STATE.canvasFrom==='market'?'返回应用市场':'返回对话';
+  const backFn=STATE.canvasFrom==='notice'?'backToNotice()':STATE.canvasFrom==='drawer'?'backToDrawer()':STATE.canvasFrom==='market'?'backToMarketDetail()':'backToChat()';
   setTimeout(()=>{const m=$('#canvasChatMsgs');if(m)m.scrollTop=m.scrollHeight;},0);
   return `
   <div class="canvas-layout">
@@ -2548,24 +2468,29 @@ function openProject(id,from,sessionId){
   }else{
     STATE.chatMsgsCanvas=[];
   }
-  if(!STATE.sideCollapsed) toggleSide();
+  /* 保存进入前导航状态：收起AI会话导航栏扩大画布，返回时恢复（见 restoreCanvasChrome） */
+  STATE.preCanvas={aiNavCollapsed:STATE.aiNavCollapsed};
+  STATE.aiNavCollapsed=true;
   closeDrawer();
   STATE.view='canvas';
   if(!app&&sess){startCanvasGenerate(sess);}
   else renderAll();
 }
 function backToChat(){
+  restoreCanvasChrome();
   STATE.view='chat';STATE.currentApp=null;
   if(STATE.canvasSessionId) STATE.chatCtx=STATE.canvasSessionId;
   renderAll();
 }
 function backToDrawer(){
+  restoreCanvasChrome();
   STATE.view='chat';STATE.currentApp=null;
   renderAll();
   openDrawer();
 }
 /* 画布返回来源市场详情（基于此创建进入的开发详情） */
 function backToMarketDetail(){
+  restoreCanvasChrome();
   STATE.view='detail';STATE.currentApp=null;
   renderAll();
 }
@@ -2593,6 +2518,7 @@ function skComp(el,ended){
 }
 function skApply(k){
   if(k==='searchKw'){if(STATE.drawerOpen) renderDrawer();else return;}
+  else if(k==='aiNavKw'){renderAiNavGroups();}
   else renderSessions();
   const el=document.querySelector('input[data-sk="'+k+'"]');
   if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){}}
@@ -3296,7 +3222,6 @@ function openAppAsTab(id){
   if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
   a.uses=(a.uses||0)+1;
   runMarketApp(id,'detail');
-  if(!STATE.sideCollapsed) toggleSide();
 }
 function activateAppTab(appId){
   const a=MARKET_APPS.find(x=>x.id===appId);
@@ -3365,7 +3290,7 @@ function runOwnApp(id){
   if(a.appStatus!=='已发布'){showToast('该应用未发布，暂不可使用','warning');return;}
   STATE.runningAppId='own:'+id;
   STATE.runFrom='apps';
-  if(STATE.sideMode!=='apps'){STATE.sideMode='apps';railActive('apps');}
+  if(STATE.sideMode!=='apps') STATE.sideMode='apps';
   STATE.view='run';
   renderAll();
 }
@@ -3375,7 +3300,7 @@ function runMarketApp(id,from){
   if(!marketVisible(a)){showToast('该应用已下架或停用，暂不可使用','warning');return;}
   STATE.runningAppId='mkt:'+id;
   STATE.runFrom=from||'apps';
-  if(STATE.sideMode!=='apps'){STATE.sideMode='apps';railActive('apps');}
+  if(from!=='detail'&&STATE.sideMode!=='apps') STATE.sideMode='apps';
   STATE.view='run';
   renderAll();
 }
@@ -3703,6 +3628,79 @@ body.run-solo .xy-rail,body.run-solo .xy-side{display:none}
 /* V2.1 运行页返回栏（独立一行占位，应用区域下移不重叠；仅来源=市场详情时渲染） */
 .run-back-bar{flex-shrink:0;display:flex;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--border)}
 </style>
+<style>
+/* ===== V2.2 客户端框架：顶部工具栏用户名 + AI助手双入口 + AI会话导航栏 ===== */
+.tb-name{font-size:13px;font-weight:600;color:#fff;margin-left:7px;white-space:nowrap}
+.rail-xy-ava{width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,#3369FF,#6E96FF);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;color:#fff}
+/* AI会话导航栏（展开232px / 收起48px图标条） */
+.ainav{width:236px;background:#fff;border-right:1px solid var(--border-light);display:none;flex-direction:column;flex-shrink:0;overflow:hidden}
+.ainav.ainav-collapsed{width:48px}
+.ainav-full{display:flex;flex-direction:column;height:100%;min-width:0}
+.ainav.ainav-collapsed .ainav-full{display:none}
+.ainav-strip{display:none;flex-direction:column;align-items:center;gap:4px;padding:12px 0;height:100%;overflow-y:auto}
+.ainav.ainav-collapsed .ainav-strip{display:flex}
+.ainav-strip-spacer{flex:1}
+.ainav-head{display:flex;align-items:center;gap:4px;padding:12px 10px 8px 14px;flex-shrink:0}
+.ainav-title{font-size:14px;font-weight:700;color:var(--text-1);flex:1;white-space:nowrap}
+.ainav-icobtn{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-3);cursor:pointer;font-size:15px;flex-shrink:0;line-height:1}
+.ainav-icobtn:hover{background:var(--bg-page);color:var(--text-1)}
+.ainav-icobtn svg{width:14px;height:14px}
+.ainav-quick{padding:0 8px;flex-shrink:0}
+.ainav-quick-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap}
+.ainav-quick-item:hover{background:var(--bg-page);color:var(--text-1)}
+.ainav-quick-item svg{width:15px;height:15px;color:var(--text-3);flex-shrink:0}
+.ainav-quick-item:hover svg{color:var(--primary)}
+.ainav-div{height:1px;background:var(--border-light);margin:8px 12px;flex-shrink:0}
+.ainav-groups{flex:1;min-height:0;overflow-y:auto;padding:0 8px 8px}
+.ainav-groups::-webkit-scrollbar{width:5px}
+.ainav-groups::-webkit-scrollbar-thumb{background:#DDE1E7;border-radius:3px}
+.ainav-cnt{margin-left:auto;font-size:11px;color:var(--text-4);font-weight:400}
+.ai-sess-item{display:flex;align-items:center;gap:7px;padding:7px 8px 7px 12px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap;overflow:hidden;margin:2px 0}
+.ai-sess-item:hover{background:var(--bg-page)}
+.ai-sess-item.on{background:var(--primary-light);color:var(--primary);font-weight:600}
+.ai-sess-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.ai-sess-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.dev-session-item .ai-sess-name{flex:1}
+.ainav-empty{font-size:12px;color:var(--text-4);padding:6px 8px 6px 12px}
+.ainav-foot{border-top:1px solid var(--border-light);padding:6px 8px;flex-shrink:0}
+.ainav-help{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;position:relative}
+.ainav-help:hover{background:var(--bg-page);color:var(--text-1)}
+.ainav-help svg{width:15px;height:15px}
+.ainav-foot .msg-badge{top:50%;transform:translateY(-50%);right:8px}
+.ainav-newgrp{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:8px;font-size:12px;color:var(--text-3);cursor:pointer;flex-shrink:0}
+.ainav-newgrp:hover{background:var(--bg-page);color:var(--text-1)}
+.aico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-2);cursor:pointer;font-size:15px;flex-shrink:0;position:relative}
+.aico:hover{background:var(--primary-light);color:var(--primary)}
+.aico svg{width:16px;height:16px}
+.aico .msg-badge{top:1px;right:2px}
+.aico .rail-xy-ava{width:20px;height:20px;font-size:12px}
+.aico.on{background:var(--primary-light);color:var(--primary)}
+.ainav-help.on{background:var(--primary-light);color:var(--primary);font-weight:600}
+/* 应用消息通知：内容区消息中心页（轻量版） */
+.notice-page{flex:1;min-height:0;overflow-y:auto;padding:18px 24px;background:#fff}
+.notice-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.notice-title{font-size:16px;font-weight:700;color:var(--text-1);flex:1}
+.notice-unread{font-size:12px;color:var(--text-3);font-weight:400;margin-left:8px}
+.notice-tabs{display:flex;gap:16px;border-bottom:1px solid var(--border-light)}
+.ntab{padding:8px 2px;font-size:13px;color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;user-select:none}
+.ntab.on{color:var(--primary);font-weight:600;border-bottom-color:var(--primary)}
+.notice-list{padding:4px 0}
+.notice-item{display:flex;gap:10px;padding:12px 10px;border-radius:10px;cursor:pointer}
+.notice-item:hover{background:var(--bg-page)}
+.notice-item .msg-dot{margin-top:7px}
+.notice-item.unread .msg-dot{visibility:visible}
+.notice-main{flex:1;min-width:0}
+.notice-row1{display:flex;align-items:center;gap:8px}
+.notice-t{font-size:13px;font-weight:600;color:var(--text-1)}
+.notice-item.read .notice-t{font-weight:500;color:var(--text-2)}
+.notice-time{font-size:11px;color:var(--text-4);margin-left:auto;flex-shrink:0}
+.notice-x{font-size:12px;color:var(--text-2);margin-top:3px;line-height:1.6}
+.notice-empty{text-align:center;color:var(--text-4);font-size:13px;padding:60px 0}
+/* 收起态图标条上的角标（复用消息通知角标定位逻辑） */
+/* 应用中心列表：返回AI会话入口 */
+.xy-side-back{font-size:12px;color:var(--primary);cursor:pointer;white-space:nowrap;flex-shrink:0;padding:4px 6px;border-radius:6px}
+.xy-side-back:hover{background:var(--primary-light)}
+</style>
 
 <script>
 /* ============ 创作者应用看板 ============ */
@@ -3823,7 +3821,27 @@ const MSGS=[
 ];
 function msgUnread(){return MSGS.filter(m=>!m.read).length;}
 function renderMsgBadge(){const b=document.getElementById('msgBadge');if(!b)return;const n=msgUnread();b.style.display=n?'flex':'none';b.textContent=n>99?'99+':n;}
-function openMsgPanel(){STATE.msgOpen=true;const mk=$('#msgMask');if(mk){mk.classList.add('open');renderMsgPanel();}}
+function openMsgPanel(){
+  STATE.msgOpen=true;
+  const mk=$('#msgMask');
+  if(mk){
+    mk.classList.add('open');
+    /* 铃铛已移至AI会话导航栏底部：浮层锚定导航栏右方，避免遮挡中间栏 */
+    const nav=$('#aiNav'),pop=mk.querySelector('.msg-pop');
+    const anchor=()=>{
+      if(!pop||!mk.classList.contains('open')) return;
+      let left=70;
+      if(nav&&getComputedStyle(nav).display!=='none'){
+        left=Math.min(nav.getBoundingClientRect().right+10,window.innerWidth-388);
+      }
+      pop.style.left=left+'px';
+    };
+    anchor();
+    /* 导航栏宽度过渡(.18s)结束后校正一次，避免动画中间帧锚错位 */
+    setTimeout(anchor,220);
+    renderMsgPanel();
+  }
+}
 function closeMsgPanel(){STATE.msgOpen=false;const mk=$('#msgMask');if(mk)mk.classList.remove('open');}
 function toggleMsgPanel(){if(STATE.msgOpen)closeMsgPanel();else openMsgPanel();}
 function msgJump(m){
@@ -3932,11 +3950,10 @@ const SESSIONS=[
 ];
 function sessName(s){return s.asst?STATE.assistant.name:s.name;}
 
-/* ============ 会话列表渲染（应用模式复用原应用列表，其余为消息会话列表） ============ */
+/* ============ 消息会话列表渲染（小鱼chat选中时叠加AI会话导航栏，见 renderAiNav） ============ */
 function renderSessions(){
   const host=$('#sidePanel');
   if(!host) return;
-  if(STATE.sideMode==='apps'){host.innerHTML=renderSideApps();return;}
   const list=SESSIONS.filter(s=>{
     if(STATE.sessTab==='mention') return !!s.mention;
     if(STATE.sessTab==='flag') return !!s.flag;
@@ -3963,6 +3980,9 @@ function renderSessions(){
       <div class="sess-tab ${STATE.sessTab==='flag'?'on':''}" onclick="setSessTab('flag')">标记</div>
     </div>
     <div class="sess-list">${items||'<div class="sess-empty">暂无会话</div>'}</div>`;
+  renderAiNav();
+  applyChrome();
+  renderRailBadges();
 }
 function setSessTab(t){STATE.sessTab=t;renderSessions();}
 function openSession(id){
@@ -3970,12 +3990,12 @@ function openSession(id){
   if(!s) return;
   STATE.activeSession=id;
   if(s.badge){s.badge=0;}
-  if(STATE.sideCollapsed) toggleSide();
   if(id==='assistant'){
-    /* 智能助手：主内容区展示现有AI对话首页，直接嵌入不开独立窗口 */
-    STATE.view='chat';STATE.sideMode='chat';
+    /* 入口一：消息列表选中小鱼chat → 消息列表与AI会话导航栏同时展示，导航默认收起 */
+    STATE.sideMode='ai';STATE.aiNavCollapsed=true;STATE.view='chat';
   }else{
-    STATE.view='session';
+    /* 普通联系人/群聊 → 隐藏AI会话导航栏 */
+    STATE.sideMode='msg';STATE.view='session';
   }
   renderAll();
 }
@@ -3988,11 +4008,22 @@ function pageSession(){
   </div></div></div>`;
 }
 
-/* ============ 应用消息通知角标（铃铛图标，沿用原MSGS未读口径与更新逻辑） ============ */
+/* ============ 角标：应用消息通知(铃铛，AI会话导航栏底部) + 普通消息未读(消息入口)，两套口径独立不合并 ============ */
 function renderMsgBadge(){
-  const b=document.getElementById('msgBadge');
-  if(!b) return;
   const n=msgUnread();
+  /* 展开态/收起态各有一个铃铛角标，同步刷新 */
+  ['msgBadge','msgBadgeStrip'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(!b) return;
+    b.style.display=n?'flex':'none';
+    b.textContent=n>99?'99+':n;
+  });
+}
+function renderRailBadges(){
+  renderMsgBadge();
+  const b=document.getElementById('chatRailBadge');
+  if(!b) return;
+  const n=SESSIONS.reduce((a,s)=>a+(s.badge||0),0);
   b.style.display=n?'flex':'none';
   b.textContent=n>99?'99+':n;
 }
@@ -4055,8 +4086,9 @@ function setAssistant(k,v){
   showToast('设置已保存','success');
 }
 function syncAssistant(){
-  const t=$('#asstTopAvatar'),n=$('#asstTopName');
+  const t=$('#asstTopAvatar'),n=$('#asstTopName'),r=$('#railXyAva');
   if(t){t.textContent=asstAva().e;t.style.background=asstAva().bg;}
+  if(r){r.textContent=asstAva().e;r.style.background=asstAva().bg;}
   if(n) n.textContent=STATE.assistant.name;
   renderSessions();
 }
@@ -4120,9 +4152,223 @@ function renderChatMsg(m,msgs,i){
     <div class="cm-bubble">${esc(m.text)}</div></div>`;
 }
 
+/* =====================================================
+   V2.2 客户端框架层：AI助手双入口 / AI会话导航栏 / 应用中心迁移
+   ===================================================== */
+/* ---- 导航框架可见性：消息列表(xySide) 与 AI会话导航栏(aiNav) 独立控制 ---- */
+function aiNavVisible(){
+  return STATE.railView==='xy'||(STATE.railView==='msg'&&STATE.activeSession==='assistant');
+}
+function applyChrome(){
+  const side=$('#xySide'),nav=$('#aiNav'),eb=$('#sideExpandBtn');
+  if(side) side.style.display=STATE.railView==='msg'?'flex':'none';
+  if(nav){
+    nav.style.display=aiNavVisible()?'flex':'none';
+    /* 开发详情中自动收起AI会话导航栏扩大画布，返回时恢复进入前状态 */
+    nav.classList.toggle('ainav-collapsed',STATE.view==='canvas'?true:STATE.aiNavCollapsed);
+  }
+  if(eb) eb.classList.toggle('show',aiNavVisible()&&STATE.sideMode==='apps'&&STATE.appListCollapsed);
+}
+/* 开发详情返回时恢复进入前的导航状态 */
+function restoreCanvasChrome(){
+  if(STATE.preCanvas){STATE.aiNavCollapsed=STATE.preCanvas.aiNavCollapsed;STATE.preCanvas=null;}
+}
+/* ---- 最外层导航切换：消息 / 小鱼chat 双入口（共用会话与开发数据，不重复创建不清空） ---- */
+function railGoV22(t){
+  if(t==='msg'){
+    STATE.railView='msg';STATE.currentApp=null;STATE.runningAppId=null;
+    if(STATE.activeSession==='assistant'){STATE.sideMode='ai';STATE.view='chat';}
+    else{STATE.sideMode='msg';STATE.view='session';}
+  }else if(t==='xy'){
+    /* 入口二：直接进入小鱼chat，隐藏普通消息列表，AI会话导航默认展开 */
+    STATE.railView='xy';STATE.sideMode='ai';STATE.aiNavCollapsed=false;
+    if(STATE.view==='session'||STATE.view==='run') STATE.view='chat';
+  }else return;
+  railActive(t);
+  renderAll();
+}
+/* ---- AI会话导航栏渲染 ---- */
+/* 代码开发固定分组：仅展示已成功生成应用的历史会话（含草稿/已发布/应用已删除），搜索/倒序/计数 */
+function devNavSessions(){
+  const kw=(STATE.aiNavKw||'').trim();
+  return DEV_SESSIONS.filter(x=>!x.deleted&&(x.status==='generated'||x.status==='published'||x.status==='archived')&&(!kw||x.title.includes(kw)))
+    .sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
+}
+function aiGroupsHtml(){
+  const kw=(STATE.aiNavKw||'').trim();
+  const devs=devNavSessions();
+  const topicOn=!kw||'三季度经营数据解读'.includes(kw);
+  const inDevCtx=(STATE.view==='canvas'&&STATE.canvasSessionId)||(STATE.view==='chat'&&STATE.chatCtx);
+  return `
+  <div class="xy-grp-head" onclick="STATE.gAiDef=!STATE.gAiDef;renderAiNavGroups()"><span class="xy-grp-caret ${STATE.gAiDef?'open':''}">▾</span>默认分组<span class="ainav-cnt">1</span></div>
+  ${STATE.gAiDef?`<div class="ai-sess-item ${(!inDevCtx&&STATE.view==='chat'&&STATE.activeSession==='assistant')?'on':''}" onclick="openAiHome()" title="小鱼chat"><span class="ai-sess-dot" style="background:#3369FF"></span><span class="ai-sess-name">小鱼chat</span></div>`:''}
+  <div class="xy-grp-head" onclick="STATE.gAiDev=!STATE.gAiDev;renderAiNavGroups()"><span class="xy-grp-caret ${STATE.gAiDev?'open':''}">▾</span>代码开发<span class="ainav-cnt">${devs.length}</span></div>
+  ${STATE.gAiDev?(devs.map(x=>`
+    <div class="dev-session-item ${(STATE.canvasSessionId===x.id&&STATE.view==='canvas')||(STATE.chatCtx===x.id&&STATE.view==='chat')?'on':''} ${x.status==='archived'?'archived':''}" onclick="openDevSession('${x.id}')" title="${devSessionStatusLabel(x.status)}">
+      <span class="dsi-dot" style="background:${x.status==='archived'?'#C9CDD4':(x.status==='published'||x.status==='generated')?'#00B42A':'#FF7D00'}"></span>
+      ${STATE.renamingSession===x.id
+        ?`<input class="dsi-rename" value="${esc(x.title)}" onclick="event.stopPropagation()" oninput="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" onblur="renameSessionSave('${x.id}',this.value)">`
+        :`<span class="ai-sess-name">${esc(x.title)}</span>
+          <span class="dsi-more" onclick="event.stopPropagation();showDevSessMenu(event,'${x.id}')" title="更多操作">⋯</span>`}
+    </div>`).join('')||'<div class="ainav-empty">暂无开发会话</div>'):''}
+  <div class="xy-grp-head" onclick="STATE.gAiTopic=!STATE.gAiTopic;renderAiNavGroups()"><span class="xy-grp-caret ${STATE.gAiTopic?'open':''}">▾</span>专题研究<span class="ainav-cnt">${topicOn?1:0}</span></div>
+  ${STATE.gAiTopic&&topicOn?`<div class="ai-sess-item" onclick="showToast('演示环境：普通会话仅作展示','info')" title="三季度经营数据解读"><span class="ai-sess-dot" style="background:#722ED1"></span><span class="ai-sess-name">三季度经营数据解读</span></div>`:''}`;
+}
+/* 仅刷新分组区（保留搜索框焦点） */
+function renderAiNavGroups(){
+  const g=$('#aiNavGroups');
+  if(g) g.innerHTML=aiGroupsHtml();
+}
+function renderAiNav(){
+  const host=$('#aiNav');
+  if(!host) return;
+  /* 应用中心：AI会话导航栏所在区域切换为应用列表，右侧展示应用使用区域 */
+  if(STATE.sideMode==='apps'){host.innerHTML=renderSideApps();return;}
+  host.innerHTML=`
+  <div class="ainav-full">
+    <div class="ainav-head">
+      <div class="ainav-title">AI 会话</div>
+      <div class="ainav-icobtn" onclick="newChat()" title="新建会话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="ainav-icobtn" onclick="toggleAiNav()" title="收起导航栏">«</div>
+    </div>
+    <div class="xy-search"><span class="s-ico">🔍</span><input placeholder="搜索会话" value="${esc(STATE.aiNavKw)}" data-sk="aiNavKw" oninput="skInput(this)" oncompositionstart="skComp(this,false)" oncompositionend="skComp(this,true)"></div>
+    <div class="ainav-quick">
+      <div class="ainav-quick-item" onclick="newChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M12 8.5v6M9 11.5h6"/></svg>新建会话</div>
+      <div class="ainav-quick-item" onclick="showToast('定时任务功能保持小鱼泡泡客户端现状，本轮不调整','info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>定时任务</div>
+      <div class="ainav-quick-item" onclick="showToast('知识库功能保持小鱼泡泡客户端现状，本轮不调整','info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>知识库</div>
+      <div class="ainav-quick-item" onclick="openAppCenter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>应用中心</div>
+    </div>
+    <div class="ainav-div"></div>
+    <div class="ainav-groups" id="aiNavGroups">${aiGroupsHtml()}</div>
+    <div class="ainav-newgrp" onclick="showToast('新建分组功能保持小鱼泡泡客户端现状，本轮不调整','info')">＋ 新建分组</div>
+    <div class="ainav-foot">
+      <div class="ainav-help ${STATE.view==='notice'?'on':''}" onclick="openNoticeView()" title="应用消息通知"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>应用消息通知<span class="msg-badge" id="msgBadge" style="display:none"></span></div>
+      <div class="ainav-help" onclick="openHelp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg>帮助中心</div>
+    </div>
+  </div>
+  <div class="ainav-strip">
+    <div class="aico rail-tip" data-tip="展开导航栏" onclick="toggleAiNav()">»</div>
+    <div class="aico rail-tip" data-tip="AI会话" onclick="toggleAiNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+    <div class="aico rail-tip" data-tip="新建会话" onclick="newChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div class="aico rail-tip" data-tip="定时任务" onclick="showToast('定时任务功能保持小鱼泡泡客户端现状，本轮不调整','info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div class="aico rail-tip" data-tip="知识库" onclick="showToast('知识库功能保持小鱼泡泡客户端现状，本轮不调整','info')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+    <div class="aico rail-tip" data-tip="应用中心" onclick="openAppCenter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></div>
+    <div class="ainav-strip-spacer"></div>
+    <div class="aico rail-tip ${STATE.view==='notice'?'on':''}" data-tip="应用消息通知" onclick="openNoticeView()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="msg-badge" id="msgBadgeStrip" style="display:none"></span></div>
+    <div class="aico rail-tip" data-tip="代码开发帮助中心" onclick="openHelp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg></div>
+  </div>`;
+}
+function toggleAiNav(){
+  STATE.aiNavCollapsed=!STATE.aiNavCollapsed;
+  applyChrome();
+}
+/* ---- 应用消息通知：内容区消息中心页（轻量版：全部/未读两个Tab） ---- */
+function openNoticeView(){
+  closeMsgPanel();
+  STATE.noticeTab='all';
+  STATE.view='notice';
+  renderAll();
+}
+function setNoticeTab(t){STATE.noticeTab=t;renderContent();}
+function pageNotice(){
+  const n=msgUnread();
+  const list=MSGS.filter(m=>STATE.noticeTab==='unread'?!m.read:true);
+  return `<div class="notice-page">
+    <div class="notice-head">
+      <div class="notice-title">消息通知${n?`<span class="notice-unread">未读 ${n} 条</span>`:'<span class="notice-unread">已全部读完</span>'}</div>
+      <button class="btn" onclick="noticeReadAll()" ${n?'':'disabled style="opacity:.5;cursor:not-allowed"'}>全部已读</button>
+    </div>
+    <div class="notice-tabs">
+      <div class="ntab ${STATE.noticeTab==='all'?'on':''}" onclick="setNoticeTab('all')">全部</div>
+      <div class="ntab ${STATE.noticeTab==='unread'?'on':''}" onclick="setNoticeTab('unread')">未读</div>
+    </div>
+    <div class="notice-list">${list.length?list.map(m=>`
+      <div class="notice-item ${m.read?'read':'unread'}" onclick="noticeClick('${m.id}')">
+        <span class="msg-dot"></span>
+        <div class="notice-main">
+          <div class="notice-row1"><span class="notice-t">${esc(m.title)}</span><span class="notice-time">${m.time.slice(5)}</span></div>
+          <div class="notice-x">${esc(m.text)}</div>
+        </div>
+      </div>`).join(''):'<div class="notice-empty">暂无消息通知</div>'}</div>
+  </div>`;
+}
+/* 点击消息：标已读+按类型跳转（跳转逻辑沿用 msgJump）；进入页面不清未读 */
+function noticeClick(id){
+  const m=MSGS.find(x=>x.id===id);
+  if(!m) return;
+  m.read=true;
+  renderContent();renderRailBadges();
+  msgJump(m);
+}
+function noticeReadAll(){
+  MSGS.forEach(m=>m.read=true);
+  renderContent();renderRailBadges();
+  showToast('已全部标记为已读','success');
+}
+/* 通知来源跳转覆盖：应用类消息来源=消息通知页，返回按钮为「返回消息通知」 */
+function msgJump(m){
+  const fromNotice=STATE.view==='notice';
+  if(m.jump&&m.jump.k==='app'){closeMsgPanel();openProject(m.jump.id,fromNotice?'notice':'drawer');}
+  else if(m.jump&&m.jump.k==='records'){closeMsgPanel();openDrawer();STATE.drawerTab='my';STATE.myTab='records';renderDrawer();}
+  else if(m.jump&&m.jump.k==='res'){closeMsgPanel();openSetDrawer();}
+  else if(fromNotice){renderContent();}
+}
+/* 开发详情返回消息通知页 */
+function backToNotice(){
+  restoreCanvasChrome();
+  STATE.view='notice';STATE.currentApp=null;
+  renderAll();
+}
+/* 点击应用中心：导航区域切换为应用列表，右侧展示应用使用区域（同时展开导航列宽度） */
+function openAppCenter(){
+  closeCardMenu();
+  STATE.sideMode='apps';STATE.appListCollapsed=false;STATE.aiNavCollapsed=false;
+  STATE.view='run';STATE.runningAppId=null;
+  renderAll();
+}
+/* 应用中心列表顶部返回AI会话入口 */
+function backToAiNav(){
+  STATE.sideMode='ai';STATE.appListCollapsed=false;
+  STATE.view='chat';
+  renderAll();
+}
+/* 默认分组「小鱼chat」：进入AI助手首页（通用问答） */
+function openAiHome(){
+  STATE.activeSession='assistant';
+  if(STATE.sideMode!=='ai') STATE.sideMode='ai';
+  STATE.view='chat';
+  renderAll();
+}
+/* ---- 开发历史会话行菜单：重命名（仅会话名）/ 删除（不影响应用） ---- */
+function showDevSessMenu(e,id){
+  e.stopPropagation();
+  if(STATE.menuAppId===id){closeCardMenu();return;}
+  STATE.menuAppId=id;
+  const menu=document.getElementById('cardMenu');
+  menu.innerHTML='<div class="card-menu-item" onclick="event.stopPropagation();closeCardMenu();startRenameSession(\''+id+'\')">重命名</div>'+
+    '<div class="card-menu-item danger" onclick="event.stopPropagation();closeCardMenu();deleteDevSession(\''+id+'\')">删除</div>';
+  const r=e.currentTarget.getBoundingClientRect();
+  menu.classList.add('open');
+  menu.style.top=(r.bottom+6)+'px';
+  menu.style.left=Math.min(r.left,window.innerWidth-130)+'px';
+}
+/* 删除开发会话记录：仅从历史列表移除（标记删除），不删除关联应用、历史版本及开发对话数据；
+   仍可通过我的应用进入开发详情继续修改，删除后再次修改不自动恢复历史入口 */
+function deleteDevSession(id){
+  const s=DEV_SESSIONS.find(x=>x.id===id);
+  if(!s) return;
+  openModal('删除开发会话','<div style="font-size:13px;color:var(--text-1);line-height:1.8">确定删除该开发会话记录吗？删除后不影响已创建的应用。</div>',()=>{
+    s.deleted=true;
+    if(STATE.renamingSession===id) STATE.renamingSession=null;
+    if(STATE.chatCtx===id){STATE.chatCtx=null;STATE.chatMsgs=[];}
+    renderAll();
+    showToast('已删除开发会话记录，不影响已创建的应用','success');
+  },{okLabel:'删除'});
+}
+
 /* ============ V2.0 启动 ============ */
 syncAssistant();
-renderMsgBadge();
+renderRailBadges();
 renderAll();
 </script>
 </body>
