@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI应用平台安全管理方案V1.0</title>
+<title>泰隆银行AI应用平台管理方案_V1.1</title>
 <style>
   :root{
     --purple:#58258A;
@@ -147,30 +147,43 @@
   .am-tag span{color:var(--text-sub);}
   .am-tag.or{background:var(--bg-orange);border-color:#F3D9C2;}
   .am-tag.or b{color:#B45E1E;}
-  /* ===== 安全管理页（四阶段+通栏） ===== */
-  .sm-grid{display:grid;grid-template-columns:180fr 300fr 320fr 244fr;gap:16px;}
-  .am-h.or{background:var(--bg-orange);border-color:#F3D9C2;color:#B45E1E;}
-  .sm-grid.sm-body{grid-template-rows:minmax(0,1fr);}
-  .sm-col{display:flex;flex-direction:column;gap:8px;min-height:0;}
-  .sm-col svg{max-height:100%;}
-  .sm-col .am-card{padding:11px 12px;}
-  .fence{border:1.6px dashed #DD762A;border-radius:12px;position:relative;padding:22px 14px 14px;margin-top:8px;}
-  .fence .ftab{
-    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
-    background:#fff;padding:0 12px;font-size:13px;font-weight:700;color:#B45E1E;letter-spacing:2px;white-space:nowrap;
+  /* ===== 安全管理页（六节点主线 + 措施轻量化 + 通栏与关键规则） ===== */
+  .sm6-wrap{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .sm6-grid{display:grid;grid-template-columns:110fr 236fr 240fr 170fr 310fr 174fr;gap:14px;}
+  .sm6-grid>*{min-width:0;}
+  .sm6-node{
+    position:relative;background:var(--bg-purple);color:var(--purple);border-radius:9px;
+    padding:9px 6px;font-size:13px;font-weight:700;text-align:center;letter-spacing:1px;white-space:nowrap;
   }
-  .fk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-  .fk-chip{background:#FFF1E5;border:1px solid #E0B48C;border-radius:8px;padding:13px 4px;font-size:12px;font-weight:600;color:#B45E1E;text-align:center;}
+  .sm6-node:not(:last-child)::after{
+    content:'→';position:absolute;right:-15px;top:50%;transform:translate(50%,-50%);
+    color:#B9A8D6;font-weight:700;font-size:15px;z-index:2;
+  }
+  .sm6-varr{display:flex;justify-content:center;align-items:center;color:#B9A8D6;font-weight:700;font-size:13px;line-height:1;}
+  .sm6-body{flex:1;min-height:0;}
+  .sm-area{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;}
+  .sm-area.or{background:#FFF9F3;border-radius:10px;padding:12px;flex:1;min-height:0;}
+  .sm-t{font-size:13.5px;font-weight:700;color:var(--purple);text-align:center;padding:0 0 4px;letter-spacing:1px;flex:0 0 auto;}
+  .sm-area.og .sm-t,.sm-area.or .sm-t{color:#B45E1E;}
+  .sm-card{background:var(--bg-purple);border-radius:8px;padding:8px 11px;flex:0 0 auto;}
+  .sm-card b{font-size:12px;color:var(--purple);display:block;}
+  .sm-card span{font-size:10px;color:#4E5969;display:block;margin-top:2px;line-height:1.5;}
+  .sm-area.og .sm-card{background:#FFF6EE;}
+  .sf-node{background:var(--bg-purple);border-radius:8px;padding:6px 8px;text-align:center;flex:0 0 auto;}
+  .sf-node b{font-size:11.5px;color:var(--purple);}
+  .sf-node span{font-size:9.5px;color:#4E5969;display:block;line-height:1.4;margin-top:1px;}
+  .sf-arr{display:flex;justify-content:center;color:#B9A8D6;font-weight:700;font-size:9px;line-height:1;flex:0 0 auto;}
+  .sm-duo{display:contents;}
   .lc-band{
     flex:0 0 auto;background:var(--bg-purple);border:1px solid var(--border);border-radius:12px;
-    padding:12px 16px;display:flex;gap:14px;align-items:stretch;
+    padding:9px 16px;display:flex;gap:14px;align-items:stretch;
   }
   .lc-title{flex:0 0 116px;display:flex;align-items:center;}
-  .lc-title b{font-size:14px;color:var(--purple);letter-spacing:1px;line-height:1.5;}
-  .lc-mod{flex:1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0;}
-  .lc-mod b{font-size:12.5px;color:var(--purple);display:block;margin-bottom:8px;}
+  .lc-title b{font-size:13.5px;color:var(--purple);letter-spacing:1px;line-height:1.5;}
+  .lc-mod{flex:1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:0;}
+  .lc-mod b{font-size:12.3px;color:var(--purple);display:block;margin-bottom:6px;}
   .lc-chips{display:flex;flex-wrap:wrap;gap:6px;}
-  .lc-chip{background:var(--bg-purple);border-radius:999px;padding:4px 10px;font-size:10.5px;color:var(--purple);font-weight:600;}
+  .lc-chip{background:var(--bg-purple);border-radius:999px;padding:3px 9px;font-size:10px;color:var(--purple);font-weight:600;}
   /* ===== 运营监管页（三列五组关系图） ===== */
   .om-wrap{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
   .om-cap{display:flex;align-items:center;gap:9px;flex:0 0 auto;}
@@ -259,8 +272,20 @@
     .am-card{padding:9px 11px;}
     .am-card b{font-size:12.5px;}
     .am-note{font-size:10px;line-height:1.5;}
-    .fk-chip{padding:9px 4px;font-size:11px;}
-    .fence{padding:18px 12px 10px;}
+    .sm6-wrap{gap:8px;}
+    .sm6-grid{gap:12px;}
+    .sm6-node{padding:6px 4px;font-size:12px;}
+    .sm6-varr{font-size:11px;}
+    .sm-area{gap:3px;}
+    .sm-t{font-size:12px;padding:0 0 2px;}
+    .sm-card{padding:3px 7px;}
+    .sm-card b{font-size:10.8px;}
+    .sm-card span{font-size:9px;line-height:1.35;}
+    .sm-area.or{padding:8px;}
+    .sf-node{padding:2px 5px;}
+    .sf-node b{font-size:10.3px;}
+    .sf-node span{font-size:8.8px;line-height:1.3;}
+    .sf-arr{font-size:7px;line-height:1;}
     .lc-band{padding:8px 14px;}
     .lc-mod{padding:8px 12px;}
     .lc-chip{padding:3px 9px;font-size:10px;}
@@ -270,7 +295,6 @@
     .am-tag{padding:7px 12px;}
     .pm-grid{gap:16px;margin-bottom:10px;}
     .pm-head{padding:9px 16px;}
-    .sm-grid{gap:12px;}
     .am-head,.am-body-grid{gap:12px;}
     .rg-head b{font-size:11.5px;}
     .rg-head,.rg-grid{gap:8px;}
@@ -633,7 +657,7 @@
         <div class="p-head">
           <span class="idx">05</span><h2>资源管理</h2><div class="rule"></div>
         </div>
-        <div class="goal"><b>管理目标</b>通过资源额度配置及并发控制，实现资源合理分配、消耗可控，保障平台稳定运行。</div>
+        <div class="goal"><b>管理目标</b>合理分配平台资源，控制应用规模及并发访问，保障平台稳定运行。</div>
         <div class="pm-grid">
           <!-- 左：资源额度管理（紫色闭环） -->
           <div class="pm-panel">
@@ -649,37 +673,32 @@
                 <rect x="90" y="4" width="260" height="50" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.5"/>
                 <text x="220" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">资源额度配置</text>
                 <text x="220" y="42" text-anchor="middle" font-size="10.5" fill="#7B5A9E">默认配置 · 批量配置 · 个性化调整</text>
-                <!-- 扇出到三维度 -->
+                <!-- 扇出到两维度 -->
                 <g fill="none" stroke="#B9A8D6" stroke-width="1.4">
-                  <path d="M220,54 V64 H74 V72" marker-end="url(#rmP)"/>
-                  <line x1="220" y1="54" x2="220" y2="72" marker-end="url(#rmP)"/>
-                  <path d="M220,64 H366 V72" marker-end="url(#rmP)"/>
+                  <path d="M220,54 V64 H119 V72" marker-end="url(#rmP)"/>
+                  <path d="M220,64 H321 V72" marker-end="url(#rmP)"/>
                 </g>
-                <!-- 2 资源配置维度 -->
+                <!-- 2 资源配置维度（两等宽卡片） -->
                 <g fill="#F2EDF9" stroke="#58258A" stroke-width="1.4">
-                  <rect x="8" y="76" width="132" height="56" rx="10"/>
-                  <rect x="154" y="76" width="132" height="56" rx="10"/>
-                  <rect x="300" y="76" width="132" height="56" rx="10"/>
+                  <rect x="28" y="76" width="182" height="56" rx="10"/>
+                  <rect x="230" y="76" width="182" height="56" rx="10"/>
                 </g>
                 <g text-anchor="middle" font-size="12.5" font-weight="700" fill="#58258A">
-                  <text x="74" y="100">应用数量</text>
-                  <text x="220" y="100">Token额度</text>
-                  <text x="366" y="100">存储空间</text>
+                  <text x="119" y="100">应用数量</text>
+                  <text x="321" y="100">存储空间</text>
                 </g>
                 <g text-anchor="middle" font-size="10" fill="#7B5A9E">
-                  <text x="74" y="118">控制应用创建规模</text>
-                  <text x="220" y="118">控制模型消耗</text>
-                  <text x="366" y="118">控制存储占用</text>
+                  <text x="119" y="118">控制应用创建规模</text>
+                  <text x="321" y="118">控制存储资源占用</text>
                 </g>
                 <!-- 汇合到统计 -->
                 <g fill="none" stroke="#B9A8D6" stroke-width="1.4">
-                  <path d="M74,132 V146 H214" marker-end="url(#rmP)"/>
-                  <line x1="220" y1="132" x2="220" y2="152" marker-end="url(#rmP)"/>
-                  <path d="M366,132 V146 H226" marker-end="url(#rmP)"/>
+                  <path d="M119,132 V146 H214" marker-end="url(#rmP)"/>
+                  <path d="M321,132 V146 H226" marker-end="url(#rmP)"/>
                 </g>
-                <!-- 3 资源使用与消耗统计 -->
+                <!-- 3 资源使用情况 -->
                 <rect x="90" y="156" width="260" height="44" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.5"/>
-                <text x="220" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">资源使用与消耗统计</text>
+                <text x="220" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">资源使用情况</text>
                 <line x1="220" y1="200" x2="220" y2="210" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#rmP)"/>
                 <!-- 4 判断 -->
                 <polygon points="132,247 220,212 308,247 220,282" fill="#fff" stroke="#58258A" stroke-width="1.5"/>
@@ -749,7 +768,7 @@
         </div>
         <div class="am-tags">
           <div class="am-tag"><b>分配合理</b></div>
-          <div class="am-tag or"><b>消耗可控</b></div>
+          <div class="am-tag or"><b>资源可控</b></div>
           <div class="am-tag"><b>运行稳定</b></div>
         </div>
       </section>
@@ -759,115 +778,114 @@
         <div class="p-head">
           <span class="idx">06</span><h2>安全管理</h2><div class="rule"></div>
         </div>
-        <div class="goal"><b>管理目标</b>建立贯穿应用全生命周期的安全管控机制，保障员工在银行安全边界内开展AI应用创新。</div>
-        <div class="am-wrap">
-          <div class="sm-grid">
-            <div class="am-h">① 开发前安全准入</div>
-            <div class="am-h or">② 开发过程安全约束</div>
-            <div class="am-h or">③ 发布与分享安全检查</div>
-            <div class="am-h">④ 上线后安全治理</div>
+        <div class="goal"><b>管理目标</b>建立贯穿应用全生命周期的安全管控机制，保障员工在受控安全边界内自主开发及使用应用。</div>
+        <div class="sm6-wrap">
+          <!-- 业务人员操作流程：六节点 -->
+          <div class="sm6-grid sm6-head">
+            <div class="sm6-node">进入平台</div>
+            <div class="sm6-node">描述需求及上传资料</div>
+            <div class="sm6-node">AI生成应用</div>
+            <div class="sm6-node">预览与修改</div>
+            <div class="sm6-node">发布与分享</div>
+            <div class="sm6-node">访问使用</div>
           </div>
-          <div class="sm-grid sm-body" style="flex:1;min-height:0;">
-            <!-- 阶段一：开发前安全准入 -->
-            <div class="sm-col">
-              <div class="am-card"><b>身份与开发权限校验</b></div>
-              <div class="am-card"><b>使用承诺书确认</b></div>
-              <div class="am-card"><b>输入内容及上传资料检查</b></div>
+          <div class="sm6-grid">
+            <div class="sm6-varr">↓</div>
+            <div class="sm6-varr">↓</div>
+            <div class="sm6-varr">↓</div>
+            <div class="sm6-varr">↓</div>
+            <div class="sm6-varr">↓</div>
+            <div class="sm6-varr">↓</div>
+          </div>
+          <!-- 各操作节点对应的安全措施 -->
+          <div class="sm6-grid sm6-body">
+            <!-- ① 进入平台：身份与权限 -->
+            <div class="sm-area">
+              <div class="sm-t">身份与权限</div>
+              <div class="sm-card"><b>统一身份认证</b></div>
+              <div class="sm-card"><b>开发权限校验</b></div>
             </div>
-            <!-- 阶段二：开发过程安全约束（AI开发围栏） -->
-            <div class="sm-col">
-              <div class="fence">
-                <span class="ftab">AI 开发围栏</span>
-                <div class="fk-grid">
-                  <div class="fk-chip">组件白名单</div>
-                  <div class="fk-chip">依赖及工具管控</div>
-                  <div class="fk-chip">代码安全约束</div>
-                  <div class="fk-chip">系统连接限制</div>
-                  <div class="fk-chip">内容与数据检查</div>
-                  <div class="fk-chip">开发测试环境隔离</div>
-                </div>
-              </div>
+            <!-- ② 描述需求及上传资料：输入内容安全 -->
+            <div class="sm-area">
+              <div class="sm-t">输入内容安全</div>
+              <div class="sm-card"><b>使用承诺书签署</b><span>明确使用规范及安全责任</span></div>
+              <div class="sm-card"><b>敏感词检查</b><span>识别敏感及违规内容</span></div>
+              <div class="sm-card"><b>违规指令检查</b><span>识别诱导性及违规指令</span></div>
+              <div class="sm-card"><b>上传资料检查</b><span>文件及内容安全检查</span></div>
+              <div class="sm-card"><b>敏感信息识别与处理</b><span>按规则脱敏、限制或拦截</span></div>
             </div>
-            <!-- 阶段三：发布与分享安全检查 -->
-            <div class="sm-col">
-              <svg viewBox="0 0 330 296" role="img" aria-label="发布与分享安全检查流程" style="width:100%;">
+            <!-- ③ AI生成应用：AI开发围栏 -->
+            <div class="sm-area og">
+              <div class="sm-t">AI开发围栏</div>
+              <div class="sm-card"><b>组件白名单</b><span>使用受控组件</span></div>
+              <div class="sm-card"><b>依赖及工具管控</b><span>限制未经许可的外部依赖及工具</span></div>
+              <div class="sm-card"><b>代码安全约束</b><span>危险代码、明文密码及密钥检查</span></div>
+              <div class="sm-card"><b>系统连接限制</b><span>限制未授权系统连接及调用</span></div>
+              <div class="sm-card"><b>生成内容检查</b><span>敏感及违规内容检查</span></div>
+            </div>
+            <!-- ④ 预览与修改：开发调试安全 -->
+            <div class="sm-area">
+              <div class="sm-t">开发调试安全</div>
+              <div class="sm-card"><b>环境隔离</b><span>开发测试与正式运行环境隔离</span></div>
+              <div class="sm-card"><b>调试访问控制</b><span>按权限进行预览及调试</span></div>
+              <div class="sm-card"><b>修改过程安全约束</b><span>持续受AI开发围栏约束</span></div>
+            </div>
+            <!-- ⑤ 发布与分享：发布安全检查 -->
+            <div class="sm-area or">
+              <div class="sm-t">发布安全检查</div>
+              <svg viewBox="0 0 280 284" role="img" aria-label="发布安全检查流程" style="width:100%;flex:1;min-height:0;display:block;" preserveAspectRatio="xMidYMin meet">
                 <defs>
-                  <marker id="scO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <marker id="pvA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
                   </marker>
-                  <marker id="scG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#2E9E6B"/>
-                  </marker>
-                  <marker id="scR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#D64545"/>
-                  </marker>
                 </defs>
-                <rect x="60" y="6" width="210" height="34" rx="9" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.4"/>
-                <text x="165" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">发起发布／分享／版本更新</text>
-                <line x1="165" y1="40" x2="165" y2="54" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#scO)"/>
-                <rect x="60" y="58" width="210" height="34" rx="9" fill="#DD762A"/>
-                <text x="165" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">自动安全扫描</text>
-                <line x1="165" y1="92" x2="165" y2="100" stroke="#E0B48C" stroke-width="1.2"/>
-                <rect x="22" y="102" width="286" height="58" rx="10" fill="#FFF1E5" fill-opacity=".4" stroke="#E8C9AC" stroke-dasharray="3 3"/>
-                <g fill="#fff" stroke="#E0B48C" stroke-width="1">
-                  <rect x="68" y="110" width="58" height="20" rx="10"/>
-                  <rect x="136" y="110" width="58" height="20" rx="10"/>
-                  <rect x="204" y="110" width="58" height="20" rx="10"/>
-                  <rect x="87" y="136" width="88" height="20" rx="10"/>
-                  <rect x="185" y="136" width="58" height="20" rx="10"/>
+                <rect x="40" y="4" width="200" height="30" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
+                <text x="140" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#58258A">发布及分享风险提示</text>
+                <line x1="140" y1="34" x2="140" y2="46" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
+                <rect x="40" y="50" width="200" height="30" rx="9" fill="#58258A"/>
+                <text x="140" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">自动安全扫描</text>
+                <g font-size="10" font-weight="600">
+                  <rect x="18" y="88" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                  <text x="49" y="102" text-anchor="middle" fill="#B45E1E">内容合规</text>
+                  <rect x="84" y="88" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                  <text x="115" y="102" text-anchor="middle" fill="#B45E1E">数据安全</text>
+                  <rect x="150" y="88" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                  <text x="181" y="102" text-anchor="middle" fill="#B45E1E">代码安全</text>
+                  <rect x="26" y="112" width="100" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                  <text x="76" y="126" text-anchor="middle" fill="#B45E1E">组件及依赖安全</text>
+                  <rect x="130" y="112" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                  <text x="161" y="126" text-anchor="middle" fill="#B45E1E">权限安全</text>
                 </g>
-                <g text-anchor="middle" font-size="9.5" fill="#B45E1E">
-                  <text x="97" y="124">内容合规</text>
-                  <text x="165" y="124">数据安全</text>
-                  <text x="233" y="124">代码安全</text>
-                  <text x="131" y="150">组件及依赖安全</text>
-                  <text x="214" y="150">权限安全</text>
-                </g>
-                <line x1="165" y1="160" x2="165" y2="174" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#scO)"/>
-                <polygon points="95,206 165,178 235,206 165,234" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
-                <text x="165" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">是否全部检查通过？</text>
-                <path d="M203,217 L258,246" fill="none" stroke="#2E9E6B" stroke-width="1.4" marker-end="url(#scG)"/>
-                <path d="M127,217 L72,246" fill="none" stroke="#D64545" stroke-width="1.4" marker-end="url(#scR)"/>
-                <text x="246" y="226" text-anchor="middle" font-size="9.5" fill="#1F7A50">全部通过</text>
-                <text x="84" y="226" text-anchor="middle" font-size="9.5" fill="#C03A3A">任一项未通过</text>
-                <rect x="238" y="250" width="86" height="40" rx="9" fill="#E8F6EF" stroke="#2E9E6B" stroke-width="1.4"/>
-                <text x="281" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F7A50">允许进入发布</text>
-                <text x="281" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F7A50">或分享流程</text>
-                <rect x="6" y="250" width="92" height="40" rx="9" fill="#FDEDED" stroke="#D64545" stroke-width="1.4"/>
-                <text x="52" y="266" text-anchor="middle" font-size="9.8" font-weight="700" fill="#C03A3A">阻止本次操作</text>
-                <text x="52" y="280" text-anchor="middle" font-size="9.8" font-weight="700" fill="#C03A3A">修改后重新扫描</text>
+                <line x1="140" y1="136" x2="140" y2="148" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
+                <polygon points="140,152 216,186 140,220 64,186" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                <text x="140" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45E1E">是否全部检查通过？</text>
+                <line x1="70" y1="192" x2="32" y2="226" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
+                <line x1="210" y1="192" x2="248" y2="226" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
+                <rect x="6" y="230" width="128" height="50" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
+                <text x="70" y="251" text-anchor="middle" font-size="11.5" font-weight="700" fill="#58258A">全部通过</text>
+                <text x="70" y="269" text-anchor="middle" font-size="9.8" fill="#7B5A9E">进入发布或分享流程</text>
+                <rect x="146" y="230" width="128" height="50" rx="9" fill="#FFF6EE" stroke="#DD762A" stroke-width="1.3"/>
+                <text x="210" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45E1E">任一项未通过</text>
+                <text x="210" y="263" text-anchor="middle" font-size="9.5" fill="#C08450">阻断本次操作，</text>
+                <text x="210" y="276" text-anchor="middle" font-size="9.5" fill="#C08450">修改后重新扫描</text>
+                <!-- 回退：修改后重新扫描 → 自动安全扫描 -->
+                <path d="M274,255 V65 H244" fill="none" stroke="#E0B48C" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#pvA)"/>
               </svg>
             </div>
-            <!-- 阶段四：上线后安全治理 -->
-            <div class="sm-col">
-              <svg viewBox="0 0 256 212" role="img" aria-label="上线后安全治理闭环" style="width:100%;">
-                <defs>
-                  <marker id="gvP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#B9A8D6"/>
-                  </marker>
-                </defs>
-                <g fill="#F2EDF9" stroke="#58258A" stroke-width="1.4">
-                  <rect x="28" y="6" width="200" height="30" rx="9"/>
-                  <rect x="28" y="48" width="200" height="30" rx="9" fill="#FFF1E5" stroke="#DD762A"/>
-                  <rect x="28" y="90" width="200" height="30" rx="9"/>
-                  <rect x="28" y="132" width="200" height="30" rx="9"/>
-                  <rect x="28" y="174" width="200" height="30" rx="9"/>
-                </g>
-                <g text-anchor="middle" font-size="11.5" font-weight="700" fill="#58258A">
-                  <text x="128" y="26">持续安全检查</text>
-                  <text x="128" y="68" fill="#B45E1E">发现风险</text>
-                  <text x="128" y="110">通知负责人</text>
-                  <text x="128" y="152">风险整改</text>
-                  <text x="128" y="194">重新检查</text>
-                </g>
-                <g stroke="#B9A8D6" stroke-width="1.4" fill="none">
-                  <line x1="128" y1="36" x2="128" y2="44" marker-end="url(#gvP)"/>
-                  <line x1="128" y1="78" x2="128" y2="86" marker-end="url(#gvP)"/>
-                  <line x1="128" y1="120" x2="128" y2="128" marker-end="url(#gvP)"/>
-                  <line x1="128" y1="162" x2="128" y2="170" marker-end="url(#gvP)"/>
-                  <path d="M28,189 H14 V21 H24" marker-end="url(#gvP)"/>
-                </g>
-              </svg>
+            <!-- ⑥ 访问使用：应用运行安全 -->
+            <div class="sm-area">
+              <div class="sm-t">应用运行安全</div>
+              <div class="sm-duo">
+                <div class="sm-card"><b>授权范围内访问使用</b></div>
+                <div class="sm-card"><b>持续安全检查</b></div>
+              </div>
+              <div class="sf-node"><b>发现风险</b></div>
+              <div class="sf-arr">↓</div>
+              <div class="sf-node"><b>通知负责人</b></div>
+              <div class="sf-arr">↓</div>
+              <div class="sf-node"><b>整改与处置</b><span>整改、必要时下架或停用</span></div>
+              <div class="sf-arr">↓</div>
+              <div class="sf-node"><b>重新检查</b></div>
             </div>
           </div>
           <!-- 全生命周期安全保障通栏 -->
@@ -877,23 +895,25 @@
               <b>数据防泄漏管控</b>
               <div class="lc-chips">
                 <span class="lc-chip">敏感信息识别与脱敏</span>
-                <span class="lc-chip">身份认证与访问权限</span>
                 <span class="lc-chip">应用身份水印</span>
-                <span class="lc-chip">数据外发管控</span>
+                <span class="lc-chip">数据访问与使用权限</span>
+                <span class="lc-chip">文件导出及数据外发管控</span>
               </div>
             </div>
             <div class="lc-mod">
               <b>安全审计与追溯</b>
               <div class="lc-chips">
-                <span class="lc-chip">操作记录</span>
+                <span class="lc-chip">平台使用及操作日志</span>
+                <span class="lc-chip">智能体交互日志</span>
                 <span class="lc-chip">安全扫描记录</span>
                 <span class="lc-chip">应用版本记录</span>
               </div>
             </div>
           </div>
+          <!-- 关键安全规则 -->
           <div class="pm-rules">
             <div class="prule"><b>安全准入</b><span>所有安全检查项全部通过方可进入发布或分享流程，任一项未通过即阻断本次操作。</span></div>
-            <div class="prule or"><b>变更复检</b><span>已发布应用修改后必须重新进行安全扫描，原有安全线上版本不受本次扫描失败影响。</span></div>
+            <div class="prule or"><b>变更复检</b><span>已发布应用修改后必须重新进行安全扫描，扫描失败不影响原有安全线上版本。</span></div>
           </div>
           <div class="am-tags">
             <div class="am-tag"><b>事前防范</b></div>
@@ -934,7 +954,7 @@
 
               <div class="rg-item">资源使用情况</div>
               <div class="rg-arr">→</div>
-              <div class="rg-base"><span>Token消耗</span><span>存储空间使用情况</span></div>
+              <div class="rg-base"><span>存储空间使用情况</span></div>
               <div class="rg-arr">→</div>
               <div class="rg-act">评估资源使用情况，合理调整资源配置</div>
 
@@ -1030,4 +1050,3 @@
 </script>
 </body>
 </html>
-
