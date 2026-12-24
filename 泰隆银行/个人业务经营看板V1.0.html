@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人业务经营看板</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#fff;color:#3D3D3D;font-size:13.5px}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:99}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #EFEFF1}
+.topbar-in{max-width:1560px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.app-title{font-size:18px;font-weight:600}
+.top-right{display:flex;align-items:center;gap:14px}
+.upd{color:#8A8A8A;font-size:12.5px}
+.vline{width:1px;height:14px;background:#E3E3E6}
+.btn-mini{border:1px solid #FA6B4B;color:#FA6B4B;background:#fff;font-size:12.5px;padding:5px 12px;border-radius:4px;cursor:pointer}
+.btn-mini:hover{background:#FFF3EF}
+.page{max-width:1560px;margin:0 auto;padding:20px 24px 28px}
+.qbar{display:flex;align-items:center;gap:22px;border:1px solid #EBEBEB;border-radius:8px;padding:12px 16px;margin-bottom:16px;background:#fff}
+.qf{display:flex;align-items:center}
+.qf label{font-size:13px;color:#5A5A5A;margin-right:8px;flex-shrink:0}
+.qi{height:32px;border:1px solid #DCDEE2;border-radius:4px;padding:0 8px;font-size:13px;color:#3D3D3D;background:#fff;outline:none;font-family:inherit}
+.qi:focus{border-color:#FA6B4B}
+select.qi{width:112px}
+.qi-d{width:142px}
+.sep{margin:0 8px;color:#9A9A9A}
+.q-btn{margin-left:auto;display:flex;gap:10px}
+.btn{height:32px;padding:0 20px;border-radius:4px;font-size:13px;cursor:pointer;border:1px solid transparent}
+.btn-pri{background:#FA6B4B;color:#fff}
+.btn-pri:hover{background:#F25A39}
+.btn-ghost{background:#fff;border-color:#DCDEE2;color:#3D3D3D}
+.btn-ghost:hover{border-color:#FA6B4B;color:#FA6B4B}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:16px}
+.kpi{border:1px solid #EBEBEB;border-radius:8px;padding:14px 16px;background:#fff;min-width:0}
+.k-lb{font-size:13px;color:#6B6B6B;white-space:nowrap}
+.k-v{font-size:28px;font-weight:700;color:#262626;margin:7px 0 9px;line-height:1;white-space:nowrap}
+.k-u{font-size:12.5px;font-weight:400;color:#8A8A8A;margin-left:5px}
+.k-d{font-size:12px;white-space:nowrap}
+.k-d.up{color:#D54941}
+.k-d.dn{color:#2BA471}
+.row2{display:grid;grid-template-columns:5fr 7fr;gap:16px;margin-bottom:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{border:1px solid #EBEBEB;border-radius:8px;background:#fff;padding:16px 18px;min-width:0}
+.c-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.c-title{font-size:15px;font-weight:600}
+.unit{font-size:12px;color:#9A9A9A;font-weight:400;margin-left:auto}
+.lg{display:inline-flex;align-items:center;font-size:12.5px;color:#3D3D3D;cursor:pointer;margin-left:14px;user-select:none}
+.lg i{width:10px;height:10px;border-radius:2px;margin-right:5px;display:inline-block}
+.lg.off{color:#B9BDC4}
+.lg.off i{background:#D8DBDF !important}
+.goal{padding:4px 0 15px}
+.g-top{display:flex;justify-content:space-between;align-items:baseline}
+.g-name{font-size:13.5px;font-weight:600}
+.g-pct{font-size:18px;font-weight:700;color:#262626}
+.g-sub{font-size:12px;color:#8A8A8A;margin:3px 0 9px}
+.g-track{height:8px;background:#F2F3F5;border-radius:4px;overflow:hidden}
+.g-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#FF8055,#FA5B5F)}
+#trendBox,#barsBox{width:100%}
+.ax{font-size:11px;fill:#9CA0A6}
+.bv{font-size:11.5px;fill:#3D3D3D;font-weight:600}
+.dnut{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clg{display:flex;align-items:center;font-size:12.5px;padding:5px 0;gap:6px}
+.clg i{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.c-n{color:#3D3D3D;width:72px;flex-shrink:0}
+.c-c{color:#6B6B6B;width:50px}
+.c-p{color:#8A8A8A}
+.dc-v{font-size:24px;font-weight:700;fill:#262626;text-anchor:middle}
+.dc-l{font-size:11px;fill:#8A8A8A;text-anchor:middle}
+.dseg{cursor:pointer;transition:stroke-width .15s}
+#funnel{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
+.fband{width:100%;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:12px;white-space:nowrap}
+.fband span{opacity:.92}
+.fband b{font-weight:600}
+.f-light{color:#3D3D3D}
+.fn-rate{display:flex;align-items:baseline;gap:10px;margin-top:13px}
+.fn-rate span{font-size:12.5px;color:#8A8A8A}
+.fn-rate b{font-size:24px;font-weight:700;color:#262626}
+#tip{position:fixed;display:none;background:rgba(38,38,38,.95);color:#fff;padding:8px 11px;border-radius:6px;font-size:12px;line-height:1.6;pointer-events:none;z-index:1000;max-width:240px;white-space:nowrap}
+#tip b{font-size:12.5px}
+#tip .tr{display:flex;align-items:center;gap:6px}
+#tip .tr i{width:8px;height:8px;border-radius:2px;display:inline-block;flex-shrink:0}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(8px);background:rgba(38,38,38,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:6px;opacity:0;transition:.25s;z-index:1001;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="wm"></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="app-title">个人业务经营看板</div>
+    <div class="top-right">
+      <span class="upd" id="updTime"></span>
+      <span class="vline"></span>
+      <button class="btn-mini" onclick="openMini()">移动端</button>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="qbar">
+    <div class="qf"><label>统计日期</label>
+      <input type="date" id="d1" class="qi qi-d">
+      <span class="sep">至</span>
+      <input type="date" id="d2" class="qi qi-d"></div>
+    <div class="q-btn">
+      <button class="btn btn-pri" onclick="doQuery()">查 询</button>
+      <button class="btn btn-ghost" onclick="doReset()">重 置</button>
+    </div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="row2">
+    <section class="card">
+      <div class="c-head"><div class="c-title">个人业绩目标完成情况</div></div>
+      <div id="goals"></div>
+    </section>
+    <section class="card">
+      <div class="c-head"><div class="c-title">存贷款业务趋势</div><div id="trendLg" style="margin-left:auto"></div><span class="unit" style="margin-left:14px">单位：万元</span></div>
+      <div id="trendBox"></div>
+    </section>
+  </div>
+
+  <div class="row3">
+    <section class="card">
+      <div class="c-head"><div class="c-title">客户类型分布</div></div>
+      <div class="dnut"><div id="donutBox"></div><div id="custLg" style="flex:1;min-width:190px"></div></div>
+    </section>
+    <section class="card">
+      <div class="c-head"><div class="c-title">客户营销转化</div></div>
+      <div id="funnel"></div>
+    </section>
+    <section class="card">
+      <div class="c-head"><div class="c-title">新增客户趋势</div><span class="unit">单位：户</span></div>
+      <div id="barsBox"></div>
+    </section>
+  </div>
+</main>
+<div id="tip"></div>
+<div id="toast"></div>
+<script>
+const C_OR='#FA6B4B',C_BL='#4E7CF6',C_AM='#E8A23B',C_TL='#2E9E8F';
+const pad=n=>String(n).padStart(2,'0');
+const fmt=n=>n.toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+
+const CUST=[['个人客户',168],['个体工商户',78],['企业客户',40]];
+const DATA={
+  month:{
+    cards:[['存款余额',1280,'万元','+8.5%',1],['贷款余额',960,'万元','+5.2%',1],['新增贷款',185,'万元','+12.4%',1],['管理客户数',286,'户','+16户',1],['新增客户',24,'户','+20%',1],['营销转化率',32.5,'%','+3.2个百分点',1]],
+    goals:[['新增存款',164,200,'万元'],['新增贷款',185,250,'万元'],['新增客户',24,30,'户']],
+    months:['7月','8月','9月','10月','11月','12月'],dep:[860,905,970,1030,1150,1280],loan:[640,690,735,800,878,960],
+    cust:CUST,
+    funnel:[['目标客户',120],['已联系客户',96],['意向客户',62],['成功转化',39]],rate:32.5,
+    bars:[15,18,21,19,22,24]},
+  quarter:{
+    cards:[['存款余额',1280,'万元','+6.8%',1],['贷款余额',960,'万元','+9.4%',1],['新增贷款',520,'万元','+18.2%',1],['管理客户数',286,'户','+41户',1],['新增客户',65,'户','+24%',1],['营销转化率',33.8,'%','-0.4个百分点',0]],
+    goals:[['新增存款',480,600,'万元'],['新增贷款',520,700,'万元'],['新增客户',65,85,'户']],
+    months:['10月','11月','12月'],dep:[1030,1150,1280],loan:[800,878,960],
+    cust:CUST,
+    funnel:[['目标客户',320],['已联系客户',258],['意向客户',168],['成功转化',108]],rate:33.8,
+    bars:[19,22,24]},
+  year:{
+    cards:[['存款余额',1280,'万元','+21.5%',1],['贷款余额',960,'万元','+26.3%',1],['新增贷款',1265,'万元','+32.5%',1],['管理客户数',286,'户','+118户',1],['新增客户',152,'户','+35%',1],['营销转化率',34.2,'%','+4.8个百分点',1]],
+    goals:[['新增存款',586,800,'万元'],['新增贷款',1265,1600,'万元'],['新增客户',152,200,'户']],
+    months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],dep:[620,665,700,745,780,820,860,905,970,1030,1150,1280],loan:[505,545,585,620,660,700,735,770,800,878,920,960],
+    cust:CUST,
+    funnel:[['目标客户',720],['已联系客户',568],['意向客户',392],['成功转化',246]],rate:34.2,
+    bars:[9,11,10,13,12,14,15,16,18,19,22,24]},
+  custom:{
+    cards:[['存款余额',1280,'万元','+4.2%',1],['贷款余额',960,'万元','+7.6%',1],['新增贷款',388,'万元','+15.8%',1],['管理客户数',286,'户','+32户',1],['新增客户',51,'户','+18%',1],['营销转化率',32.9,'%','+2.1个百分点',1]],
+    goals:[['新增存款',340,450,'万元'],['新增贷款',388,520,'万元'],['新增客户',51,64,'户']],
+    months:['8月','9月','10月','11月','12月'],dep:[905,970,1030,1150,1280],loan:[690,735,800,878,960],
+    cust:CUST,
+    funnel:[['目标客户',240],['已联系客户',192],['意向客户',124],['成功转化',79]],rate:32.9,
+    bars:[18,21,19,22,24]}
+};
+
+let depOn=true,loanOn=true;
+/* 按日期区间自动匹配数据：本月起止→本月；季度首日→本季度；年初→本年度；其他→自定义 */
+function inferPeriod(){
+  const now=new Date();const today=ymd(now);
+  const d1=$('d1').value,d2=$('d2').value;
+  if(d1===ymd(new Date(now.getFullYear(),now.getMonth(),1))&&d2===today)return 'month';
+  if(d1===ymd(new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3,1))&&d2===today)return 'quarter';
+  if(d1===now.getFullYear()+'-01-01'&&d2===today)return 'year';
+  return 'custom';
+}
+const cur=()=>DATA[inferPeriod()];
+
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function fillDates(){
+  const now=new Date();
+  $('d1').value=ymd(new Date(now.getFullYear(),now.getMonth(),1));
+  $('d2').value=ymd(now);
+}
+function doQuery(){
+  const a=$('d1').value,b=$('d2').value;
+  if(a&&b&&a>b){showToast('开始日期不能晚于结束日期');return;}
+  renderAll();
+}
+function doReset(){depOn=true;loanOn=true;fillDates();renderAll();}
+function openMini(){window.open('个人业务经营看板移动端V1.0.html','_blank');}
+let toastT;
+function showToast(m){const t=$('toast');t.textContent=m;t.className='show';clearTimeout(toastT);toastT=setTimeout(()=>t.className='',1800);}
+
+function showTip(html,x,y){
+  const t=$('tip');t.innerHTML=html;t.style.display='block';
+  const r=t.getBoundingClientRect();
+  let l=x+14,tp=y+14;
+  if(l+r.width>innerWidth-8)l=x-r.width-14;
+  if(tp+r.height>innerHeight-8)tp=y-r.height-14;
+  t.style.left=l+'px';t.style.top=tp+'px';
+}
+function hideTip(){$('tip').style.display='none';}
+
+function drawCards(){
+  $('cards').innerHTML=cur().cards.map(c=>{
+    const[k,v,u,d,up]=c;
+    return `<div class="kpi"><div class="k-lb">${k}</div><div class="k-v">${fmt(v)}<span class="k-u">${u}</span></div><div class="k-d ${up?'up':'dn'}">较上期 ${up?'▲':'▼'} ${d}</div></div>`;
+  }).join('');
+}
+function drawGoals(){
+  $('goals').innerHTML=cur().goals.map(g=>{
+    const[k,a,t,u]=g;const p=Math.round(a/t*100);
+    return `<div class="goal"><div class="g-top"><span class="g-name">${k}</span><span class="g-pct">${p}%</span></div><div class="g-sub">实际 ${fmt(a)} ${u} / 目标 ${fmt(t)} ${u}</div><div class="g-track"><div class="g-fill" style="width:${p}%"></div></div></div>`;
+  }).join('');
+}
+
+function niceTicks(min,max,div){
+  div=div||4;
+  const span=Math.max(1,max-min);const step0=span/div;
+  const mag=Math.pow(10,Math.floor(Math.log10(step0)));
+  const norm=step0/mag;
+  const step=(norm<=1?1:norm<=2?2:norm<=2.5?2.5:norm<=5?5:10)*mag;
+  const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;
+  const t=[];for(let v=lo;v<=hi+1e-9;v+=step)t.push(+v.toFixed(6));
+  return t;
+}
+
+function drawTrendLg(){
+  $('trendLg').innerHTML=[['存款余额','dep',C_OR],['贷款余额','loan',C_BL]].map(x=>{
+    const on=x[1]==='dep'?depOn:loanOn;
+    return `<span class="lg${on?'':' off'}" onclick="tgl('${x[1]}')"><i style="background:${x[2]}"></i>${x[0]}</span>`;
+  }).join('');
+}
+function tgl(k){if(k==='dep')depOn=!depOn;else loanOn=!loanOn;drawTrendLg();drawTrend();}
+
+function drawTrend(){
+  const D=cur();const ms=D.months;
+  const series=[];
+  if(depOn)series.push({n:'存款余额',a:D.dep,c:C_OR});
+  if(loanOn)series.push({n:'贷款余额',a:D.loan,c:C_BL});
+  const vals=series.length?series.flatMap(s=>s.a):D.dep;
+  const box=$('trendBox');const W=box.clientWidth||640;const H=264;
+  const L=48,R=12,T=12,B=28;const iw=W-L-R,ih=H-T-B;
+  const tk=niceTicks(Math.min(...vals),Math.max(...vals));
+  const lo=tk[0],hi=tk[tk.length-1];
+  const X=i=>L+iw*(ms.length===1?0.5:i/(ms.length-1));
+  const Y=v=>T+ih*(1-(v-lo)/(hi-lo));
+  let g='';
+  tk.forEach(v=>{const y=Y(v);
+    g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#F0F1F3"/><text x="${L-8}" y="${y+4}" text-anchor="end" class="ax">${fmt(v)}</text>`;});
+  ms.forEach((m,i)=>{g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax">${m}</text>`;});
+  series.forEach(s=>{
+    const pts=s.a.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g+=s.a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="#fff" stroke="${s.c}" stroke-width="2"/>`).join('');
+  });
+  g+=`<line class="gl" x1="0" y1="${T}" x2="0" y2="${T+ih}" stroke="#C9CDD4" stroke-dasharray="3 3" visibility="hidden"/>`;
+  g+=`<rect class="hov" x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  const svg=box.querySelector('svg'),gl=svg.querySelector('.gl'),hov=svg.querySelector('.hov');
+  hov.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect();const mx=e.clientX-r.left;
+    let i=Math.round((mx-L)/iw*(ms.length-1));i=Math.max(0,Math.min(ms.length-1,i));
+    gl.setAttribute('x1',X(i));gl.setAttribute('x2',X(i));gl.setAttribute('visibility','visible');
+    let h=`<b>${ms[i]}</b>`;
+    series.forEach(s=>{h+=`<div class="tr"><i style="background:${s.c}"></i>${s.n} ${fmt(s.a[i])} 万元</div>`;});
+    showTip(h,e.clientX,e.clientY);
+  });
+  hov.addEventListener('mouseleave',()=>{gl.setAttribute('visibility','hidden');hideTip();});
+}
+
+function drawDonut(){
+  const items=cur().cust;const total=items.reduce((s,x)=>s+x[1],0);
+  const colors=[C_BL,C_AM,C_TL];const R=74,CX=95,CY=95,SW=25;
+  const C0=2*Math.PI*R;let acc=0,g='';
+  items.forEach((it,i)=>{
+    const frac=it[1]/total;const dash=Math.max(0.5,frac*C0-3);
+    g+=`<circle class="dseg" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${colors[i]}" stroke-width="${SW}" stroke-dasharray="${dash} ${C0-dash}" stroke-dashoffset="${-acc*C0}" transform="rotate(-90 ${CX} ${CY})" data-i="${i}"/>`;
+    acc+=frac;
+  });
+  g+=`<text x="${CX}" y="${CY-2}" class="dc-v">${fmt(total)}</text><text x="${CX}" y="${CY+18}" class="dc-l">管理客户总数</text>`;
+  $('donutBox').innerHTML=`<svg width="180" height="180" viewBox="0 0 190 190">${g}</svg>`;
+  $('donutBox').querySelectorAll('.dseg').forEach(el=>{
+    el.addEventListener('mouseenter',e=>{
+      el.setAttribute('stroke-width',29);
+      const i=+el.dataset.i;const it=items[i];
+      showTip(`<b>${it[0]}</b><div class="tr">${fmt(it[1])}户 · 占比 ${(it[1]/total*100).toFixed(1)}%</div>`,e.clientX,e.clientY);
+    });
+    el.addEventListener('mouseleave',()=>{el.setAttribute('stroke-width',25);hideTip();});
+  });
+  $('custLg').innerHTML=items.map((it,i)=>`<div class="clg"><i style="background:${colors[i]}"></i><span class="c-n">${it[0]}</span><span class="c-c">${fmt(it[1])}户</span><span class="c-p">${(it[1]/total*100).toFixed(1)}%</span></div>`).join('');
+}
+
+const FN_C=['#FA6B4B','#FB8E6C','#FDB39A','#FED9CB'];
+function drawFunnel(){
+  const F=cur().funnel;const max=F[0][1];let h='';
+  F.forEach((f,i)=>{
+    const w=f[1]/max*100;const nx=F[i+1]?F[i+1][1]/max*100:w;
+    const l1=50-w/2,r1=50+w/2,l2=50-nx/2,r2=50+nx/2;
+    h+=`<div class="fband${i===F.length-1?' f-light':''}" style="background:${FN_C[i]};clip-path:polygon(${l1}% 0,${r1}% 0,${r2}% 100%,${l2}% 100%)" onmouseenter="fTip(event,${i})" onmouseleave="hideTip()"><span>${f[0]}</span><b>${fmt(f[1])}户</b></div>`;
+  });
+  $('funnel').innerHTML=h+`<div class="fn-rate"><span>整体营销转化率</span><b>${cur().rate}%</b></div>`;
+}
+function fTip(e,i){
+  const F=cur().funnel;const f=F[i];
+  showTip(`<b>${f[0]}</b><div class="tr">${fmt(f[1])}户 · 占目标客户 ${(f[1]/F[0][1]*100).toFixed(1)}%</div>`,e.clientX,e.clientY);
+}
+
+function drawBars(){
+  const D=cur();const ms=D.months,v=D.bars;
+  const box=$('barsBox');const W=box.clientWidth||420;const H=252;
+  const L=38,R=10,T=22,B=28;const iw=W-L-R,ih=H-T-B;
+  const tk=niceTicks(0,Math.max(...v),5);const hi=tk[tk.length-1];
+  const bw=Math.min(38,iw/ms.length*0.52);
+  const X=i=>L+iw*(i+0.5)/ms.length;
+  const Y=val=>T+ih*(1-val/hi);
+  let g='';
+  tk.forEach(val=>{const y=Y(val);
+    g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#F0F1F3"/><text x="${L-8}" y="${y+4}" text-anchor="end" class="ax">${val}</text>`;});
+  const stepL=ms.length>8?2:1;
+  ms.forEach((m,i)=>{
+    const x=X(i)-bw/2,y=Y(v[i]);const r=Math.min(4,bw/2);const bot=T+ih;
+    g+=`<path class="bar" data-i="${i}" fill="#FB8B66" d="M${x},${y+r} Q${x},${y} ${x+r},${y} L${x+bw-r},${y} Q${x+bw},${y} ${x+bw},${y+r} L${x+bw},${bot} L${x},${bot} Z"/>`;
+    g+=`<text x="${X(i)}" y="${y-6}" text-anchor="middle" class="bv">${v[i]}</text>`;
+    if(i%stepL===0||i===ms.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax">${m}</text>`;
+  });
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  box.querySelectorAll('.bar').forEach(b=>{
+    b.addEventListener('mouseenter',e=>{
+      b.setAttribute('fill','#FA6B4B');
+      const i=+b.dataset.i;
+      showTip(`<b>${ms[i]}</b><div class="tr">新增客户 ${v[i]} 户</div>`,e.clientX,e.clientY);
+    });
+    b.addEventListener('mouseleave',()=>{b.setAttribute('fill','#FB8B66');hideTip();});
+  });
+}
+
+function renderAll(){drawCards();drawGoals();drawTrendLg();drawTrend();drawDonut();drawFunnel();drawBars();}
+
+(function init(){
+  const now=new Date();
+  $('updTime').textContent='数据更新时间：'+ymd(now)+' '+pad(now.getHours())+':'+pad(now.getMinutes());
+  fillDates();
+  const ws=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><text x="14" y="58" font-size="14" fill="#3D3D3D" fill-opacity="0.05" transform="rotate(-20 14 58)">唯安3673</text><text x="164" y="152" font-size="14" fill="#3D3D3D" fill-opacity="0.05" transform="rotate(-20 164 152)">唯安3673</text></svg>`;
+  $('wm').style.backgroundImage=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(ws)}")`;
+  renderAll();
+  let rt;
+  window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawTrend();drawBars();},120);});
+})();
+</script>
+</body>
+</html>

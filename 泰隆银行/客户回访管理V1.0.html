@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户回访管理</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pri:#FA6B4B;--pri-d:#E8523D;--pri-l:#FFEFE9;--pri-l2:#FFF6F2;
+  --tx:#3D3D3D;--tx2:#667085;--tx3:#9B9B9B;
+  --bd:#E8E8E8;--bd2:#DCDCDC;
+  --rd:#EF4444;--gn:#16A34A;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#fff;color:var(--tx);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+a{text-decoration:none;color:inherit}
+
+/* 水印（降密度） */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='230'%3E%3Ctext x='26' y='118' font-size='14' fill='%23666666' fill-opacity='0.07' transform='rotate(-24 160 112)' font-family='sans-serif'%3E%E5%94%AF%E5%AE%893673%3C/text%3E%3C/svg%3E")}
+
+/* 骨架 */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:200px;background:#fff;border-right:1px solid var(--bd);display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding:20px 16px 14px}
+.brand-ic{width:32px;height:32px;border-radius:9px;background:linear-gradient(90deg,#FF8055 0%,#FA5B5F 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.brand-tx{font-size:15px;font-weight:600}
+.nav{padding:4px 10px;display:flex;flex-direction:column;gap:2px}
+.nav-it{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:8px;color:var(--tx2);font-size:14px;cursor:pointer}
+.nav-it svg{flex:none}
+.nav-it:hover{background:#FAF7F5;color:var(--tx)}
+.nav-it.on{background:var(--pri-l2);color:var(--pri);font-weight:600}
+.main{margin-left:200px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 24px}
+.pg-t{font-size:17px;font-weight:600}
+.mb-entry{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx2);font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
+.mb-entry:hover{color:var(--pri);border-color:var(--pri)}
+.content{padding:8px 24px 48px;flex:1}
+
+/* 通用 */
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;padding:0 16px;height:36px;font-size:13px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-d)}
+.btn-ghost{background:#fff;border:1px solid var(--bd);color:var(--tx2)}
+.btn-ghost:hover{color:var(--pri);border-color:var(--pri)}
+.btn-dgr{background:var(--rd);color:#fff}
+.btn-dgr:hover{background:#DC2626}
+.mini{border:none;background:none;font-size:13px;color:var(--pri);cursor:pointer;padding:0;white-space:nowrap;font-weight:500}
+.mini:hover{color:var(--pri-d)}
+.mini.dgr{color:var(--rd)}
+.mini.dgr:hover{color:#DC2626}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;flex:none}
+.st-pending{background:var(--pri-l);color:var(--pri)}
+.st-done{background:#EAF7F0;color:var(--gn)}
+.st-over{background:#FEF1F1;color:var(--rd)}
+.st-cancel{background:#F0F0F0;color:var(--tx3)}
+.ipt{height:36px;border:1px solid var(--bd);border-radius:8px;padding:0 10px;font-size:13px;background:#fff;color:var(--tx);outline:none;min-width:0}
+.ipt:focus{border-color:var(--pri)}
+.ipt:disabled{background:#F7F7F7;color:var(--tx2)}
+.ipt.bad{border-color:var(--rd)}
+textarea.ipt{height:76px;padding:9px 10px;resize:none;line-height:1.6;font-family:inherit}
+.qcard{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 12px;margin-bottom:14px}.qcard .btn{padding:0 12px}
+.q-lb{font-size:13px;color:var(--tx2);flex:none}
+.q-sep{color:var(--tx3);font-size:13px;flex:none}
+.pg-t{font-size:17px;font-weight:600}
+.empty{text-align:center;color:var(--tx3);font-size:13px;padding:36px 0}
+.dim{color:var(--tx3)}
+
+/* 统计大卡片（纯展示，不可点击） */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:16px 20px}
+.stat-num{font-size:26px;font-weight:600;color:var(--pri);line-height:1.2}
+.stat-num.bad{color:var(--rd)}
+.stat-lb{font-size:12px;color:var(--tx2);margin-bottom:4px}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto}
+table.tb{width:100%;border-collapse:collapse;background:#fff}
+.tb th{font-size:12px;color:var(--tx2);font-weight:500;text-align:left;background:#FAFAFA;padding:12px 14px;border-bottom:1px solid var(--bd);white-space:nowrap;height:44px;vertical-align:middle}
+.tb td{font-size:13px;color:var(--tx);padding:14px;border-bottom:1px solid #F1F1F1;vertical-align:middle;height:52px}
+.tb tr:last-child td{border-bottom:none}
+.tb tbody tr:hover{background:#FAFAFA}
+.tb .dim{color:var(--tx3)}
+.row-ops{display:flex;gap:20px;justify-content:flex-end;white-space:nowrap}
+.tb .col-ops{width:150px;text-align:right}
+.tb .col-ops.plans{width:200px;text-align:left}
+.tb .col-ops.plans .row-ops{justify-content:flex-start}
+.tb .col-ops.recs{width:100px}
+
+/* 分页 */
+.pager{display:flex;align-items:center;gap:14px;padding:14px;border-top:1px solid #F1F1F1;font-size:13px;color:var(--tx2)}
+.pg-nums{margin-left:auto;display:flex;gap:4px}
+.pg-n{min-width:28px;height:28px;border:1px solid var(--bd);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--tx2);cursor:pointer;background:#fff}
+.pg-n.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pg-n:hover:not(.on){border-color:var(--pri);color:var(--pri)}
+
+/* 客户搜索下拉 */
+.combo{position:relative}
+.combo .ipt{width:100%}
+.combo-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.1);z-index:10;max-height:220px;overflow:auto;display:none}
+.combo-it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;font-size:13px;cursor:pointer}
+.combo-it:hover{background:var(--pri-l2)}
+.combo-it .dim{font-size:12px}
+.combo-none{padding:12px;font-size:13px;color:var(--tx3);text-align:center}
+
+/* 弹窗 */
+#modalRoot{position:fixed;inset:0;z-index:70;display:none}
+#modalRoot.show{display:block}
+.m-mask{position:absolute;inset:0;background:rgba(20,20,20,.4)}
+.modal{position:relative;margin:9vh auto 0;width:480px;max-width:92vw;background:#fff;border-radius:12px;padding:0;box-shadow:0 12px 40px rgba(20,20,20,.18);max-height:82vh;overflow:hidden;display:flex;flex-direction:column}
+.modal.md{width:520px}
+.modal.sm{width:400px}
+.m-t{font-size:16px;font-weight:600;padding:18px 24px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;border-bottom:1px solid var(--bd)}
+.m-x{border:none;background:none;font-size:20px;color:var(--tx3);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;line-height:1;margin:-4px -4px 0 0;border-radius:4px;flex:none}
+.m-x:hover{color:var(--tx)}
+.m-body{padding:18px 24px 6px;flex:1;overflow-y:auto}
+.m-btns{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px 18px;flex:none;border-top:1px solid var(--bd)}
+.m-msg{font-size:13px;color:var(--tx2);line-height:1.65}
+/* 抽屉（查看详情） */
+#drawerRoot{position:fixed;inset:0;z-index:70;display:none}
+#drawerRoot.show{display:block}
+.d-mask{position:absolute;left:0;right:0;top:56px;bottom:0;background:rgba(20,20,20,.4)}
+.drawer{position:absolute;top:56px;right:0;bottom:0;width:560px;max-width:92vw;background:#fff;box-shadow:-12px 0 32px rgba(20,20,20,.14);display:flex;flex-direction:column}
+.d-h{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 24px;border-bottom:1px solid var(--bd)}
+.dt{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;min-width:0}
+.dt .nm{word-break:break-all}
+.d-b{flex:1;overflow-y:auto;padding:20px 24px 32px}
+.d-row{display:flex;gap:12px;padding:7px 0;font-size:13px;line-height:1.7}
+.d-row .dl{width:88px;flex:none;color:var(--tx2)}
+.d-row .dv{flex:1;min-width:0;color:var(--tx);overflow-wrap:break-word;word-break:break-all}
+.d-content{font-size:13px;line-height:1.7;color:var(--tx);overflow-wrap:break-word}
+.field{margin-bottom:14px}
+.f-lb{display:block;font-size:13px;color:var(--tx);margin-bottom:6px}
+.f-req{color:var(--rd);margin-right:3px}
+.field .ipt{width:100%}
+.field.inv .ipt{border-color:var(--rd)}
+.f-err{display:none;font-size:12px;color:var(--rd);margin-top:4px}
+.field.inv .f-err{display:block}
+
+/* 回访记录时间线（详情弹窗内） */
+.tl{margin:0}
+.tl-item{position:relative;padding:0 0 18px 16px;border-left:2px solid #EFEFEF;margin-left:5px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:'';position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--pri)}
+.tl-time{font-size:12px;color:var(--tx2);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl-txt{font-size:13px;line-height:1.7;color:var(--tx)}
+.d-sec{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.d-sec .cnt{font-weight:400;color:var(--tx2);font-size:12px}
+.tl-empty{text-align:center;color:var(--tx3);font-size:13px;padding:22px 0}
+.seg-r{display:flex;gap:8px;flex-wrap:wrap}
+.seg-r label{min-width:80px;height:36px;border:1px solid var(--bd);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--tx2);cursor:pointer;transition:.15s;padding:0 10px}
+.seg-r label.on{border-color:var(--pri);background:var(--pri-l2);color:var(--pri);font-weight:600}
+.seg-r input{display:none}
+
+/* 轻提示 */
+.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-8px);background:rgba(226,82,53,.95);color:#fff;font-size:13px;padding:9px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <span class="brand-tx">客户回访管理</span>
+  </div>
+  <nav class="nav">
+    <a class="nav-it" id="navPlan" data-act="go-plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>回访计划</a>
+    <a class="nav-it" id="navRec" data-act="go-rec"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>回访记录</a>
+    <a class="nav-it" id="navCust" data-act="go-cust"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>客户管理</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <span class="pg-t" id="topTitle">回访计划</span>
+    <a class="mb-entry" href="客户回访管理移动端V1.0.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>移动端</a>
+  </div>
+  <div class="content" id="viewRoot"></div>
+</main>
+
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div class="toast" id="toast"></div>
+<div class="wm"></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------------- 常量与工具 ---------------- */
+var LS_KEY='tl_visit21_pc';
+var CTYPE={per:'个人客户',ent:'企业客户',ind:'个体工商户'};
+var METHOD={call:'电话',wechat:'微信',visit:'走访',other:'其他'};
+var RESULT={ok:'已沟通',miss:'未联系上',other:'其他'};
+var STNAME={pending:'待回访',done:'已完成',over:'已逾期',cancelled:'已取消'};
+var STCLS={pending:'st-pending',done:'st-done',over:'st-over',cancelled:'st-cancel'};
+
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function pad(n){return (n<10?'0':'')+n}
+function isoL(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function rel(n){var d=new Date();d.setDate(d.getDate()+n);return isoL(d)}
+function todayISO(){return isoL(new Date())}
+function parseD(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function daysLeft(due){return Math.round((parseD(due)-today0())/864e5)}
+function today0(){var d=new Date();d.setHours(0,0,0,0);return d}
+function byId(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
+function maskPhone(p){p=String(p||'');return p.length>=8?p.slice(0,3)+'****'+p.slice(-4):p}
+
+/* ---------------- 状态与存储 ---------------- */
+var S={view:'plan',
+  cf:{q:'',ty:'all'},
+  pf:{q:'',st:'all',d1:'',d2:''},
+  rf:{q:'',d1:'',d2:''},
+  pg:{plan:1,rec:1,cust:1}};
+var DB=null;
+function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(DB))}catch(e){}}
+function load(){
+  try{var raw=localStorage.getItem(LS_KEY);
+    if(raw){var d=JSON.parse(raw);if(d&&d.customers&&d.plans&&d.records)return d}
+  }catch(e){}
+  var d=seed();try{localStorage.setItem(LS_KEY,JSON.stringify(d))}catch(e){}
+  return d;
+}
+
+/* ---------------- 种子数据（V2.0数据，目的+备注合并为回访事项；计划不再含方式） ---------------- */
+function seed(){
+  function C(id,name,type,contact,phone,tag,note){return {id:id,name:name,type:type,contact:contact,phone:phone,note:note||'',createdAt:Date.now()-90*864e5}}
+  var customers=[
+    C('c1','欣源商贸有限公司','ent','李经理','13957626821','商贸批发企业，有短期资金周转需求。'),
+    C('c2','张先生','per','张先生','13957662315','12月新办理贷款，需按期回访。'),
+    C('c3','李女士','per','李女士','13657665218','个体经营，重点关注资金结算。'),
+    C('c4','宏达建材经营部','ind','王老板','13757663176','建材批发，旺季备货资金需求较多。'),
+    C('c5','新达商贸有限公司','ent','刘经理','13857664302','商圈走访认识，有开户及融资意向。'),
+    C('c6','佳诚餐饮店','ind','陈老板','13757663905','办理收单码牌，需关注使用情况。'),
+    C('c7','恒信纺织有限公司','ent','赵经理','13857669235','生产型企业，有结算及融资合作。'),
+    C('c8','王女士','per','王女士','13657667742','代发工资客户，关注理财需求。'),
+    C('c9','三江食品贸易有限公司','ent','郑经理','13757665193','食品批发企业，月度对账结算。'),
+    C('c10','周记水产经营部','ind','周老板','13657669034','水产批发，冷链设备有更新需求。')
+  ];
+  var plans=[],records=[];
+  function PP(cid,dl,pu){plans.push({id:'p'+(plans.length+1),cid:cid,date:rel(dl),purpose:pu||'',status:'pending',recordId:null})}
+  function PCX(cid,dl,pu){plans.push({id:'p'+(plans.length+1),cid:cid,date:rel(dl),purpose:pu||'',status:'cancelled',recordId:null})}
+  function DP(cid,dl,m,rs,pu,txt){
+    var pid='p'+(plans.length+1);
+    plans.push({id:pid,cid:cid,date:rel(dl),purpose:pu||'',status:'done',recordId:null});
+    var rid='r'+(records.length+1);
+    records.push({id:rid,cid:cid,pid:pid,date:rel(dl),method:m,result:rs,content:txt,nextDate:''});
+    plans[plans.length-1].recordId=rid;
+  }
+  PP('c1',-3,'资金需求跟进');
+  PP('c4',-2,'产品意向沟通');
+  PP('c6',-1,'收单使用回访');
+  PP('c2',0,'贷款申请跟进');
+  PP('c3',0,'了解经营情况');
+  PP('c5',0,'授信方案沟通');
+  PP('c7',0,'月度对账回访');
+  PP('c9',0,'结算安排沟通');
+  PP('c1',2,'现场走访了解经营情况');
+  PP('c3',3,'月末资金安排确认');
+  PP('c5',5,'开户资料跟进');
+  PP('c8',6,'理财需求跟进');
+  PCX('c4',-4,'上门对账（客户改为线上对接）');
+  var POOL=[
+    '资金需求跟进','常规维护回访','结算对账沟通','产品使用回访','经营情况了解','贷款贷后回访','收款码使用回访'
+  ];
+  var TPOOL=[
+    '客户经营正常，资金需求已对接。','客户经营稳定，暂无新增需求。','月度对账完成，账目核对无误。','产品使用正常，客户反馈满意。','了解近期经营情况，客户运转正常。','贷款资金已按用途使用，还款正常。','收款码交易流水正常，客户表示满意。'
+  ];
+  for(var i=0;i<28;i++){
+    var dl=-(1+Math.floor(i*1.55));
+    var cid='c'+((i%10)+1);
+    var m=['call','call','visit','wechat'][i%4];
+    var rs=(i%9===3)?'miss':((i%13===5)?'other':'ok');
+    var k=i%POOL.length;
+    var txt=rs==='miss'?'多次拨打未接通，已发送短信预约下次联系。':(rs==='other'?'上门走访未见到负责人，已留下联系卡片。':TPOOL[k]);
+    DP(cid,dl,m,rs,POOL[k],txt);
+  }
+  return {customers:customers,plans:plans,records:records};
+}
+
+/* ---------------- 业务计算 ---------------- */
+function custById(id){return byId(DB.customers,id)}
+function planById(id){return byId(DB.plans,id)}
+function recById(id){return byId(DB.records,id)}
+function statusOf(p){
+  if(p.status==='done')return 'done';
+  if(p.status==='cancelled')return 'cancelled';
+  return daysLeft(p.date)<0?'over':'pending';
+}
+function stTagHtml(s){return '<span class="tag '+STCLS[s]+'">'+STNAME[s]+'</span>'}
+function stats(){
+  var t=todayISO();
+  var pend=DB.plans.filter(function(p){return p.status==='pending'});
+  return {
+    today:pend.filter(function(p){return p.date===t}).length,
+    wait:pend.filter(function(p){return daysLeft(p.date)>=0}).length,
+    over:pend.filter(function(p){return daysLeft(p.date)<0}).length
+  };
+}
+function todoPlans(){
+  return DB.plans.filter(function(p){return p.status==='pending'}).sort(function(a,b){
+    function bk(p){var d=daysLeft(p.date);return d<0?0:(d===0?1:2)}
+    return bk(a)-bk(b)||(a.date<b.date?-1:(a.date>b.date?1:0));
+  });
+}
+function custHasBusiness(id){
+  return DB.plans.some(function(p){return p.cid===id})||DB.records.some(function(r){return r.cid===id});
+}
+function openPlansOfCust(cid){
+  return DB.plans.filter(function(p){return p.cid===cid&&p.status==='pending'});
+}
+
+/* ---------------- 提示 / 确认 ---------------- */
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},1800)}
+function openModal(html){$('#modalRoot').innerHTML='<div class="m-mask" data-act="modal-close"></div>'+html;$('#modalRoot').classList.add('show')}
+function closeModal(){$('#modalRoot').classList.remove('show');$('#modalRoot').innerHTML=''}
+function openDrawer(html){$('#drawerRoot').innerHTML='<div class="d-mask" data-act="drawer-close"></div>'+html;$('#drawerRoot').classList.add('show');document.body.style.overflow='hidden'}
+function closeDrawer(){$('#drawerRoot').classList.remove('show');$('#drawerRoot').innerHTML='';document.body.style.overflow=''}
+function dRow(l,v){return '<div class="d-row"><div class="dl">'+l+'</div><div class="dv">'+v+'</div></div>'}
+function confirmDlg(title,msg,okText,okCls,cb,cancelText){
+  openModal('<div class="modal sm"><div class="m-t">'+esc(title)+'<button class="m-x" data-act="modal-close">×</button></div>'+
+    '<div class="m-body"><div class="m-msg">'+esc(msg)+'</div></div>'+
+    '<div class="m-btns"><button class="btn btn-ghost" data-act="modal-close">'+esc(cancelText||'取消')+'</button>'+
+    '<button class="btn '+(okCls||'btn-pri')+'" id="cfOk">'+esc(okText)+'</button></div></div>');
+  $('#cfOk').onclick=function(){closeModal();cb()};
+}
+
+/* ---------------- 分页 ---------------- */
+function paginate(list,key){
+  var PS=10;
+  S.pg[key]=S.pg[key]||1;
+  var pages=Math.max(1,Math.ceil(list.length/PS));
+  if(S.pg[key]>pages)S.pg[key]=pages;
+  var start=(S.pg[key]-1)*PS;
+  var nums='';
+  for(var i=1;i<=pages;i++)nums+='<a class="pg-n'+(i===S.pg[key]?' on':'')+'" data-act="pg" data-k="'+key+'" data-p="'+i+'">'+i+'</a>';
+  return {rows:list.slice(start,start+PS),
+    bar:'<div class="pager"><span>共'+list.length+'条记录</span><span>10条/页</span><span class="pg-nums">'+nums+'</span></div>'};
+}
+
+/* ---------------- 客户搜索下拉（唯一ID关联） ---------------- */
+function comboHtml(id,ph){
+  return '<div class="combo"><input class="ipt" id="'+id+'" placeholder="'+ph+'" autocomplete="off" data-cid="">'+
+    '<div class="combo-list" id="'+id+'List" style="display:none"></div></div>';
+}
+function wireCombo(id,selCid){
+  var inp=$('#'+id),lst=$('#'+id+'List');
+  function placeList(){ /* 视口定位，避免被弹窗内容区 overflow 裁切 */
+    var r=inp.getBoundingClientRect();
+    lst.style.position='fixed';
+    lst.style.left=r.left+'px';
+    lst.style.top=(r.bottom+4)+'px';
+    lst.style.width=r.width+'px';
+    lst.style.marginTop='0';
+  }
+  function renderList(q){
+    var list=DB.customers.filter(function(c){return !q||c.name.indexOf(q)>-1});
+    lst.innerHTML=list.length?list.map(function(c){
+      return '<div class="combo-it" data-cid="'+c.id+'" data-name="'+esc(c.name)+'"><span>'+esc(c.name)+'</span><span class="dim">'+CTYPE[c.type]+'</span></div>';
+    }).join(''):'<div class="combo-none">没有匹配的客户</div>';
+    placeList();
+    lst.style.display='block';
+  }
+  inp.addEventListener('focus',function(){renderList(inp.value.trim())});
+  inp.addEventListener('input',function(){inp.dataset.cid='';renderList(inp.value.trim())});
+  lst.addEventListener('mousedown',function(e){
+    var it=e.target.closest('.combo-it');if(!it)return;
+    e.preventDefault();
+    inp.dataset.cid=it.getAttribute('data-cid');
+    inp.value=it.getAttribute('data-name');
+    lst.style.display='none';
+    if(inp._onpick)inp._onpick(inp.dataset.cid);
+  });
+  inp.addEventListener('blur',function(){setTimeout(function(){lst.style.display='none'},180)});
+  if(selCid){var c=custById(selCid);if(c){inp.value=c.name;inp.dataset.cid=selCid}}
+}
+
+/* ---------------- 回访计划页 ---------------- */
+function statCard(num,label,cls){return '<div class="stat"><div class="stat-lb">'+label+'</div><div class="stat-num '+cls+'">'+num+'</div></div>'}
+function planRow(p,idx){
+  var c=custById(p.cid),st=statusOf(p);
+  var ops='';
+  if(st==='pending'||st==='over'){
+    ops='<button class="mini" data-act="reg-open" data-plan="'+p.id+'">登记回访</button>'+
+        '<button class="mini" data-act="view-detail" data-id="'+p.id+'">查看</button>'+
+        '<button class="mini dgr" data-act="cancel-plan" data-id="'+p.id+'">取消计划</button>';
+  }else{
+    ops='<button class="mini" data-act="view-detail" data-id="'+p.id+'">查看</button>';
+  }
+  return '<tr><td>'+esc(c?c.name:'—')+'</td>'+
+    '<td>'+esc(p.date)+'</td>'+
+    '<td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.purpose||'—')+'</td>'+
+    '<td>'+stTagHtml(st)+'</td>'+
+    '<td class="col-ops plans"><div class="row-ops">'+ops+'</div></td></tr>';
+}
+function renderPlan(){
+  var st=stats();
+  var filtered=DB.plans.filter(function(p){
+    var c=custById(p.cid);
+    if(S.pf.q&&(!c||c.name.indexOf(S.pf.q)<0))return false;
+    if(S.pf.st!=='all'&&statusOf(p)!==S.pf.st)return false;
+    if(S.pf.d1&&p.date<S.pf.d1)return false;
+    if(S.pf.d2&&p.date>S.pf.d2)return false;
+    return true;
+  });
+  filtered.sort(function(a,b){
+    function bk(p){var s=statusOf(p);return s==='over'?0:(s==='pending'?1:(s==='done'?2:3))}
+    return bk(a)-bk(b)||(a.date<b.date?-1:(a.date>b.date?1:0));
+  });
+  var pg=paginate(filtered,'plan');
+  $('#viewRoot').innerHTML=
+    '<div class="stats">'+
+      statCard(st.today,'今日待回访','')+
+      statCard(st.wait,'待回访','')+
+      statCard(st.over,'已逾期','bad')+
+    '</div>'+
+    '<div class="card qcard">'+
+      '<span class="q-lb">客户名称</span><input class="ipt" id="pfq" placeholder="请输入客户名称" style="width:116px" value="'+esc(S.pf.q)+'">'+
+      '<span class="q-lb">回访状态</span><select class="ipt" id="pfs" style="width:84px">'+
+        '<option value="all"'+(S.pf.st==='all'?' selected':'')+'>全部状态</option>'+
+        '<option value="pending"'+(S.pf.st==='pending'?' selected':'')+'>待回访</option>'+
+        '<option value="done"'+(S.pf.st==='done'?' selected':'')+'>已完成</option>'+
+        '<option value="over"'+(S.pf.st==='over'?' selected':'')+'>已逾期</option>'+
+        '<option value="cancelled"'+(S.pf.st==='cancelled'?' selected':'')+'>已取消</option></select>'+
+      '<span class="q-lb">计划回访日期</span><input class="ipt" type="date" id="pfd1" style="width:102px" value="'+S.pf.d1+'">'+
+      '<span class="q-sep">至</span><input class="ipt" type="date" id="pfd2" style="width:102px" value="'+S.pf.d2+'">'+
+      '<button class="btn btn-pri" data-act="pf-go">查询</button>'+
+      '<button class="btn btn-ghost" data-act="pf-reset">重置</button>'+
+      '<button class="btn btn-pri" data-act="new-plan" style="margin-left:auto">＋ 新建回访计划</button>'+
+    '</div>'+
+    '<div class="card"><div class="tbl-wrap"><table class="tb"><thead><tr>'+
+      '<th>客户名称</th><th>计划回访日期</th><th>回访事项</th><th>状态</th><th class="col-ops plans">操作</th></tr></thead><tbody>'+
+      (pg.rows.length?pg.rows.map(planRow).join(''):'<tr><td colspan="5"><div class="empty">没有符合条件的回访计划</div></td></tr>')+
+    '</tbody></table></div>'+pg.bar+'</div>';
+}
+
+/* ---------------- 回访记录页 ---------------- */
+function recRow(r,idx){
+  var c=custById(r.cid);
+  return '<tr><td>'+esc(c?c.name:'—')+'</td><td>'+esc(r.date)+'</td><td>'+METHOD[r.method]+'</td>'+
+    '<td>'+RESULT[r.result]+'</td>'+
+    '<td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.content)+'</td>'+
+    '<td class="col-ops recs"><div class="row-ops"><button class="mini" data-act="view-rec" data-rec="'+r.id+'">查看</button></div></td></tr>';
+}
+function renderRec(){
+  var q=S.rf.q.trim();
+  var list=DB.records.filter(function(r){
+    var c=custById(r.cid);
+    if(q&&(!c||c.name.indexOf(q)<0))return false;
+    if(S.rf.d1&&r.date<S.rf.d1)return false;
+    if(S.rf.d2&&r.date>S.rf.d2)return false;
+    return true;
+  }).sort(function(a,b){return a.date<b.date?1:-1});
+  var pg=paginate(list,'rec');
+  $('#viewRoot').innerHTML=
+    '<div class="card qcard">'+
+      '<span class="q-lb">客户名称</span><input class="ipt" id="rfq" placeholder="请输入客户名称" style="width:170px" value="'+esc(S.rf.q)+'">'+
+      '<span class="q-lb">回访日期</span><input class="ipt" type="date" id="rfd1" style="width:118px" value="'+S.rf.d1+'">'+
+      '<span class="q-sep">至</span><input class="ipt" type="date" id="rfd2" style="width:118px" value="'+S.rf.d2+'">'+
+      '<button class="btn btn-pri" data-act="rf-go">查询</button>'+
+      '<button class="btn btn-ghost" data-act="rf-reset">重置</button>'+
+      '<button class="btn btn-pri" data-act="reg-direct" style="margin-left:auto">＋ 登记回访</button>'+
+    '</div>'+
+    '<div class="card"><div class="tbl-wrap"><table class="tb"><thead><tr>'+
+      '<th>客户名称</th><th>回访日期</th><th>回访方式</th><th>回访结果</th><th>回访内容</th><th class="col-ops recs">操作</th></tr></thead><tbody>'+
+      (pg.rows.length?pg.rows.map(recRow).join(''):'<tr><td colspan="6"><div class="empty">没有符合条件的回访记录</div></td></tr>')+
+    '</tbody></table></div>'+pg.bar+'</div>';
+}
+
+/* ---------------- 客户管理页 ---------------- */
+function custRow(c){
+  return '<tr><td>'+esc(c.name)+'</td><td>'+CTYPE[c.type]+'</td>'+
+    '<td>'+(c.type==='per'?'<span class="dim">—</span>':(c.contact?esc(c.contact):'—'))+'</td>'+
+    '<td>'+(c.phone?esc(maskPhone(c.phone)):'—')+'</td>'+
+    '<td class="col-ops"><div class="row-ops"><button class="mini" data-act="edit-cust" data-id="'+c.id+'">编辑</button>'+
+    '<button class="mini dgr" data-act="del-cust" data-id="'+c.id+'">删除</button></div></td></tr>';
+}
+function renderCust(){
+  var q=S.cf.q.trim();
+  var list=DB.customers.filter(function(c){
+    if(S.cf.ty!=='all'&&c.type!==S.cf.ty)return false;
+    if(q&&c.name.indexOf(q)<0)return false;
+    return true;
+  });
+  var pg=paginate(list,'cust');
+  $('#viewRoot').innerHTML=
+    '<div class="card qcard">'+
+      '<span class="q-lb">客户名称</span><input class="ipt" id="cfq" placeholder="请输入客户名称" style="width:170px" value="'+esc(S.cf.q)+'">'+
+      '<span class="q-lb">客户类型</span><select class="ipt" id="cft">'+
+        '<option value="all"'+(S.cf.ty==='all'?' selected':'')+'>全部客户类型</option>'+
+        '<option value="per"'+(S.cf.ty==='per'?' selected':'')+'>个人客户</option>'+
+        '<option value="ent"'+(S.cf.ty==='ent'?' selected':'')+'>企业客户</option>'+
+        '<option value="ind"'+(S.cf.ty==='ind'?' selected':'')+'>个体工商户</option></select>'+
+      '<button class="btn btn-pri" data-act="cf-go">查询</button>'+
+      '<button class="btn btn-ghost" data-act="cf-reset">重置</button>'+
+      '<button class="btn btn-pri" data-act="add-cust" style="margin-left:auto">＋ 新增客户</button>'+
+    '</div>'+
+    '<div class="card"><div class="tbl-wrap"><table class="tb"><thead><tr>'+
+      '<th>客户名称</th><th>客户类型</th><th>联系人</th><th>联系方式</th><th class="col-ops">操作</th></tr></thead><tbody>'+
+      (pg.rows.length?pg.rows.map(custRow).join(''):'<tr><td colspan="5"><div class="empty">没有符合条件的客户</div></td></tr>')+
+    '</tbody></table></div>'+pg.bar+'</div>';
+}
+
+/* ---------------- 渲染入口 ---------------- */
+function render(){
+  syncNav();
+  var titles={plan:'回访计划',rec:'回访记录',cust:'客户管理'};
+  $('#topTitle').textContent=titles[S.view];
+  if(S.view==='plan')renderPlan();
+  else if(S.view==='rec')renderRec();
+  else renderCust();
+}
+function syncNav(){
+  $('#navPlan').classList.toggle('on',S.view==='plan');
+  $('#navRec').classList.toggle('on',S.view==='rec');
+  $('#navCust').classList.toggle('on',S.view==='cust');
+}
+function go(v){S.view=v;closeModal();closeDrawer();render()}
+
+/* ---------------- 弹窗：回访计划 ---------------- */
+function segHtml(name,opts,cur){
+  return '<div class="seg-r">'+opts.map(function(o){
+    return '<label class="'+(o[0]===cur?'on':'')+'"><input type="radio" name="'+name+'" value="'+o[0]+'"'+(o[0]===cur?' checked':'')+'><span>'+o[1]+'</span></label>';
+  }).join('')+'</div>';
+}
+function wireSeg(name,root){
+  root.querySelectorAll('input[name="'+name+'"]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      root.querySelectorAll('input[name="'+name+'"]').forEach(function(x){x.closest('label').classList.toggle('on',x.checked)});
+    });
+  });
+}
+function planModal(editId){
+  var p=editId?planById(editId):null;
+  var c=p?custById(p.cid):null;
+  var custField=p?
+    '<div class="field"><label class="f-lb"><span class="f-req">*</span>客户名称</label><input class="ipt" value="'+esc(c?c.name:'')+'" disabled></div>':
+    '<div class="field" id="fPlCust"><label class="f-lb"><span class="f-req">*</span>客户名称</label>'+comboHtml('plCust','输入客户名称搜索选择')+'<div class="f-err">请选择已有客户</div></div>';
+  openModal('<div class="modal md"><div class="m-t">'+(p?'编辑回访计划':'新建回访计划')+'<button class="m-x" data-act="modal-close">×</button></div>'+
+    '<div class="m-body">'+
+    custField+
+    '<div class="field" id="fPlDate"><label class="f-lb"><span class="f-req">*</span>计划回访日期</label><input class="ipt" type="date" id="plDate" value="'+(p?p.date:'')+'"><div class="f-err">新建计划日期不能早于当天</div></div>'+
+    '<div class="field"><label class="f-lb">回访事项</label><textarea class="ipt" id="plPu" maxlength="120" placeholder="说明此次回访的主要事项（选填）">'+esc(p?p.purpose:'')+'</textarea></div>'+
+    '</div>'+
+    '<div class="m-btns"><button class="btn btn-ghost" data-act="modal-close">取消</button><button class="btn btn-pri" id="plSave">保存</button></div></div>');
+  if(!p)wireCombo('plCust');
+  $('#plSave').onclick=function(){
+    var cid=p?p.cid:null;
+    if(!p){
+      cid=$('#plCust').dataset.cid;
+      if(!cid){$('#fPlCust').classList.add('inv');return}
+    }
+    $('#fPlCust')&&$('#fPlCust').classList.remove('inv');
+    var date=$('#plDate').value;
+    if(!date||(!p&&date<todayISO())){$('#fPlDate').classList.add('inv');return}
+    $('#fPlDate').classList.remove('inv');
+    var pu=$('#plPu').value.trim();
+    if(p){
+      p.date=date;p.purpose=pu; /* 编辑允许保留原日期；改至当天或未来自动恢复待回访（派生状态） */
+      toast('回访计划已保存');
+    }else{
+      DB.plans.push({id:uid(),cid:cid,date:date,purpose:pu,status:'pending',recordId:null});
+      toast('回访计划已创建');
+    }
+    persist();closeModal();render();
+  };
+}
+function planDetailDrawer(id){
+  var p=planById(id);if(!p)return;
+  var c=custById(p.cid),st=statusOf(p);
+  var rs=DB.records.filter(function(r){return r.pid===p.id}).sort(function(a,b){return a.date<b.date?1:-1});
+  var recHtml=rs.length?rs.map(function(r){
+    return '<div class="tl-item"><div class="tl-time">'+esc(r.date)+' · '+METHOD[r.method]+' · '+RESULT[r.result]+'</div>'+
+      '<div class="tl-txt">'+esc(r.content)+'</div></div>';
+  }).join(''):'<div class="tl-empty">暂无回访记录</div>';
+  openDrawer('<div class="drawer">'+
+    '<div class="d-h"><div class="dt"><span class="nm">'+esc(c?c.name:'—')+'</span>'+stTagHtml(st)+'</div>'+
+      '<button class="m-x" data-act="drawer-close">×</button></div>'+
+    '<div class="d-b">'+
+      '<div class="d-sec" style="margin-bottom:4px">基本信息</div>'+
+      dRow('联系方式',(c&&c.phone)?esc(c.phone):'—')+
+      dRow('计划回访日期',esc(p.date))+
+      dRow('回访事项',p.purpose?esc(p.purpose):'—')+
+      '<div class="d-sec" style="margin:22px 0 12px">回访记录<span class="cnt">共'+rs.length+'条</span></div>'+
+      '<div class="tl">'+recHtml+'</div>'+
+    '</div></div>');
+}
+function cancelPlan(id){
+  var p=planById(id);
+  if(!p||p.status!=='pending')return;
+  confirmDlg('取消回访计划','取消后该计划不再进入待回访统计，确定取消？','确认取消','btn-pri',function(){
+    p.status='cancelled';persist();render();toast('回访计划已取消');
+  },'返回');
+}
+
+/* ---------------- 弹窗：登记回访 ---------------- */
+function registerModal(pid){
+  var plan=pid?planById(pid):null;
+  var lockCust=!!plan;
+  var cid=plan?plan.cid:'';
+  var custField=lockCust?
+    '<div class="field"><label class="f-lb"><span class="f-req">*</span>客户名称</label><input class="ipt" value="'+esc((custById(cid)||{}).name||'')+'" disabled></div>':
+    '<div class="field" id="fRgCust"><label class="f-lb"><span class="f-req">*</span>客户名称</label>'+comboHtml('rgCust','输入客户名称搜索选择')+'<div class="f-err">请选择已有客户</div></div>';
+  var planField;
+  if(lockCust){
+    planField='<div class="field"><label class="f-lb">关联回访计划</label><input class="ipt" value="'+esc(plan.purpose||'未填写事项')+'" disabled></div>';
+  }else{
+    planField='<div class="field" id="rgPlanWrap" style="display:none"><label class="f-lb">关联回访计划（选填）</label><select class="ipt" id="rgPlan"></select></div>';
+  }
+  openModal('<div class="modal md"><div class="m-t">登记回访<button class="m-x" data-act="modal-close">×</button></div>'+
+    '<div class="m-body">'+
+    custField+planField+
+    '<div class="field" id="fRgDate"><label class="f-lb"><span class="f-req">*</span>回访日期</label><input class="ipt" type="date" id="rgDate" value="'+todayISO()+'"><div class="f-err">回访日期不能晚于当天</div></div>'+
+    '<div class="field"><label class="f-lb"><span class="f-req">*</span>回访方式</label>'+segHtml('rgm',[['call','电话'],['wechat','微信'],['visit','走访'],['other','其他']],plan?'call':'call')+'</div>'+
+    '<div class="field"><label class="f-lb"><span class="f-req">*</span>回访结果</label>'+segHtml('rgr',[['ok','已沟通'],['miss','未联系上'],['other','其他']],'ok')+'</div>'+
+    '<div class="field" id="fRgTxt"><label class="f-lb"><span class="f-req">*</span>回访内容</label><textarea class="ipt" id="rgTxt" maxlength="300" placeholder="记录本次沟通内容、客户反馈及后续事项"></textarea><div class="f-err">请填写回访内容</div></div>'+
+    '<div class="field" id="fNext"><label class="f-lb">下次回访日期</label><input class="ipt" type="date" id="nextDate" placeholder=""><div class="f-err">下次回访日期不能早于当天</div></div>'+
+    '</div>'+
+    '<div class="m-btns"><button class="btn btn-ghost" data-act="modal-close">取消</button><button class="btn btn-pri" id="rgSave">保存</button></div></div>');
+  wireSeg('rgm',$('#modalRoot'));wireSeg('rgr',$('#modalRoot'));
+  if(!lockCust){
+    wireCombo('rgCust');
+    $('#rgCust')._onpick=function(scid){refreshPlanOptions(scid)};
+  }
+  $('#rgTxt').addEventListener('input',function(){$('#fRgTxt').classList.remove('inv')});
+  $('#rgSave').onclick=function(){
+    var useCid=lockCust?cid:$('#rgCust').dataset.cid;
+    if(!lockCust&&!useCid){$('#fRgCust').classList.add('inv');return}
+    var usePid=lockCust?plan.id:($('#rgPlanWrap').style.display==='block'?($('#rgPlan').value||''):(''));
+    var date=$('#rgDate').value;
+    if(!date||date>todayISO()){$('#fRgDate').classList.add('inv');return}
+    $('#fRgDate').classList.remove('inv');
+    var txt=$('#rgTxt').value.trim();
+    if(!txt){$('#fRgTxt').classList.add('inv');return}
+    var method=(document.querySelector('input[name="rgm"]:checked')||{value:'call'}).value;
+    var result=(document.querySelector('input[name="rgr"]:checked')||{value:'ok'}).value;
+    var nd=$('#nextDate').value;
+    if(nd&&nd<todayISO()){$('#fNext').classList.add('inv');return}
+    /* 保存 */
+    var rec={id:uid(),cid:useCid,pid:usePid||null,date:date,method:method,result:result,content:txt,nextDate:nd||''};
+    DB.records.unshift(rec);
+    if(usePid){
+      var lp=planById(usePid);
+      if(lp&&lp.status==='pending'){lp.status='done';lp.recordId=rec.id} /* 未联系上仍视为已执行 */
+    }
+    if(nd){
+      DB.plans.push({id:uid(),cid:useCid,date:nd,purpose:'后续回访',status:'pending',recordId:null});
+    }
+    persist();closeModal();render();
+    toast('回访记录已保存');
+  };
+  function refreshPlanOptions(scid){
+    var wrap=$('#rgPlanWrap'),sel=$('#rgPlan');
+    var ps=scid?openPlansOfCust(scid):[];
+    if(ps.length){
+      sel.innerHTML='<option value="">不关联计划</option>'+ps.map(function(p){
+        return '<option value="'+p.id+'">'+esc(p.date)+' '+esc(p.purpose||'未填写事项')+'</option>';
+      }).join('');
+      wrap.style.display='block';
+    }else{
+      wrap.style.display='none';
+      sel.innerHTML='';
+    }
+  }
+}
+
+/* ---------------- 弹窗：回访记录查看 ---------------- */
+function recViewDrawer(id){
+  var r=recById(id);if(!r)return;
+  var c=custById(r.cid);
+  var p=r.pid?planById(r.pid):null;
+  openDrawer('<div class="drawer">'+
+    '<div class="d-h"><div class="dt"><span class="nm">'+esc(c?c.name:'—')+'</span></div>'+
+      '<button class="m-x" data-act="drawer-close">×</button></div>'+
+    '<div class="d-b">'+
+      '<div class="d-sec" style="margin-bottom:4px">基本信息</div>'+
+      dRow('联系方式',(c&&c.phone)?esc(c.phone):'—')+
+      dRow('回访日期',esc(r.date))+
+      dRow('回访方式',METHOD[r.method])+
+      dRow('回访结果',RESULT[r.result])+
+      dRow('下次回访日期',r.nextDate?esc(r.nextDate):'—')+
+      dRow('关联回访计划',p?esc(p.date)+' '+esc(p.purpose||'未填写事项'):'—')+
+      '<div class="d-sec" style="margin:22px 0 12px">回访内容</div>'+
+      '<div class="d-content">'+esc(r.content)+'</div>'+
+    '</div></div>');
+}
+
+/* ---------------- 弹窗：客户 ---------------- */
+function customerModal(editId){
+  var c=editId?custById(editId):null;
+  var ty=c?c.type:'per';
+  openModal('<div class="modal md"><div class="m-t">'+(c?'编辑客户':'新增客户')+'<button class="m-x" data-act="modal-close">×</button></div>'+
+    '<div class="m-body">'+
+    '<div class="field"><label class="f-lb"><span class="f-req">*</span>客户类型</label>'+segHtml('cty',[['per','个人客户'],['ent','企业客户'],['ind','个体工商户']],ty)+'</div>'+
+    '<div class="field" id="fCuName"><label class="f-lb"><span class="f-req">*</span>客户名称</label><input class="ipt" id="cuName" maxlength="40" placeholder="个人姓名、企业或个体工商户名称" value="'+esc(c?c.name:'')+'"><div class="f-err">请输入客户名称</div></div>'+
+    '<div class="field" id="fCuContact" style="display:'+(ty==='per'?'none':'block')+'"><label class="f-lb">联系人</label><input class="ipt" id="cuContact" maxlength="20" placeholder="客户对接人（选填）" value="'+esc(c?c.contact:'')+'"></div>'+
+    '<div class="field"><label class="f-lb">联系方式</label><input class="ipt" id="cuPhone" type="tel" maxlength="20" placeholder="客户联系电话（选填）" value="'+esc(c?c.phone:'')+'"></div>'+
+    '</div>'+
+    '<div class="m-btns"><button class="btn btn-ghost" data-act="modal-close">取消</button><button class="btn btn-pri" id="cuSave">保存</button></div></div>');
+  wireSeg('cty',$('#modalRoot'));
+  $('#modalRoot').querySelectorAll('input[name="cty"]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var v=(document.querySelector('input[name="cty"]:checked')||{value:'per'}).value;
+      $('#fCuContact').style.display=v==='per'?'none':'block';
+    });
+  });
+  $('#cuName').focus();
+  $('#cuSave').onclick=function(){
+    var name=$('#cuName').value.trim();
+    if(!name){$('#fCuName').classList.add('inv');return}
+    var type=(document.querySelector('input[name="cty"]:checked')||{value:'per'}).value;
+    var contact=$('#cuContact').value.trim();
+    if(type==='per')contact='';
+    if(c){c.name=name;c.type=type;c.contact=contact;c.phone=$('#cuPhone').value.trim();toast('客户信息已保存')}
+    else{DB.customers.push({id:uid(),name:name,type:type,contact:contact,phone:$('#cuPhone').value.trim(),note:'',createdAt:Date.now()});toast('客户已添加')}
+    persist();closeModal();render();
+  };
+}
+function tryDelCust(id){
+  var c=custById(id);if(!c)return;
+  if(custHasBusiness(id)){toast('该客户已关联回访计划或回访记录，无法删除');return}
+  confirmDlg('删除客户','删除后客户信息将一并清除，不可恢复。确定删除该客户？','删除','btn-dgr',function(){
+    DB.customers=DB.customers.filter(function(x){return x.id!==id});
+    persist();render();toast('客户已删除');
+  });
+}
+
+/* ---------------- 事件 ---------------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el)return;
+  var act=el.getAttribute('data-act'),id=el.getAttribute('data-id');
+  switch(act){
+    case 'go-plan':go('plan');break;
+    case 'go-rec':go('rec');break;
+    case 'go-cust':go('cust');break;
+    case 'pg':S.pg[el.getAttribute('data-k')]=+el.getAttribute('data-p');render();break;
+    /* 计划查询 */
+    case 'pf-go':S.pf.q=$('#pfq').value;S.pf.st=$('#pfs').value;S.pf.d1=$('#pfd1').value;S.pf.d2=$('#pfd2').value;S.pg.plan=1;renderPlan();break;
+    case 'pf-reset':S.pf={q:'',st:'all',d1:'',d2:''};S.pg.plan=1;render();break;
+    case 'new-plan':planModal(null);break;
+    case 'view-plan':planDetailDrawer(id);break;
+    case 'view-detail':planDetailDrawer(id);break;
+    case 'edit-plan':planModal(id);break;
+    case 'cancel-plan':cancelPlan(id);break;
+    case 'reg-open':registerModal(el.getAttribute('data-plan'));break;
+    case 'reg-direct':registerModal(null);break;
+    /* 记录查询 */
+    case 'rf-go':S.rf.q=$('#rfq').value;S.rf.d1=$('#rfd1').value;S.rf.d2=$('#rfd2').value;S.pg.rec=1;renderRec();break;
+    case 'rf-reset':S.rf={q:'',d1:'',d2:''};S.pg.rec=1;render();break;
+    case 'view-rec':recViewDrawer(el.getAttribute('data-rec'));break;
+    /* 客户 */
+    case 'cf-go':S.cf.q=$('#cfq').value;S.cf.ty=$('#cft').value;S.pg.cust=1;renderCust();break;
+    case 'cf-reset':S.cf={q:'',ty:'all'};S.pg.cust=1;render();break;
+    case 'add-cust':customerModal(null);break;
+    case 'edit-cust':customerModal(id);break;
+    case 'del-cust':tryDelCust(id);break;
+    case 'modal-close':closeModal();break;
+    case 'drawer-close':closeDrawer();break;
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeDrawer()}});
+
+/* ---------------- 启动 ---------------- */
+DB=load();
+render();
+
+/* 探针接口 */
+window.__tl={go:go,stats:stats,statusOf:statusOf,
+  DB:function(){return DB},S:function(){return S},
+  registerModal:registerModal,planModal:planModal,customerModal:customerModal,
+  planDetailDrawer:planDetailDrawer,recViewDrawer:recViewDrawer,
+  openDrawer:openDrawer,closeDrawer:closeDrawer,
+  custHasBusiness:custHasBusiness,openPlansOfCust:openPlansOfCust};
+})();
+</script>
+</body>
+</html>

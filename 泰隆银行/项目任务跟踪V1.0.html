@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人项目任务看板</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pri:#FA6B4B;--pri-d:#E8523D;--pri-l:#FFEFE9;--pri-l2:#FFF6F2;
+  --bg:#F7F8FA;--tx:#3D3D3D;--tx2:#667085;--tx3:#9B9B9B;
+  --bd:#E8E8E8;--bd2:#DCDCDC;
+  --or:#F59E0B;--or-bg:#FFF7E6;
+  --rd:#EF4444;--rd-bg:#FEF1F1;
+  --gn:#16A34A;--gn-bg:#EAF7F0;
+}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+a{text-decoration:none;color:inherit}
+svg{flex:none}
+
+/* ===== 布局骨架 ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:30}
+.tb-l{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(90deg,#FF8055 0%,#FA5B5F 100%);display:flex;align-items:center;justify-content:center}
+.tb-name{font-size:15px;font-weight:600}
+.tb-r{display:flex;align-items:center;gap:14px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:default}
+.sidebar{position:fixed;left:0;top:56px;bottom:0;width:200px;background:#fff;border-right:1px solid var(--bd);padding:10px;z-index:20}
+.nav-it{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:8px;color:var(--tx2);font-size:14px;cursor:pointer;margin-bottom:2px}
+.nav-it:hover{background:#FAFAFA;color:var(--tx)}
+.nav-it.on{background:var(--pri-l2);color:var(--pri);font-weight:600}
+.main{margin:56px 0 0 200px;min-height:calc(100vh - 56px);padding:20px 28px 48px}
+
+/* ===== 通用组件 ===== */
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;padding:0 14px;height:34px;font-size:13px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-d)}
+.btn-ghost{background:#fff;border:1px solid var(--pri);color:var(--pri)}
+.btn-ghost:hover{background:var(--pri-l2)}
+.btn-plain{background:#fff;border:1px solid var(--bd);color:var(--tx2)}
+.btn-plain:hover{border-color:var(--bd2);color:var(--tx)}
+.btn-dgr{background:#fff;border:1px solid #F3C6C6;color:var(--rd)}
+.btn-dgr:hover{background:var(--rd-bg);border-color:var(--rd)}
+.btn-red{background:var(--rd);color:#fff}
+.btn-red:hover{background:#DC2626}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:7px}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;flex:none}
+.st-todo{background:#F0F0F0;color:var(--tx2)}
+.st-doing{background:var(--pri-l);color:var(--pri)}
+.st-done{background:var(--gn-bg);color:var(--gn)}
+
+.pdot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.p-high{background:var(--rd)}
+.p-mid{background:var(--or)}
+.p-low{background:#A0A0A0}
+.pri-tx{font-size:13px;color:var(--tx2)}
+.due{font-size:12px;display:inline-block;flex:none;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.due-over{color:var(--rd);background:var(--rd-bg)}
+.due-soon{color:var(--or);background:var(--or-bg)}
+.due-ok{color:var(--tx2)}
+.due-done{color:var(--tx3);background:none;padding:0}
+
+.ipt{height:32px;border:1px solid var(--bd);border-radius:8px;padding:0 10px;font-size:13px;background:#fff;color:var(--tx);outline:none;min-width:0}
+.ipt:focus{border-color:var(--pri)}
+select.ipt{padding-right:6px;cursor:pointer}
+textarea.ipt{height:72px;padding:8px 10px;resize:none;line-height:1.6}
+.ipt.err{border-color:var(--rd)}
+.ipt-search{width:200px}
+.ipt-date{width:150px}
+.empty{text-align:center;color:var(--tx3);font-size:13px;padding:36px 0}
+.crumb{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2);margin-bottom:12px}
+.crumb a{cursor:pointer}
+.crumb a:hover{color:var(--pri)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.oprow{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px}
+.lnk{color:var(--pri);cursor:pointer;background:none;border:none;padding:0;font-size:13px}
+.lnk:hover{text-decoration:underline}
+.lnk-x{color:var(--rd)}
+.lnk+.lnk{margin-left:12px}
+
+/* ===== 统计卡 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 18px}
+.stat-num{font-size:26px;font-weight:600;color:var(--pri);line-height:1.2}
+.stat-num.warn{color:var(--or)}
+.stat-num.bad{color:var(--rd)}
+.stat-label{font-size:12px;color:var(--tx2);margin-top:3px}
+
+/* ===== 项目卡片 ===== */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.pcard{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.pcard:hover{border-color:var(--bd2);box-shadow:0 2px 10px rgba(0,0,0,.07);transform:translateY(-1px)}
+.pc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-meta{font-size:12px;color:var(--tx2);margin-top:8px}
+
+
+/* ===== 项目详情 ===== */
+.pd-hd{padding:16px 20px}
+.pd-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pd-name{font-size:16px;font-weight:600;line-height:1.5;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.pd-name .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-acts{display:flex;gap:8px;flex:none}
+.pd-desc{font-size:13px;color:var(--tx2);margin-top:8px;line-height:1.6}
+.pd-meta{display:flex;align-items:center;gap:28px;margin-top:12px;font-size:13px;flex-wrap:wrap}
+.pd-meta .k{color:var(--tx2);flex:none}
+.pd-meta .v{line-height:1.5;word-break:break-all;display:inline-flex;align-items:center;gap:10px}
+.pd-done-num{font-size:18px;font-weight:600;color:var(--pri);line-height:1}
+.pd-rate{color:var(--tx2);font-size:13px}
+.pd-work{padding:0 20px 18px;margin-top:16px}
+.pd-work .tabs-row{margin-bottom:12px}
+.pd-work .qrow{margin-bottom:12px}
+.pd-meta{font-size:12px;color:var(--tx2);margin-top:8px}
+.pd-prog{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.pd-rate{font-size:14px;font-weight:600;color:var(--pri);flex:none}
+.pd-nums{font-size:12px;color:var(--tx2);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pd-nums .bad{color:var(--rd)}
+.tabs-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.tabs{display:flex;gap:2px}
+.tab{padding:8px 16px;font-size:13px;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent}
+.tab.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+
+/* ===== 看板 ===== */
+.board-wrap{overflow-x:auto}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;min-width:880px}
+.kcol{background:#F5F6F8;border-radius:10px;padding:10px;min-height:360px;display:flex;flex-direction:column;transition:.15s}
+.kcol.over{border-color:var(--pri);background:var(--pri-l2)}
+.kcol-hd{display:flex;align-items:center;gap:7px;padding:6px 8px 12px;font-size:13px;font-weight:600}
+.kcol-hd .kd{width:8px;height:8px;border-radius:50%;flex:none}
+.kd-todo{background:#C2C7CF}
+.kd-doing{background:var(--pri)}
+.kd-done{background:var(--gn)}
+.kcol-hd b{color:var(--tx2);font-weight:500;background:#F2F3F5;border-radius:9px;padding:1px 8px;font-size:12px;line-height:18px}
+.kcard{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;border:1px solid var(--bd);transition:.15s}
+.kcard:hover{border-color:var(--pri);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.kcard:active{cursor:grabbing}
+.kc-name{font-size:13px;font-weight:600;line-height:1.45;word-break:break-all}
+.kc-row{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--tx2);flex-wrap:wrap}
+.kc-foot{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--tx3);align-items:center}
+.kc-foot span{display:inline-flex;align-items:center;gap:4px}
+.kcol-empty{text-align:center;color:var(--tx3);font-size:12px;padding:26px 8px}
+
+/* ===== 表格 ===== */
+.tbl-wrap{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;min-width:860px}
+.tbl th{font-size:12px;color:var(--tx2);text-align:left;font-weight:500;padding:10px 12px;background:#FAFAFB;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid #F0F0F0;font-size:13px;vertical-align:middle;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#FAFAFB}
+.tname{cursor:pointer;font-weight:500;color:var(--tx)}
+.tname:hover{color:var(--pri)}
+.tname.done{color:var(--tx3);font-weight:400}
+.pname-lnk{color:var(--tx2);cursor:pointer}
+.pname-lnk:hover{color:var(--pri)}
+.op-cell{white-space:nowrap}
+
+/* ===== 弹窗 ===== */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:480px;max-width:calc(100vw - 40px);background:#fff;border-radius:12px;z-index:41;max-height:88vh;display:flex;flex-direction:column}
+.m-hd{padding:15px 20px;font-size:15px;font-weight:600;border-bottom:1px solid #F0F0F0;display:flex;justify-content:space-between;align-items:center;flex:none}
+.m-x{cursor:pointer;color:var(--tx3);font-size:18px;line-height:1;padding:2px}
+.m-x:hover{color:var(--tx)}
+.m-bd{padding:16px 20px;overflow:auto}
+.m-ft{padding:12px 20px;border-top:1px solid #F0F0F0;display:flex;justify-content:flex-end;gap:8px;flex:none}
+.f-item{margin-bottom:14px}
+.f-item:last-child{margin-bottom:0}
+.f-label{font-size:13px;margin-bottom:6px;display:block}
+.req{color:var(--rd);margin-right:4px}
+.f-input{width:100%}
+.f-tip{font-size:12px;color:var(--rd);margin-top:5px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchip{display:inline-flex;align-items:center;gap:6px;background:#F5F5F5;border-radius:6px;padding:4px 8px;font-size:12px;color:var(--tx2);max-width:100%}
+.fchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fchip .x{cursor:pointer;color:var(--tx3)}
+.fchip .x:hover{color:var(--rd)}
+.confirm-p{font-size:13px;line-height:1.7;color:var(--tx)}
+
+/* ===== 抽屉 ===== */
+.dw-mask{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.18);z-index:34}
+.drawer{position:fixed;right:0;top:56px;bottom:0;width:440px;max-width:92vw;background:#fff;border-left:1px solid var(--bd);z-index:35;display:flex;flex-direction:column;box-shadow:-4px 0 16px rgba(0,0,0,.06)}
+.dw-hd{padding:14px 18px;border-bottom:1px solid #F0F0F0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:none}
+.dw-title{font-size:15px;font-weight:600;line-height:1.5;word-break:break-all;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dw-bd{flex:1;overflow:auto;padding:16px 18px}
+.dw-ft{padding:12px 18px;border-top:1px solid #F0F0F0;display:flex;justify-content:flex-end;gap:8px;flex:none;background:#fff}
+.dw-sec{margin-bottom:20px}
+.dw-sec:last-child{margin-bottom:0}
+.sec-t{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sec-t .cnt{color:var(--tx3);font-weight:400}
+.kv{display:grid;grid-template-columns:84px 1fr;row-gap:9px;font-size:13px;align-items:start}
+.kv .k{color:var(--tx2)}
+.kv .v{line-height:1.55;word-break:break-all}
+.f-list{display:flex;flex-direction:column;gap:6px}
+.f-row{display:flex;align-items:center;gap:8px;background:#FAFAFA;border:1px solid #F0F0F0;border-radius:8px;padding:7px 10px;font-size:12px}
+.f-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+.f-row .meta{color:var(--tx3);flex:none}
+.f-row .x{cursor:pointer;color:var(--tx3);flex:none;padding:0 2px}
+.f-row .x:hover{color:var(--rd)}
+.ext-chip{background:#EFEFEF;border-radius:4px;padding:1px 5px;font-size:11px;color:var(--tx2);flex:none}
+.tl{position:relative;padding-left:30px}
+.tl:before{content:'';position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:#F0F0F0}
+.tl-it{position:relative;padding-bottom:14px}
+.tl-it:last-child{padding-bottom:0}
+.tl-no{position:absolute;left:-30px;top:0;width:20px;height:20px;border-radius:50%;background:var(--pri-l);color:var(--pri);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.tl-time{font-size:12px;color:var(--tx3)}
+.tl-ct{font-size:13px;line-height:1.6;margin-top:3px;white-space:pre-wrap;word-break:break-all}
+.tl-files{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.follow-add{margin-top:12px}
+.fb{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--pri);cursor:pointer}
+.fb:hover{text-decoration:underline}
+.follow-box{background:#FAFAFA;border:1px solid #F0F0F0;border-radius:8px;padding:10px;margin-top:12px}
+.follow-box textarea{width:100%}
+.follow-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;align-items:center}
+
+/* ===== V2.1 跟进展示 ===== */
+.kc-lab{color:var(--tx3);flex:none}
+.kc-note{font-size:12px;flex:none}
+.od-tx{color:var(--rd)}
+.wn-tx{color:var(--or)}
+.ok-tx{color:var(--tx3)}
+.cell-note{font-size:12px;margin-top:2px}
+.cell-dim{color:var(--tx3)}
+.pc-od{margin-top:10px;padding-top:10px;border-top:1px solid #F0F0F0;font-size:12px;color:#A0A0A0}
+.pc-od.hot{color:var(--rd);font-weight:500}
+.pc-over-tx{color:var(--rd);font-size:12px}
+.qtabs{margin-bottom:12px}
+.qtab{padding:6px 2px;margin-right:20px;font-size:13px;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent;display:inline-block}
+.qtab.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+.tl-nf{font-size:12px;color:var(--tx3);margin-top:3px}
+.follow-date{margin-top:8px}
+.follow-date .f-label{margin-bottom:4px}
+.pop-menu{position:fixed;background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:124px;padding:4px;z-index:50}
+.pop-it{padding:8px 12px;font-size:13px;border-radius:6px;cursor:pointer;color:var(--tx)}
+.pop-it:hover{background:#F5F5F5}
+.pop-it.danger{color:var(--rd)}
+.dw-acts{display:flex;align-items:center;gap:10px;flex:none}
+.mask2{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:42}
+.c-modal{z-index:43}
+
+/* ===== Toast ===== */
+#toastBox{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#fff;border:1px solid var(--bd);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:8px;padding:9px 16px;font-size:13px;color:var(--tx);display:flex;align-items:center;gap:8px;animation:tIn .2s}
+.toast i{width:7px;height:7px;border-radius:50%;flex:none}
+.toast.ok i{background:var(--gn)}
+.toast.warn i{background:var(--or)}
+.toast.err i{background:var(--rd)}
+@keyframes tIn{from{opacity:0;transform:translateY(-8px)}}
+
+.wm{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media (max-width:1100px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sidebar{width:64px;padding:10px 8px}
+  .nav-it span{display:none}
+  .nav-it{justify-content:center;padding:0}
+  .main{margin-left:64px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-l">
+    <div class="logo"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="4" height="14" rx="1.2" fill="#fff" opacity=".9"/><rect x="7" y="2" width="4" height="9" rx="1.2" fill="#fff" opacity=".7"/><rect x="12" y="2" width="4" height="12" rx="1.2" fill="#fff" opacity=".5"/></svg></div>
+    <div class="tb-name">个人项目任务看板</div>
+  </div>
+  <div class="tb-r">
+    <button class="btn btn-ghost btn-sm" onclick="goMobile()"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="1" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="10.6" r=".9" fill="currentColor"/></svg>移动端</button>
+    <div class="avatar" title="张敏">张</div>
+  </div>
+</header>
+<aside class="sidebar">
+  <nav>
+    <div class="nav-it" id="nav-home" onclick="go('home')"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="8.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="1.5" y="8.5" width="5" height="5" rx="1.2"/><rect x="8.5" y="8.5" width="5" height="5" rx="1.2"/></svg><span>项目总览</span></div>
+    <div class="nav-it" id="nav-my" onclick="go('my')"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 3.5h3M1.5 7.5h3M1.5 11.5h3"/><rect x="6.5" y="2.5" width="7" height="2.6" rx="1"/><rect x="6.5" y="6.5" width="7" height="2.6" rx="1"/><rect x="6.5" y="10.5" width="7" height="2.6" rx="1"/></svg><span>我的任务</span></div>
+  </nav>
+</aside>
+<main class="main" id="app"></main>
+<div id="modalRoot"></div>
+<div id="confirmRoot"></div>
+<div id="drawerRoot"></div>
+<div id="toastBox"></div>
+<script>
+/* ===== 工具 ===== */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad2(n){return n<10?'0'+n:''+n}
+function fmtD(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function dOff(off){var d=new Date();d.setDate(d.getDate()+off);return fmtD(d)}
+function today(){return dOff(0)}
+function monthStart(){var d=new Date();return fmtD(new Date(d.getFullYear(),d.getMonth(),1))}
+function monthEnd(){var d=new Date();return fmtD(new Date(d.getFullYear(),d.getMonth()+1,0))}
+function diffDays(a,b){return Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000)}
+function nowISO(){return new Date().toISOString()}
+function fmtTime(iso){if(!iso)return '—';var d=new Date(iso);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function fmtSize(n){if(n>=1048576)return (n/1048576).toFixed(1)+' MB';if(n>=1024)return Math.round(n/1024)+' KB';return n+' B'}
+function extOf(name){var m=/\.([a-zA-Z0-9]+)$/.exec(name||'');return m?m[1].toUpperCase():'FILE'}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null}
+
+/* ===== 数据层 ===== */
+var LS_KEY='pms_pc_v21';
+var DB=null;
+function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(DB))}catch(e){}}
+function load(){
+  try{var raw=localStorage.getItem(LS_KEY);if(raw){DB=JSON.parse(raw);return}}catch(e){}
+  DB=seed();persist();
+}
+function seed(){
+  var now=Date.now();
+  function iso(hAgo){return new Date(now-hAgo*3600000).toISOString()}
+  var P=[
+    {id:'p1',name:'商圈客户走访',desc:'走访辖区重点商圈商户,摸排经营状况与融资需求',planStart:dOff(-6),planEnd:dOff(9),status:'doing',doneAt:null,createdAt:iso(200)},
+    {id:'p2',name:'存量客户维护',desc:'对名下存量客户分层维护,跟进到期续贷与新需求',planStart:dOff(-10),planEnd:dOff(15),status:'doing',doneAt:null,createdAt:iso(300)},
+    {id:'p3',name:'旺季营销工作计划',desc:'制定旺季营销活动方案并落实各项准备工作',planStart:dOff(-3),planEnd:dOff(-2),status:'doing',doneAt:null,createdAt:iso(100)},
+    {id:'p4',name:'支行内部培训准备',desc:'组织条线业务培训的前期准备与实施',planStart:dOff(-20),planEnd:dOff(-5),status:'done',doneAt:iso(96),createdAt:iso(500)},
+    {id:'p5',name:'本月个人重点工作',desc:'本月个人重点工作的统筹与推进',planStart:monthStart(),planEnd:monthEnd(),status:'doing',doneAt:null,createdAt:iso(30)},
+    {id:'p6',name:'支行季度工作总结',desc:'统筹本季度工作总结的编写与评审安排',planStart:dOff(-1),planEnd:dOff(12),status:'doing',doneAt:null,createdAt:iso(15)}
+  ];
+  function T(id,pid,name,st,pri,due,desc,hAgo,doneH,nf){return{id:id,projectId:pid,name:name,desc:desc,status:st,priority:pri,due:due,doneAt:doneH!=null?iso(doneH):null,createdAt:iso(hAgo),lastFollowAt:null,nextFollow:nf||null}}
+  var TS=[
+    T('t1','p1','整理目标商户名单','done','high',dOff(-4),'从商户台账导出并筛选目标商户,确认走访优先级',150,72,null),
+    T('t2','p1','制定客户走访路线','doing','high',dOff(1),'按商圈动线规划走访顺序,控制单户走访时长',120,null,dOff(0)),
+    T('t3','p1','走访第一商圈重点商户','todo','mid',dOff(3),'重点走访餐饮与零售商户,记录经营与融资需求',110,null,dOff(1)),
+    T('t4','p1','走访第二商圈重点商户','todo','mid',dOff(5),'覆盖批发类商户,同步宣传旺季收单活动',100,null,null),
+    T('t5','p1','汇总走访情况形成报告','todo','low',dOff(7),'汇总走访记录,输出商圈走访小结',90,null,null),
+    T('t6','p1','整理客户反馈问题清单','todo','high',dOff(-2),'分类整理走访中收集的问题并标注跟进优先级',80,null,null),
+    T('t7','p2','梳理存量客户分层清单','done','mid',dOff(-6),'按存款、贷款、代发等维度完成客户分层',200,130,null),
+    T('t8','p2','跟进意向客户贷款需求','doing','high',dOff(-1),'重点跟进3户意向客户,推进贷款需求落地',60,null,dOff(-2)),
+    T('t9','p2','电话回访沉睡客户','todo','mid',dOff(2),'回访近一年无交易记录客户,激活业务往来',50,null,dOff(-1)),
+    T('t10','p2','更新客户信息台账','todo','low',dOff(10),'补录客户联系方式与经营信息变更',40,null,null),
+    T('t11','p2','识别潜在升级客户','todo','mid',dOff(14),'从基础客户中筛选可升级为目标客户的名单',30,null,null),
+    T('t12','p3','准备营销活动材料','doing','high',dOff(1),'准备活动海报、折页与礼品清单',96,null,dOff(0)),
+    T('t13','p3','制定旺季营销活动方案','todo','high',dOff(3),'明确活动主题、客群、话术与考核口径',84,null,null),
+    T('t14','p3','对接宣传物料印制','todo','mid',dOff(4),'确认物料数量、尺寸与交付时间',70,null,null),
+    T('t15','p3','预约活动场地与设备','todo','low',dOff(6),'预约商圈广场场地并确认电源与桌椅',60,null,null),
+    T('t16','p3','编制活动费用预算','todo','mid',dOff(-1),'编制物料、礼品及场地费用预算表',50,null,null),
+    T('t17','p4','完成业务条线培训','done','high',dOff(-5),'组织条线同事完成集中培训与答疑',160,120,null),
+    T('t18','p4','准备培训课件与案例','done','mid',dOff(-9),'编写课件并补充典型业务案例',220,200,null),
+    T('t19','p4','组织培训报名与签到','done','low',dOff(-7),'统计参训人员并安排现场签到',190,170,null),
+    T('t20','p4','收集培训反馈并归档','done','mid',dOff(-4),'回收培训反馈表并归档培训材料',130,100,null),
+    T('t21','p5','提交月度工作总结','todo','high',dOff(2),'按条线要求提交本月个人工作总结',70,null,null),
+    T('t22','p5','完成周度工作复盘','doing','mid',dOff(0),'复盘本周重点工作进展与存在问题',50,null,dOff(1)),
+    T('t23','p5','整理工作文档归档','todo','low',dOff(8),'整理本月过程文档并统一归档',30,null,null),
+    T('t24','p6','收集季度总结素材','todo','mid',dOff(5),'收集各条线季度数据与亮点案例',15,null,null),
+    T('t25','p6','起草季度总结初稿','todo','high',dOff(7),'按条线模板起草季度总结初稿',14,null,null),
+    T('t26','p6','预约总结评审时间','todo','low',dOff(9),'与支行长确认评审时间安排',12,null,null)
+  ];
+  function FT(id,tid,content,hAgo,nf){return{id:id,taskId:tid,content:content,createdAt:iso(hAgo),nf:nf||null}}
+  var F=[
+    FT('f1','t1','从商户台账导出初版名单,共86户。',140,dOff(-3)),
+    FT('f2','t1','与主管确认最终走访名单,补充12户新商户。',70,null),
+    FT('f3','t2','按商圈动线规划3条走访路线,已同步支行群。',48,dOff(0)),
+    FT('f4','t6','已收集23条客户反馈,待分类整理。',24,null),
+    FT('f5','t8','客户初步意向经营贷30万,面谈改期后待再约。',26,dOff(-2)),
+    FT('f6','t12','活动海报初稿已出,待支行长审核。',6,dOff(0)),
+    FT('f7','t17','培训完成,参训12人,反馈整体良好。',118,null),
+    FT('f8','t9','上周电话未接通,已留言约定本周再联系。',72,dOff(-1)),
+    FT('f9','t3','提前预约商圈物业对接人,确认走访时间段。',30,dOff(1)),
+    FT('f10','t22','本周复盘时间已确定,聚焦旺季营销进展。',20,dOff(1))
+  ];
+  F.forEach(function(f){var t=byId(TS,f.taskId);if(t&&(!t.lastFollowAt||f.createdAt>t.lastFollowAt))t.lastFollowAt=f.createdAt});
+  var FL=[
+    {id:'fl1',ownerType:'task',ownerId:'t1',name:'目标商户名单.xlsx',ext:'XLSX',size:49152,createdAt:iso(140)},
+    {id:'fl2',ownerType:'task',ownerId:'t8',name:'客户需求清单.docx',ext:'DOCX',size:159744,createdAt:iso(20)},
+    {id:'fl3',ownerType:'task',ownerId:'t12',name:'活动海报初稿.png',ext:'PNG',size:2202009,createdAt:iso(6)},
+    {id:'fl4',ownerType:'task',ownerId:'t18',name:'培训课件V2.pptx',ext:'PPTX',size:6081740,createdAt:iso(200)},
+    {id:'fl5',ownerType:'follow',ownerId:'f2',name:'走访名单终版.xlsx',ext:'XLSX',size:57344,createdAt:iso(70)}
+  ];
+  return{projects:P,tasks:TS,follows:F,files:FL};
+}
+
+/* ===== 页面状态 ===== */
+var S={view:'home',pid:null,tab:'board',homeQ:'',homeSt:'all',homeOver:'all',quick:'all',myQ:'',myProj:'all',mySt:'all',myPri:'all',pdQ:'',pdSt:'all',pdPri:'all',drawerTask:null};
+var MODAL=null;
+var DELCTX=null;
+
+/* ===== 计算 ===== */
+function dueInfo(t){
+  if(t.status==='done')return{k:'done',txt:''};
+  var d=diffDays(t.due,today());
+  if(d<0)return{k:'over',txt:'已逾期'+(-d)+'天'};
+  if(d===0)return{k:'today',txt:'今日到期'};
+  return{k:'ok',txt:''};
+}
+function projTasks(pid){return DB.tasks.filter(function(t){return t.projectId===pid})}
+function pStats(pid){var r={total:0,todo:0,doing:0,done:0,over:0,od:0};DB.tasks.forEach(function(t){if(t.projectId!==pid)return;r.total++;r[t.status]++;if(t.status!=='done'){var o1=t.due<today(),o2=isFollowOver(t);if(o1)r.over++;if(o1||o2)r.od++}});return r}
+function pRate(pid){var s=pStats(pid);return s.total?Math.round(s.done/s.total*100):0}
+function projOverdue(p){
+  if(p.status==='doing')return today()>p.planEnd;
+  return !!p.doneAt&&fmtD(new Date(p.doneAt))>p.planEnd;
+}
+function projOverTip(p){
+  if(!projOverdue(p))return '';
+  if(p.status==='doing')return '<span class="pc-over-tx">已逾期'+diffDays(today(),p.planEnd)+'天</span>';
+  return '<span class="pc-over-tx">逾期'+diffDays(fmtD(new Date(p.doneAt)),p.planEnd)+'天完成</span>';
+}
+function gStats(){
+  var od=0,tf=0,un=0;
+  DB.tasks.forEach(function(t){
+    if(t.status==='done')return;
+    un++;
+    if(t.nextFollow===today())tf++;
+    if(t.due<today()||isFollowOver(t))od++;
+  });
+  return{doingProj:DB.projects.filter(function(p){return p.status==='doing'}).length,un:un,tf:tf,od:od};
+}
+function priW(p){return p==='high'?0:p==='mid'?1:2}
+function priTxt(p){return p==='high'?'高':p==='mid'?'中':'低'}
+function stTxt(s){return s==='todo'?'未开始':s==='doing'?'进行中':'已完成'}
+function isTaskOver(t){return t.status!=='done'&&t.due<today()}
+function isFollowOver(t){return t.status!=='done'&&!!t.nextFollow&&t.nextFollow<today()}
+function followInfo(t){
+  if(t.status==='done'||!t.nextFollow)return null;
+  var d=diffDays(t.nextFollow,today());
+  if(d<0)return{k:'fover',txt:'跟进逾期'+(-d)+'天'};
+  if(d===0)return{k:'today',txt:'今日跟进'};
+  return null;
+}
+function grpW(t){
+  if(t.status==='done')return 9;
+  if(isTaskOver(t)||isFollowOver(t))return 0;
+  if(dueInfo(t).k==='today'||t.nextFollow===today())return 1;
+  return 2;
+}
+function taskFollows(tid){return DB.follows.filter(function(f){return f.taskId===tid}).sort(function(a,b){return b.createdAt.localeCompare(a.createdAt)})}
+function taskFiles(tid){return DB.files.filter(function(f){return f.ownerType==='task'&&f.ownerId===tid})}
+function followFiles(fid){return DB.files.filter(function(f){return f.ownerType==='follow'&&f.ownerId===fid})}
+function matchSt(t,f){if(f==='all')return true;return t.status===f}
+
+
+function byDuePri(a,b){
+  if(a.due!==b.due)return a.due<b.due?-1:1;
+  return priW(a.priority)-priW(b.priority);
+}
+function sortTasks(list){
+  return list.slice().sort(function(a,b){
+    var ga=grpW(a),gb=grpW(b);
+    if(ga!==gb)return ga-gb;
+    if(ga===9)return (b.doneAt||'').localeCompare(a.doneAt||'');
+    return byDuePri(a,b);
+  });
+}
+function boardSort(list,st){
+  return list.slice().sort(function(a,b){
+    if(st==='done')return (b.doneAt||'').localeCompare(a.doneAt||'');
+    var ga=grpW(a),gb=grpW(b);
+    if(ga!==gb)return ga-gb;
+    return byDuePri(a,b);
+  });
+}
+/* ===== 渲染基础 ===== */
+function render(){
+  document.getElementById('nav-home').classList.toggle('on',S.view!=='my');
+  document.getElementById('nav-my').classList.toggle('on',S.view==='my');
+  var app=document.getElementById('app');
+  if(S.view==='home')app.innerHTML=renderHome();
+  else if(S.view==='project')app.innerHTML=renderProject();
+  else app.innerHTML=renderMy();
+}
+function refresh(){render();if(S.drawerTask)renderDrawer()}
+function softRender(id){
+  var el=document.activeElement,pos=null;
+  if(el&&el.id===id&&el.setSelectionRange)pos=el.selectionStart;
+  render();
+  var n=document.getElementById(id);
+  if(n){n.focus();if(pos!=null&&n.setSelectionRange){try{n.setSelectionRange(pos,pos)}catch(e){}}}
+}
+function stTag(s){return '<span class="tag st-'+s+'">'+stTxt(s)+'</span>'}
+
+function priCell(p){return '<span class="pdot p-'+p+'"></span> <span class="pri-tx">'+priTxt(p)+'</span>'}
+function recIco(){return '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="2" width="9" height="8" rx="1.5"/><path d="M4 4.5h4M4 6.5h3"/></svg>'}
+function clipIco(){return '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8.6 3.2 4.6 7.2a1.6 1.6 0 0 0 2.3 2.3l3.7-3.7a2.7 2.7 0 0 0-3.8-3.8L3 5.8a3.8 3.8 0 0 0 5.4 5.4l2.2-2.2"/></svg>'}
+
+/* ===== 项目总览 ===== */
+function statCard(label,num,cls){
+  return '<div class="stat"><div class="stat-num '+cls+'">'+num+'</div><div class="stat-label">'+label+'</div></div>';
+}
+function renderHome(){
+  var g=gStats();
+  var q=S.homeQ.trim();
+  var list=DB.projects.filter(function(p){
+    if(S.homeSt!=='all'&&p.status!==S.homeSt)return false;
+    if(S.homeOver!=='all'){var ov=projOverdue(p);if(S.homeOver==='over'&&!ov)return false;if(S.homeOver==='none'&&ov)return false}
+    return !q||p.name.indexOf(q)>=0;
+  });
+  list.sort(function(a,b){
+    if(a.status!==b.status)return a.status==='doing'?-1:1;
+    return (b.createdAt||'').localeCompare(a.createdAt||'');
+  });
+  var h='<div class="stats">'
+    +statCard('今日待跟进',g.tf,'warn')
+    +statCard('进行中项目',g.doingProj,'')
+    +statCard('未完成任务',g.un,'')
+    +statCard('逾期待处理',g.od,'bad')
+    +'</div>'
+    +'<div class="qrow">'
+    +'<input id="qHome" class="ipt ipt-search" placeholder="项目名称" value="'+esc(S.homeQ)+'" onkeydown="if(event.key===\'Enter\')render()" oninput="S.homeQ=this.value;softRender(\'qHome\')">'
+    +'<select class="ipt" style="width:110px" onchange="S.homeSt=this.value;render()"><option value="all"'+(S.homeSt==='all'?' selected':'')+'>全部状态</option><option value="doing"'+(S.homeSt==='doing'?' selected':'')+'>进行中</option><option value="done"'+(S.homeSt==='done'?' selected':'')+'>已完成</option></select>'
+    +'<select class="ipt" style="width:110px" onchange="S.homeOver=this.value;render()"><option value="all"'+(S.homeOver==='all'?' selected':'')+'>全部逾期</option><option value="none"'+(S.homeOver==='none'?' selected':'')+'>未逾期</option><option value="over"'+(S.homeOver==='over'?' selected':'')+'>已逾期</option></select>'
+    +'<button class="btn btn-ghost btn-sm" style="height:32px" onclick="render()">查询</button>'
+    +'<button class="btn btn-plain btn-sm" style="height:32px" onclick="S.homeQ=\'\';S.homeSt=\'all\';S.homeOver=\'all\';render()">重置</button>'
+    +'<div style="flex:1"></div>'
+    +'<button class="btn btn-pri" onclick="openProjectModal()">+ 新建项目</button>'
+    +'</div>'
+    +(list.length?'<div class="proj-grid">'+list.map(projCard).join('')+'</div>':'<div class="card"><div class="empty">暂无符合条件的项目</div></div>');
+  return h;
+}
+function projCard(p){
+  var s=pStats(p.id),rate=pRate(p.id);
+  var odLine=p.status==='doing'?'<div class="pc-od'+(s.od?' hot':'')+'">逾期待处理 '+s.od+' 项</div>':'';
+  return '<div class="pcard" onclick="openProject(\''+p.id+'\')">'
+    +'<div class="pc-hd"><div class="pc-name">'+esc(p.name)+'</div>'+stTag(p.status)+'</div>'
+    +'<div class="pc-meta">计划周期:'+p.planStart+' 至 '+p.planEnd+projOverTip(p)+'</div>'
+    +'<div class="pc-done">任务进度 '+s.done+'/'+s.total+'('+rate+'%)</div>'
+    +odLine
+    +'</div>';
+}
+
+/* ===== 项目详情 ===== */
+function renderProject(){
+  var p=byId(DB.projects,S.pid);
+  if(!p){S.view='home';return renderHome()}
+  var ro=p.status==='done';
+  var s=pStats(p.id),rate=pRate(p.id);
+  var h='<div class="crumb"><a onclick="go(\'home\')">项目总览</a><span>/</span><span>项目详情</span></div>'
+    +'<div class="card pd-hd">'
+    +'<div class="pd-top"><div class="pd-name"><span class="nm">'+esc(p.name)+'</span>'+stTag(p.status)+'</div>'
+    +'<div class="pd-acts">'+(ro?'':'<button class="btn btn-ghost" onclick="openProjectModal(\''+p.id+'\')">编辑项目</button>')
+    +(ro?'<button class="btn btn-pri" onclick="reopenProject(\''+p.id+'\')">重新开启</button>':'')
+    +'<button class="btn btn-plain" onclick="projMenu(this,\''+p.id+'\',event)">更多操作 ▾</button></div></div>'
+    +(p.desc?'<div class="pd-desc">'+esc(p.desc)+'</div>':'')
+    +'<div class="pd-meta"><span class="k">计划周期</span><span class="v">'+p.planStart+' 至 '+p.planEnd+projOverTip(p)+'</span>'
+    +'<span class="k">任务完成情况</span><span class="v"><b class="pd-done-num">'+s.done+'/'+s.total+'</b><span class="pd-rate">（'+rate+'%）</span></span></div>'
+    +'</div>'
+    +'<div class="card pd-work">'
+    +'<div class="tabs-row"><div class="tabs"><div class="tab'+(S.tab==='board'?' on':'')+'" onclick="S.tab=\'board\';render()">任务看板</div><div class="tab'+(S.tab==='list'?' on':'')+'" onclick="S.tab=\'list\';render()">任务列表</div></div>'
+    +(ro?'':'<button class="btn btn-pri" onclick="openTaskModal(null,\''+p.id+'\',null)">+ 新建任务</button>')
+    +'</div>'
+    +(S.tab==='board'?renderBoard(p):renderPdList(p))
+    +'</div>';
+  return h;
+}
+
+function boardFilter(){
+  var h='<div class="qrow">'
+    +'<input id="qBd" class="ipt ipt-search" placeholder="任务名称" value="'+esc(S.pdQ)+'" onkeydown="if(event.key===\'Enter\')render()" oninput="S.pdQ=this.value;softRender(\'qBd\')">'
+    +'<select class="ipt" style="width:100px" onchange="S.pdPri=this.value;render()"><option value="all"'+(S.pdPri==='all'?' selected':'')+'>全部优先级</option><option value="high"'+(S.pdPri==='high'?' selected':'')+'>高</option><option value="mid"'+(S.pdPri==='mid'?' selected':'')+'>中</option><option value="low"'+(S.pdPri==='low'?' selected':'')+'>低</option></select>'
+    +'<button class="btn btn-plain btn-sm" style="height:32px" onclick="S.pdQ=\'\';S.pdPri=\'all\';render()">重置</button>'
+    +'</div>';
+  return h;
+}
+function renderBoard(p){
+  var ro=p.status==='done';
+  var q=S.pdQ.trim();
+  var base=projTasks(p.id).filter(function(t){
+    return (!q||t.name.indexOf(q)>=0)&&(S.pdPri==='all'||t.priority===S.pdPri);
+  });
+  var h=boardFilter()+'<div class="board-wrap"><div class="board">';
+  [['todo','未开始'],['doing','进行中'],['done','已完成']].forEach(function(c){
+    var st=c[0];
+    var ts=boardSort(base.filter(function(t){return t.status===st}),st);
+    h+='<div class="kcol"'+(ro?'':' ondragover="dragOver(event,this)" ondragleave="dragLeave(event,this)" ondrop="dropT(event,this,\''+st+'\')"')+'>'
+      +'<div class="kcol-hd"><span class="kd kd-'+st+'"></span>'+c[1]+' <b>'+ts.length+'</b></div>';
+    if(!ts.length)h+='<div class="kcol-empty">暂无任务</div>';
+    ts.forEach(function(t){h+=kCard(t,ro)});
+    h+='</div>';
+  });
+  return h+'</div></div>';
+}
+function kCard(t,ro){
+  var d=dueInfo(t);
+  var fi=followInfo(t);
+  var hh='<div class="kcard"'+(ro?'':' draggable="true" ondragstart="dragT(event,\''+t.id+'\')"')+' onclick="openTaskDrawer(\''+t.id+'\')">'
+    +'<div class="kc-name">'+esc(t.name)+'</div>'
+    +'<div class="kc-row"><span class="pdot p-'+t.priority+'"></span>'+priTxt(t.priority)+'优先级</div>';
+  if(t.status==='done'){
+    hh+='<div class="kc-row"><span class="kc-lab">完成日期</span>'+(t.doneAt?fmtD(new Date(t.doneAt)):'—')+'</div>';
+  }else{
+    hh+='<div class="kc-row"><span class="kc-lab">截止日期</span>'+t.due+(d.k==='over'?'<span class="kc-note od-tx">'+d.txt+'</span>':d.k==='today'?'<span class="kc-note wn-tx">'+d.txt+'</span>':'')+'</div>'
+      +'<div class="kc-row"><span class="kc-lab">再次跟进</span>'+(t.nextFollow||'—')+(fi?'<span class="kc-note '+(fi.k==='fover'?'od-tx':'wn-tx')+'">'+fi.txt+'</span>':'')+'</div>';
+  }
+  var bits='';
+  var fc=taskFollows(t.id).length,fl=taskFiles(t.id).length;
+  if(fc)bits+='<span>'+recIco()+fc+'</span>';
+  if(fl)bits+='<span>'+clipIco()+fl+'</span>';
+  if(bits)hh+='<div class="kc-foot">'+bits+'</div>';
+  return hh+'</div>';
+}
+function renderPdList(p){
+  var q=S.pdQ.trim();
+  var list=projTasks(p.id).filter(function(t){
+    return (!q||t.name.indexOf(q)>=0)&&matchSt(t,S.pdSt)&&(S.pdPri==='all'||t.priority===S.pdPri);
+  });
+  list=sortTasks(list);
+  var h='<div class="qrow">'
+    +'<input id="qPd" class="ipt ipt-search" placeholder="任务名称" value="'+esc(S.pdQ)+'" onkeydown="if(event.key===\'Enter\')render()" oninput="S.pdQ=this.value;softRender(\'qPd\')">'
+    +'<select class="ipt" style="width:100px" onchange="S.pdSt=this.value;render()"><option value="all"'+(S.pdSt==='all'?' selected':'')+'>全部状态</option><option value="todo"'+(S.pdSt==='todo'?' selected':'')+'>未开始</option><option value="doing"'+(S.pdSt==='doing'?' selected':'')+'>进行中</option><option value="done"'+(S.pdSt==='done'?' selected':'')+'>已完成</option></select>'
+    +'<select class="ipt" style="width:100px" onchange="S.pdPri=this.value;render()"><option value="all"'+(S.pdPri==='all'?' selected':'')+'>全部优先级</option><option value="high"'+(S.pdPri==='high'?' selected':'')+'>高</option><option value="mid"'+(S.pdPri==='mid'?' selected':'')+'>中</option><option value="low"'+(S.pdPri==='low'?' selected':'')+'>低</option></select>'
+    +'<button class="btn btn-ghost btn-sm" style="height:32px" onclick="render()">查询</button>'
+    +'<button class="btn btn-plain btn-sm" style="height:32px" onclick="S.pdQ=\'\';S.pdSt=\'all\';S.pdPri=\'all\';render()">重置</button>'
+    +'</div>'+tasksTable(list,false);
+  return h;
+}
+
+/* ===== 我的任务 ===== */
+function renderMy(){
+  var q=S.myQ.trim();
+  var list=DB.tasks.filter(function(t){
+    var p=byId(DB.projects,t.projectId);
+    if(!p)return false;
+    if(q&&t.name.indexOf(q)<0)return false;
+    if(S.quick==='unfinished'&&t.status==='done')return false;
+    if(S.quick==='followtoday'&&!(t.status!=='done'&&t.nextFollow===today()))return false;
+    if(S.quick==='over'&&!(t.status!=='done'&&(isTaskOver(t)||isFollowOver(t))))return false;
+    if(S.myProj!=='all'&&t.projectId!==S.myProj)return false;
+    if(!matchSt(t,S.mySt))return false;
+    if(S.myPri!=='all'&&t.priority!==S.myPri)return false;
+    return true;
+  });
+  list=sortTasks(list);
+  var projOpts=DB.projects.map(function(p){return '<option value="'+p.id+'"'+(S.myProj===p.id?' selected':'')+'>'+esc(p.name)+'</option>'}).join('');
+  var quicks=[['all','全部'],['unfinished','未完成'],['followtoday','今日待跟进'],['over','逾期待处理']];
+  var qtabs=quicks.map(function(c){return '<span class="qtab'+(S.quick===c[0]?' on':'')+'" onclick="setQuick(\''+c[0]+'\')">'+c[1]+'</span>'}).join('');
+  var h='<div class="qtabs">'+qtabs+'</div><div class="qrow">'
+    +'<input id="qMy" class="ipt ipt-search" placeholder="任务名称" value="'+esc(S.myQ)+'" onkeydown="if(event.key===\'Enter\')render()" oninput="S.myQ=this.value;softRender(\'qMy\')">'
+    +'<select class="ipt" style="width:150px" onchange="S.myProj=this.value;render()"><option value="all"'+(S.myProj==='all'?' selected':'')+'>全部项目</option>'+projOpts+'</select>'
+    +'<select class="ipt" style="width:100px" onchange="S.mySt=this.value;render()"><option value="all"'+(S.mySt==='all'?' selected':'')+'>全部状态</option><option value="todo"'+(S.mySt==='todo'?' selected':'')+'>未开始</option><option value="doing"'+(S.mySt==='doing'?' selected':'')+'>进行中</option><option value="done"'+(S.mySt==='done'?' selected':'')+'>已完成</option></select>'
+    +'<select class="ipt" style="width:100px" onchange="S.myPri=this.value;render()"><option value="all"'+(S.myPri==='all'?' selected':'')+'>全部优先级</option><option value="high"'+(S.myPri==='high'?' selected':'')+'>高</option><option value="mid"'+(S.myPri==='mid'?' selected':'')+'>中</option><option value="low"'+(S.myPri==='low'?' selected':'')+'>低</option></select>'
+    +'<button class="btn btn-ghost btn-sm" style="height:32px" onclick="render()">查询</button>'
+    +'<button class="btn btn-plain btn-sm" style="height:32px" onclick="resetMyFilter()">重置</button>'
+    +'<div style="flex:1"></div>'
+    +'<button class="btn btn-pri" onclick="openTaskModal(null,null,null)">+ 新建任务</button>'
+    +'</div>'
+    +tasksTable(list,true);
+  return h;
+}
+function resetMyFilter(){S.quick='all';S.myQ='';S.myProj='all';S.mySt='all';S.myPri='all';render()}
+function setQuick(k){
+  if(k!=='all'&&S.mySt==='done')S.mySt='all';
+  S.quick=k;render();
+}
+
+/* ===== 任务表格 ===== */
+function ops(t,ro){
+  var o='<button class="lnk" onclick="openTaskDrawer(\''+t.id+'\')">查看</button>';
+  if(ro)return o;
+  var fi=t.status!=='done'?followInfo(t):null;
+  var remind=!!(fi&&(fi.k==='today'||fi.k==='fover'));
+  if(remind)o+='<button class="lnk" onclick="openFollowModal(\''+t.id+'\')">添加跟进</button>';
+  else if(t.status==='todo')o+='<button class="lnk" onclick="setTaskStatus(\''+t.id+'\',\'doing\')">开始任务</button>';
+  else if(t.status==='doing')o+='<button class="lnk" onclick="setTaskStatus(\''+t.id+'\',\'done\')">完成任务</button>';
+  else o+='<button class="lnk" onclick="setTaskStatus(\''+t.id+'\',\'todo\')">重新开启</button>';
+  o+='<button class="lnk" onclick="taskMenu(this,\''+t.id+'\',event)">更多 ▾</button>';
+  return o;
+}
+function dueCell(t){
+  var d=dueInfo(t);
+  if(d.k==='done'||d.k==='ok')return '<div>'+t.due+'</div>';
+  var cls=d.k==='over'?'od-tx':'wn-tx';
+  return '<div>'+t.due+'</div><div class="cell-note '+cls+'">'+d.txt+'</div>';
+}
+function tasksTable(list,withProj){
+  var h='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>任务名称</th>'+(withProj?'<th>所属项目</th>':'')+'<th>优先级</th><th>截止日期</th><th>任务状态</th><th style="text-align:right">操作</th></tr></thead><tbody>';
+  if(!list.length)h+='<tr><td colspan="'+(withProj?6:5)+'"><div class="empty">暂无任务</div></td></tr>';
+  list.forEach(function(t){
+    var p=byId(DB.projects,t.projectId);
+    var ro=p.status==='done';
+    h+='<tr><td><span class="tname'+(t.status==='done'?' done':'')+'" onclick="openTaskDrawer(\''+t.id+'\')">'+esc(t.name)+'</span></td>'
+      +(withProj?'<td><span class="pname-lnk" onclick="openProject(\''+p.id+'\')">'+esc(p.name)+'</span></td>':'')
+      +'<td>'+priCell(t.priority)+'</td><td>'+dueCell(t)+'</td><td>'+stTag(t.status)+'</td>'
+      +'<td class="op-cell" style="text-align:right">'+ops(t,ro)+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+/* ===== 导航 ===== */
+function go(view){S.view=view;closeDrawer();render()}
+function openProject(pid){
+  S.pid=pid;S.view='project';S.tab='board';
+  S.pdQ='';S.pdSt='all';S.pdPri='all';
+  closeDrawer();render();
+}
+function goMobile(){
+  window.open('项目任务跟踪移动端V1.0.html','_blank');
+}
+
+/* ===== 拖拽与状态 ===== */
+function dragT(e,id){e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'}
+function dragOver(e,el){e.preventDefault();el.classList.add('over')}
+function dragLeave(e,el){el.classList.remove('over')}
+function dropT(e,el,st){e.preventDefault();el.classList.remove('over');var id=e.dataTransfer.getData('text/plain');if(id)moveTask(id,st)}
+function setTaskStatus(id,st){
+  var t=byId(DB.tasks,id);if(!t||t.status===st)return;
+  var pj=byId(DB.projects,t.projectId);
+  if(pj&&pj.status==='done'){toast('已完成项目仅支持查看,请先重新开启','warn');return}
+  t.status=st;
+  if(st==='done'){t.doneAt=nowISO();t.nextFollow=null}else t.doneAt=null;
+  persist();refresh();
+}
+function moveTask(id,st){setTaskStatus(id,st)}
+
+/* ===== 任务详情抽屉 ===== */
+function openTaskDrawer(id){S.drawerTask=id;renderDrawer()}
+function closeDrawer(){S.drawerTask=null;renderDrawer()}
+function renderDrawer(){
+  var root=document.getElementById('drawerRoot');
+  var t=S.drawerTask?byId(DB.tasks,S.drawerTask):null;
+  if(!t){root.innerHTML='';return}
+  var p=byId(DB.projects,t.projectId);
+  var ro=p.status==='done';
+  var fs=taskFollows(t.id),ffs=taskFiles(t.id);
+  var actBtn='';
+  if(!ro){
+    if(t.status==='todo')actBtn='<button class="btn btn-pri" onclick="setTaskStatus(\''+t.id+'\',\'doing\')">开始任务</button>';
+    else if(t.status==='doing')actBtn='<button class="btn btn-pri" onclick="setTaskStatus(\''+t.id+'\',\'done\')">完成任务</button>';
+    else actBtn='<button class="btn btn-pri" onclick="setTaskStatus(\''+t.id+'\',\'todo\')">重新开启</button>';
+  }
+  var h='<div class="dw-mask" onclick="closeDrawer()"></div><div class="drawer">'
+    +'<div class="dw-hd"><div class="dw-title">'+esc(t.name)+stTag(t.status)+'</div><div class="dw-acts"><span class="m-x" onclick="closeDrawer()">✕</span></div></div>'
+    +'<div class="dw-bd">'
+    +'<div class="dw-sec"><div class="sec-t">基本信息</div><div class="kv">'
+    +'<span class="k">所属项目</span><span class="v">'+esc(p.name)+'</span>'
+    +'<span class="k">优先级</span><span class="v">'+priCell(t.priority)+'</span>'
+    +'<span class="k">截止日期</span><span class="v">'+t.due+(function(){var dd=dueInfo(t);return dd.k==='over'?' <span class="od-tx">'+dd.txt+'</span>':dd.k==='today'?' <span class="wn-tx">'+dd.txt+'</span>':''})()+'</span>'
+    +'<span class="k">任务说明</span><span class="v">'+(t.desc?esc(t.desc):'—')+'</span>'
+    +'</div></div>'
+    +'<div class="dw-sec"><div class="sec-t">附件 <span class="cnt">'+ffs.length+'</span></div>'
+    +(ffs.length?'<div class="f-list">'+ffs.map(fRow).join('')+'</div>':'<div class="empty" style="padding:14px 0">暂无附件</div>')
+    +'</div>'
+    +'<div class="dw-sec"><div class="sec-t">跟进记录 <span class="cnt">'+fs.length+'</span>'+((ro||t.status==='done')?'':'<span class="fb" style="margin-left:auto;font-weight:400" onclick="openFollowModal(\''+t.id+'\')">+ 添加跟进</span>')+'</div>'
+    +(fs.length?'<div class="tl">'+fs.map(function(x,i){return tlItem(x,i,fs.length,t)}).join('')+'</div>':'<div class="empty" style="padding:14px 0">暂无跟进记录</div>')
+    +'</div></div>'
+    +(ro?'':'<div class="dw-ft">'+actBtn+'</div>')
+    +'</div>';
+  root.innerHTML=h;
+}
+function fRow(f){
+  return '<div class="f-row"><span class="ext-chip">'+f.ext+'</span><span class="nm">'+esc(f.name)+'</span><span class="meta">'+fmtSize(f.size)+'</span></div>';
+}
+function tlItem(f,idx,total,t){
+  var fl=followFiles(f.id);
+  var fi=idx===0?followInfo(t):null;
+  return '<div class="tl-it"><span class="tl-no">'+(idx+1)+'</span><div class="tl-time">'+fmtTime(f.createdAt)+'</div><div class="tl-ct">'+esc(f.content)+'</div>'+(f.nf?'<div class="tl-nf">再次跟进:'+f.nf+(fi?' · <span class="'+(fi.k==='fover'?'od-tx':'wn-tx')+'">'+fi.txt+'</span>':'')+'</div>':'')
+    +(fl.length?'<div class="tl-files">'+fl.map(function(x){return '<span class="fchip"><span class="ext-chip">'+x.ext+'</span><span class="nm">'+esc(x.name)+'</span></span>'}).join('')+'</div>':'')
+    +'</div>';
+}
+function openFollowModal(taskId){
+  var t=byId(DB.tasks,taskId||S.drawerTask);
+  if(!t)return;
+  if(t.status==='done'){toast('已完成任务不允许添加跟进,请先重新开启','warn');return}
+  var pj=byId(DB.projects,t.projectId);
+  if(pj&&pj.status==='done'){toast('已完成项目仅支持查看,请先重新开启','warn');return}
+  MODAL={type:'follow',id:null,taskId:t.id,pid:null,add:[],rm:[]};
+  document.getElementById('modalRoot').innerHTML=
+    '<div class="mask" onclick="askFollowClose()"></div><div class="modal">'
+    +'<div class="m-hd">添加跟进记录<span class="m-x" onclick="askFollowClose()">✕</span></div>'
+    +'<div class="m-bd">'
+    +'<div class="f-item"><label class="f-label">任务名称</label><input class="ipt f-input" value="'+esc(t.name)+'" readonly style="background:#FAFAFA;color:var(--tx2)"></div>'
+    +'<div class="f-item"><label class="f-label"><span class="req">*</span>跟进内容</label><textarea id="f-ct" class="ipt f-input" maxlength="200" placeholder="填写跟进内容"></textarea></div>'
+    +'<div class="f-item"><label class="f-label">再次跟进时间</label><input type="date" id="f-nf" class="ipt" style="width:160px" min="'+today()+'"></div>'
+    +'<div class="f-item"><label class="f-label">附件</label>'
+    +'<div id="m-chips" class="fchips">'+modalChips()+'</div>'
+    +'<label class="fb" style="margin-top:8px;display:inline-flex">+ 添加附件<input type="file" multiple style="display:none" onchange="pickModalFiles(this)"></label></div>'
+    +'</div>'
+    +'<div class="m-ft"><button class="btn btn-plain" onclick="askFollowClose()">取消</button><button class="btn btn-pri" onclick="saveFollowSubmit()">保存</button></div></div>';
+}
+function saveFollowSubmit(){
+  var t=byId(DB.tasks,MODAL.taskId);
+  if(!t)return;
+  if(t.status==='done'){toast('已完成任务不允许添加跟进,请先重新开启','warn');return}
+  var pj=byId(DB.projects,t.projectId);
+  if(pj&&pj.status==='done'){toast('已完成项目仅支持查看,请先重新开启','warn');return}
+  var el=document.getElementById('f-ct');
+  var ct=el?el.value.trim():'';
+  if(!ct){if(el)el.classList.add('err');toast('请填写跟进内容','warn');return}
+  var nfEl=document.getElementById('f-nf');
+  var nf=nfEl?nfEl.value:'';
+  if(nf&&nf<today()){nfEl.classList.add('err');toast('再次跟进时间不能早于今天','warn');return}
+  if(nf&&nf>t.due){
+    confirmModal('提示','再次跟进时间晚于任务截止日期,确定保存吗?','继续保存',function(){doSaveFollow(t,ct,nf)});
+    return;
+  }
+  doSaveFollow(t,ct,nf);
+}
+function doSaveFollow(t,ct,nf){
+  var fid=uid('f');
+  DB.follows.push({id:fid,taskId:t.id,content:ct,createdAt:nowISO(),nf:nf||null});
+  (MODAL.add||[]).forEach(function(f){DB.files.push({id:uid('fl'),ownerType:'follow',ownerId:fid,name:f.name,ext:f.ext,size:f.size,createdAt:nowISO()})});
+  t.lastFollowAt=nowISO();
+  t.nextFollow=nf||null;
+  persist();closeModal();refresh();
+  toast('跟进记录已添加','ok');
+}
+function askFollowClose(){
+  var el=document.getElementById('f-ct');
+  var nfEl=document.getElementById('f-nf');
+  var dirty=(el&&el.value.trim())||(nfEl&&nfEl.value)||(MODAL&&MODAL.add&&MODAL.add.length);
+  if(dirty){
+    confirmModal('放弃编辑','跟进内容尚未保存,确定放弃?','放弃',function(){closeModal()});
+    return;
+  }
+  closeModal();
+}
+
+/* ===== 弹窗 ===== */
+function closeModal(){MODAL=null;document.getElementById('modalRoot').innerHTML=''}
+function chipHtml(f,rmExpr,sizeTxt){
+  return '<span class="fchip"><span class="ext-chip">'+f.ext+'</span><span class="nm">'+esc(f.name)+'</span>'+(sizeTxt?'<span style="color:var(--tx3)">'+sizeTxt+'</span>':'')+'<span class="x" onclick="'+rmExpr+'">✕</span></span>';
+}
+function modalChips(){
+  var h='';
+  if(MODAL.id)taskFiles(MODAL.id).forEach(function(f){if(MODAL.rm.indexOf(f.id)<0)h+=chipHtml(f,'rmModalExist(\''+f.id+'\')',fmtSize(f.size))});
+  MODAL.add.forEach(function(f,i){h+=chipHtml(f,'rmModalAdd('+i+')',fmtSize(f.size))});
+  return h;
+}
+function refreshModalChips(){var el=document.getElementById('m-chips');if(el)el.innerHTML=modalChips()}
+function rmModalExist(fid){MODAL.rm.push(fid);refreshModalChips()}
+function rmModalAdd(i){MODAL.add.splice(i,1);refreshModalChips()}
+function pickModalFiles(input){
+  Array.prototype.forEach.call(input.files,function(file){MODAL.add.push({name:file.name,ext:extOf(file.name),size:file.size})});
+  input.value='';refreshModalChips();
+}
+function openProjectModal(id){
+  var p=id?byId(DB.projects,id):null;
+  MODAL={type:'project',id:id||null};
+  document.getElementById('modalRoot').innerHTML=
+    '<div class="mask" onclick="closeModal()"></div><div class="modal">'
+    +'<div class="m-hd">'+(p?'编辑项目':'新建项目')+'<span class="m-x" onclick="closeModal()">✕</span></div>'
+    +'<div class="m-bd">'
+    +'<div class="f-item"><label class="f-label"><span class="req">*</span>项目名称</label><input id="f-pname" class="ipt f-input" maxlength="30" placeholder="最多30个字符" value="'+esc(p?p.name:'')+'"></div>'
+    +'<div class="f-item" style="display:flex;gap:10px"><div style="flex:1"><label class="f-label"><span class="req">*</span>计划开始日期</label><input type="date" id="f-pstart" class="ipt f-input" value="'+(p?p.planStart:today())+'"></div>'
+    +'<div style="flex:1"><label class="f-label"><span class="req">*</span>计划结束日期</label><input type="date" id="f-pend" class="ipt f-input" value="'+(p?p.planEnd:'')+'"></div></div>'
+    +'<div class="f-item"><label class="f-label">项目说明</label><textarea id="f-pdesc" class="ipt f-input" maxlength="200" placeholder="最多200个字符">'+esc(p?p.desc||'':'')+'</textarea></div>'
+    +'</div>'
+    +'<div class="m-ft"><button class="btn btn-plain" onclick="closeModal()">取消</button><button class="btn btn-pri" onclick="saveProject()">保存</button></div></div>';
+}
+function saveProject(){
+  ['f-pname','f-pstart','f-pend'].forEach(function(id){document.getElementById(id).classList.remove('err')});
+  var name=document.getElementById('f-pname').value.trim();
+  var st=document.getElementById('f-pstart').value;
+  var en=document.getElementById('f-pend').value;
+  var desc=document.getElementById('f-pdesc').value.trim();
+  var ok=true;
+  if(!name){document.getElementById('f-pname').classList.add('err');ok=false}
+  if(!st){document.getElementById('f-pstart').classList.add('err');ok=false}
+  if(!en){document.getElementById('f-pend').classList.add('err');ok=false}
+  if(!ok){toast('请完善必填项','warn');return}
+  if(en<st){document.getElementById('f-pend').classList.add('err');toast('计划结束日期不能早于开始日期','warn');return}
+  if(MODAL.id){
+    var p=byId(DB.projects,MODAL.id);
+    p.name=name;p.planStart=st;p.planEnd=en;p.desc=desc;
+    persist();closeModal();refresh();
+    toast('项目已更新','ok');
+  }else{
+    var np={id:uid('p'),name:name,desc:desc,planStart:st,planEnd:en,status:'doing',doneAt:null,createdAt:nowISO()};
+    DB.projects.push(np);
+    persist();closeModal();
+    openProject(np.id);
+    toast('项目已创建','ok');
+  }
+}
+function openTaskModal(taskId,pid,st){
+  var t=taskId?byId(DB.tasks,taskId):null;
+  if(t){
+    var pj=byId(DB.projects,t.projectId);
+    if(pj&&pj.status==='done'){toast('已完成项目仅支持查看,请先重新开启','warn');return}
+  }
+  var lockPid=t?t.projectId:(pid||null);
+  MODAL={type:'task',id:taskId||null,pid:lockPid,lock:!!lockPid,st:(!t&&st)?st:'todo',add:[],rm:[]};
+  var projSel;
+  if(lockPid){
+    projSel='<select id="f-tproj" class="ipt f-input" disabled><option selected>'+esc(byId(DB.projects,lockPid).name)+'</option></select>';
+  }else{
+    projSel='<select id="f-tproj" class="ipt f-input"><option value="">请选择所属项目</option>'+DB.projects.filter(function(x){return x.status==='doing'}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')+'</select>';
+  }
+  document.getElementById('modalRoot').innerHTML=
+    '<div class="mask" onclick="closeModal()"></div><div class="modal">'
+    +'<div class="m-hd">'+(t?'编辑任务':'新建任务')+'<span class="m-x" onclick="closeModal()">✕</span></div>'
+    +'<div class="m-bd">'
+    +'<div class="f-item"><label class="f-label"><span class="req">*</span>所属项目</label>'+projSel+'</div>'
+    +'<div class="f-item"><label class="f-label"><span class="req">*</span>任务名称</label><input id="f-tname" class="ipt f-input" maxlength="40" placeholder="最多40个字符" value="'+esc(t?t.name:'')+'"></div>'
+    +'<div class="f-item" style="display:flex;gap:10px"><div style="flex:1"><label class="f-label"><span class="req">*</span>截止日期</label><input type="date" id="f-tdue" class="ipt f-input" value="'+(t?t.due:'')+'"></div>'
+    +'<div style="flex:1"><label class="f-label"><span class="req">*</span>优先级</label><select id="f-tpri" class="ipt f-input"><option value="high"'+((t?t.priority:'mid')==='high'?' selected':'')+'>高</option><option value="mid"'+((t?t.priority:'mid')==='mid'?' selected':'')+'>中</option><option value="low"'+((t?t.priority:'low')==='low'?' selected':'')+'>低</option></select></div></div>'
+    +'<div class="f-item"><label class="f-label">任务说明</label><textarea id="f-tdesc" class="ipt f-input" maxlength="200" placeholder="最多200个字符">'+esc(t?t.desc||'':'')+'</textarea></div>'
+    +'<div class="f-item"><label class="f-label">附件</label>'
+    +'<div id="m-chips" class="fchips">'+modalChips()+'</div>'
+    +'<label class="fb" style="margin-top:8px;display:inline-flex">+ 添加附件<input type="file" multiple style="display:none" onchange="pickModalFiles(this)"></label></div>'
+    +'</div>'
+    +'<div class="m-ft"><button class="btn btn-plain" onclick="closeModal()">取消</button><button class="btn btn-pri" onclick="saveTask()">保存</button></div></div>';
+}
+function saveTask(){
+  ['f-tname','f-tdue'].forEach(function(id){document.getElementById(id).classList.remove('err')});
+  var pid=MODAL.pid||document.getElementById('f-tproj').value;
+  var name=document.getElementById('f-tname').value.trim();
+  var due=document.getElementById('f-tdue').value;
+  var pri=document.getElementById('f-tpri').value;
+  var desc=document.getElementById('f-tdesc').value.trim();
+  if(!pid){toast('请选择所属项目','warn');return}
+  var ok=true;
+  if(!name){document.getElementById('f-tname').classList.add('err');ok=false}
+  if(!due){document.getElementById('f-tdue').classList.add('err');ok=false}
+  if(!ok){toast('请完善必填项','warn');return}
+  if(MODAL.id){
+    var t=byId(DB.tasks,MODAL.id);
+    t.name=name;t.due=due;t.priority=pri;t.desc=desc;
+    DB.files=DB.files.filter(function(f){return !(f.ownerType==='task'&&f.ownerId===t.id&&MODAL.rm.indexOf(f.id)>=0)});
+    MODAL.add.forEach(function(f){DB.files.push({id:uid('fl'),ownerType:'task',ownerId:t.id,name:f.name,ext:f.ext,size:f.size,createdAt:nowISO()})});
+    persist();closeModal();refresh();
+    toast('任务已更新','ok');
+  }else{
+    var nt={id:uid('t'),projectId:pid,name:name,desc:desc,status:MODAL.st,priority:pri,due:due,doneAt:MODAL.st==='done'?nowISO():null,createdAt:nowISO(),lastFollowAt:null};
+    DB.tasks.push(nt);
+    MODAL.add.forEach(function(f){DB.files.push({id:uid('fl'),ownerType:'task',ownerId:nt.id,name:f.name,ext:f.ext,size:f.size,createdAt:nowISO()})});
+    persist();closeModal();refresh();
+    toast('任务已创建','ok');
+  }
+}
+
+/* ===== 删除确认 ===== */
+var CONFIRM=null;
+function confirmModal(title,msg,okTxt,fn){
+  CONFIRM=fn;
+  document.getElementById('confirmRoot').innerHTML=
+    '<div class="mask2" onclick="closeConfirm()"></div><div class="modal c-modal" style="width:420px">'
+    +'<div class="m-hd">'+title+'<span class="m-x" onclick="closeConfirm()">✕</span></div>'
+    +'<div class="m-bd"><p class="confirm-p">'+msg+'</p></div>'
+    +'<div class="m-ft"><button class="btn btn-plain" onclick="closeConfirm()">取消</button><button class="btn btn-red" onclick="runConfirm()">'+okTxt+'</button></div></div>';
+}
+function runConfirm(){var f=CONFIRM;closeConfirm();if(f)f()}
+function closeConfirm(){CONFIRM=null;document.getElementById('confirmRoot').innerHTML=''}
+var POP=null;
+function popMenu(btn,items){
+  closePop();
+  var r=btn.getBoundingClientRect();
+  var el=document.createElement('div');
+  el.className='pop-menu';
+  el.style.top=(r.bottom+4)+'px';
+  el.style.left=Math.max(8,r.right-132)+'px';
+  el.innerHTML=items.map(function(it,i){return '<div class="pop-it'+(it.danger?' danger':'')+'" data-i="'+i+'">'+it.txt+'</div>'}).join('');
+  el.addEventListener('click',function(ev){
+    var i=ev.target.getAttribute('data-i');
+    if(i!=null){closePop();items[+i].fn()}
+  });
+  document.body.appendChild(el);
+  POP=el;
+}
+function closePop(){if(POP){POP.remove();POP=null}}
+document.addEventListener('click',function(e){if(POP&&!POP.contains(e.target))closePop()});
+function projMenu(btn,pid,ev){
+  if(ev)ev.stopPropagation();
+  var p=byId(DB.projects,pid);if(!p)return;
+  var its=[];
+  if(p.status==='doing')its.push({txt:'完成项目',fn:function(){completeProject(pid)}});
+  its.push({txt:'删除项目',fn:function(){askDel('project',pid)},danger:true});
+  popMenu(btn,its);
+}
+function taskMenu(btn,tid,ev){
+  if(ev)ev.stopPropagation();
+  var t=byId(DB.tasks,tid);
+  var pj=byId(DB.projects,t.projectId);
+  var pjDone=pj&&pj.status==='done';
+  var fi=t.status!=='done'?followInfo(t):null;
+  var remind=!!(fi&&(fi.k==='today'||fi.k==='fover'));
+  var its=[];
+  if(t.status==='todo'){
+    if(remind)its.push({txt:'开始任务',fn:function(){setTaskStatus(tid,'doing')}});
+    its.push({txt:'编辑任务',fn:function(){openTaskModal(tid,null,null)}});
+    if(!remind&&!pjDone)its.push({txt:'添加跟进',fn:function(){openFollowModal(tid)}});
+    its.push({txt:'完成任务',fn:function(){setTaskStatus(tid,'done')}});
+  }else if(t.status==='doing'){
+    if(remind)its.push({txt:'完成任务',fn:function(){setTaskStatus(tid,'done')}});
+    its.push({txt:'编辑任务',fn:function(){openTaskModal(tid,null,null)}});
+    if(!remind&&!pjDone)its.push({txt:'添加跟进',fn:function(){openFollowModal(tid)}});
+  }else{
+    its.push({txt:'编辑任务',fn:function(){openTaskModal(tid,null,null)}});
+  }
+  its.push({txt:'删除任务',fn:function(){askDel('task',tid)},danger:true});
+  popMenu(btn,its);
+}
+function askDel(type,id){
+  DELCTX={type:type,id:id};
+  if(type==='project'){
+    var p=byId(DB.projects,id);
+    confirmModal('删除项目','确定删除项目“'+esc(p.name)+'”?其下 '+pStats(id).total+' 个任务及全部跟进记录、附件将一并删除,不可恢复。','删除',doDel);
+  }else{
+    var t=byId(DB.tasks,id);
+    confirmModal('删除任务','确定删除任务“'+esc(t.name)+'”?其跟进记录及附件将一并删除,不可恢复。','删除',doDel);
+  }
+}
+function doDel(){
+  if(!DELCTX)return;
+  if(DELCTX.type==='project'){
+    var pid=DELCTX.id,tids={};
+    DB.tasks.forEach(function(t){if(t.projectId===pid)tids[t.id]=1});
+    var fids={};DB.follows.forEach(function(f){if(tids[f.taskId])fids[f.id]=1});
+    DB.projects=DB.projects.filter(function(p){return p.id!==pid});
+    DB.tasks=DB.tasks.filter(function(t){return t.projectId!==pid});
+    DB.follows=DB.follows.filter(function(f){return !tids[f.taskId]});
+    DB.files=DB.files.filter(function(f){return !(f.ownerType==='task'&&tids[f.ownerId])&&!(f.ownerType==='follow'&&fids[f.ownerId])});
+    persist();closeModal();S.drawerTask=null;
+    if(S.view==='project'){S.view='home';render()}else render();
+    toast('项目已删除','ok');
+  }else{
+    var tid=DELCTX.id,fids={};
+    DB.follows.forEach(function(f){if(f.taskId===tid)fids[f.id]=1});
+    DB.tasks=DB.tasks.filter(function(t){return t.id!==tid});
+    DB.follows=DB.follows.filter(function(f){return f.taskId!==tid});
+    DB.files=DB.files.filter(function(f){return !((f.ownerType==='task'&&f.ownerId===tid)||(f.ownerType==='follow'&&fids[f.ownerId]))});
+    persist();closeModal();S.drawerTask=null;refresh();
+    toast('任务已删除','ok');
+  }
+  DELCTX=null;
+}
+
+/* ===== 项目状态 ===== */
+function completeProject(id){
+  var p=byId(DB.projects,id),s=pStats(id);
+  if(s.total===0){toast('项目暂无任务,无法完成','warn');return}
+  var un=s.total-s.done;
+  if(un>0){toast('还有 '+un+' 个未完成任务,完成后方可完成项目','warn');return}
+  p.status='done';p.doneAt=nowISO();
+  persist();refresh();toast('项目已完成','ok');
+}
+function reopenProject(id){
+  var p=byId(DB.projects,id);
+  p.status='doing';p.doneAt=null;
+  persist();refresh();toast('项目已重新开启','ok');
+}
+
+/* ===== Toast ===== */
+function toast(msg,type){
+  var box=document.getElementById('toastBox');
+  var el=document.createElement('div');
+  el.className='toast '+(type||'ok');
+  el.innerHTML='<i></i>'+esc(msg);
+  box.appendChild(el);
+  setTimeout(function(){el.style.transition='opacity .25s';el.style.opacity='0';setTimeout(function(){el.remove()},260)},2600);
+}
+
+load();
+render();
+(function(){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="190" height="130"><text x="14" y="70" font-size="16" fill="rgba(61,61,61,.05)" transform="rotate(-20 95 65)" font-family="PingFang SC,Microsoft YaHei,sans-serif">唯安3673</text></svg>';
+  var el=document.createElement('div');
+  el.className='wm';
+  el.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
+  document.body.appendChild(el);
+})();
+</script>
+</body>
+</html>

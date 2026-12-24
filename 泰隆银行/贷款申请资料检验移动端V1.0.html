@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>贷款申请资料检验</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --pri:#FA6B4B;--pri-d:#E8523D;--pri-l:#FFEFE9;--pri-l2:#FFF6F2;
+  --tx:#3D3D3D;--tx2:#667085;--tx3:#9B9B9B;
+  --bd:#E8E8E8;--bd2:#DCDCDC;
+  --or:#F59E0B;--or-bg:#FFF7E6;
+  --rd:#EF4444;--rd-bg:#FEF1F1;
+  --gn:#16A34A;--gn-bg:#EAF7F0;
+}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#fff;color:var(--tx);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+a{text-decoration:none;color:inherit}
+input,textarea,select{font-family:inherit}
+
+/* 水印 */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170'%3E%3Ctext x='18' y='88' font-size='14' fill='%23666666' fill-opacity='0.08' transform='rotate(-24 120 84)' font-family='sans-serif'%3E%E5%94%AF%E5%AE%893673%3C/text%3E%3C/svg%3E")}
+
+/* 真机窄屏：原生全屏；宽屏手机壳模式见文件末尾媒体查询（必须在基础样式之后，避免被覆盖） */
+.stage,.device{display:contents}
+.statusbar{display:none}
+.app{min-height:100vh;display:flex;flex-direction:column;position:relative}
+
+/* 顶部导航 */
+.m-top{position:fixed;top:0;left:0;right:0;height:52px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:6px;padding:0 12px;z-index:40}
+.m-top .back{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;flex:none}
+.m-top .brand-ic{width:28px;height:28px;border-radius:8px;background:linear-gradient(90deg,#FF8055 0%,#FA5B5F 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.m-top .mt-tx{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-top .mt-sub{font-size:12px;color:var(--tx2);margin-top:1px}
+.m-top .head-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+
+main{flex:1;width:100%;padding:64px 14px 84px}
+
+/* 底部固定按钮栏 */
+.foot-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:40}
+.foot-bar .btn{width:100%}
+
+/* ============ 桌面预览：手机壳演示模式（≥520px）============
+   注意：本块必须位于全部基础样式之后，否则同特异性属性会被覆盖 */
+@media (min-width:520px){
+  html,body{height:100%;overflow:hidden}
+  body{background:radial-gradient(1200px 800px at 50% 30%,#2A2F3A 0%,#1C2026 65%)}
+  .stage{display:flex;height:100%;align-items:center;justify-content:center}
+  .device{display:block;position:relative;width:390px;height:min(844px,calc(100vh - 48px));background:#fff;border-radius:48px;border:10px solid #0D0F13;box-shadow:0 0 0 2px #3A4150,0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+  .device::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#0D0F13;border-radius:14px;z-index:60}
+  .statusbar{display:flex;position:absolute;top:0;left:0;right:0;height:32px;background:#fff;align-items:center;justify-content:space-between;padding:8px 24px 0;font-size:12px;font-weight:600;color:#111;z-index:55}
+  .statusbar .sb-r{display:flex;align-items:center;gap:5px}
+  .statusbar svg{display:block}
+  .app{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+  .m-top{position:absolute;top:32px;left:0;right:0}
+  main{position:absolute;top:84px;bottom:0;left:0;right:0;padding:0 14px 84px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .foot-bar{position:absolute;left:0;right:0;bottom:0}
+  .mask{position:absolute}
+  #modalRoot{position:absolute}
+  .toast{position:absolute;top:96px}
+}
+
+/* 通用 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;padding:0 14px;height:36px;font-size:13px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:active{opacity:.85}
+.btn-pri:disabled{background:#D8D8D8;cursor:not-allowed}
+.btn-ghost{background:#fff;border:1px solid var(--bd);color:var(--tx2)}
+.btn-lg{height:44px;font-size:15px;font-weight:600;border-radius:10px}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:7px}
+.dl-off{background:#F7F8FA;border:1px solid #E3E6EC;color:#B8BFC9;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;flex:none}
+.tg-ok{background:var(--pri-l);color:var(--pri)}
+.tg-wait{background:var(--or-bg);color:var(--or)}
+.tg-need{background:var(--pri-l);color:var(--pri)}
+.tg-neednot{background:#F0F0F0;color:var(--tx2)}
+.r-ok{background:var(--gn-bg);color:var(--gn)}
+.r-no{background:var(--rd-bg);color:var(--rd)}
+.r-miss{background:var(--or-bg);color:var(--or)}
+.r-miss2{background:#F0F0F0;color:var(--tx3)}
+.lnk{font-size:13px;color:var(--pri);cursor:pointer;background:none;border:none;padding:0}
+.empty{text-align:center;color:var(--tx3);font-size:13px;padding:36px 0}
+
+/* 卡片 */
+.mcard{background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:12px}
+.mc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-bottom:1px solid #F1F1F1}
+.mc-t{font-size:15px;font-weight:600}
+.mc-bd{padding:14px}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
+.sec-t{font-size:15px;font-weight:600}
+
+/* 上传区 */
+.zone{border:1.5px dashed var(--pri);border-radius:10px;padding:26px 16px;text-align:center;cursor:pointer;transition:.15s;background:var(--pri-l2)}
+.zone:active{opacity:.8}
+.zone-ic{width:42px;height:42px;border-radius:50%;background:var(--pri-l);color:var(--pri);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.zone-t{font-size:14px;font-weight:600;color:var(--tx)}
+.zone-s{font-size:12px;color:var(--tx3);margin-top:5px}
+
+/* 模板信息条 */
+.tpl-bar{display:flex;align-items:center;gap:12px}
+.tpl-ic{width:36px;height:36px;border-radius:8px;background:var(--pri-l);color:var(--pri);display:flex;align-items:center;justify-content:center;flex:none}
+.tpl-name{font-size:13px;font-weight:600;word-break:break-all}
+.tpl-meta{font-size:12px;color:var(--tx2);margin-top:2px}
+.tpl-ops{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+
+/* 文件列表 */
+.cnt-t{font-size:13px;color:var(--tx2);margin-bottom:8px}
+.flist{display:flex;flex-direction:column}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #F1F1F1}
+.frow:last-child{border-bottom:none}
+.f-ic{width:32px;height:32px;border-radius:8px;background:var(--pri-l2);color:var(--pri);display:flex;align-items:center;justify-content:center;flex:none;font-size:9px;font-weight:700}
+.f-info{flex:1;min-width:0}
+.f-name{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-name.link{cursor:pointer;color:var(--pri)}
+.f-meta{font-size:12px;color:var(--tx3);margin-top:1px}
+.f-del{font-size:12px;color:var(--tx3);background:none;border:none;cursor:pointer;flex:none;padding:4px 6px}
+
+/* 清单条目卡片 */
+.titem{border:1px solid var(--bd);border-radius:10px;padding:13px 14px;margin-bottom:10px}
+.ti-hd{display:flex;align-items:center;gap:8px}
+.ti-name{font-size:14px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti-ops{display:flex;gap:10px;flex:none}
+.ti-ops .lnk{font-size:12.5px}
+.ti-ops .lnk.dgr{color:var(--rd)}
+.ti-req{font-size:12.5px;color:var(--tx2);margin-top:8px;line-height:1.6}
+.ti-req .rk{color:var(--tx3)}
+
+/* 表单 */
+.fm-row{margin-bottom:16px}
+.fm-lb{display:flex;align-items:center;font-size:13.5px;font-weight:500;margin-bottom:8px}
+.fm-lb .req{color:var(--rd);margin-right:2px}
+.ipt{height:40px;border:1px solid var(--bd);border-radius:8px;padding:0 12px;font-size:14px;background:#fff;color:var(--tx);outline:none;width:100%}
+.ipt:focus{border-color:var(--pri)}
+.ipt.bad{border-color:var(--rd)}
+textarea.ipt{height:auto;min-height:88px;padding:10px 12px;resize:none;line-height:1.6}
+.need-seg{display:flex;background:#F0F0F0;border-radius:8px;padding:3px;gap:3px}
+.need-seg a{flex:1;height:34px;border-radius:6px;font-size:13px;color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.need-seg a.on{background:#fff;color:var(--pri);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* 进度页 */
+.prog-wrap{text-align:center;padding:30px 8px 10px}
+.prog-num{font-size:44px;font-weight:700;color:var(--pri);line-height:1}
+.prog-num small{font-size:17px;font-weight:600}
+.pbar{height:8px;background:var(--pri-l);border-radius:4px;overflow:hidden;margin:16px 0 22px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#FF8055 0%,#FA5B5F 100%);border-radius:4px;transition:width .12s linear}
+.step{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:13px;color:var(--tx3);text-align:left}
+.step .st-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:11px;flex:none;background:#fff;box-sizing:border-box}
+.step.done{color:var(--tx)}
+.step.done .st-dot{background:var(--pri);border-color:var(--pri);color:#fff}
+.step.doing{color:var(--pri);font-weight:600}
+.step.doing .st-dot{border-color:var(--pri);color:var(--pri)}
+.prog-tip{font-size:12px;color:var(--tx3);margin-top:14px}
+
+/* 结果统计 */
+.res-sub{font-size:12.5px;color:var(--tx2);word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px}
+.stat-num{font-size:24px;font-weight:600;color:var(--pri);line-height:1.2}
+.stat-num.g{color:var(--gn)}
+.stat-num.o{color:var(--rd)}
+.stat-num.r{color:var(--or)}
+.stat-label{font-size:12px;color:var(--tx2);margin-top:3px}
+
+/* 筛选Tab */
+.seg2{display:inline-flex;background:#F0F0F0;border-radius:8px;padding:3px;gap:2px;margin-bottom:12px;width:100%}
+.seg2 a{flex:1;height:32px;border-radius:6px;font-size:13px;color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.seg2 a.on{background:#fff;color:var(--pri);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.seg2 a .c{font-size:11.5px;color:var(--tx3);font-weight:400}
+.seg2 a.on .c{color:var(--pri)}
+
+/* 结果卡片 */
+.rcard{border:1px solid var(--bd);border-radius:10px;padding:13px 14px;margin-bottom:10px}
+.rc-hd{display:flex;align-items:center;gap:8px}
+.rc-name{font-size:14px;font-weight:600;flex:1;min-width:0}
+.rc-row{display:flex;font-size:12.5px;margin-top:8px;line-height:1.6}
+.rc-k{width:62px;color:var(--tx3);flex:none}
+.rc-v{color:var(--tx);flex:1;min-width:0;word-break:break-all}
+.rc-v.link{color:var(--pri);cursor:pointer}
+.rc-reason{margin-top:9px;background:var(--rd-bg);color:var(--rd);font-size:12px;border-radius:6px;padding:7px 10px;line-height:1.6}
+.rc-reason.warn{background:var(--or-bg);color:var(--or)}
+.rc-reason.gray{background:#F5F5F5;color:var(--tx2)}
+
+/* 预览页 */
+.pv-body{padding:0 14px 20px}
+.pv-img{max-width:100%;display:block;margin:0 auto;border-radius:8px}
+.pv-frame{width:100%;height:calc(100vh - 180px);min-height:380px;border:1px solid var(--bd);border-radius:8px;background:#FAFAFA}
+.pv-info{background:#FAFAFA;border:1px solid var(--bd);border-radius:10px;padding:14px}
+.dl-row{display:flex;font-size:13px;padding:6px 0}
+.dl-k{width:82px;color:var(--tx2);flex:none}
+.dl-v{color:var(--tx);flex:1;min-width:0;word-break:break-all}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(20,20,20,.45);opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.mask.show{opacity:1;pointer-events:auto}
+#modalRoot{position:fixed;inset:0;z-index:70;display:none}
+#modalRoot.show{display:block}
+.m-mask{position:absolute;inset:0;background:rgba(20,20,20,.45)}
+.m-wrap{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:relative;z-index:1;width:100%;background:#fff;border-radius:14px 14px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.15);animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet.sm{max-width:390px;margin:0 auto}
+.m-t{font-size:15px;font-weight:600;margin-bottom:10px}
+.m-msg{font-size:13px;color:var(--tx2);line-height:1.7}
+.m-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.m-btns .btn{height:34px;flex:none;padding:0 18px}
+.m-btns .btn.grow{flex:1}
+
+/* 轻提示 */
+.toast{position:fixed;top:64px;left:50%;transform:translate(-50%,-8px);background:rgba(226,82,53,.95);color:#fff;font-size:13px;padding:9px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:95;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wm"></div>
+<div class="stage">
+<div class="device">
+  <div class="statusbar"><span>9:41</span><span class="sb-r"><svg width="16" height="11" viewBox="0 0 16 11" fill="#111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="2.5" height="11" rx="1" opacity=".3"/></svg><svg width="15" height="11" viewBox="0 0 24 18" fill="#111"><path d="M12 15.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0-5.5c2.1 0 4 .8 5.4 2.2l-1.8 1.8A5.2 5.2 0 0 0 12 12.4c-1.4 0-2.7.6-3.6 1.6L6.6 12.2A7.6 7.6 0 0 1 12 10zm0-5c3.5 0 6.7 1.4 9 3.7l-1.8 1.8A10.2 10.2 0 0 0 12 7.4c-2.8 0-5.4 1.1-7.2 3.1L3 8.7C5.3 6.4 8.5 5 12 5z" transform="translate(0,-2.5)"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="19" height="10" rx="3" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="#111"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg></span></div>
+  <div class="app" id="appRoot">
+    <div class="m-top" id="topBar"></div>
+    <main id="viewRoot"></main>
+    <div class="foot-bar" id="footBar" style="display:none"></div>
+  </div>
+  <div class="mask" id="mask"></div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast"></div>
+</div>
+</div>
+<input type="file" id="tplInput" accept=".xls,.xlsx,.doc,.docx,.pdf" style="display:none">
+<input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx" multiple style="display:none">
+<script>
+(function(){
+'use strict';
+/* ---------------- 工具 ---------------- */
+function $(s){return document.querySelector(s)}
+function $all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function escXml(s){return esc(s)}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function pad(n){return (n<10?'0':'')+n}
+function fmtSize(b){if(b==null)return '';if(b<1024)return b+'B';if(b<1048576)return (b/1024).toFixed(0)+'KB';return (b/1048576).toFixed(1)+'MB'}
+function extOf(name){var i=name.lastIndexOf('.');return i<0?'':name.slice(i+1).toLowerCase()}
+function today(){var d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())}
+var ICON_DOC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+var ICON_UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>';
+var ICON_CHK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15l2 2 4-4"/></svg>';
+var ICON_BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+
+/* ---------------- 内置模板解析 ---------------- */
+function TI(name,need,req){return {name:name,need:need,req:req}}
+function genericItems(){return [
+  TI('贷款申请表',true,'必填信息完整'),TI('申请人身份证明',true,'证件完整、有效'),TI('婚姻证明',false,'结婚证或离婚证等有效证明'),
+  TI('营业执照',true,'核对主体信息'),TI('经营场所证明',true,'内容完整、可识别'),TI('银行流水',true,'近6个月账户流水'),
+  TI('贷款用途证明',true,'提供用途相关证明'),TI('征信授权书',true,'签字完整')]}
+
+/* ---------------- 资料名匹配关键词 ---------------- */
+var KW={
+ '贷款申请表':['申请表'],'身份证明':['身份证','身份证明'],'申请人身份证明':['身份证'],'法定代表人身份证明':['身份证','法人'],
+ '婚姻证明':['婚姻','结婚','离婚'],'营业执照':['营业执照','执照'],'经营场地证明':['场地证明','租赁','产权','房产','场地使用'],
+ '经营场所证明':['场所证明','场地证明','租赁','产权'],'经营场地照片':['场地照片','场地照','照片'],'贷款用途证明':['用途'],
+ '银行流水':['流水'],'对公账户流水':['流水'],'进销货台账':['台账','进销'],'水电费单据':['水电','水费','电费'],
+ '保证人资料':['保证人'],'征信授权书':['征信','授权'],'公司章程':['章程'],'近两年财务报表':['财务','报表','财报'],
+ '纳税记录':['纳税','税务'],'主要购销合同':['购销','合同']};
+function kwOf(name){
+  if(KW[name])return KW[name];
+  var n=name.replace(/证明|资料|单据|记录|授权书|申请表|复印件/g,'');
+  return n.length>=2?[n]:[name];
+}
+var TPL_EXTS=['xls','xlsx','doc','docx','pdf'];
+var FILE_EXTS=['jpg','jpeg','png','webp','pdf','doc','docx'];
+var STEPS=['读取核验模板','识别申请资料内容','匹配资料清单','检查内容及信息一致性','生成核验结果'];
+
+/* ---------------- 状态 ----------------
+ * view: check | list | item | progress | result | preview
+ * itemMode: 'add' | 'edit'
+ * 预览来源: pvFrom + 数据在 check/result 状态中保留 */
+var S={view:'check',pvFrom:'check',
+  tpl:null,files:[],running:false,pct:0,stepIdx:-1,timer:null,
+  result:null,filter:'all',
+  itemMode:null,itemIdx:-1,itemDraft:{name:'',need:true,req:''}};
+
+function canStart(){return !!(S.tpl&&S.tpl.confirmed&&S.files.length)}
+
+/* ---------------- 轻提示 / 确认弹窗 ---------------- */
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},1800)}
+function confirmDlg(title,msg,okText,cb){
+  openModal('<div class="sheet sm"><div class="m-t">'+esc(title)+'</div>'+
+    '<div class="m-msg">'+esc(msg)+'</div>'+
+    '<div class="m-btns"><button class="btn btn-ghost" data-act="modal-close">取消</button>'+
+    '<button class="btn btn-pri" id="cfOk">'+esc(okText)+'</button></div></div>');
+  $('#cfOk').onclick=function(){closeModal();cb()};
+}
+function openModal(html){$('#modalRoot').innerHTML='<div class="m-wrap"><div class="m-mask" data-act="modal-close"></div>'+html+'</div>';$('#modalRoot').classList.add('show')}
+function closeModal(){$('#modalRoot').classList.remove('show');$('#modalRoot').innerHTML=''}
+
+/* ---------------- 顶部栏 / 底栏 ---------------- */
+function renderTop(opts){
+  opts=opts||{};
+  var back=opts.back?'<button class="back" data-act="back">'+ICON_BACK+'</button>':'';
+  $('#topBar').innerHTML=back+
+    '<span class="brand-ic">'+ICON_CHK+'</span>'+
+    '<div style="min-width:0"><div class="mt-tx">'+esc(opts.title||'贷款申请资料检验')+'</div>'+
+    (opts.sub?'<div class="mt-sub">'+esc(opts.sub)+'</div>':'')+'</div>'+
+    (opts.right||'');
+}
+function renderFoot(html){var f=$('#footBar');if(!html){f.style.display='none';f.innerHTML='';return}f.style.display='block';f.innerHTML=html}
+
+/* ---------------- 视图：核验首页 ---------------- */
+function renderCheck(){
+  var t=S.tpl;
+  var tplBody;
+  if(!t){
+    tplBody='<div class="zone" data-zone="tpl"><div class="zone-ic">'+ICON_UP+'</div><div class="zone-t">上传核验模板</div><div class="zone-s">支持 Excel、Word、PDF，单次上传一个模板文件</div></div>';
+  }else{
+    tplBody='<div class="tpl-bar"><div class="tpl-ic">'+ICON_DOC+'</div><div style="flex:1;min-width:0">'+
+      '<div class="tpl-name">'+esc(t.name)+'</div><div class="tpl-meta">已识别 '+t.items.length+' 项资料要求</div></div>'+
+      '<div class="tpl-ops"><span class="tag '+(t.confirmed?'tg-ok':'tg-wait')+'">'+(t.confirmed?'已确认':'待确认')+'</span>'+
+      '<button class="lnk" data-act="tpl-change">更换模板</button></div></div>'+
+      '<div style="margin-top:12px"><button class="btn btn-ghost btn-block" data-act="go-list" style="height:38px">查看解析清单</button></div>';
+  }
+  var matBody='';
+  if(S.files.length){
+    matBody='<div class="cnt-t">已上传 '+S.files.length+' 个文件</div><div class="flist">'+S.files.map(function(f){
+      return '<div class="frow"><div class="f-ic">'+esc(extOf(f.name).toUpperCase().slice(0,4))+'</div>'+
+        '<div class="f-info"><div class="f-name'+(f.url?' link':'')+'"'+(f.url?' data-act="pv-file" data-id="'+f.id+'"':'')+'>'+esc(f.name)+'</div>'+
+        '<div class="f-meta">'+fmtSize(f.size)+'</div></div>'+
+        '<button class="f-del" data-act="f-del" data-id="'+f.id+'">删除</button></div>';
+    }).join('')+'</div>';
+  }
+  matBody+='<div class="zone" data-zone="file" style="margin-top:'+(S.files.length?'12px':'0')+'"><div class="zone-ic">'+ICON_UP+'</div><div class="zone-t">'+(S.files.length?'继续上传材料':'上传申请材料')+'</div><div class="zone-s">支持图片、PDF、Word，可批量上传</div></div>';
+
+  $('#viewRoot').innerHTML=
+    '<div class="mcard"><div class="mc-hd"><span class="mc-t">核验模板</span>'+(t?'':'')+'</div><div class="mc-bd">'+tplBody+'</div></div>'+
+    '<div class="mcard"><div class="mc-hd"><span class="mc-t">待核验材料</span></div><div class="mc-bd">'+matBody+'</div></div>';
+  renderTop({title:'贷款申请资料检验'});
+  renderFoot('<button class="btn btn-pri btn-lg" data-act="start"'+(canStart()?'':' disabled')+'>开始核验</button>');
+  bindZones();
+}
+
+/* ---------------- 视图：核验清单 ---------------- */
+function renderList(){
+  var t=S.tpl;if(!t){go('check');return}
+  var items=t.items;
+  $('#viewRoot').innerHTML=
+    '<div class="tpl-bar" style="margin-bottom:12px"><div class="tpl-ic">'+ICON_DOC+'</div><div style="flex:1;min-width:0">'+
+      '<div class="tpl-name">'+esc(t.name)+'</div><div class="tpl-meta">共 '+items.length+' 项资料要求</div></div></div>'+
+    items.map(function(o,i){
+      return '<div class="titem"><div class="ti-hd"><span class="ti-name">'+esc(o.name)+'</span>'+
+        (o.need?'<span class="tag tg-need">必需</span>':'<span class="tag tg-neednot">非必需</span>')+
+        '<span class="ti-ops"><button class="lnk" data-act="item-edit" data-i="'+i+'">编辑</button><button class="lnk dgr" data-act="item-del" data-i="'+i+'">删除</button></span></div>'+
+        '<div class="ti-req"><span class="rk">核验要求</span>　'+esc(o.req||'—')+'</div></div>';
+    }).join('')+
+    '<button class="btn btn-ghost btn-block" data-act="item-add" style="margin:4px 0 14px">＋ 添加资料项</button>';
+  renderTop({title:'核验清单',back:true});
+  renderFoot(t.confirmed
+    ?'<button class="btn btn-pri btn-lg" disabled>核验清单已确认</button>'
+    :'<button class="btn btn-pri btn-lg" data-act="list-confirm">确认核验清单</button>');
+}
+
+/* ---------------- 视图：添加/编辑资料项 ---------------- */
+function renderItem(){
+  var isAdd=S.itemMode==='add';
+  var d=S.itemDraft;
+  $('#viewRoot').innerHTML=
+    '<div class="mcard"><div class="mc-bd">'+
+      '<div class="fm-row"><div class="fm-lb"><span class="req">*</span>资料名称</div>'+
+        '<input class="ipt" id="itName" placeholder="请输入资料名称" maxlength="30" value="'+esc(d.name)+'"></div>'+
+      '<div class="fm-row"><div class="fm-lb"><span class="req">*</span>是否必需</div>'+
+        '<div class="need-seg"><a data-act="need-sel" data-v="1" class="'+(d.need?'on':'')+'">必需</a><a data-act="need-sel" data-v="0" class="'+(d.need?'':'on')+'">非必需</a></div></div>'+
+      '<div class="fm-row"><div class="fm-lb">核验要求</div>'+
+        '<textarea class="ipt" id="itReq" placeholder="请输入核验要求（选填）" maxlength="40">'+esc(d.req)+'</textarea></div>'+
+    '</div></div>';
+  renderTop({title:isAdd?'添加资料项':'编辑资料项',back:true});
+  renderFoot('<div style="display:flex;gap:10px"><button class="btn btn-ghost btn-lg" style="flex:1" data-act="item-cancel">取 消</button>'+
+    '<button class="btn btn-pri btn-lg" style="flex:1" data-act="item-save">确 定</button></div>');
+}
+
+/* ---------------- 视图：核验过程 ---------------- */
+function renderProgress(){
+  $('#viewRoot').innerHTML='<div class="mcard"><div class="mc-bd">'+
+    '<div class="prog-wrap">'+
+    '<div class="prog-num" style="margin-top:6px"><span id="pctNum">0</span><small>%</small></div>'+
+    '<div class="pbar"><i id="pctBar" style="width:0%"></i></div>'+
+    '<div id="stepBox">'+STEPS.map(function(s,i){return '<div class="step" data-step="'+i+'"><span class="st-dot"></span>'+s+'</div>'}).join('')+'</div>'+
+    '<div class="prog-tip">核验完成后自动展示结果</div></div></div></div>';
+  renderTop({title:'正在核验'});
+  renderFoot('');
+  updateProgressDom(0);
+}
+function updateProgressDom(p){
+  var n=$('#pctNum'),b=$('#pctBar');
+  if(n)n.textContent=S.pct;
+  if(b)b.style.width=S.pct+'%';
+  $all('#stepBox .step').forEach(function(el,i){
+    var dot=el.querySelector('.st-dot');
+    el.classList.remove('done','doing');
+    if(i<S.stepIdx){el.classList.add('done');dot.textContent='✓'}
+    else if(i===S.stepIdx){el.classList.add('doing');dot.textContent=''}
+    else{dot.textContent=''}
+  });
+}
+function startVerify(){
+  if(!canStart()||S.running)return;
+  S.running=true;S.pct=0;S.stepIdx=0;
+  go('progress');
+  var t0=Date.now(),DUR=3000,W=[12,28,22,26,12];
+  S.timer=setInterval(function(){
+    var p=Math.min(1,(Date.now()-t0)/DUR);
+    S.pct=Math.round(p*100);
+    var acc=0,idx=STEPS.length-1;
+    for(var i=0;i<W.length;i++){acc+=W[i];if(p*100<=acc){idx=i;break}}
+    S.stepIdx=idx;
+    updateProgressDom(p);
+    if(p>=1){clearInterval(S.timer);S.running=false;buildResult();go('result')}
+  },60);
+}
+
+/* ---------------- 结果生成（与PC一致） ---------------- */
+function byFileId(id){for(var i=0;i<S.files.length;i++)if(S.files[i].id===id)return S.files[i];return null}
+function buildResult(){
+  var items=S.tpl.items.map(function(o){return {name:o.name,need:o.need,req:o.req,file:null,fileId:null,result:'miss',miss2:!o.need,reason:o.need?'未找到对应资料':'非必需资料，未提供'}});
+  S.files.forEach(function(f){
+    var fn=f.name.toLowerCase();
+    for(var i=0;i<items.length;i++){
+      if(items[i].file)continue;
+      var kws=kwOf(items[i].name);
+      for(var k=0;k<kws.length;k++){
+        if(fn.indexOf(kws[k].toLowerCase())>=0){items[i].file=f.name;items[i].fileId=f.id;items[i].result='ok';items[i].miss2=false;items[i].reason='—';break}
+      }
+      if(items[i].file)break;
+    }
+  });
+  var hasSite=items.some(function(it){return it.file&&/场地证明|场所证明/.test(it.name)});
+  items.forEach(function(it){
+    if(!it.file)return;
+    if(/营业执照/.test(it.name)&&hasSite){it.result='no';it.reason='登记地址与经营场地证明地址存在差异，需人工核对';return}
+    var e=extOf(it.file||'');
+    if((e==='doc'||e==='docx')&&/照片|图片|清晰|可识别/.test(it.req)){it.result='no';it.reason='文件内容清晰度不足，建议提供照片或PDF后重新核验'}
+  });
+  var st={total:items.length,ok:0,no:0,miss:0};
+  items.forEach(function(it){
+    if(it.result==='ok')st.ok++;
+    else if(it.result==='no')st.no++;
+    else if(it.need)st.miss++;
+  });
+  S.result={tplName:S.tpl.name,items:items,stats:st};
+}
+function resTagHtml(it){
+  if(it.result==='ok')return '<span class="tag r-ok">通过</span>';
+  if(it.result==='no')return '<span class="tag r-no">未通过</span>';
+  return it.miss2?'<span class="tag r-miss2">缺失·非必需</span>':'<span class="tag r-miss">缺失</span>';
+}
+function filteredItems(){
+  var f=S.filter;
+  return S.result.items.filter(function(it){
+    if(f==='all')return true;
+    if(f==='ok')return it.result==='ok';
+    if(f==='no')return it.result==='no';
+    if(f==='miss')return it.result==='miss'&&it.need;
+    return true;
+  });
+}
+
+/* ---------------- 视图：核验结果 ---------------- */
+function renderResult(){
+  var r=S.result;if(!r){go('check');return}
+  var st=r.stats;
+  var segs=[['all','全部',st.total],['ok','通过',st.ok],['no','未通过',st.no],['miss','缺失',st.miss]];
+  var rows=filteredItems();
+  $('#viewRoot').innerHTML=
+    '<div class="res-sub" style="margin-bottom:12px">核验模板：'+esc(r.tplName)+'</div>'+
+    '<div class="stats">'+
+      '<div class="stat"><div class="stat-num">'+st.total+'</div><div class="stat-label">核验资料总数</div></div>'+
+      '<div class="stat"><div class="stat-num g">'+st.ok+'</div><div class="stat-label">通过</div></div>'+
+      '<div class="stat"><div class="stat-num o">'+st.no+'</div><div class="stat-label">未通过</div></div>'+
+      '<div class="stat"><div class="stat-num r">'+st.miss+'</div><div class="stat-label">缺失</div></div>'+
+    '</div>'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
+      '<span class="sec-t">核验明细</span>'+
+      '<button class="btn btn-sm dl-off" style="height:30px">下载核验清单</button></div>'+
+    '<div class="seg2">'+segs.map(function(s){return '<a data-act="set-filter" data-f="'+s[0]+'" class="'+(S.filter===s[0]?'on':'')+'">'+s[1]+' <span class="c">'+s[2]+'</span></a>'}).join('')+'</div>'+
+    (rows.length?rows.map(function(it){
+      var f=it.fileId?byFileId(it.fileId):null;
+      var reasonCls=it.result==='miss'?(it.miss2?'gray':'warn'):'';
+      return '<div class="rcard"><div class="rc-hd"><span class="rc-name">'+esc(it.name)+'</span>'+resTagHtml(it)+'</div>'+
+        '<div class="rc-row"><span class="rc-k">是否必需</span><span class="rc-v">'+(it.need?'<span class="tag tg-need">必需</span>':'<span class="tag tg-neednot">非必需</span>')+'</span></div>'+
+        '<div class="rc-row"><span class="rc-k">核验要求</span><span class="rc-v">'+esc(it.req||'—')+'</span></div>'+
+        '<div class="rc-row"><span class="rc-k">对应文件</span><span class="rc-v'+(f?' link" data-act="pv-file" data-id="'+f.id+'"':'"')+'>'+(f?esc(f.name):'—')+'</span></div>'+
+        (it.reason&&it.reason!=='—'?'<div class="rc-reason '+(it.result==='no'?'':reasonCls)+'">'+esc(it.reason)+'</div>':'')+
+      '</div>';
+    }).join(''):'<div class="empty">没有符合筛选条件的资料项</div>');
+  renderTop({title:'资料核验结果',back:true,right:''});
+  renderFoot('<button class="btn btn-pri btn-lg" data-act="new-verify">开始新的核验</button>');
+}
+
+/* ---------------- 视图：文件预览 ---------------- */
+function renderPreview(){
+  var f=S.pvFile;if(!f){go(S.pvFrom||'check');return}
+  var e=f.ext,body='';
+  if(e==='pdf'){body='<iframe class="pv-frame" src="'+f.url+'"></iframe>'}
+  else if(e==='doc'||e==='docx'){body='<div class="pv-info"><div class="dl-row"><div class="dl-k">文件名</div><div class="dl-v">'+esc(f.name)+'</div></div><div class="dl-row"><div class="dl-k">大小</div><div class="dl-v">'+fmtSize(f.size)+'</div></div><div class="dl-row"><div class="dl-k">说明</div><div class="dl-v">Word 文档不支持在线预览</div></div>'+
+    '<div style="margin-top:12px"><button class="btn dl-off btn-block" style="height:38px">下载文件</button></div></div>'}
+  else{body='<img class="pv-img" src="'+f.url+'" alt="'+esc(f.name)+'">'}
+  $('#viewRoot').innerHTML='<div class="pv-body">'+body+'</div>';
+  renderTop({title:'文件预览',back:true});
+  renderFoot('');
+}
+
+/* ---------------- Excel 下载（与PC一致） ---------------- */
+function buildExcelStr(){
+  var r=S.result;if(!r)return '';
+  function lbl(it){return it.result==='ok'?'通过':(it.result==='no'?'未通过':(it.miss2?'缺失（非必需）':'缺失'))}
+  var rows=[['序号','资料名称','是否必需','核验要求','对应文件','核验结果','问题说明']];
+  r.items.forEach(function(it,i){rows.push([String(i+1),it.name,it.need?'是':'否',it.req,it.file||'—',lbl(it),it.reason||'—'])});
+  function cell(v,style){return '<Cell'+(style?' ss:StyleID="'+style+'"':'')+'><Data ss:Type="String">'+escXml(String(v==null?'':v))+'</Data></Cell>'}
+  var xml='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?>'+
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
+    '<Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#FFE4DB" ss:Pattern="Solid"/></Style></Styles>'+
+    '<Worksheet ss:Name="核验清单"><Table>';
+  rows.forEach(function(row,i){xml+='<Row>'+row.map(function(v){return cell(v,i===0?'h':null)}).join('')+'</Row>'});
+  xml+='</Table></Worksheet></Workbook>';
+  return xml;
+}
+function downloadExcel(){
+  var xml=buildExcelStr();if(!xml)return;
+  var blob=new Blob(['﻿'+xml],{type:'application/vnd.ms-excel'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='贷款申请资料核验清单_'+today()+'.xls';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  toast('核验清单已下载');
+}
+
+/* ---------------- 上传处理 ---------------- */
+function bindZones(){
+  $all('[data-zone]').forEach(function(z){
+    var kind=z.getAttribute('data-zone');
+    z.addEventListener('click',function(){(kind==='tpl'?$('#tplInput'):$('#fileInput')).click()});
+  });
+}
+function handleTplFile(f){
+  var e=extOf(f.name);
+  if(TPL_EXTS.indexOf(e)<0){toast('不支持的模板格式，请上传 Excel、Word 或 PDF');return}
+  S.tpl={name:f.name,items:genericItems(),confirmed:false};
+  toast('模板解析完成，请确认资料清单');
+  renderCheck();
+}
+function addFiles(fs){
+  var bad=[],n=0;
+  Array.prototype.slice.call(fs).forEach(function(f){
+    var e=extOf(f.name);
+    if(FILE_EXTS.indexOf(e)<0){bad.push(f.name);return}
+    S.files.push({id:uid(),name:f.name,size:f.size,url:URL.createObjectURL(f),ext:e});n++;
+  });
+  if(bad.length)toast('已跳过不支持的文件：'+bad[0]+(bad.length>1?' 等'+bad.length+'个':''));
+  if(n)renderCheck();
+}
+$('#tplInput').addEventListener('change',function(){if(this.files.length)handleTplFile(this.files[0]);this.value=''});
+$('#fileInput').addEventListener('change',function(){addFiles(this.files);this.value=''});
+
+/* ---------------- 路由 ---------------- */
+function go(v){S.view=v;render()}
+function render(){
+  var v=S.view;
+  if(v==='check')renderCheck();
+  else if(v==='list')renderList();
+  else if(v==='item')renderItem();
+  else if(v==='progress')renderProgress();
+  else if(v==='result')renderResult();
+  else if(v==='preview')renderPreview();
+  window.scrollTo(0,0);
+}
+
+/* ---------------- 事件委托 ---------------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el)return;
+  var act=el.getAttribute('data-act'),id=el.getAttribute('data-id');
+  switch(act){
+    case 'back':
+      if(S.view==='item')go('list');
+      else if(S.view==='preview')go(S.pvFrom||'check');
+      else go('check');
+      break;
+    case 'go-list':go('list');break;
+    case 'item-add':S.itemMode='add';S.itemDraft={name:'',need:true,req:''};go('item');break;
+    case 'item-edit':S.itemMode='edit';S.itemIdx=+el.getAttribute('data-i');var o=S.tpl.items[S.itemIdx];S.itemDraft={name:o.name,need:o.need,req:o.req};go('item');break;
+    case 'item-del':S.tpl.items.splice(+el.getAttribute('data-i'),1);S.tpl.confirmed=false;renderList();toast('资料项已删除，请重新确认清单');break;
+    case 'item-cancel':go('list');break;
+    case 'item-save':{
+      var n=$('#itName').value.trim();
+      if(!n){$('#itName').classList.add('bad');toast('请输入资料名称');return}
+      var d={name:n,need:S.itemDraft.need,req:$('#itReq').value.trim()};
+      if(S.itemMode==='add')S.tpl.items.push(d);
+      else S.tpl.items[S.itemIdx]=d;
+      S.tpl.confirmed=false;
+      go('list');toast(S.itemMode==='add'?'资料项已添加，请确认清单':'资料项已更新，请重新确认清单');
+      break}
+    case 'need-sel':S.itemDraft.need=el.getAttribute('data-v')==='1';$all('.need-seg a').forEach(function(a){a.classList.toggle('on',a===el)});break;
+    case 'list-confirm':S.tpl.confirmed=true;go('check');toast('核验清单已确认');break;
+    case 'tpl-change':confirmDlg('更换模板','更换后原核验依据失效，已上传材料将保留，确定更换模板？','更换模板',function(){S.tpl=null;go('check')});break;
+    case 'f-del':{
+      var fid=el.getAttribute('data-id');
+      S.files=S.files.filter(function(x){if(x.id===fid&&x.url)URL.revokeObjectURL(x.url);return x.id!==fid});
+      renderCheck();break}
+    case 'pv-file':S.pvFile=byFileId(id);S.pvFrom=S.view;go('preview');break;
+    case 'start':startVerify();break;
+    case 'set-filter':S.filter=el.getAttribute('data-f');renderResult();break;
+    case 'download':downloadExcel();break;
+    case 'new-verify':confirmDlg('开始新的核验','将清空当前已上传材料与核验结果，保留当前核验模板，确定开始新的核验？','开始新的核验',function(){
+      S.files.forEach(function(f){if(f.url)URL.revokeObjectURL(f.url)});
+      S.files=[];S.result=null;S.filter='all';go('check')});break;
+    case 'modal-close':closeModal();break;
+  }
+});
+document.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
+$('#mask').addEventListener('click',closeModal);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+/* ---------------- 启动 ---------------- */
+render();
+
+/* 探针接口 */
+window.__tl={
+  addTpl:function(name){S.tpl={name:name,items:genericItems(),confirmed:false};render()},
+  confirmTpl:function(){if(S.tpl)S.tpl.confirmed=true;render()},
+  goList:function(){go('list')},
+  itemAdd:function(){S.itemMode='add';S.itemDraft={name:'',need:true,req:''};go('item')},
+  itemSave:function(name,need,req){S.itemDraft={name:name,need:need!==false,req:req||''};document.getElementById('itName').value=name;document.getElementById('itReq').value=S.itemDraft.req;
+    if(S.itemMode==='add')S.tpl.items.push({name:S.itemDraft.name,need:S.itemDraft.need,req:S.itemDraft.req});
+    else S.tpl.items[S.itemIdx]={name:S.itemDraft.name,need:S.itemDraft.need,req:S.itemDraft.req};
+    S.tpl.confirmed=false;go('list')},
+  addFile:function(name,size){S.files.push({id:uid(),name:name,size:size||1024,url:null,ext:extOf(name)});go('check')},
+  startVerify:startVerify,
+  state:function(){return {view:S.view,tpl:S.tpl,files:S.files,result:S.result,filter:S.filter,running:S.running}},
+  buildExcelStr:buildExcelStr,setFilter:function(f){S.filter=f;render()},
+  newVerify:function(){S.files=[];S.result=null;S.filter='all';go('check')},
+  downloadExcel:downloadExcel
+};
+})();
+</script>
+</body>
+</html>
