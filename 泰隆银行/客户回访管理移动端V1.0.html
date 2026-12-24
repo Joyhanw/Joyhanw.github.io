@@ -163,9 +163,6 @@ textarea.ipt{height:auto;min-height:88px;padding:10px 12px;resize:none;line-heig
 .seg-r{display:flex;gap:8px;flex-wrap:wrap}
 .seg-r a{min-width:72px;height:36px;border:1px solid var(--bd);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--tx2);cursor:pointer;padding:0 12px}
 .seg-r a.on{border-color:var(--pri);background:var(--pri-l2);color:var(--pri);font-weight:600}
-.plan-info{background:var(--pri-l2);border:1px solid var(--pri-l);border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.7}
-.plan-info .pi-t{font-weight:600}
-.plan-info .pi-s{color:var(--tx2);font-size:12px}
 .content-box{font-size:13px;line-height:1.7;color:var(--tx);word-break:break-word;white-space:pre-wrap}
 
 /* 弹窗/底部面板 */
@@ -635,7 +632,7 @@ function renderRegForm(){
   }
   h+='</div>';
   if(plan){
-    h+='<div class="fm-row"><div class="fm-lb">关联回访计划</div><div class="plan-info"><span class="pi-t">'+esc(plan.date)+'</span><br><span class="pi-s">'+esc(plan.purpose||'未填写事项')+'</span></div></div>';
+    h+='<div class="fm-row"><div class="fm-lb">关联回访计划</div><input class="ipt ipt-ro" value="'+esc(plan.purpose||'未填写事项')+'" readonly></div>';
   }else if(f.cid&&openPlansOfCust(f.cid).length){
     h+='<div class="fm-row"><div class="fm-lb">关联回访计划（选填）</div><select class="ipt" id="rgPlan"><option value="">不关联计划</option>'+
       openPlansOfCust(f.cid).map(function(p){return '<option value="'+p.id+'">'+esc(p.date)+' '+esc(p.purpose||'未填写事项')+'</option>'}).join('')+
