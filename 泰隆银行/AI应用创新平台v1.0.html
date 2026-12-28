@@ -548,6 +548,7 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .canvas-chat-msg.bot .canvas-chat-bubble{background:#fff;color:var(--text-1);border:1px solid var(--border);border-bottom-left-radius:3px}
 .canvas-chat-msg.user .canvas-chat-bubble{background:var(--primary);color:#fff;border-bottom-right-radius:3px}
 .canvas-chat-input{padding:8px 10px;border-top:1px solid var(--border-light);display:flex;gap:6px;background:#fff;align-items:center}
+#canvasAtchRow .atch-row{margin-top:8px;margin-bottom:2px;padding-top:0;border-top:none}
 .canvas-chat-input textarea{flex:1;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;resize:none;min-height:36px;max-height:80px;font-family:inherit}
 .canvas-chat-input textarea:focus{outline:none;border-color:var(--primary)}
 .canvas-chat-send{width:36px;height:36px;border-radius:8px;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
@@ -576,6 +577,117 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .page{padding:20px 24px;animation:fade .25s ease}
 .page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .page-title{font-size:18px;font-weight:600;color:var(--text-1)}
+
+/* ============ 素材库 ============ */
+.mat-page{padding:18px 22px}
+.mat-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mat-title{font-size:17px;font-weight:700;color:var(--text-1)}
+.mat-search{position:relative;margin-left:auto}
+.mat-search input{width:200px;padding:7px 10px 7px 30px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:#fff}
+.mat-search input:focus{border-color:var(--primary)}
+.mat-search .s-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px}
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.mat-card{position:relative;border:1.5px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;transition:.15s}
+.mat-card:hover{border-color:#B9CCFF;box-shadow:0 4px 14px rgba(51,105,255,.10)}
+.mat-card.selected{border-color:var(--primary);background:var(--primary-light)}
+.mat-check{position:absolute;top:8px;left:8px;width:20px;height:20px;border-radius:6px;border:1.5px solid #C6CFDE;background:#fff;display:flex;align-items:center;justify-content:center;z-index:2;transition:.12s}
+.mat-card:hover .mat-check{border-color:var(--primary)}
+.mat-check.on{background:var(--primary);border-color:var(--primary)}
+.mat-check svg{width:12px;height:12px;display:none}
+.mat-check.on svg{display:block}
+.mat-thumb{height:118px;background:#F3F5F9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mat-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mat-info{padding:9px 11px 10px}
+.mat-name{font-size:13px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat-meta{font-size:11.5px;color:var(--text-3);margin-top:3px}
+.mat-ops{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2;opacity:0;transition:.15s}
+.mat-more{position:absolute;right:9px;bottom:8px;z-index:2;opacity:0;transition:.15s}
+.mat-card:hover .mat-ops{opacity:1}
+.mat-card:hover .mat-more{opacity:1}
+.mat-op{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.92);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);cursor:pointer}
+.mat-op:hover{color:var(--primary);border-color:var(--primary)}
+.mat-op svg{width:13px;height:13px}
+.mat-op.more{font-size:14px;font-weight:700;letter-spacing:1px}
+.mat-empty{text-align:center;padding:80px 0 90px}
+.mat-empty-ico{width:72px;height:72px;border-radius:18px;background:#F0F4FF;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--primary)}
+.mat-empty-ico svg{width:34px;height:34px}
+.mat-empty-title{font-size:16px;font-weight:700;color:var(--text-1)}
+.mat-empty-sub{font-size:13px;color:var(--text-3);margin:6px 0 18px}
+.mat-nomore{text-align:center;color:var(--text-4);font-size:13px;padding:50px 0}
+.mat-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 16px;box-shadow:0 10px 32px rgba(0,0,0,.14);z-index:260}
+.mat-bar-count{font-size:13px;color:var(--text-2)}
+.mat-bar-count b{color:var(--primary)}
+.mat-bar-cancel{font-size:13px;color:var(--text-2);cursor:pointer;padding:6px 10px;border-radius:8px}
+.mat-bar-cancel:hover{background:var(--bg-page);color:var(--text-1)}
+.btn-danger{background:var(--danger)!important;color:#fff!important}
+/* 预览 */
+#matPreviewMask{z-index:400}
+.matpv{width:min(920px,86vw);height:84vh;background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.matpv-head{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;flex-shrink:0}
+.matpv-name{font-size:15px;font-weight:700;color:var(--text-1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matpv-close{font-size:20px;color:var(--text-3);cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
+.matpv-close:hover{background:var(--bg-page);color:var(--text-1)}
+.matpv-tools{display:flex;align-items:center;gap:8px;padding:0 18px 10px;flex-shrink:0}
+.matpv-tools button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:5px 12px;font-size:13px;color:var(--text-2);cursor:pointer}
+.matpv-tools button:hover{color:var(--primary);border-color:var(--primary)}
+.matpv-pct{font-size:12.5px;color:var(--text-3);margin-left:4px;min-width:44px}
+.matpv-body{flex:1;min-height:0;overflow:auto;background:#F2F4F8;display:flex;align-items:flex-start;justify-content:center;padding:16px}
+.matpv-body img{display:block}
+/* ============ 素材引用（素材库打通 · 输入框附件） ============ */
+.up-wrap{position:relative}
+.up-menu{position:absolute;left:0;bottom:calc(100% + 10px);background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;min-width:172px;display:none;z-index:320}
+.up-menu.open{display:block}
+.up-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:7px;font-size:13px;color:var(--text-1);cursor:pointer;white-space:nowrap;transition:.12s}
+.up-item:hover{background:var(--primary-light);color:var(--primary)}
+.up-item svg{flex:none}
+.atch-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;margin-bottom:12px;padding-top:12px;border-top:1px dashed var(--border-light)}
+.atch-row:empty{display:none;margin:0;padding:0;border:none}
+.atch-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:7px 10px 7px 8px;max-width:240px;box-shadow:var(--shadow-sm)}
+.atch-chip.mat-ref{border-color:#B9D0FF;background:var(--primary-light)}
+.atch-thumb{width:30px;height:30px;border-radius:7px;object-fit:cover;flex:none;border:1px solid var(--border-light);background:#fff}
+.atch-ico{width:26px;height:26px;border-radius:6px;background:#EEF3FF;color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.atch-name{font-size:12.5px;color:var(--text-1);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atch-x{width:18px;height:18px;border-radius:50%;border:none;background:transparent;color:var(--text-3);font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.atch-x:hover{background:#F2F3F5;color:var(--danger)}
+/* 素材选择弹窗 */
+.matpick-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:380;display:none;align-items:center;justify-content:center;animation:fade .18s}
+.matpick-mask.open{display:flex}
+.matpick{width:920px;max-width:92vw;height:640px;max-height:88vh;background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.mp-head{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--border-light);flex:none}
+.mp-head b{font-size:15px;color:var(--text-1)}
+.mp-close{width:28px;height:28px;border-radius:7px;border:none;background:transparent;color:var(--text-3);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mp-close:hover{background:#F2F3F5;color:var(--text-1)}
+.mp-searchwrap{margin:14px 20px 4px;flex:none}
+.mp-body{flex:1;overflow-y:auto;padding:12px 20px 4px}
+.mp-foot{flex:none;border-top:1px solid var(--border-light);padding:12px 20px;display:flex;align-items:center;gap:10px;background:#fff}
+.mp-count{font-size:13px;color:var(--text-2);margin-right:auto}
+.mp-count b{color:var(--primary)}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mp-card{position:relative;border:1.5px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;transition:.15s}
+.mp-card:hover{border-color:#B9D0FF}
+.mp-card.selected{border-color:var(--primary);background:var(--primary-light)}
+.mp-check{position:absolute;top:8px;left:8px;width:20px;height:20px;border-radius:6px;border:1.5px solid #C6CFDE;background:#fff;display:flex;align-items:center;justify-content:center;z-index:2;transition:.15s}
+.mp-card.selected .mp-check{background:var(--primary);border-color:var(--primary)}
+.mp-check svg{width:13px;height:13px;opacity:0}
+.mp-card.selected .mp-check svg{opacity:1}
+.mp-thumb{height:118px;background:#F7F8FA;display:flex;align-items:center;justify-content:center;padding:8px}
+.mp-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.mp-name{padding:9px 10px;font-size:12.5px;color:var(--text-1);white-space:nowrap;overflow:hidden;border-top:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mp-nm{overflow:hidden;text-overflow:ellipsis}
+.mp-eye{border:none;background:transparent;color:var(--text-3);cursor:pointer;display:flex;align-items:center;padding:2px;flex:none}
+.mp-eye:hover{color:var(--primary)}
+.mp-eye svg{width:15px;height:15px}
+.mp-empty{padding:70px 0;text-align:center}
+.mp-empty-t{font-size:14px;color:var(--text-2);font-weight:600;margin-bottom:8px}
+.mp-empty-s{font-size:12.5px;color:var(--text-3)}
+/* 对话消息附件 */
+.msg-atchs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg-atch{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:8px;padding:4px 8px 4px 4px;max-width:190px}
+.canvas-chat-msg.user .msg-atch{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38)}
+.msg-atch img{width:26px;height:26px;border-radius:5px;object-fit:cover;flex:none;background:#fff}
+.msg-atch span.mn{font-size:11.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.canvas-chat-msg.user .msg-atch span.mn{color:#fff}
+.canvas-plus-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text-2);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:.15s}
 </style>
 </head>
 <body>
@@ -592,6 +704,7 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
       <div class="side-nav-item active" data-nav="home" onclick="switchNav('home')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/></svg><span>首页</span></div>
       <div class="side-nav-item" data-nav="projects" onclick="switchNav('projects')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span>我的应用</span></div>
       <div class="side-nav-item" data-nav="market" onclick="switchNav('market')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>应用市场</span></div>
+      <div class="side-nav-item" data-nav="material" onclick="switchNav('material')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>素材库</span></div>
     </nav>
     <div class="side-bottom">
       <div class="side-nav-item" onclick="toggleResPanel()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V6M19 20v-11"/><path d="M3 20h18"/></svg><span>资源使用</span></div>
@@ -606,31 +719,6 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 </div>
 
 <!-- ============ 欢迎使用（强制） ============ -->
-<div class="modal-mask" id="welcomeMask" style="z-index:1000">
-  <div class="modal" style="width:560px;position:relative">
-    <div class="modal-body" style="padding:28px 28px 22px">
-      <div style="text-align:center;margin-bottom:18px">
-        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1A66FF,#4D8AFF);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 6px 16px rgba(26,102,255,.25)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M13.2 2 4.8 13.6h5.5L9 22l8.9-11.6h-5.6l.9-8.4z"/></svg></div>
-        <div style="font-size:20px;font-weight:700;color:var(--text-1)">欢迎使用 AI 应用创新平台</div>
-        <div style="font-size:13px;color:var(--text-3);margin-top:6px">用简单的描述，创建属于自己的应用。</div>
-      </div>
-      <div style="background:#F7F9FE;border:1px solid var(--border-light);border-radius:10px;padding:14px 16px;margin-bottom:14px">
-        <div style="font-size:13px;font-weight:600;color:var(--text-1);margin-bottom:10px">使用前，请了解</div>
-        <div class="notice-item"><span class="n-dot">1</span><span>AI生成的应用可能存在功能错误，使用前请检查和验证。</span></div>
-        <div class="notice-item"><span class="n-dot">2</span><span>请遵守银行数据安全要求，不得违规使用敏感信息。</span></div>
-        <div class="notice-item"><span class="n-dot">3</span><span>创建者应对应用的使用和管理履行相应责任。</span></div>
-        <div class="notice-item"><span class="n-dot">4</span><span>分享应用时，请确认分享对象和使用范围符合行内要求。</span></div>
-        <div style="font-size:11px;color:var(--text-4);margin-top:8px">平台使用须知 V1.0</div>
-      </div>
-      <div style="font-size:13px;color:var(--text-2);margin-bottom:12px">第一次使用？通过几个简单步骤，了解如何创建、修改和分享应用。</div>
-      <div style="display:flex;justify-content:flex-end">
-        <button class="btn btn-primary" onclick="startWelcomeGuide()">开始了解</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ 新手引导（强制，完成后解锁平台） ============ -->
 <div class="modal-mask" id="guideMask" style="z-index:1001">
   <div class="guide-modal">
     <span class="modal-close welcome-close" id="guideCloseBtn" onclick="skipGuide()" style="display:none">×</span>
@@ -709,6 +797,24 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 </div>
 
 <div class="card-menu" id="cardMenu"></div>
+
+<input type="file" id="matFileInput" accept=".jpg,.jpeg,.png,.webp" multiple style="display:none" onchange="matFilesChosen(this)">
+
+<div class="modal-mask" id="matPreviewMask">
+  <div class="matpv">
+    <div class="matpv-head">
+      <div class="matpv-name" id="matpvName"></div>
+      <span class="matpv-close" onclick="closeMatPreview()">×</span>
+    </div>
+    <div class="matpv-tools">
+      <button onclick="matZoomBy(0.25)">放大</button>
+      <button onclick="matZoomBy(-0.25)">缩小</button>
+      <button onclick="matZoomReset()">还原比例</button>
+      <span class="matpv-pct" id="matpvPct">100%</span>
+    </div>
+    <div class="matpv-body" id="matpvBody"><img id="matpvImg" src="" alt=""></div>
+  </div>
+</div>
 <div class="res-panel" id="resPanel"></div>
 <div class="rec-drawer-mask" id="recDrawerMask" onclick="closeRecordDrawer()"><div class="rec-drawer" onclick="event.stopPropagation()" id="recDrawerBody"></div></div>
 
@@ -1065,6 +1171,15 @@ let STATE = {
   menuAppId: null,
 };
 
+/* ================= 素材引用数据（首页/应用详情共用） ================= */
+var DOC_SVG_CONST = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+var MATPICK_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+var atchMat = { home: [], canvas: [] };   /* 素材库图片引用（关联素材id+快照） */
+var atchLocal = { home: [], canvas: [] }; /* 本地上传附件（不存入素材库） */
+var matPickSel = new Set();
+var matPickCtx = 'home';
+var matPickKw = '';
+
 /* ============ 工具函数 ============ */
 function $(s){return document.querySelector(s)}
 
@@ -1100,19 +1215,11 @@ function noticeItemsHtml(){
     <div class="notice-item"><span class="n-dot">4</span><span>分享应用时，请确认分享对象和使用范围符合行内要求。</span></div>`;
 }
 
-function guideUnlocked(){return localStorage.getItem('hniu_guide_status')==='completed';}
+function guideUnlocked(){return true;}
 function requireGuide(){
   if(guideUnlocked()) return true;
   showToast('请先完成新手引导，完成引导后即可使用平台','warning');
   return false;
-}
-function closeWelcome(){
-  localStorage.setItem('hniu_welcome_shown','1');
-  $('#welcomeMask').classList.remove('open');
-}
-function startWelcomeGuide(){
-  closeWelcome();
-  openGuide();
 }
 function openNoticeModal(){
   openModal('平台使用须知',`
@@ -1200,6 +1307,7 @@ function renderPage(){
     'home':pageHome,
     'projects':pageProjects,
     'market':pageMarket,
+    'material':pageMaterial,
     'detail':pageDetail,
     'spec':pageSpec,
     'canvas':pageCanvas,
@@ -1220,7 +1328,7 @@ function renderPage(){
 function switchNav(nav){
   if(!requireGuide()) return;
   STATE.nav=nav;
-  STATE.page=nav==='home'?'home':nav==='market'?'market':'projects';
+  STATE.page=nav==='home'?'home':nav==='market'?'market':nav==='material'?'material':'projects';
   renderPage();
 }
 
@@ -1253,9 +1361,16 @@ function pageHome(){
     <div class="home-subtitle">描述你的灵感，一键生成应用</div>
     <div style="width:100%;max-width:760px;display:flex;flex-direction:column;align-items:flex-start">
       <div class="ai-input-card" style="margin-top:30px">
-        <textarea class="ai-input-textarea" id="aiHomeInput" placeholder="${homePlaceholder()}">生成一个营销活动报名系统，支持活动发布、在线报名、现场签到和数据统计。</textarea>
+        <textarea class="ai-input-textarea" id="aiHomeInput" placeholder="${homePlaceholder()}" oninput="saveHomeDraft(this.value)">${STATE.homeDraft!=null?matEsc(STATE.homeDraft):'生成一个营销活动报名系统，支持活动发布、在线报名、现场签到和数据统计。'}</textarea>
+        <div id="homeAtchRow">${atchRowHtml('home')}</div>
         <div class="ai-input-foot">
-          <button class="ai-foot-btn" onclick="uploadAttachment()" title="附件上传">＋</button>
+          <div class="up-wrap">
+            <button class="ai-foot-btn" onclick="toggleUpMenu(event,'home')" title="添加附件">＋</button>
+            <div class="up-menu" id="upMenu-home" onclick="event.stopPropagation()">
+              <div class="up-item" onclick="triggerLocalUpload('home')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h6"/><path d="M14 3h7v7"/><path d="M10 14L21 3"/></svg>上传本地文件</div>
+              <div class="up-item" onclick="openMatPicker('home')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>从素材库添加</div>
+            </div>
+          </div>
           <div class="ai-type-pills">
             ${['pc','mini','h5'].map(t=>`<button class="ai-type-pill ${STATE.device===t?'active':''}" data-t="${t}" onclick="switchType('${t}')">${ICONS[t]} ${TYPE_FULL[t]}</button>`).join('')}
           </div>
@@ -1762,7 +1877,9 @@ function openAppInNewTab(){
   const inner=(isMobile?renderMiniPreview(scene):renderPcPreview(scene)).replace(/onclick="[^"]*"/g,'');
   const w=window.open('','_blank');
   if(!w){showToast('请允许浏览器弹出新窗口后重试','warning');return;}
-  w.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${a.name}</title><style>*{box-sizing:border-box}body{margin:0;background:#F2F3F5;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:24px}</style></head><body>${inner}</body></html>`);
+  w.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${a.name}</title><style>*{box-sizing:border-box}body{margin:0;background:#F2F3F5;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:24px}
+.canvas-plus-btn:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-light)}
+</style></head><body>${inner}</body></html>`);
   w.document.close();
 }
 
@@ -2251,7 +2368,7 @@ function specMapFor(deviceLabel){
 }
 
 /* 启动需求对话流程（首页入口 / 项目草稿入口共用） */
-function startSpecFlow(text,device,ctx,app){
+function startSpecFlow(text,device,ctx,app,atchs){
   if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
   STATE.requirement=text;
   STATE.device=device;
@@ -2267,7 +2384,7 @@ function startSpecFlow(text,device,ctx,app){
   STATE.page='spec';
   STATE.editingSpec=false;
   STATE.specChat=[
-    {role:'user',text},
+    {role:'user',text,atchs:atchs&&atchs.length?atchs:[]},
     {role:'bot',text:`好的，我已理解你的需求，为你生成了${deviceLabel}「${AI_SCENES[sceneKey].name}」的需求说明书，请确认以下内容是否符合预期。`}
   ];
   renderPage();
@@ -2280,8 +2397,12 @@ function aiGenerate(){
   const text=inp.value.trim();
   if(!text){showToast('请描述你的需求','warning');return;}
   if(!checkAppQuota()) return;
+  const atchs=collectAtchs('home');
+  STATE.homeDraft=null;
+  clearAtchs('home');
+  closeUpMenus();
   requirePledge(()=>{
-    startSpecFlow(text,STATE.device,'home',null);
+    startSpecFlow(text,STATE.device,'home',null,atchs);
   });
 }
 
@@ -2311,7 +2432,7 @@ function pageSpec(){
       </div>
       <div class="spec-chat-area" id="specChatArea">
         ${STATE.specChat.map(msg=>`
-          <div class="spec-msg ${msg.role}"><div class="spec-msg-bubble">${msg.text}</div></div>
+          <div class="spec-msg ${msg.role}"><div class="spec-msg-bubble">${msg.text}${msg.atchs&&msg.atchs.length?`<div class="msg-atchs">${atchsHtml(msg.atchs)}</div>`:''}</div></div>
         `).join('')}
         ${spec?(STATE.editingSpec?renderSpecEditor(spec,specLabels()):renderSpecCard(spec,specLabels())):''}
       </div>
@@ -2546,7 +2667,15 @@ function pageCanvas(){
         ${STATE.chatMsgs.map(m=>renderCanvasMsg(m)).join('')}
         ${STATE.generating?`<div class="canvas-chat-msg bot"><div class="canvas-chat-bubble"><div class="canvas-chat-thinking"><span class="canvas-chat-think-dot"></span> 正在生成...</div></div></div>`:''}
       </div>
+      ${disabled?'':`<div id="canvasAtchRow">${atchRowHtml('canvas')}</div>`}
       <div class="canvas-chat-input">
+        <div class="up-wrap" style="flex:none">
+          <button class="canvas-plus-btn" onclick="toggleUpMenu(event,'canvas')" title="添加附件">＋</button>
+          <div class="up-menu" id="upMenu-canvas" onclick="event.stopPropagation()">
+            <div class="up-item" onclick="triggerLocalUpload('canvas')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h6"/><path d="M14 3h7v7"/><path d="M10 14L21 3"/></svg>上传本地文件</div>
+            <div class="up-item" onclick="openMatPicker('canvas')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>从素材库添加</div>
+          </div>
+        </div>
         <textarea id="canvasChatInput" placeholder="${disabled?'该应用已停用，暂不支持修改':'描述修改需求...'}" rows="1" ${disabled?'disabled style="background:#F7F8FA;color:var(--text-4)"':''} onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();canvasChatSend()}"></textarea>
         <button class="canvas-chat-send" onclick="canvasChatSend()" ${disabled?'disabled style="opacity:.5;cursor:not-allowed"':''}>➤</button>
       </div>`}
@@ -2856,6 +2985,9 @@ function canvasChatSend(){
   if(app&&mapStatus(app)==='已停用'){showToast('该应用已停用，暂不支持修改','warning');return;}
   if(!consumeToken(RES_CONFIG.tokenPerCall)) return;
   inp.value='';
+  const atchs=collectAtchs('canvas');
+  clearAtchs('canvas');
+  closeUpMenus();
   if(app&&!app.scene){
     // 空草稿：首条需求在对话内生成需求说明书
     STATE.requirement=text;
@@ -2863,7 +2995,7 @@ function canvasChatSend(){
     const deviceLabel=DEVICE_LABEL[STATE.device]||'PC端';
     STATE.result={scene:sceneKey};
     STATE.specData=specMapFor(deviceLabel)[sceneKey];
-    STATE.chatMsgs.push({role:'user',text});
+    STATE.chatMsgs.push({role:'user',text,atchs});
     STATE.chatMsgs.push({role:'bot',text:`好的，已为你生成「${AI_SCENES[sceneKey].name}」的需求说明书，确认无误后点击「立即生成」。`});
     STATE.chatMsgs.push({role:'bot',spec:STATE.specData,text:''});
     STATE.chatMsgs.push({role:'bot',genBtn:true});
@@ -2871,7 +3003,7 @@ function canvasChatSend(){
     scrollCanvasDown();
     return;
   }
-  STATE.chatMsgs.push({role:'user',text});
+  STATE.chatMsgs.push({role:'user',text,atchs});
   STATE.generating=true;
   renderPage();
   scrollCanvasDown();
@@ -2958,7 +3090,7 @@ function renderCanvasMsg(m){
       </div>`;
   }
   return `
-    <div class="canvas-chat-msg ${m.role}"><div class="canvas-chat-bubble">${m.text}</div></div>`;
+    <div class="canvas-chat-msg ${m.role}"><div class="canvas-chat-bubble">${m.text}${m.atchs&&m.atchs.length?`<div class="msg-atchs">${atchsHtml(m.atchs)}</div>`:''}</div></div>`;
 }
 
 function toggleCanvasSpecHeader(){
@@ -3101,12 +3233,386 @@ function backToHome(){
 }
 
 /* ============ 初始化 ============ */
-// 模拟小鱼泡泡SSO已登录；未完成新手引导的用户进入时强制展示欢迎弹窗与引导
-const DEMO_FORCE_GUIDE=true; // true=每次刷新都强制引导（演示用）；false=完成后不再展示
-if(DEMO_FORCE_GUIDE || localStorage.getItem('hniu_guide_status')!=='completed'){
-  $('#welcomeMask').classList.add('open');
-}
+// 模拟小鱼泡泡SSO已登录；进入平台不再强制弹窗，需要时可从「帮助中心→新手引导」查看
 renderPage();
+
+/* ================= 素材库 ================= */
+const MAT_SVGS = {
+  '品牌Logo.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A66FF"/><stop offset="1" stop-color="#4D8AFF"/></linearGradient></defs><rect width="200" height="200" rx="44" fill="url(#g1)"/><path d="M112 38 66 106h34l-12 56 62-76h-38l14-48z" fill="#fff"/></svg>',
+  '首页背景图.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FF"/><stop offset="1" stop-color="#C9DCFF"/></linearGradient></defs><rect width="400" height="225" fill="url(#g2)"/><circle cx="318" cy="52" r="64" fill="#B4CCFF" opacity=".55"/><circle cx="70" cy="40" r="34" fill="#D7E5FF"/><path d="M0 168 C90 138 170 190 260 160 S 380 176 400 150 V225 H0 Z" fill="#3369FF" opacity=".85"/><path d="M0 192 C110 168 220 208 400 178 V225 H0 Z" fill="#1A50D6" opacity=".7"/></svg>',
+  '活动宣传背景.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FA4B5F"/></linearGradient></defs><rect width="400" height="225" fill="url(#g3)"/><circle cx="52" cy="44" r="12" fill="#FFD766"/><circle cx="352" cy="36" r="8" fill="#FFE9B8"/><circle cx="330" cy="180" r="16" fill="#FFD766" opacity=".85"/><circle cx="86" cy="180" r="7" fill="#fff" opacity=".7"/><rect x="120" y="86" width="160" height="52" rx="26" fill="#fff" opacity=".92"/><text x="200" y="119" font-size="24" font-weight="700" fill="#FA4B5F" text-anchor="middle">限时福利</text><path d="M0 205 L400 150 V225 H0 Z" fill="#E23A4E" opacity=".55"/></svg>',
+  '企业宣传图.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#DCE9FF"/><circle cx="330" cy="58" r="26" fill="#FFD766"/><rect x="40" y="120" width="70" height="150" fill="#4D74E0"/><rect x="122" y="90" width="88" height="180" fill="#3369FF"/><rect x="224" y="140" width="64" height="130" fill="#6E92EA"/><rect x="300" y="110" width="72" height="160" fill="#2B56C9"/><g fill="#fff" opacity=".8"><rect x="134" y="104" width="14" height="10"/><rect x="158" y="104" width="14" height="10"/><rect x="134" y="124" width="14" height="10"/><rect x="158" y="124" width="14" height="10"/><rect x="134" y="144" width="14" height="10"/><rect x="158" y="144" width="14" height="10"/><rect x="312" y="124" width="12" height="9"/><rect x="332" y="124" width="12" height="9"/><rect x="312" y="144" width="12" height="9"/><rect x="332" y="144" width="12" height="9"/><rect x="52" y="134" width="12" height="9"/><rect x="74" y="134" width="12" height="9"/></g><rect x="0" y="270" width="400" height="30" fill="#1E46A8"/></svg>',
+  '金融服务插图.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F0F6FF"/><rect x="60" y="180" width="44" height="80" rx="6" fill="#9DBBFF"/><rect x="124" y="150" width="44" height="110" rx="6" fill="#6E92EA"/><rect x="188" y="118" width="44" height="142" rx="6" fill="#3369FF"/><rect x="252" y="90" width="44" height="170" rx="6" fill="#1A50D6"/><path d="M70 96 L160 62 L246 40 L330 22" stroke="#FA5B5F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="330" cy="22" r="8" fill="#FA5B5F"/><circle cx="318" cy="180" r="42" fill="#FFC94D"/><text x="318" y="196" font-size="44" font-weight="700" fill="#8A5A00" text-anchor="middle">¥</text></svg>',
+  '客户经理工作场景.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F4F7FB"/><rect x="0" y="216" width="400" height="84" fill="#DDE6F0"/><circle cx="118" cy="118" r="34" fill="#FFD7B0"/><path d="M70 216 C70 168 96 152 118 152 C140 152 166 168 166 216 Z" fill="#3369FF"/><rect x="196" y="150" width="128" height="66" rx="8" fill="#223A6E"/><rect x="204" y="158" width="112" height="42" rx="4" fill="#7FA8FF"/><rect x="188" y="216" width="144" height="12" rx="6" fill="#B8C7DB"/><circle cx="318" cy="86" r="16" fill="#FFE08A"/><path d="M306 84 a12 12 0 0 1 24 0" stroke="#E8B84D" stroke-width="4" fill="none"/></svg>',
+  '节日宣传图.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D42B36"/><stop offset="1" stop-color="#F0552F"/></linearGradient></defs><rect width="400" height="225" fill="url(#g7)"/><g><ellipse cx="86" cy="92" rx="34" ry="40" fill="#FFC94D"/><rect x="76" y="46" width="20" height="10" rx="4" fill="#E8A400"/><path d="M82 132 L82 158 M90 132 L90 158" stroke="#E8A400" stroke-width="4"/><text x="86" y="102" font-size="26" fill="#C9202E" text-anchor="middle">福</text></g><g><ellipse cx="312" cy="86" rx="28" ry="33" fill="#FFC94D"/><rect x="304" y="46" width="16" height="9" rx="4" fill="#E8A400"/><path d="M308 119 L308 142 M316 119 L316 142" stroke="#E8A400" stroke-width="4"/><text x="312" y="96" font-size="21" fill="#C9202E" text-anchor="middle">福</text></g><circle cx="200" cy="52" r="5" fill="#FFD766"/><circle cx="168" cy="120" r="4" fill="#FFE9B8"/><circle cx="240" cy="128" r="4" fill="#FFE9B8"/><rect x="130" y="180" width="140" height="30" rx="15" fill="#FFE9B8" opacity=".9"/></svg>',
+  '办公背景.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EEF2F6"/><rect x="0" y="0" width="400" height="14" fill="#DDE4EC"/><rect x="96" y="52" width="180" height="112" rx="8" fill="#223A6E"/><rect x="106" y="62" width="160" height="82" rx="4" fill="#BFD4FF"/><rect x="170" y="164" width="32" height="22" fill="#31415C"/><rect x="140" y="186" width="92" height="10" rx="5" fill="#C9D3DF"/><rect x="30" y="140" width="52" height="66" rx="6" fill="#fff" stroke="#D6DEE8"/><rect x="40" y="152" width="32" height="6" rx="3" fill="#DCE4EE"/><rect x="40" y="164" width="32" height="6" rx="3" fill="#E8EEF5"/><circle cx="332" cy="168" r="20" fill="#fff" stroke="#D6DEE8"/><path d="M322 168 h20 M332 158 v20" stroke="#B8C7DB" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+function matSvg(name){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(MAT_SVGS[name]); }
+function matNow(){ const t=new Date(); return t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日'; }
+let MATERIALS = [
+  { id:'M01', name:'品牌Logo.png',           src:matSvg('品牌Logo.png'),           size:'18 KB',  date:'2026年12月25日', ts:2026122501 },
+  { id:'M02', name:'首页背景图.png',         src:matSvg('首页背景图.png'),         size:'486 KB', date:'2026年12月24日', ts:2026122402 },
+  { id:'M03', name:'活动宣传背景.jpg',       src:matSvg('活动宣传背景.jpg'),       size:'322 KB', date:'2026年12月24日', ts:2026122401 },
+  { id:'M04', name:'企业宣传图.jpg',         src:matSvg('企业宣传图.jpg'),         size:'512 KB', date:'2026年12月23日', ts:2026122301 },
+  { id:'M05', name:'金融服务插图.png',       src:matSvg('金融服务插图.png'),       size:'268 KB', date:'2026年12月22日', ts:2026122201 },
+  { id:'M06', name:'客户经理工作场景.jpg',   src:matSvg('客户经理工作场景.jpg'),   size:'445 KB', date:'2026年12月21日', ts:2026122101 },
+  { id:'M07', name:'节日宣传图.jpg',         src:matSvg('节日宣传图.jpg'),         size:'396 KB', date:'2026年12月20日', ts:2026122001 },
+  { id:'M08', name:'办公背景.jpg',           src:matSvg('办公背景.jpg'),           size:'358 KB', date:'2026年12月18日', ts:2026121801 },
+];
+let matSel = new Set();
+let matKw = '';
+let matMenuId = null;
+let matUploading = false;
+let matSeq = 100;
+function matEsc(str){ return String(str??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+function pageMaterial(){
+  return `
+  <div class="mat-page">
+    <div class="mat-toolbar">
+      <div class="mat-title">素材库</div>
+      <div class="proj-filter" style="margin-left:auto"></div>
+      <div class="proj-search mat-search" style="margin-left:0"><span class="s-ico">🔍</span>
+        <input placeholder="搜索素材名称" value="${matEsc(matKw)}" oninput="setMatSearch(this.value)">
+      </div>
+      <button class="btn btn-primary" id="matUploadBtn" onclick="matUpload()" ${matUploading?'disabled style="opacity:.6"':''}>${matUploading?'上传中…':'上传素材'}</button>
+    </div>
+    <div id="matGrid">${matGridHtml()}</div>
+    <div id="matBar">${matBarHtml()}</div>
+  </div>`;
+}
+function matFiltered(){
+  const kw = matKw.trim().toLowerCase();
+  return MATERIALS.filter(m=>!kw||m.name.toLowerCase().includes(kw))
+                  .slice().sort((a,b)=>b.ts-a.ts);
+}
+function matGridHtml(){
+  if(MATERIALS.length===0){
+    return `<div class="mat-empty">
+      <div class="mat-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+      <div class="mat-empty-title">暂无素材</div>
+      <div class="mat-empty-sub">上传常用图片，在生成和修改应用时快速使用</div>
+      <button class="btn btn-primary" onclick="matUpload()">上传素材</button>
+    </div>`;
+  }
+  const list = matFiltered();
+  if(list.length===0) return `<div class="mat-nomore">未找到与「${matEsc(matKw)}」相关的素材</div>`;
+  return `<div class="mat-grid">` + list.map(m=>{
+    const on = matSel.has(m.id);
+    return `<div class="mat-card ${on?'selected':''}" onclick="matToggleSel('${m.id}')">
+      <div class="mat-check ${on?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+      <div class="mat-thumb"><img src="${m.src}" alt="${matEsc(m.name)}"></div>
+      <div class="mat-info">
+        <div class="mat-name" title="${matEsc(m.name)}">${matEsc(m.name)}</div>
+        <div class="mat-meta">${matEsc(m.size)} · ${matEsc(m.date)}</div>
+      </div>
+      <div class="mat-ops">
+        <span class="mat-op" title="预览" onclick="event.stopPropagation();openMatPreview('${m.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      </div>
+      <span class="mat-op more mat-more" title="更多" onclick="event.stopPropagation();toggleMatMenu(event,'${m.id}')">···</span>
+    </div>`;
+  }).join('') + `</div>`;
+}
+function matBarHtml(){
+  if(matSel.size===0) return '';
+  return `<div class="mat-bar">
+    <span class="mat-bar-count">已选择 <b>${matSel.size}</b> 个素材</span>
+    <span class="mat-bar-cancel" onclick="matClearSel()">取消选择</span>
+    <button class="btn btn-primary" onclick="matUseSelected()">使用</button>
+  </div>`;
+}
+function renderMatArea(){
+  const g=$('#matGrid'); if(g) g.innerHTML=matGridHtml();
+  const b=$('#matBar'); if(b) b.innerHTML=matBarHtml();
+}
+function setMatSearch(v){ matKw=v||''; renderMatArea(); }
+function matToggleSel(id){
+  if(matSel.has(id)) matSel.delete(id); else matSel.add(id);
+  renderMatArea();
+}
+function matClearSel(){ matSel.clear(); renderMatArea(); }
+function matUseSelected(){
+  const picked = MATERIALS.filter(m=>matSel.has(m.id));
+  if(!picked.length) return;
+  picked.forEach(m=>{
+    if(!atchMat.home.some(x=>x.id===m.id)) atchMat.home.push({id:m.id,name:m.name,src:m.src});
+  });
+  matSel.clear();
+  renderMatArea();
+  STATE.nav='home';
+  STATE.page='home';
+  renderPage();
+  const inp = $('#aiHomeInput');
+  if(inp) setTimeout(()=>inp.focus(),80);
+  showToast(`已引用 ${picked.length} 个素材，请继续输入需求`,'success');
+}
+
+/* ================= 素材引用（输入框附件 · 首页/应用详情共用机制） ================= */
+
+function collectAtchs(ctx){
+  return [...atchMat[ctx].map(m=>({kind:'mat',id:m.id,name:m.name,src:m.src})),
+          ...atchLocal[ctx].map(f=>({kind:'local',name:f.name,src:f.src}))];
+}
+function clearAtchs(ctx){ atchMat[ctx]=[]; atchLocal[ctx]=[]; }
+function saveHomeDraft(v){ STATE.homeDraft=v; }
+function atchsHtml(list){
+  return list.map(a=>`<span class="msg-atch">${a.src&&a.src.indexOf('data:image')===0?`<img src="${a.src}">`:`<span class="atch-ico">${DOC_SVG_CONST}</span>`}<span class="mn">${matEsc(a.name)}</span></span>`).join('');
+}
+function atchRowHtml(ctx){
+  const mats = atchMat[ctx], locs = atchLocal[ctx];
+  if(!mats.length && !locs.length) return '';
+  return `<div class="atch-row">` +
+    mats.map((m,i)=>`<span class="atch-chip mat-ref" title="${matEsc(m.name)}">
+      <img class="atch-thumb" src="${m.src}" alt="">
+      <span class="atch-name">${matEsc(m.name)}</span>
+      <button class="atch-x" onclick="removeAtch('${ctx}','mat',${i})" title="移除引用">✕</button>
+    </span>`).join('') +
+    locs.map((f,i)=>`<span class="atch-chip" title="${matEsc(f.name)}">
+      <span class="atch-ico">${DOC_SVG_CONST}</span>
+      <span class="atch-name">${matEsc(f.name)}</span>
+      <button class="atch-x" onclick="removeAtch('${ctx}','local',${i})" title="移除附件">✕</button>
+    </span>`).join('') +
+    `</div>`;
+}
+function renderAttachRow(ctx){
+  const box = ctx==='home' ? $('#homeAtchRow') : $('#canvasAtchRow');
+  if(box) box.innerHTML = atchRowHtml(ctx);
+}
+function removeAtch(ctx,kind,idx){
+  (kind==='mat'?atchMat[ctx]:atchLocal[ctx]).splice(idx,1);
+  renderAttachRow(ctx);
+}
+/* ---- 「+」上传下拉菜单 ---- */
+function toggleUpMenu(e,ctx){
+  e.stopPropagation();
+  closeUpMenus();
+  const menu = $('#upMenu-'+ctx);
+  if(menu) menu.classList.add('open');
+}
+function closeUpMenus(){
+  document.querySelectorAll('.up-menu.open').forEach(m=>m.classList.remove('open'));
+}
+document.addEventListener('click', closeUpMenus);
+/* ---- 上传本地文件（沿用现有流程，不自动存入素材库） ---- */
+function triggerLocalUpload(ctx){
+  closeUpMenus();
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.multiple = true;
+  inp.accept = '.jpg,.jpeg,.png,.webp,.gif,.pdf,.xlsx,.docx,.pptx,.txt,.csv';
+  inp.onchange = () => {
+    const files = [...inp.files].slice(0,9);
+    if(!files.length) return;
+    let added = 0;
+    files.forEach(f=>{
+      if(f.size > 10*1024*1024){ showToast(`「${f.name}」超过10MB，未添加`,'warning'); return; }
+      added++;
+      const rd = new FileReader();
+      rd.onload = () => { atchLocal[ctx].push({ name:f.name, src:rd.result }); renderAttachRow(ctx); };
+      rd.readAsDataURL(f);
+    });
+    if(added) showToast(`已添加 ${added} 个本地附件`,'success');
+  };
+  inp.click();
+}
+/* ---- 素材选择弹窗（首页 / 应用详情共用） ---- */
+function openMatPicker(ctx){
+  closeUpMenus();
+  /* 素材删除或不可用时，提示重新选择素材 */
+  const gone = atchMat[ctx].filter(m=>!MATERIALS.find(x=>x.id===m.id));
+  if(gone.length){
+    atchMat[ctx] = atchMat[ctx].filter(m=>MATERIALS.find(x=>x.id===m.id));
+    renderAttachRow(ctx);
+    showToast('部分素材已被删除，请重新选择素材','warning');
+  }
+  matPickCtx = ctx;
+  matPickSel = new Set();
+  matPickKw = '';
+  if(!$('#matPickMask')){
+    const div = document.createElement('div');
+    div.id = 'matPickMask';
+    div.className = 'matpick-mask';
+    div.innerHTML = `
+      <div class="matpick" onclick="event.stopPropagation()">
+        <div class="mp-head">
+          <b>选择素材</b>
+          <button class="mp-close" onclick="closeMatPicker()">✕</button>
+        </div>
+        <div class="mp-searchwrap proj-search" style="margin-left:0"><span class="s-ico">🔍</span>
+          <input placeholder="搜索素材名称" id="mpSearch" oninput="matPickSearch(this.value)">
+        </div>
+        <div class="mp-body"><div class="mp-grid" id="mpGrid"></div><div id="mpEmpty"></div></div>
+        <div class="mp-foot">
+          <span class="mp-count" id="mpCount">已选 <b>0</b> 个素材</span>
+          <button class="btn" onclick="closeMatPicker()">取消</button>
+          <button class="btn btn-primary" id="mpOk" onclick="matPickConfirm()" disabled style="opacity:.5;cursor:not-allowed">确定</button>
+        </div>
+      </div>`;
+    document.body.appendChild(div);
+    div.addEventListener('click', closeMatPicker);
+  }
+  const si = $('#mpSearch'); if(si) si.value = '';
+  matPickRender();
+  $('#matPickMask').classList.add('open');
+}
+function closeMatPicker(){
+  const m = $('#matPickMask');
+  if(m) m.classList.remove('open');
+}
+function matPickList(){
+  const kw = matPickKw.trim().toLowerCase();
+  return MATERIALS.filter(m=>!kw||m.name.toLowerCase().includes(kw)).slice().sort((a,b)=>b.ts-a.ts);
+}
+function matPickRender(){
+  const grid = $('#mpGrid'), empty = $('#mpEmpty'), ok = $('#mpOk'), cnt = $('#mpCount');
+  if(!grid) return;
+  if(MATERIALS.length===0){
+    grid.innerHTML = '';
+    empty.innerHTML = `<div class="mp-empty"><div class="mp-empty-t">暂无图片素材</div><div class="mp-empty-s">可前往素材库上传图片后使用。</div></div>`;
+  } else {
+    const list = matPickList();
+    if(!list.length){
+      grid.innerHTML = '';
+      empty.innerHTML = `<div class="mp-empty"><div class="mp-empty-t">未找到相关素材</div></div>`;
+    } else {
+      empty.innerHTML = '';
+      grid.innerHTML = list.map(m=>{
+        const on = matPickSel.has(m.id);
+        return `<div class="mp-card ${on?'selected':''}" onclick="matPickToggle('${m.id}')">
+          <div class="mp-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+          <div class="mp-thumb"><img src="${m.src}" alt="${matEsc(m.name)}"></div>
+          <div class="mp-name"><span class="mp-nm" title="${matEsc(m.name)}">${matEsc(m.name)}</span>
+            <button class="mp-eye" title="预览" onclick="event.stopPropagation();openMatPreview('${m.id}')">${MATPICK_EYE}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+  cnt.innerHTML = `已选 <b>${matPickSel.size}</b> 个素材`;
+  if(matPickSel.size){ ok.disabled = false; ok.style.opacity = '1'; ok.style.cursor = 'pointer'; }
+  else { ok.disabled = true; ok.style.opacity = '.5'; ok.style.cursor = 'not-allowed'; }
+}
+function matPickToggle(id){
+  if(matPickSel.has(id)) matPickSel.delete(id); else matPickSel.add(id);
+  matPickRender();
+}
+function matPickSearch(v){ matPickKw = v||''; matPickRender(); }
+function matPickConfirm(){
+  const ctx = matPickCtx;
+  let added = 0;
+  MATERIALS.filter(m=>matPickSel.has(m.id)).forEach(m=>{
+    if(!atchMat[ctx].some(x=>x.id===m.id)){ atchMat[ctx].push({id:m.id,name:m.name,src:m.src}); added++; }
+  });
+  closeMatPicker();
+  renderAttachRow(ctx);
+  if(added) showToast(`已添加 ${added} 个素材引用`,'success');
+}
+/* ---- 上传 ---- */
+function matUpload(){ if(matUploading) return; $('#matFileInput').click(); }
+function matFilesChosen(inp){
+  const files = Array.from(inp.files||[]);
+  inp.value='';
+  if(!files.length) return;
+  const ok = [], bad = [];
+  files.forEach(f=>{
+    const ext = (f.name.split('.').pop()||'').toLowerCase();
+    if(['jpg','jpeg','png','webp'].includes(ext)) ok.push(f); else bad.push(f.name);
+  });
+  if(bad.length) showToast('上传失败：'+bad[0]+' 格式不支持，仅支持 JPG/JPEG/PNG/WebP','error');
+  if(!ok.length){ renderMatArea(); return; }
+  matUploading = true; renderPage();
+  let done = 0;
+  ok.forEach(f=>{
+    const rd = new FileReader();
+    rd.onload = e=>{
+      matSeq += 1;
+      MATERIALS.unshift({ id:'M'+matSeq, name:f.name, src:e.target.result, size:(f.size/1024<1?'1 KB':Math.round(f.size/1024)+' KB'), date:matNow(), ts:Date.now()+matSeq });
+      done += 1;
+      if(done===ok.length){
+        matUploading = false;
+        renderPage();
+        showToast('素材上传成功','success');
+      }
+    };
+    rd.onerror = ()=>{ done += 1; if(done===ok.length){ matUploading=false; renderPage(); showToast('素材上传失败','error'); } };
+    rd.readAsDataURL(f);
+  });
+}
+
+/* ---- 预览 ---- */
+let matPreviewId = null, matZoom = 1;
+function openMatPreview(id){
+  const m = MATERIALS.find(x=>x.id===id);
+  if(!m) return;
+  matPreviewId = id; matZoom = 1;
+  $('#matpvName').textContent = m.name;
+  $('#matpvImg').src = m.src;
+  matApplyZoom();
+  $('#matPreviewMask').classList.add('open');
+}
+function closeMatPreview(){ $('#matPreviewMask').classList.remove('open'); matPreviewId=null; }
+function matApplyZoom(){
+  const img = $('#matpvImg');
+  if(img) img.style.width = Math.round(matZoom*100)+'%';
+  const pct = $('#matpvPct'); if(pct) pct.textContent = Math.round(matZoom*100)+'%';
+}
+function matZoomBy(d){ matZoom = Math.min(3, Math.max(0.25, matZoom+d)); matApplyZoom(); }
+function matZoomReset(){ matZoom = 1; matApplyZoom(); }
+
+/* ---- 重命名 / 删除 ---- */
+function toggleMatMenu(e,id){
+  e.stopPropagation();
+  const menu = $('#cardMenu');
+  if(!menu) return;
+  if(matMenuId===id){ closeMatMenu(); return; }
+  matMenuId = id;
+  menu.innerHTML = `
+    <div class="card-menu-item" onclick="matRename('${id}')">重命名</div>
+    <div class="card-menu-item danger" onclick="matDelete('${id}')">删除</div>`;
+  const r = e.currentTarget.getBoundingClientRect();
+  menu.classList.add('open');
+  menu.style.top = (r.bottom+6)+'px';
+  menu.style.left = Math.min(r.left, window.innerWidth-130)+'px';
+}
+function closeMatMenu(){ matMenuId=null; const m=$('#cardMenu'); if(m) m.classList.remove('open'); }
+document.addEventListener('click', e=>{
+  if(matMenuId && !e.target.closest('#cardMenu') && !e.target.closest('.mat-op.more')) closeMatMenu();
+});
+function matRename(id){
+  closeMatMenu();
+  const m = MATERIALS.find(x=>x.id===id);
+  if(!m) return;
+  openModal('重命名素材', `
+    <div style="margin-bottom:14px">
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:6px"><span style="color:var(--danger)">*</span> 素材名称</div>
+      <input id="matRenameInput" value="${matEsc(m.name)}" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none" oninput="this.style.borderColor=this.value.trim()?'var(--border)':'var(--danger)'">
+    </div>`,
+    ()=>{
+      const v = ($('#matRenameInput')||{}).value?.trim() || '';
+      if(!v){ showToast('请输入素材名称','warning'); return false; }
+      m.name = v;
+      renderMatArea();
+      showToast('修改成功','success');
+    });
+  setTimeout(()=>{ const i=$('#matRenameInput'); if(i){i.focus();i.select();} },50);
+}
+function matDelete(id){
+  closeMatMenu();
+  const m = MATERIALS.find(x=>x.id===id);
+  if(!m) return;
+  openModal('删除素材',
+    `<div style="font-size:13px;color:var(--text-2);line-height:1.8">确定删除该素材吗？删除后将无法在素材中心继续使用。</div>`,
+    ()=>{
+      MATERIALS = MATERIALS.filter(x=>x.id!==id);
+      matSel.delete(id);
+      renderMatArea();
+      showToast('删除成功','success');
+    },
+    {okLabel:'确认删除'});
+  const btn = $('#modalFoot').querySelector('.btn-primary');
+  if(btn){ btn.classList.remove('btn-primary'); btn.classList.add('btn-danger'); }
+}
+
 </script>
 </body>
 </html>
