@@ -118,14 +118,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .q-type.fill{background:#eef0fb;color:#5b5bd6}
 .q-type.essay{background:#f6ecff;color:#9854e0}
 .aq-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px}
-.aq-head{font-size:14.5px;font-weight:600;line-height:1.6;margin-bottom:10px}
+.aq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600;line-height:1.6;margin-bottom:10px}
+.aq-head .stem{flex:1;min-width:0}
+.aq-head .hs{flex-shrink:0;font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;margin-top:2px}
+.aq-head .hs.good{color:var(--success)}
+.aq-head .hs.zero{color:var(--danger)}
+.aq-head .hs.wait{color:var(--warning);font-size:12px;font-weight:600}
 .aq-head .no{color:var(--text3);font-weight:700;margin-right:2px}
 .aq-row{font-size:13.5px;margin-top:8px;line-height:1.7}
 .aq-row .lb{color:var(--text3);font-size:12.5px;margin-right:8px;flex-shrink:0}
 .aq-row .val{background:var(--bg);border-radius:6px;padding:5px 10px;display:inline-block}
 .aq-row .val.good{background:#f0faf5;border:1px solid #bde9d6}
 .aq-row .val.zero{background:#fdf2f2;border:1px dashed #f5c4c4}
-.aq-row .val.waitv{background:#fffaf2;border:1px dashed #f2d3a8;color:var(--warning)}
+.aq-row .exp{flex:1;min-width:0;background:#f7f8fa;border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text2);line-height:1.7}
+.aq-row .exp.closed{background:transparent;padding:0;font-size:12.5px;color:var(--text3)}
 .aq-flex{display:flex;align-items:flex-start}
 </style>
 </head>
@@ -463,6 +469,7 @@ function refText(q){
     var i = LETTERS.indexOf(String(q.answer));
     return String(q.answer) + '. ' + (i >= 0 ? q.opts[i] : '');
   }
+  if(q.type === 'essay') return '—';
   return String(q.answer);
 }
 function renderAttempt(){
@@ -482,17 +489,20 @@ function renderAttempt(){
   var open = refsOpen(p);
   p.questions.forEach(function(q, i){
     var got = a.got[i];
-    var scoreVal = got === null || got === undefined
-      ? '<span class="val waitv">待阅卷</span>'
-      : '<span class="val ' + (got >= q.score ? 'good' : (got > 0 ? '' : 'zero')) + '">' + got + '/' + q.score + '分</span>';
+    var scoreHtml = got === null || got === undefined
+      ? '<span class="hs wait">待阅卷</span>'
+      : '<span class="hs ' + (got >= q.score ? 'good' : (got > 0 ? '' : 'zero')) + '">' + got + '/' + q.score + '分</span>';
     var refVal = open
       ? '<span class="val">' + esc(refText(q)) + '</span>'
       : '<span style="font-size:12.5px;color:var(--text3)">考试结束后统一开放</span>';
+    var expVal = open
+      ? '<div class="exp">' + (q.ref ? esc(q.ref) : '—') + '</div>'
+      : '<div class="exp closed">考试结束后统一开放</div>';
     h += '<div class="aq-card">' +
-      '<div class="aq-head"><span class="no">' + (i+1) + '.</span><span class="q-type ' + q.type + '">' + TYPE_MAP[q.type] + '</span>' + esc(q.stem) + '</div>' +
+      '<div class="aq-head"><div class="stem"><span class="no">' + (i+1) + '.</span><span class="q-type ' + q.type + '">' + TYPE_MAP[q.type] + '</span>' + esc(q.stem) + '</div>' + scoreHtml + '</div>' +
       '<div class="aq-row aq-flex"><span class="lb">我的答案</span><span class="val ' + (got !== null && got !== undefined && got > 0 ? 'good' : (got === 0 ? 'zero' : '')) + '">' + esc(ansText(q, a.answers[i])) + '</span></div>' +
-      '<div class="aq-row aq-flex"><span class="lb">本题得分</span>' + scoreVal + '</div>' +
-      '<div class="aq-row aq-flex"><span class="lb">参考答案</span>' + refVal + '</div>' +
+      '<div class="aq-row aq-flex"><span class="lb">正确答案</span>' + refVal + '</div>' +
+      '<div class="aq-row aq-flex"><span class="lb">答案解析</span>' + expVal + '</div>' +
       '</div>';
   });
   $('attempt-body').innerHTML = h;
