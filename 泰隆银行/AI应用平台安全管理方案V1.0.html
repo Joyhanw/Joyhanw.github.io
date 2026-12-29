@@ -147,43 +147,94 @@
   .am-tag span{color:var(--text-sub);}
   .am-tag.or{background:var(--bg-orange);border-color:#F3D9C2;}
   .am-tag.or b{color:#B45E1E;}
-  /* ===== 安全管理页（六节点主线 + 措施轻量化 + 通栏与关键规则） ===== */
-  .sm6-wrap{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
-  .sm6-grid{display:grid;grid-template-columns:110fr 236fr 240fr 170fr 310fr 174fr;gap:14px;}
-  .sm6-grid>*{min-width:0;}
-  .sm6-node{
-    position:relative;background:var(--bg-purple);color:var(--purple);border-radius:9px;
-    padding:9px 6px;font-size:13px;font-weight:700;text-align:center;letter-spacing:1px;white-space:nowrap;
+  /* ===== 安全管理页（全生命周期矩阵 + 关键流程 + 抽屉明细） ===== */
+  .sm-wrap{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;}
+  .smx{flex:0 0 auto;display:flex;flex-direction:column;}
+  .smx-head,.smx-row{display:grid;grid-template-columns:17fr 83fr;gap:12px;}
+  .smx-head{flex:0 0 auto;background:var(--bg-purple);border:1px solid var(--border);border-radius:9px;padding:4px 12px;}
+  .smx-head b{font-size:12.5px;color:var(--purple);letter-spacing:1px;}
+  .smx-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:6px;}
+  .smx-row{position:relative;cursor:pointer;border-radius:10px;padding:1px 40px 1px 2px;transition:background .15s;}
+  .smx-row:hover{background:#FBF9FE;}
+  .smx-stage{
+    position:relative;background:var(--bg-purple);border-radius:9px;padding:4px 8px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
   }
-  .sm6-node:not(:last-child)::after{
-    content:'→';position:absolute;right:-15px;top:50%;transform:translate(50%,-50%);
-    color:#B9A8D6;font-weight:700;font-size:15px;z-index:2;
+  .smx-stage b{font-size:13.5px;color:var(--purple-deep);font-weight:700;letter-spacing:.5px;line-height:1.4;}
+  .smx-ar{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    color:#B9A8D6;font-size:24px;font-weight:700;line-height:1;font-style:normal;
+    transition:color .15s,transform .15s;
   }
-  .sm6-varr{display:flex;justify-content:center;align-items:center;color:#B9A8D6;font-weight:700;font-size:13px;line-height:1;}
-  .sm6-body{flex:1;min-height:0;}
-  .sm-area{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;}
-  .sm-area.or{background:#FFF9F3;border-radius:10px;padding:12px;flex:1;min-height:0;}
-  .sm-t{font-size:13.5px;font-weight:700;color:var(--purple);text-align:center;padding:0 0 4px;letter-spacing:1px;flex:0 0 auto;}
-  .sm-area.og .sm-t,.sm-area.or .sm-t{color:#B45E1E;}
-  .sm-card{background:var(--bg-purple);border-radius:8px;padding:8px 11px;flex:0 0 auto;}
-  .sm-card b{font-size:12px;color:var(--purple);display:block;}
-  .sm-card span{font-size:10px;color:#4E5969;display:block;margin-top:2px;line-height:1.5;}
-  .sm-area.og .sm-card{background:#FFF6EE;}
-  .sf-node{background:var(--bg-purple);border-radius:8px;padding:6px 8px;text-align:center;flex:0 0 auto;}
-  .sf-node b{font-size:11.5px;color:var(--purple);}
-  .sf-node span{font-size:9.5px;color:#4E5969;display:block;line-height:1.4;margin-top:1px;}
-  .sf-arr{display:flex;justify-content:center;color:#B9A8D6;font-weight:700;font-size:9px;line-height:1;flex:0 0 auto;}
-  .sm-duo{display:contents;}
+  .smx-row:hover .smx-ar{color:var(--purple);transform:translateY(-50%) translateX(3px);}
+  .smx-rows .smx-row:not(:last-child) .smx-stage::after{
+    content:'↓';position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);
+    color:#B9A8D6;font-size:12px;font-weight:700;line-height:1;z-index:2;
+  }
+  .smx-row.or .smx-stage{background:var(--bg-orange);}
+  .smx-row.or .smx-stage b{color:#B45E1E;}
+  .smx-m{
+    background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 14px;
+    display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;
+  }
+  .smx-row.or .smx-m{border-color:#F3D9C2;background:#FFFBF7;}
+  .smx-m p{font-size:12.5px;color:var(--text);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .smx-m p i{font-style:normal;margin:0 11px;color:#C9BCE2;font-weight:700;}
+  .smx-flow{margin-top:4px;}
+  .smx-flow svg{display:block;width:100%;}
+  .smx-flow.fa svg{height:82px;}
+  .smx-flow.fb svg{height:102px;}
+  .smx-note{font-size:11px;color:#7B5A9E;line-height:1.55;margin-top:4px;}
+
+  /* ===== 安全管理明细抽屉 ===== */
+  .smx-mask{position:fixed;inset:0;background:rgba(40,25,70,.35);opacity:0;pointer-events:none;transition:opacity .22s;z-index:60;}
+  .smx-mask.show{opacity:1;pointer-events:auto;}
+  .smx-drawer{
+    position:fixed;top:0;right:0;bottom:0;width:48vw;min-width:660px;max-width:940px;
+    background:#fff;box-shadow:-12px 0 40px rgba(69,28,110,.18);z-index:61;
+    transform:translateX(103%);transition:transform .26s ease;display:flex;flex-direction:column;
+  }
+  .smx-drawer.show{transform:none;}
+  .sd-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid var(--line);background:var(--bg-purple);}
+  .sd-head .tag{font-size:11px;font-weight:700;color:#B45E1E;background:var(--bg-orange);border:1px solid #F3D9C2;border-radius:6px;padding:3px 9px;letter-spacing:1px;flex:0 0 auto;}
+  .sd-head b{font-size:17px;color:var(--purple);letter-spacing:1px;}
+  .sd-close{
+    margin-left:auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--border);
+    background:#fff;color:var(--text-sub);font-size:15px;cursor:pointer;font-family:inherit;flex:0 0 30px;
+  }
+  .sd-close:hover{color:var(--purple);border-color:var(--purple);}
+  .sd-body{flex:1;overflow-y:auto;padding:16px 22px 28px;}
+  .sd-item{display:none;}
+  .sd-item.show{display:block;}
+  .sd-sec{margin-bottom:16px;}
+  .sd-sec>b{font-size:13.5px;color:var(--purple);display:block;margin-bottom:8px;padding-left:9px;border-left:3px solid var(--orange);line-height:1.3;}
+  .sd-table{width:100%;border-collapse:collapse;}
+  .sd-table th{background:var(--bg-purple);color:var(--purple);font-size:12px;font-weight:700;text-align:left;padding:7px 11px;border:1px solid var(--line);}
+  .sd-table td{font-size:12px;color:var(--text);padding:7px 11px;border:1px solid var(--line);line-height:1.6;vertical-align:top;}
+  .sd-table td:first-child{width:138px;background:#FBF9FE;color:var(--purple);font-weight:600;}
+  .sd-table.mx td:first-child{width:auto;background:#FBF9FE;}
+  .sd-table.mx th:first-child,.sd-table.mx td:first-child{text-align:center;vertical-align:middle;width:88px;}
+  .sd-note{font-size:11.5px;color:#8B8494;background:#FAFAFC;border-radius:8px;padding:7px 11px;margin-top:8px;line-height:1.6;}
+  .sd-aim{background:var(--bg-orange);border-radius:9px;padding:9px 12px;font-size:12.5px;color:#8A4A17;line-height:1.6;}
+  .sd-aim b{color:#B45E1E;margin-right:8px;}
+  .sd-inst{display:flex;flex-direction:column;gap:6px;}
+  .sd-inst span{font-size:12px;color:var(--text);line-height:1.6;padding-left:14px;position:relative;}
+  .sd-inst span::before{content:'';position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--orange);}
+  .sd-flow{background:#FAFAFC;border:1px dashed var(--border);border-radius:10px;padding:9px;margin-top:8px;}
+  .sd-flow svg{display:block;width:100%;}
+  .sd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .sd-chip{background:var(--bg-orange);border:1px solid #F3D9C2;border-radius:999px;padding:3px 10px;font-size:10.5px;color:#B45E1E;font-weight:600;}
+  /* 全生命周期通栏（公共安全保障） */
   .lc-band{
     flex:0 0 auto;background:var(--bg-purple);border:1px solid var(--border);border-radius:12px;
-    padding:9px 16px;display:flex;gap:14px;align-items:stretch;
+    padding:6px 14px;display:flex;gap:14px;align-items:stretch;
   }
-  .lc-title{flex:0 0 116px;display:flex;align-items:center;}
+  .lc-title{flex:0 0 96px;display:flex;align-items:center;}
   .lc-title b{font-size:13.5px;color:var(--purple);letter-spacing:1px;line-height:1.5;}
-  .lc-mod{flex:1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:0;}
-  .lc-mod b{font-size:12.3px;color:var(--purple);display:block;margin-bottom:6px;}
-  .lc-chips{display:flex;flex-wrap:wrap;gap:6px;}
-  .lc-chip{background:var(--bg-purple);border-radius:999px;padding:3px 9px;font-size:10px;color:var(--purple);font-weight:600;}
+  .lc-mod{flex:1;min-width:0;}
+  .lc-mod b{font-size:12.5px;color:var(--purple);display:block;margin-bottom:3px;}
+  .lc-txt{font-size:11.5px;color:#5A5468;line-height:1.75;}
+  .lc-core{font-size:9.5px;color:#8B8494;margin-top:3px;}
   /* ===== 运营监管页（三列五组关系图） ===== */
   .om-wrap{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
   .om-cap{display:flex;align-items:center;gap:9px;flex:0 0 auto;}
@@ -272,23 +323,28 @@
     .am-card{padding:9px 11px;}
     .am-card b{font-size:12.5px;}
     .am-note{font-size:10px;line-height:1.5;}
-    .sm6-wrap{gap:8px;}
-    .sm6-grid{gap:12px;}
-    .sm6-node{padding:6px 4px;font-size:12px;}
-    .sm6-varr{font-size:11px;}
-    .sm-area{gap:3px;}
-    .sm-t{font-size:12px;padding:0 0 2px;}
-    .sm-card{padding:3px 7px;}
-    .sm-card b{font-size:10.8px;}
-    .sm-card span{font-size:9px;line-height:1.35;}
-    .sm-area.or{padding:8px;}
-    .sf-node{padding:2px 5px;}
-    .sf-node b{font-size:10.3px;}
-    .sf-node span{font-size:8.8px;line-height:1.3;}
-    .sf-arr{font-size:7px;line-height:1;}
-    .lc-band{padding:8px 14px;}
-    .lc-mod{padding:8px 12px;}
-    .lc-chip{padding:3px 9px;font-size:10px;}
+    .sm-wrap{gap:6px;}
+    .smx-head{padding:3px 10px;}
+    .smx-head b{font-size:11.5px;}
+    .smx-head,.smx-row{gap:8px;}
+    .smx-rows{gap:4px;}
+    .smx-stage{padding:2px 6px;}
+    .smx-stage b{font-size:11.5px;}
+    .smx-row{padding-right:34px;}
+    .smx-ar{right:9px;font-size:20px;}
+    .smx-rows .smx-row:not(:last-child) .smx-stage::after{bottom:-12px;font-size:10px;}
+    .smx-m{padding:4px 10px;gap:3px;}
+    .smx-m p{font-size:10.8px;line-height:1.5;}
+    .smx-note{font-size:9.6px;margin-top:3px;}
+    .smx-flow.fa svg{height:74px;}
+    .smx-flow.fb svg{height:94px;}
+    .lc-band{padding:5px 12px;}
+    .lc-title{flex:0 0 90px;}
+    .lc-title b{font-size:12px;}
+    .lc-mod b{font-size:10.8px;margin-bottom:2px;}
+    .lc-txt{font-size:10px;line-height:1.65;}
+    .lc-core{font-size:8.5px;margin-top:2px;}
+
     .pm-rules .prule{padding:8px 14px;}
     .prule span{font-size:11.5px;}
     .am-tags{gap:12px;}
@@ -778,151 +834,134 @@
         <div class="p-head">
           <span class="idx">06</span><h2>安全管理</h2><div class="rule"></div>
         </div>
-        <div class="goal"><b>管理目标</b>建立贯穿应用全生命周期的安全管控机制，保障员工在受控安全边界内自主开发及使用应用。</div>
-        <div class="sm6-wrap">
-          <!-- 业务人员操作流程：六节点 -->
-          <div class="sm6-grid sm6-head">
-            <div class="sm6-node">进入平台</div>
-            <div class="sm6-node">描述需求及上传资料</div>
-            <div class="sm6-node">AI生成应用</div>
-            <div class="sm6-node">预览与修改</div>
-            <div class="sm6-node">发布与分享</div>
-            <div class="sm6-node">访问使用</div>
-          </div>
-          <div class="sm6-grid">
-            <div class="sm6-varr">↓</div>
-            <div class="sm6-varr">↓</div>
-            <div class="sm6-varr">↓</div>
-            <div class="sm6-varr">↓</div>
-            <div class="sm6-varr">↓</div>
-            <div class="sm6-varr">↓</div>
-          </div>
-          <!-- 各操作节点对应的安全措施 -->
-          <div class="sm6-grid sm6-body">
-            <!-- ① 进入平台：身份与权限 -->
-            <div class="sm-area">
-              <div class="sm-t">身份与权限</div>
-              <div class="sm-card"><b>统一身份认证</b></div>
-              <div class="sm-card"><b>开发权限校验</b></div>
+        <div class="goal"><b>管理目标</b>依据行内安全制度，建立覆盖应用开发、发布、分享及运行的全生命周期安全管控机制，保障员工安全自主开发及使用应用。</div>
+        <div class="sm-wrap">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+              <marker id="smA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#B9A8D6"/>
+              </marker>
+              <marker id="smO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
+              </marker>
+            </defs>
+          </svg>
+          <!-- ① 全生命周期安全管理矩阵 -->
+          <div class="smx">
+            <div class="smx-head">
+              <b>业务操作阶段</b><b>安全措施及管控机制</b>
             </div>
-            <!-- ② 描述需求及上传资料：输入内容安全 -->
-            <div class="sm-area">
-              <div class="sm-t">输入内容安全</div>
-              <div class="sm-card"><b>使用承诺书签署</b><span>明确使用规范及安全责任</span></div>
-              <div class="sm-card"><b>敏感词检查</b><span>识别敏感及违规内容</span></div>
-              <div class="sm-card"><b>违规指令检查</b><span>识别诱导性及违规指令</span></div>
-              <div class="sm-card"><b>上传资料检查</b><span>文件及内容安全检查</span></div>
-              <div class="sm-card"><b>敏感信息识别与处理</b><span>按规则脱敏、限制或拦截</span></div>
-            </div>
-            <!-- ③ AI生成应用：AI开发围栏 -->
-            <div class="sm-area og">
-              <div class="sm-t">AI开发围栏</div>
-              <div class="sm-card"><b>组件白名单</b><span>使用受控组件</span></div>
-              <div class="sm-card"><b>依赖及工具管控</b><span>限制未经许可的外部依赖及工具</span></div>
-              <div class="sm-card"><b>代码安全约束</b><span>危险代码、明文密码及密钥检查</span></div>
-              <div class="sm-card"><b>系统连接限制</b><span>限制未授权系统连接及调用</span></div>
-              <div class="sm-card"><b>生成内容检查</b><span>敏感及违规内容检查</span></div>
-            </div>
-            <!-- ④ 预览与修改：开发调试安全 -->
-            <div class="sm-area">
-              <div class="sm-t">开发调试安全</div>
-              <div class="sm-card"><b>环境隔离</b><span>开发测试与正式运行环境隔离</span></div>
-              <div class="sm-card"><b>调试访问控制</b><span>按权限进行预览及调试</span></div>
-              <div class="sm-card"><b>修改过程安全约束</b><span>持续受AI开发围栏约束</span></div>
-            </div>
-            <!-- ⑤ 发布与分享：发布安全检查 -->
-            <div class="sm-area or">
-              <div class="sm-t">发布安全检查</div>
-              <svg viewBox="0 0 280 284" role="img" aria-label="发布安全检查流程" style="width:100%;flex:1;min-height:0;display:block;" preserveAspectRatio="xMidYMin meet">
-                <defs>
-                  <marker id="pvA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#E0B48C"/>
-                  </marker>
-                </defs>
-                <rect x="40" y="4" width="200" height="30" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
-                <text x="140" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#58258A">发布及分享风险提示</text>
-                <line x1="140" y1="34" x2="140" y2="46" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
-                <rect x="40" y="50" width="200" height="30" rx="9" fill="#58258A"/>
-                <text x="140" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">自动安全扫描</text>
-                <g font-size="10" font-weight="600">
-                  <rect x="18" y="88" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
-                  <text x="49" y="102" text-anchor="middle" fill="#B45E1E">内容合规</text>
-                  <rect x="84" y="88" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
-                  <text x="115" y="102" text-anchor="middle" fill="#B45E1E">数据安全</text>
-                  <rect x="150" y="88" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
-                  <text x="181" y="102" text-anchor="middle" fill="#B45E1E">代码安全</text>
-                  <rect x="26" y="112" width="100" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
-                  <text x="76" y="126" text-anchor="middle" fill="#B45E1E">组件及依赖安全</text>
-                  <rect x="130" y="112" width="62" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
-                  <text x="161" y="126" text-anchor="middle" fill="#B45E1E">权限安全</text>
-                </g>
-                <line x1="140" y1="136" x2="140" y2="148" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
-                <polygon points="140,152 216,186 140,220 64,186" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
-                <text x="140" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45E1E">是否全部检查通过？</text>
-                <line x1="70" y1="192" x2="32" y2="226" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
-                <line x1="210" y1="192" x2="248" y2="226" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#pvA)"/>
-                <rect x="6" y="230" width="128" height="50" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
-                <text x="70" y="251" text-anchor="middle" font-size="11.5" font-weight="700" fill="#58258A">全部通过</text>
-                <text x="70" y="269" text-anchor="middle" font-size="9.8" fill="#7B5A9E">进入发布或分享流程</text>
-                <rect x="146" y="230" width="128" height="50" rx="9" fill="#FFF6EE" stroke="#DD762A" stroke-width="1.3"/>
-                <text x="210" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45E1E">任一项未通过</text>
-                <text x="210" y="263" text-anchor="middle" font-size="9.5" fill="#C08450">阻断本次操作，</text>
-                <text x="210" y="276" text-anchor="middle" font-size="9.5" fill="#C08450">修改后重新扫描</text>
-                <!-- 回退：修改后重新扫描 → 自动安全扫描 -->
-                <path d="M274,255 V65 H244" fill="none" stroke="#E0B48C" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#pvA)"/>
-              </svg>
-            </div>
-            <!-- ⑥ 访问使用：应用运行安全 -->
-            <div class="sm-area">
-              <div class="sm-t">应用运行安全</div>
-              <div class="sm-duo">
-                <div class="sm-card"><b>授权范围内访问使用</b></div>
-                <div class="sm-card"><b>持续安全检查</b></div>
+            <div class="smx-rows">
+              <div class="smx-row" data-d="0">
+                <div class="smx-stage"><b>进入平台</b></div>
+                <div class="smx-m">
+                  <p>统一身份认证<i>·</i>组织人员授权<i>·</i>开发权限校验</p>
+                </div>
+                <span class="smx-ar">›</span>
               </div>
-              <div class="sf-node"><b>发现风险</b></div>
-              <div class="sf-arr">↓</div>
-              <div class="sf-node"><b>通知负责人</b></div>
-              <div class="sf-arr">↓</div>
-              <div class="sf-node"><b>整改与处置</b><span>整改、必要时下架或停用</span></div>
-              <div class="sf-arr">↓</div>
-              <div class="sf-node"><b>重新检查</b></div>
+              <div class="smx-row" data-d="1">
+                <div class="smx-stage"><b>描述需求及上传资料</b></div>
+                <div class="smx-m">
+                  <p>使用承诺书签署<i>·</i>敏感词检查<i>·</i>违规指令识别<i>·</i>安全需求识别</p>
+                  <p>敏感信息识别及脱敏<i>·</i>上传文件白名单<i>·</i>文件安全检查</p>
+                </div>
+                <span class="smx-ar">›</span>
+              </div>
+              <div class="smx-row or" data-d="2">
+                <div class="smx-stage"><b>AI生成应用</b></div>
+                <div class="smx-m">
+                  <p>组件白名单<i>·</i>依赖及工具管控<i>·</i>输入输出验证<i>·</i>系统连接限制</p>
+                  <p>危险代码检查<i>·</i>密码及密钥检查<i>·</i>数据库操作安全<i>·</i>数据访问权限控制</p>
+                  <p>数据存储安全<i>·</i>数据展示安全<i>·</i>生成内容检查<i>·</i>数据字段自动分类分级</p>
+                </div>
+                <span class="smx-ar">›</span>
+              </div>
+              <div class="smx-row" data-d="3">
+                <div class="smx-stage"><b>预览与修改</b></div>
+                <div class="smx-m">
+                  <p>开发测试环境隔离<i>·</i>调试权限校验<i>·</i>修改过程安全约束<i>·</i>敏感信息安全检查</p>
+                </div>
+                <span class="smx-ar">›</span>
+              </div>
+              <div class="smx-row or" data-d="4">
+                <div class="smx-stage"><b>应用发布</b></div>
+                <div class="smx-m">
+                  <p>发布风险提示<i>·</i>内容合规扫描<i>·</i>数据安全扫描<i>·</i>代码安全扫描<i>·</i>组件依赖扫描<i>·</i>权限安全扫描</p>
+                  <div class="smx-flow fa">
+                    <svg viewBox="0 0 1000 96" role="img" aria-label="发布安全判断机制" preserveAspectRatio="xMidYMid meet">
+                      <rect x="20" y="28" width="230" height="40" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.5"/>
+                      <text x="135" y="53" text-anchor="middle" font-size="13.5" font-weight="700" fill="#58258A">自动安全扫描</text>
+                      <path d="M250,48 H300 V24 H334" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#smA)"/>
+                      <path d="M250,48 H300 V72 H334" fill="none" stroke="#B9A8D6" stroke-width="1.5" marker-end="url(#smA)"/>
+                      <rect x="340" y="4" width="480" height="40" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.4"/>
+                      <text x="580" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#58258A">全部通过：进入发布流程</text>
+                      <rect x="340" y="52" width="620" height="40" rx="10" fill="#FFF6EE" stroke="#DD762A" stroke-width="1.4"/>
+                      <text x="650" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#B45E1E">任一项未通过：阻断发布，整改后重新扫描</text>
+                    </svg>
+                  </div>
+                </div>
+                <span class="smx-ar">›</span>
+              </div>
+              <div class="smx-row or" data-d="5">
+                <div class="smx-stage"><b>应用及数据分享</b></div>
+                <div class="smx-m">
+                  <p>分享风险提示<i>·</i>应用安全检查</p>
+                  <div class="smx-flow fb">
+                    <svg viewBox="0 0 1000 132" role="img" aria-label="应用及数据分享管控路径" preserveAspectRatio="xMidYMid meet">
+                      <rect x="8" y="6" width="130" height="40" rx="10" fill="#F2EDF9" stroke="#58258A" stroke-width="1.4"/>
+                      <text x="73" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#58258A">仅分享应用</text>
+                      <line x1="138" y1="26" x2="148" y2="26" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#smA)"/>
+                      <rect x="152" y="6" width="250" height="40" rx="10" fill="#fff" stroke="#58258A" stroke-width="1.4"/>
+                      <text x="277" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#58258A">按推广审核策略执行</text>
+                      <line x1="402" y1="26" x2="412" y2="26" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#smA)"/>
+                      <rect x="416" y="6" width="250" height="40" rx="10" fill="#58258A"/>
+                      <text x="541" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">开放应用访问权限</text>
+                      <rect x="8" y="64" width="130" height="40" rx="10" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.4"/>
+                      <text x="73" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#B45E1E">分享应用及数据</text>
+                      <line x1="138" y1="84" x2="148" y2="84" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#smO)"/>
+                      <rect x="152" y="64" width="170" height="40" rx="10" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                      <text x="237" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45E1E">数据核对确认</text>
+                      <line x1="322" y1="84" x2="332" y2="84" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#smO)"/>
+                      <rect x="336" y="64" width="170" height="40" rx="10" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                      <text x="421" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45E1E">数据分享审批</text>
+                      <line x1="506" y1="84" x2="516" y2="84" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#smO)"/>
+                      <rect x="520" y="64" width="140" height="40" rx="10" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                      <text x="590" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45E1E">责任签署</text>
+                      <line x1="660" y1="84" x2="670" y2="84" stroke="#E0B48C" stroke-width="1.4" marker-end="url(#smO)"/>
+                      <rect x="674" y="64" width="260" height="40" rx="10" fill="#DD762A"/>
+                      <text x="804" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">开放授权范围内数据查看权限</text>
+                      <text x="500" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45E1E">字段级脱敏 · 共享数据只读 · 禁止外网访问</text>
+                    </svg>
+                  </div>
+                </div>
+                <span class="smx-ar">›</span>
+              </div>
+              <div class="smx-row" data-d="6">
+                <div class="smx-stage"><b>访问使用与维护</b></div>
+                <div class="smx-m">
+                  <p>授权访问<i>·</i>字段级脱敏<i>·</i>共享数据只读<i>·</i>禁止外网访问<i>·</i>下载及导出管控</p>
+                  <p>应用身份水印<i>·</i>持续安全扫描<i>·</i>风险治理<i>·</i>操作审计</p>
+                  <div class="smx-note">变更复检：已发布应用修改后须重新进行安全扫描，扫描失败不影响原有安全线上版本。</div>
+                </div>
+                <span class="smx-ar">›</span>
+              </div>
             </div>
           </div>
-          <!-- 全生命周期安全保障通栏 -->
+          <!-- ③ 全生命周期公共安全保障 -->
           <div class="lc-band">
-            <div class="lc-title"><b>全生命周期<br>安全保障</b></div>
+            <div class="lc-title"><b>公共安全保障</b></div>
             <div class="lc-mod">
               <b>数据防泄漏管控</b>
-              <div class="lc-chips">
-                <span class="lc-chip">敏感信息识别与脱敏</span>
-                <span class="lc-chip">应用身份水印</span>
-                <span class="lc-chip">数据访问与使用权限</span>
-                <span class="lc-chip">文件导出及数据外发管控</span>
-              </div>
+              <div class="lc-txt">数据分类分级管理 · 敏感信息识别与脱敏 · 应用身份水印 · 字段级数据访问权限 · 内外网及移动端访问控制 · 文件下载及数据外发管控</div>
             </div>
             <div class="lc-mod">
               <b>安全审计与追溯</b>
-              <div class="lc-chips">
-                <span class="lc-chip">平台使用及操作日志</span>
-                <span class="lc-chip">智能体交互日志</span>
-                <span class="lc-chip">安全扫描记录</span>
-                <span class="lc-chip">应用版本记录</span>
-              </div>
+              <div class="lc-txt">平台使用及操作日志 · 智能体交互日志 · 安全扫描记录 · 应用版本记录 · 数据访问审计</div>
+              <div class="lc-core">日志记录核心要素：操作人、IP地址、操作时间、操作内容、执行结果。</div>
             </div>
-          </div>
-          <!-- 关键安全规则 -->
-          <div class="pm-rules">
-            <div class="prule"><b>安全准入</b><span>所有安全检查项全部通过方可进入发布或分享流程，任一项未通过即阻断本次操作。</span></div>
-            <div class="prule or"><b>变更复检</b><span>已发布应用修改后必须重新进行安全扫描，扫描失败不影响原有安全线上版本。</span></div>
-          </div>
-          <div class="am-tags">
-            <div class="am-tag"><b>事前防范</b></div>
-            <div class="am-tag or"><b>事中控制</b></div>
-            <div class="am-tag"><b>事后治理</b></div>
           </div>
         </div>
       </section>
-
       <!-- 第7页 运营监管 -->
       <section class="page" id="page-6">
         <div class="p-head">
@@ -991,6 +1030,384 @@
         </div>
       </section>
 
+      <!-- 安全管理明细抽屉 -->
+      <div class="smx-mask" id="smxMask"></div>
+      <aside class="smx-drawer" id="smxDrawer">
+        <div class="sd-head">
+          <span class="tag">安全管控明细</span>
+          <b id="sdTitle">进入平台</b>
+          <button class="sd-close" id="sdClose" title="关闭">✕</button>
+        </div>
+        <div class="sd-body">
+
+          <div class="sd-item" data-i="0">
+            <div class="sd-sec"><b>安全措施及管控方式</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>统一身份认证</td><td>基于行内员工身份进行认证</td></tr>
+                <tr><td>组织人员授权</td><td>按组织或个人进行平台授权</td></tr>
+                <tr><td>开发权限校验</td><td>仅授权员工可以开展应用开发</td></tr>
+              </table>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>防止未授权人员使用平台及生成应用。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《安全需求检查列表》：身份认证、访问控制</span>
+                <span>《安全开发设计检查列表》：身份认证、访问控制</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-item" data-i="1">
+            <div class="sd-sec"><b>安全措施及管控方式</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>使用承诺书签署</td><td>员工开展应用开发前签署承诺书，明确使用规范及安全责任</td></tr>
+                <tr><td>敏感词检查</td><td>识别需求内容中的敏感及违规信息</td></tr>
+                <tr><td>违规指令识别</td><td>识别诱导性及违规指令</td></tr>
+                <tr><td>安全需求识别</td><td>根据应用需求识别涉及的安全风险及控制要求</td></tr>
+                <tr><td>敏感信息检查</td><td>识别身份证号、客户姓名、手机号、银行账号等敏感信息</td></tr>
+                <tr><td>数据安全处理</td><td>按行内数据分类分级及脱敏规则进行处理</td></tr>
+                <tr><td>文件类型白名单</td><td>限制上传文件类型</td></tr>
+                <tr><td>文件安全检查</td><td>校验文件实际类型，防范恶意文件及不安全文件上传</td></tr>
+              </table>
+              <div class="sd-chips">
+                <span class="sd-chip">TXT</span><span class="sd-chip">MD</span><span class="sd-chip">PNG</span><span class="sd-chip">JPG</span><span class="sd-chip">JPEG</span><span class="sd-chip">DOCX</span><span class="sd-chip">DOC</span><span class="sd-chip">XLS</span><span class="sd-chip">XLSX</span><span class="sd-chip">PPTX</span>
+              </div>
+              <div class="sd-note">上传文件类型白名单。使用承诺书签署、敏感词检查及违规指令识别为平台安全管理措施。</div>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>防止违规需求、敏感数据及恶意文件进入应用生成过程。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《浙江泰隆银行商业银行信息系统信息安全建设管理细则》正文第十四条：安全需求识别</span>
+                <span>《安全需求检查列表》：数据安全、输入输出验证、隐私保护</span>
+                <span>《安全开发设计检查列表》：文件上传、输入输出验证</span>
+                <span>《浙江泰隆银行商业银行数据安全分类分级实时细则》</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-item" data-i="2">
+            <div class="sd-sec"><b>安全措施及管控方式</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>组件白名单</td><td>使用符合平台管理规范的受控组件</td></tr>
+                <tr><td>依赖及工具管控</td><td>限制未经许可的第三方依赖、外部工具及脚本</td></tr>
+                <tr><td>输入输出验证</td><td>对输入数据进行安全校验，防范SQL注入、XSS等安全问题</td></tr>
+                <tr><td>危险代码检查</td><td>检查危险代码及违规调用</td></tr>
+                <tr><td>密码及密钥安全</td><td>禁止数据库口令、密码、私钥等敏感信息硬编码</td></tr>
+                <tr><td>数据库操作安全</td><td>按行内开发规范执行数据库操作及输入校验</td></tr>
+                <tr><td>访问权限控制</td><td>服务端校验用户资源访问权限，防止越权访问</td></tr>
+                <tr><td>数据存储安全</td><td>按规则对敏感信息实施加密存储</td></tr>
+                <tr><td>数据展示安全</td><td>按行内规范实施敏感数据脱敏，避免完整敏感数据直接下发至前端</td></tr>
+                <tr><td>系统连接限制</td><td>限制未经授权的系统连接及外部接口调用</td></tr>
+                <tr><td>生成内容检查</td><td>检查AI生成内容中的敏感及违规信息</td></tr>
+                <tr><td>数据分类分级</td><td>后台自动识别应用数据字段，与行内数据分类分级及强管控字段清单进行比对</td></tr>
+              </table>
+              <div class="sd-flow">
+                <svg viewBox="0 0 680 78" role="img" aria-label="应用数据分类分级机制" preserveAspectRatio="xMidYMid meet">
+                  <g fill="#fff" stroke="#58258A" stroke-width="1.3">
+                    <rect x="8" y="8" width="140" height="36" rx="9"/>
+                    <rect x="160" y="8" width="170" height="36" rx="9"/>
+                    <rect x="342" y="8" width="170" height="36" rx="9"/>
+                    <rect x="524" y="8" width="148" height="36" rx="9"/>
+                  </g>
+                  <g text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">
+                    <text x="78" y="30">应用数据字段识别</text>
+                    <text x="245" y="30">行内数据分类分级规则比对</text>
+                    <text x="427" y="30">敏感及强管控字段识别</text>
+                    <text x="598" y="30">形成分类分级结果</text>
+                  </g>
+                  <g stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)">
+                    <line x1="148" y1="26" x2="156" y2="26"/>
+                    <line x1="330" y1="26" x2="338" y2="26"/>
+                    <line x1="512" y1="26" x2="520" y2="26"/>
+                  </g>
+                  <text x="340" y="66" text-anchor="middle" font-size="10" fill="#8B8494">由后台自动完成，不在生成应用时增加业务人员数据核对操作</text>
+                </svg>
+              </div>
+              <div class="sd-note">组件白名单、依赖及工具管控为平台落实行内安全开发要求的管理机制（AI开发围栏）。</div>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>将行内安全规范融入AI生成应用的开发过程，防止不安全代码及违规数据处理逻辑进入应用。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《浙江泰隆银行商业银行信息系统信息安全建设管理细则》正文第十八条：安全开发设计要求</span>
+                <span>《安全需求检查列表》：数据安全、访问控制、输入输出验证、密码安全</span>
+                <span>《安全开发设计检查列表》：数据安全、访问控制、输入输出验证、密码安全</span>
+                <span>《浙江泰隆银行商业银行数据安全分类分级实时细则》</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-item" data-i="3">
+            <div class="sd-sec"><b>安全措施及管控方式</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>环境隔离</td><td>开发测试环境与正式运行环境隔离</td></tr>
+                <tr><td>调试权限控制</td><td>按权限进行应用预览及调试</td></tr>
+                <tr><td>修改过程安全约束</td><td>应用修改持续受AI开发围栏约束</td></tr>
+                <tr><td>敏感信息检查</td><td>检查预览及调试过程中的敏感信息</td></tr>
+                <tr><td>上线前数据检查</td><td>检查并清理测试过程中产生的多余敏感信息响应</td></tr>
+              </table>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>防止调试过程造成数据泄漏、影响正式运行环境或引入新的安全风险。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《安全需求检查列表》：数据安全、访问控制</span>
+                <span>《安全开发设计检查列表》：数据安全、访问控制</span>
+                <span>《安全开发设计检查列表》数据安全相关设计要求：上线前检查并去除多余敏感信息响应</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-item" data-i="4">
+            <div class="sd-sec"><b>安全措施及管控方式</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>发布风险提示</td><td>员工发起应用发布时进行安全风险提示</td></tr>
+                <tr><td>内容合规扫描</td><td>检查敏感及违规内容</td></tr>
+                <tr><td>数据安全扫描</td><td>检查敏感信息处理及数据安全规则</td></tr>
+                <tr><td>代码安全扫描</td><td>检查危险代码、密码及密钥等安全问题</td></tr>
+                <tr><td>组件及依赖扫描</td><td>检查组件及第三方依赖合规性</td></tr>
+                <tr><td>权限安全扫描</td><td>检查应用访问权限及越权风险</td></tr>
+                <tr><td>安全发布拦截</td><td>任一安全检查项未通过，阻断本次发布</td></tr>
+                <tr><td>整改复检</td><td>修改问题后重新进行安全扫描</td></tr>
+              </table>
+              <div class="sd-flow">
+                <svg viewBox="0 0 680 330" role="img" aria-label="发布安全检查流程" preserveAspectRatio="xMidYMid meet">
+                  <g fill="#F2EDF9" stroke="#58258A" stroke-width="1.3">
+                    <rect x="250" y="6" width="180" height="34" rx="9"/>
+                    <rect x="250" y="52" width="180" height="34" rx="9"/>
+                  </g>
+                  <g text-anchor="middle" font-size="11.5" font-weight="700" fill="#58258A">
+                    <text x="340" y="27">发起发布</text>
+                    <text x="340" y="73">风险提示</text>
+                  </g>
+                  <rect x="250" y="104" width="180" height="34" rx="9" fill="#58258A"/>
+                  <text x="340" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">自动安全扫描</text>
+                  <g stroke="#B9A8D6" stroke-width="1.4" fill="none">
+                    <line x1="340" y1="40" x2="340" y2="48" marker-end="url(#smA)"/>
+                    <line x1="340" y1="86" x2="340" y2="100" marker-end="url(#smA)"/>
+                  </g>
+                  <g font-size="9.5" font-weight="600">
+                    <rect x="190" y="146" width="76" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                    <text x="228" y="160" text-anchor="middle" fill="#B45E1E">内容合规</text>
+                    <rect x="274" y="146" width="76" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                    <text x="312" y="160" text-anchor="middle" fill="#B45E1E">数据安全</text>
+                    <rect x="358" y="146" width="76" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                    <text x="396" y="160" text-anchor="middle" fill="#B45E1E">代码安全</text>
+                    <rect x="228" y="172" width="104" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                    <text x="280" y="186" text-anchor="middle" fill="#B45E1E">组件及依赖安全</text>
+                    <rect x="340" y="172" width="76" height="20" rx="10" fill="#FFF6EE" stroke="#E0B48C"/>
+                    <text x="378" y="186" text-anchor="middle" fill="#B45E1E">权限安全</text>
+                  </g>
+                  <line x1="340" y1="192" x2="340" y2="202" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#smA)"/>
+                  <polygon points="340,206 430,240 340,274 250,240" fill="#fff" stroke="#DD762A" stroke-width="1.4"/>
+                  <text x="340" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">是否全部通过？</text>
+                  <path d="M250,240 L220,262" fill="none" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#smA)"/>
+                  <text x="222" y="256" text-anchor="middle" font-size="9.5" fill="#8B8494">全部通过</text>
+                  <path d="M430,240 L460,262" fill="none" stroke="#B9A8D6" stroke-width="1.4" marker-end="url(#smA)"/>
+                  <text x="458" y="256" text-anchor="middle" font-size="9.5" fill="#8B8494">任一项未通过</text>
+                  <rect x="48" y="266" width="210" height="44" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="153" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#58258A">允许进入发布流程</text>
+                  <rect x="422" y="266" width="210" height="44" rx="9" fill="#FFF6EE" stroke="#DD762A" stroke-width="1.3"/>
+                  <text x="527" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45E1E">阻断本次发布</text>
+                  <text x="527" y="301" text-anchor="middle" font-size="9.5" fill="#C08450">修改问题后重新进行安全扫描</text>
+                  <path d="M527,266 V121 H434" fill="none" stroke="#E0B48C" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#smO)"/>
+                </svg>
+              </div>
+              <div class="sd-note">不进行风险分级：全部安全检查通过方可发布，任一项未通过即阻断本次发布，整改后重新扫描。</div>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>防止存在安全问题的应用发布及使用。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《浙江泰隆银行商业银行信息系统信息安全建设管理细则》正文第十九至第二十三条：安全评测、整改、复测及上线要求</span>
+                <span>《安全需求检查列表》</span>
+                <span>《安全开发设计检查列表》</span>
+                <span>《浙江泰隆银行商业银行数据安全分类分级实时细则》</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-item" data-i="5">
+            <div class="sd-sec"><b>分享场景</b>
+              <table class="sd-table">
+                <tr><th>分享方式</th><th>管控规则</th></tr>
+                <tr><td>仅分享应用</td><td>他人可以在授权范围内使用应用，不开放创建人原有业务数据</td></tr>
+                <tr><td>分享应用及数据</td><td>经过数据分类分级核对、审批及责任签署后，开放授权范围内的数据查看权限</td></tr>
+              </table>
+            </div>
+            <div class="sd-sec"><b>应用分享安全措施</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>分享风险提示</td><td>发起分享时进行安全风险告知</td></tr>
+                <tr><td>应用安全扫描</td><td>全部安全检查通过方可进入后续分享流程</td></tr>
+                <tr><td>分享范围控制</td><td>按组织、部门、岗位、角色及人员等授权范围进行控制</td></tr>
+                <tr><td>推广审核策略</td><td>命中审核策略时进行审核，未命中时按照既定规则执行</td></tr>
+              </table>
+              <div class="sd-note">审核策略包括跨部门、分享人数、指定组织、指定角色等条件。</div>
+            </div>
+            <div class="sd-sec"><b>数据分享安全措施</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>数据分类分级结果核对</td><td>展示应用生成后后台形成的数据分类分级结果</td></tr>
+                <tr><td>强管控字段识别</td><td>根据行内清单识别强管控字段及敏感字段</td></tr>
+                <tr><td>数据核对确认</td><td>员工查看并确认应用数据核对表</td></tr>
+                <tr><td>数据分享审批</td><td>提交数据分享审批流程</td></tr>
+                <tr><td>责任签署</td><td>审批通过后进行数据分享责任签署</td></tr>
+                <tr><td>数据访问授权</td><td>按审批通过的范围开放数据查看权限</td></tr>
+                <tr><td>字段级脱敏</td><td>根据行内规则实施敏感及强管控字段脱敏</td></tr>
+                <tr><td>数据只读控制</td><td>共享数据仅允许查看，不允许新增、修改及删除</td></tr>
+              </table>
+            </div>
+            <div class="sd-sec"><b>分享管控流程</b>
+              <div class="sd-flow">
+                <svg viewBox="0 0 680 252" role="img" aria-label="应用及数据分享管控流程" preserveAspectRatio="xMidYMid meet">
+                  <rect x="8" y="10" width="104" height="32" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="60" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">发起应用分享</text>
+                  <line x1="112" y1="26" x2="120" y2="26" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="122" y="10" width="150" height="32" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="197" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">风险提示及应用安全检查</text>
+                  <line x1="272" y1="26" x2="280" y2="26" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="282" y="10" width="104" height="32" rx="9" fill="#58258A"/>
+                  <text x="334" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">选择分享方式</text>
+                  <path d="M334,42 V50 H56 V58" fill="none" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <path d="M386,26 H620 V152" fill="none" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="8" y="60" width="96" height="32" rx="9" fill="#F2EDF9" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="56" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">仅分享应用</text>
+                  <path d="M104,76 L148,86" fill="none" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <polygon points="230,60 306,92 230,124 154,92" fill="#fff" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="230" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#58258A">是否命中审核策略</text>
+                  <path d="M306,82 L328,72" fill="none" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <text x="302" y="72" text-anchor="end" font-size="9.5" fill="#8B8494">命中</text>
+                  <rect x="332" y="56" width="96" height="30" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="380" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">推广审核</text>
+                  <line x1="428" y1="71" x2="436" y2="71" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="438" y="56" width="150" height="30" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="513" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">开放应用访问权限</text>
+                  <path d="M306,102 L328,112" fill="none" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <text x="302" y="120" text-anchor="end" font-size="9.5" fill="#8B8494">未命中</text>
+                  <rect x="332" y="100" width="110" height="30" rx="9" fill="#fff" stroke="#58258A" stroke-width="1.3"/>
+                  <text x="387" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#58258A">按既定规则开放访问</text>
+                  <path d="M442,115 H462 V90" fill="none" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <text x="8" y="140" font-size="10" fill="#8B8494">不开放创建人原有业务数据</text>
+                  <rect x="8" y="156" width="96" height="32" rx="9" fill="#FFF1E5" stroke="#DD762A" stroke-width="1.3"/>
+                  <text x="56" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45E1E">分享应用及数据</text>
+                  <line x1="104" y1="172" x2="110" y2="172" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="112" y="156" width="104" height="32" rx="9" fill="#fff" stroke="#DD762A" stroke-width="1.3"/>
+                  <text x="164" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">数据核对确认</text>
+                  <line x1="216" y1="172" x2="224" y2="172" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="226" y="156" width="104" height="32" rx="9" fill="#fff" stroke="#DD762A" stroke-width="1.3"/>
+                  <text x="278" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">数据分享审批</text>
+                  <line x1="330" y1="172" x2="338" y2="172" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="340" y="156" width="88" height="32" rx="9" fill="#fff" stroke="#DD762A" stroke-width="1.3"/>
+                  <text x="384" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">审批通过</text>
+                  <line x1="428" y1="172" x2="436" y2="172" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="438" y="156" width="88" height="32" rx="9" fill="#fff" stroke="#DD762A" stroke-width="1.3"/>
+                  <text x="482" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">责任签署</text>
+                  <line x1="526" y1="172" x2="534" y2="172" stroke="#B9A8D6" stroke-width="1.3" marker-end="url(#smA)"/>
+                  <rect x="536" y="156" width="136" height="32" rx="9" fill="#58258A"/>
+                  <text x="604" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">开放授权范围内只读数据</text>
+                  <text x="340" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45E1E">字段级脱敏 · 共享数据只读 · 按行内规则实施访问控制</text>
+                  <text x="12" y="236" font-size="10.5" fill="#8B8494">应用安全扫描未通过，或数据核对、审批及责任签署未完成的，不开放对应分享权限。</text>
+                </svg>
+              </div>
+              <div class="sd-note">推广审核、数据分享审批及责任签署为平台安全管理机制。</div>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>实现应用使用权限与数据查看权限分别管控，防止应用越范围传播及业务数据违规共享。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《安全需求检查列表》：数据安全、访问控制、隐私保护</span>
+                <span>《安全开发设计检查列表》：数据安全、访问控制</span>
+                <span>《浙江泰隆银行商业银行数据安全分类分级实时细则》</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-item" data-i="6">
+            <div class="sd-sec"><b>安全措施及管控方式</b>
+              <table class="sd-table">
+                <tr><th>安全措施</th><th>管控方式</th></tr>
+                <tr><td>应用访问权限</td><td>仅允许授权范围内的员工访问应用</td></tr>
+                <tr><td>数据访问权限</td><td>按授权范围控制应用数据的访问</td></tr>
+                <tr><td>共享数据只读</td><td>共享数据仅允许查看，不允许新增、修改及删除</td></tr>
+                <tr><td>内网列表脱敏</td><td>非本人创建的数据中，强管控字段在列表必须脱敏</td></tr>
+                <tr><td>内网详情管控</td><td>按字段安全要求及访问权限进行信息展示控制</td></tr>
+                <tr><td>外网访问控制</td><td>不允许外网访问</td></tr>
+                <tr><td>内网批量下载</td><td>按行内规则进行审批</td></tr>
+                <tr><td>外网下载控制</td><td>禁止外网下载及导出</td></tr>
+                <tr><td>移动端使用限制</td><td>禁止下载、导出及打印</td></tr>
+                <tr><td>应用身份水印</td><td>应用使用过程中按行内规范进行水印管控</td></tr>
+                <tr><td>持续安全检查</td><td>对已发布应用及数据字段持续开展安全扫描</td></tr>
+                <tr><td>变更复检</td><td>应用修改后重新进行安全扫描及数据分类分级比对</td></tr>
+                <tr><td>风险治理</td><td>发现风险后通知负责人，开展整改及处置，必要时下架或停用应用</td></tr>
+                <tr><td>操作审计</td><td>记录操作人、IP地址、操作时间、操作内容及执行结果</td></tr>
+              </table>
+            </div>
+            <div class="sd-sec"><b>数据访问与使用管控</b>
+              <table class="sd-table mx">
+                <tr><th>场景</th><th>管控规则</th></tr>
+                <tr><td>内网访问</td><td>非本人创建数据：列表中强管控字段必须脱敏；详情按字段安全要求及访问权限展示；批量下载按行内规则审批</td></tr>
+                <tr><td>外网访问</td><td>不允许外网访问；禁止下载及导出</td></tr>
+                <tr><td>移动端</td><td>禁止下载、导出及打印</td></tr>
+                <tr><td>共享数据</td><td>仅允许查看，不允许新增、修改及删除；按授权范围访问；敏感及强管控字段实施字段级脱敏</td></tr>
+              </table>
+            </div>
+            <div class="sd-sec"><b>运行安全治理流程</b>
+              <div class="sd-flow">
+                <svg viewBox="0 0 680 84" role="img" aria-label="运行安全治理流程" preserveAspectRatio="xMidYMid meet">
+                  <g fill="#fff" stroke="#58258A" stroke-width="1.3">
+                    <rect x="8" y="10" width="116" height="36" rx="9"/>
+                    <rect x="136" y="10" width="100" height="36" rx="9"/>
+                    <rect x="248" y="10" width="116" height="36" rx="9"/>
+                    <rect x="508" y="10" width="100" height="36" rx="9"/>
+                  </g>
+                  <rect x="376" y="10" width="120" height="36" rx="9" fill="#FFF6EE" stroke="#DD762A" stroke-width="1.3"/>
+                  <g text-anchor="middle" font-size="11" font-weight="700" fill="#58258A">
+                    <text x="66" y="32">持续安全检查</text>
+                    <text x="186" y="32">发现风险</text>
+                    <text x="306" y="32">通知负责人</text>
+                    <text x="558" y="32">重新检查</text>
+                  </g>
+                  <text x="436" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#B45E1E">整改与处置</text>
+                  <g stroke="#B9A8D6" stroke-width="1.3" fill="none" marker-end="url(#smA)">
+                    <line x1="124" y1="28" x2="132" y2="28"/>
+                    <line x1="236" y1="28" x2="244" y2="28"/>
+                    <line x1="364" y1="28" x2="372" y2="28"/>
+                    <line x1="496" y1="28" x2="504" y2="28"/>
+                  </g>
+                  <path d="M558,46 V70 H66 V50" fill="none" stroke="#E0B48C" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#smO)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="sd-sec"><b>管理目的</b>
+              <div class="sd-aim"><b>管理目的</b>防止应用运行过程中的数据泄漏、越权访问、违规操作及新增安全风险。</div>
+            </div>
+            <div class="sd-sec"><b>制度依据</b>
+              <div class="sd-inst">
+                <span>《浙江泰隆银行商业银行信息系统信息安全建设管理细则》正文第二十五至第二十七条：上线验证、持续监测及变更安全评估</span>
+                <span>《安全需求检查列表》：数据安全、访问控制、日志审计、移动安全</span>
+                <span>《安全开发设计检查列表》：数据安全、访问控制、日志审计</span>
+                <span>《浙江泰隆银行商业银行数据安全分类分级实时细则》</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
       <!-- 底部控制条 -->
       <div class="footbar">
         <div class="pg-ind"><b id="pgNow">01</b> / <span id="pgTotal">07</span></div>
@@ -1048,5 +1465,68 @@
   render();
 })();
 </script>
+<script>
+/* ===== 安全管理明细抽屉 ===== */
+(function(){
+  var drawer = document.getElementById('smxDrawer');
+  var mask = document.getElementById('smxMask');
+  if(!drawer) return;
+  var items = drawer.querySelectorAll('.sd-item');
+  var titleEl = document.getElementById('sdTitle');
+  var titles = ['进入平台','描述需求及上传资料','AI生成应用','预览与修改','应用发布','应用及数据分享','访问使用与维护'];
+
+  function openDetail(i){
+    items.forEach(function(el){ el.classList.toggle('show', +el.dataset.i===i); });
+    if(titleEl) titleEl.textContent = titles[i] + '｜安全管控明细';
+    drawer.classList.add('show');
+    mask.classList.add('show');
+    drawer.querySelector('.sd-body').scrollTop = 0;
+  }
+  function closeDetail(){
+    drawer.classList.remove('show');
+    mask.classList.remove('show');
+  }
+  window.openSmDetail = openDetail;
+  window.closeSmDetail = closeDetail;
+
+  document.querySelectorAll('.smx-row').forEach(function(row){
+    row.addEventListener('click', function(){ openDetail(+row.dataset.d); });
+  });
+  document.getElementById('sdClose').addEventListener('click', closeDetail);
+  mask.addEventListener('click', closeDetail);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') closeDetail();
+  });
+
+  /* 翻页时自动关闭抽屉，保持汇报状态 */
+  var _goto = window.gotoPage;
+  if(_goto){ window.gotoPage = function(i){ closeDetail(); _goto(i); if(i===5) setTimeout(fitSm,30); }; }
+
+  /* ===== 第06页自适应：内容高于可用空间时整体等比缩放，保证不重叠 ===== */
+  function fitSm(){
+    var smw = document.querySelector('#page-5 .sm-wrap');
+    if(!smw) return;
+    smw.style.transform=''; smw.style.width='';
+    var pg = document.getElementById('page-5');
+    if(!pg || !pg.classList.contains('show')) return;
+    var kids = smw.children;
+    if(!kids.length) return;
+    var rect = smw.getBoundingClientRect();
+    var natural = kids[kids.length-1].getBoundingClientRect().bottom - rect.top;
+    var avail = rect.height;
+    if(natural > avail + 2 && natural > 0){
+      var s = avail / natural;
+      smw.style.transform = 'scale(' + s + ')';
+      smw.style.transformOrigin = 'top left';
+      smw.style.width = (100 / s) + '%';
+    }
+  }
+  window.addEventListener('resize', fitSm);
+  var _btnSide = document.getElementById('btnSide');
+  if(_btnSide) _btnSide.addEventListener('click', function(){ setTimeout(fitSm, 320); });
+  setTimeout(fitSm, 60);
+})();
+</script>
+
 </body>
 </html>
