@@ -723,7 +723,7 @@ const I=(n,st)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="current
 let toastTimer=null;
 function toast(msg,type){const t=$('#toast');t.textContent='';t.className='toast show'+(type?' '+type:'');t.innerHTML=(type==='success'?I('check'):'')+esc(msg);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className='toast'},2200)}
 function openModal(html,wide){$('#modalBox').className='mbox'+(wide?' wide':'');$('#modalBox').innerHTML=html;$('#modalMask').classList.add('open')}
-function closeModal(){$('#modalMask').classList.remove('open')}
+function closeModal(){$('#modalMask').classList.remove('open');$('#modalMask').style.zIndex=''}
 function mHead(title,icon){return `<div class="mhead">${icon?`<span class="mic ${icon==='info'?'info':''}">${icon==='info'?'i':'!'}</span>`:''}<div class="mtitle">${esc(title)}</div><span class="mclose" onclick="closeModal()">×</span></div>`}
 function confirmDlg(opt){
   openModal(`${mHead(opt.title,'warn')}
@@ -835,7 +835,8 @@ const USERS=[
   {id:10,name:'周敏',empNo:'10233',org:'总行/零售金融部',authed:0,status:'离职',appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-08-28',last:''},
   {id:11,name:'郑雪',empNo:'10345',org:'总行/运营管理部',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-10-11',last:''},
   {id:12,name:'何伟',empNo:'10352',org:'总行/公司金融部',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-12-06',last:''},
-  {id:13,name:'徐磊',empNo:'10074',org:'总行/杭州分行/杭州城西支行',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-06-30',last:''}
+  {id:13,name:'徐磊',empNo:'10074',org:'总行/杭州分行/杭州城西支行',authed:0,appsMax:10,tokUsed:0,tokQuota:500000,storeQuota:10,created:'2026-06-30',last:''},
+  {id:14,name:'韩梅',empNo:'10418',org:'总行/风险管理部',authed:1,appsMax:10,tokUsed:32000,tokQuota:500000,storeQuota:10,created:'2026-11-03',last:'2026-12-05 16:20'}
 ];
 const APPS=[
   {name:'客户经理拜访记录',type:'PC',owner:'张明',created:'2026-12-01',updated:'2026-12-06',status:'已发布',size:1.8},
@@ -891,14 +892,15 @@ const RISKS=[
  {appName:'监管报表核对',owner:'吴强',org:'总行/科技管理部',level:'低',source:'数据安全',status:'已解决',time:'2026-11-20'}
 ];
 const DEPTS=[...new Set(USERS.map(u=>u.org))];
-APPS.forEach(a=>{a.share=a.share||0;a.promo=a.promo||'未推广';a.scope=a.scope||[];a.lastShare=a.lastShare||''});
+APPS.forEach(a=>{a.share=a.share||0;a.promo=a.promo||'未推广';a.scope=a.scope||[];a.lastShare=a.lastShare||'';a.shareMode=a.shareMode||''});
 Object.assign(APPS.find(a=>a.name==='营销活动登记'),{share:34,promo:'推广中',scope:['总行/零售金融部','杭州分行'],lastShare:'2026-12-06 15:10'});
-Object.assign(APPS.find(a=>a.name==='培训考试答题'),{share:21,promo:'推广中',scope:['总行'],lastShare:'2026-12-05 09:30'});
+Object.assign(APPS.find(a=>a.name==='培训考试答题'),{share:21,promo:'推广中',scope:['总行'],lastShare:'2026-12-05 09:30',shareMode:'仅分享应用'});
 Object.assign(APPS.find(a=>a.name==='客户满意度调查'),{share:8,promo:'已驳回',lastShare:'2026-12-03 11:00'});
 Object.assign(APPS.find(a=>a.name==='员工费用自查'),{share:2,promo:'已下架'});
 Object.assign(APPS.find(a=>a.name==='活动签到二维码'),{share:22,lastShare:'2026-12-05 18:02'});
-Object.assign(APPS.find(a=>a.name==='客户经理拜访记录'),{share:12,lastShare:'2026-12-06 08:40'});
-Object.assign(APPS.find(a=>a.name==='理财到期提醒工具'),{share:15,lastShare:'2026-12-04 14:22'});
+Object.assign(APPS.find(a=>a.name==='客户经理拜访记录'),{share:12,lastShare:'2026-12-28 08:40',promo:'推广中',scope:['总行/公司金融部'],promoTime:'2026-12-20 11:05',shareMode:'分享应用及数据'});
+Object.assign(APPS.find(a=>a.name==='理财到期提醒工具'),{share:15,lastShare:'2026-12-04 14:22',shareMode:'仅分享应用'});
+Object.assign(APPS.find(a=>a.name==='营销活动登记'),{shareMode:'仅分享应用'});
 const PROMOS=[
  {id:1,appName:'客户拜访助手',owner:'张明',org:'总行/公司金融部',type:'PC',scope:['杭州分行'],coverage:86,prevScope:['总行/公司金融部'],prevCnt:12,basis:['推广人数86人，超过配置阈值50人'],applyTime:'2026-12-08 10:20',status:'待审核',opinion:'',auditTime:''},
  {id:2,appName:'业务数据看板',owner:'李婷',org:'总行/零售金融部',type:'PC',scope:['全行'],coverage:120,basis:['推广范围包含全行','推广人数120人，超过配置阈值50人'],applyTime:'2026-12-08 11:05',status:'待审核',opinion:'',auditTime:''},
@@ -913,6 +915,38 @@ const PROMOS=[
  {id:11,appName:'网点巡检登记',owner:'王浩',org:'总行/杭州分行/杭州城东支行',type:'H5',scope:['杭州分行','宁波分行'],coverage:73,basis:['跨所属机构推广','推广人数73人，超过配置阈值50人'],applyTime:'2026-12-09 09:15',status:'已撤销',opinion:'—',auditTime:''},
  {id:12,appName:'培训考试答题',owner:'林芳',org:'总行/零售金融部',type:'H5',adjust:true,prevScope:['总行/零售金融部'],prevCnt:64,scope:['总行/零售金融部','总行/运营管理部'],coverage:89,basis:['推广人数89人，超过配置阈值50人'],applyTime:'2026-12-09 14:00',status:'待审核',opinion:'',auditTime:''}
 ];
+/* ===== 数据分享（本次调整）：分享方式 + 数据字段核对结果快照（复用前台文档内容，仅查看） ===== */
+const CHECK_DOCS={
+ '客户经理拜访记录':[
+  ['客户姓名','未命中','按常规要求使用'],['手机号码','强管控','按规定进行数据脱敏'],['证件号码','强管控','严格限制数据共享'],
+  ['回访日期','未命中','按常规要求使用'],['回访状态','未命中','按常规要求使用'],['回访方式','未命中','按常规要求使用']],
+ '信贷材料核对助手':[
+  ['客户名称','未命中','按常规要求使用'],['贷款合同编号','未命中','按常规要求使用'],['证件号码','强管控','严格限制数据共享'],
+  ['手机号码','强管控','按规定进行数据脱敏'],['收入证明金额','强管控','严格限制数据共享'],['资料核验状态','未命中','按常规要求使用']],
+ '理财到期提醒工具':[
+  ['客户姓名','未命中','按常规要求使用'],['手机号码','强管控','按规定进行数据脱敏'],['产品名称','未命中','按常规要求使用'],
+  ['到期日期','未命中','按常规要求使用'],['持仓金额','强管控','严格限制数据共享']],
+ '客户信息整理工具':[
+  ['客户编号','未命中','按常规要求使用'],['客户姓名','强管控','按规定进行数据脱敏'],['证件类型','未命中','按常规要求使用'],['证件号码','强管控','严格限制数据共享'],
+  ['联系电话','强管控','按规定进行数据脱敏'],['联系地址','强管控','严格限制数据共享'],['资产规模区间','未命中','按常规要求使用'],['风险等级','未命中','按常规要求使用'],
+  ['持有产品列表','未命中','按常规要求使用'],['最近交易日期','未命中','按常规要求使用'],['最近交易金额','强管控','按规定进行数据脱敏'],['风险测评日期','未命中','按常规要求使用'],
+  ['风险测评结果','未命中','按常规要求使用'],['归属客户经理','未命中','按常规要求使用']]};
+function mkCheckDoc(app){
+  const src=CHECK_DOCS[app]||[['客户姓名','未命中','按常规要求使用'],['手机号码','强管控','按规定进行数据脱敏'],['业务日期','未命中','按常规要求使用'],['业务状态','未命中','按常规要求使用']];
+  return {name:'数据字段核对结果',fields:src.map(f=>({n:f[0],r:f[1],q:f[2]}))};
+}
+/* 模拟持有指定角色的员工（指定角色策略按分享对象实际角色判断） */
+const USER_ROLES={'郑雪':'总行管理层'};
+PROMOS.unshift(
+ {id:13,appName:'反洗钱台账',owner:'赵磊',org:'总行/风险管理部',type:'H5',scope:['宁波分行'],coverage:57,shareMode:'仅分享应用',basis:['跨所属部门推广'],applyTime:'2026-12-29 09:20',status:'待审核',opinion:'',auditTime:''},
+ {id:14,appName:'客户经理拜访记录',owner:'刘洋',org:'总行/零售金融部',type:'PC',adjust:true,prevScope:['总行/公司金融部'],prevCnt:24,prevShareMode:'分享应用及数据',scope:['总行/公司金融部','总行/普惠金融部'],coverage:41,shareMode:'分享应用及数据',checkDoc:mkCheckDoc('客户经理拜访记录'),basis:['分享应用及数据，根据行内固定规则，必须进行人工审核'],applyTime:'2026-12-28 15:20',status:'待审核',opinion:'',auditTime:''},
+ {id:15,appName:'信贷材料核对助手',owner:'赵磊',org:'总行/风险管理部',type:'PC',scope:['总行/风险管理部'],coverage:18,shareMode:'分享应用及数据',checkDoc:mkCheckDoc('信贷材料核对助手'),basis:['分享应用及数据，根据行内固定规则，必须进行人工审核'],applyTime:'2026-12-28 11:12',status:'待审核',opinion:'',auditTime:''},
+ {id:16,appName:'客户信息整理工具',owner:'陈敏',org:'总行/宁波分行/宁波鄞州支行',type:'PC',scope:['宁波分行'],coverage:36,shareMode:'分享应用及数据',checkDoc:mkCheckDoc('客户信息整理工具'),basis:['分享应用及数据，根据行内固定规则，必须进行人工审核'],applyTime:'2026-12-27 16:40',status:'已通过',opinion:'强管控字段已按要求配置脱敏及共享限制，同意',auditTime:'2026-12-28 09:30',reviewer:'管理员'},
+ {id:17,appName:'理财到期提醒工具',owner:'王浩',org:'总行/杭州分行/杭州城东支行',type:'PC',scope:['总行/杭州分行/杭州城东支行'],coverage:12,shareMode:'分享应用及数据',checkDoc:mkCheckDoc('理财到期提醒工具'),basis:['分享应用及数据，根据行内固定规则，必须进行人工审核'],applyTime:'2026-12-26 10:15',status:'已驳回',opinion:'强管控字段「持仓金额」的共享方式需重新确认，补充脱敏方案后再申请',auditTime:'2026-12-26 15:42',reviewer:'管理员'},
+ {id:18,appName:'客户经理拜访记录',owner:'刘洋',org:'总行/零售金融部',type:'PC',adjust:true,prevScope:['总行/公司金融部'],prevCnt:24,prevShareMode:'仅分享应用',scope:['总行/公司金融部'],coverage:24,shareMode:'分享应用及数据',checkDoc:mkCheckDoc('客户经理拜访记录'),basis:['分享应用及数据，根据行内固定规则，必须进行人工审核'],applyTime:'2026-12-20 10:20',status:'已通过',opinion:'强管控字段已确认脱敏，同意调整',auditTime:'2026-12-20 11:05',reviewer:'管理员'},
+ {id:19,appName:'营销活动登记',owner:'刘洋',org:'总行/零售金融部',type:'PC',adjust:true,prevScope:['总行/零售金融部','总行/普惠金融部'],prevCnt:40,prevShareMode:'分享应用及数据',scope:['总行/零售金融部'],coverage:34,shareMode:'仅分享应用',basis:['分享应用及数据，根据行内固定规则，必须进行人工审核'],applyTime:'2026-12-22 09:10',status:'已通过',opinion:'数据共享范围收缩，同意调整为仅分享应用',auditTime:'2026-12-22 09:40',reviewer:'管理员'}
+);
+PROMOS.forEach(p=>{if(!p.shareMode)p.shareMode='仅分享应用'});
 const AUDIT_POLICY={cntOn:true,cnt:50,orgOn:true,orgs:['风险管理部','法律合规部'],roleOn:true,roles:['总行管理层','分行管理层'],crossOn:true,crossOrg:true,crossDept:true};
 const POLICY_ROLES=['总行管理层','分行管理层','网点负责人','风险管理岗'];
 const userUsed=name=>+APPS.filter(a=>a.owner===name).reduce((s,a)=>s+a.size,0).toFixed(1);
@@ -1177,6 +1211,16 @@ LOGS.unshift(
  {time:'2026-12-22 09:26:00',user:'管理员',dept:'科技管理部',end:'后台',action:'人员状态同步',ok:1,note:'同步发现员工张明状态变更为离职，已停止其平台使用权限并向所属主管及平台管理员发送交接提醒'},
  {time:'2026-12-21 14:05:00',user:'王浩',dept:'普惠金融部',end:'前台',action:'并发限制',ok:0,note:'应用生成请求因达到并发上限未被接受，请稍后重试'}
 );
+/* 应用访问留痕（本次调整）：统一「访问应用」操作类型，操作说明记录访问时的分享方式；历史日志不受后续分享方式调整影响 */
+LOGS.unshift(
+ {time:'2026-12-29 09:35:20',user:'王浩',dept:'普惠金融部',end:'前台',action:'访问应用',ok:1,app:'客户经理拜访记录',note:'访问应用「客户经理拜访记录」（分享应用及数据）'},
+ {time:'2026-12-29 09:20:00',user:'李婷',dept:'零售金融部',end:'前台',action:'访问应用',ok:1,app:'客户回访计划',note:'访问应用「客户回访计划」（仅分享应用）'},
+ {time:'2026-12-29 09:12:00',user:'张明',dept:'公司金融部',end:'前台',action:'访问应用',ok:1,app:'客户回访计划',note:'访问本人创建的应用「客户回访计划」'},
+ {time:'2026-12-28 16:42:00',user:'孙洁',dept:'普惠金融部',end:'前台',action:'访问应用',ok:0,app:'客户经理拜访记录',note:'访问应用「客户经理拜访记录」失败：无访问权限'},
+ {time:'2026-12-28 15:26:00',user:'陈静',dept:'公司金融部',end:'前台',action:'访问应用',ok:1,app:'客户经理拜访记录',note:'访问应用「客户经理拜访记录」（分享应用及数据）'},
+ {time:'2026-12-27 10:18:00',user:'李婷',dept:'零售金融部',end:'前台',action:'访问应用',ok:1,app:'营销活动登记',note:'访问应用「营销活动登记」（仅分享应用）'}
+);
+LOGS.splice(LOGS.findIndex(l=>l.time.startsWith('2026-12-10 09:35')),0,{time:'2026-12-19 11:05:00',user:'李婷',dept:'零售金融部',end:'前台',action:'访问应用',ok:1,app:'营销活动登记',note:'访问应用「营销活动登记」（分享应用及数据）'});
 const logIpOf=l=>{const h=nameHash(l.user+'@'+l.time);return `10.${h%180+10}.${(h>>4)%240+10}.${(h>>8)%240+10}`};
 LOGS.forEach(l=>{if(!l.ip)l.ip=logIpOf(l)});
 function addLog(action,ok,note){
@@ -1293,7 +1337,7 @@ const ST={
   promoTab:'pending',promoTab2:'list',userAppFilter:'all',policyEdit:null,policySel:{orgs:[],roles:[]},promoQ:{kw:'',owner:'',org:'',scope:''},promoSel:{orgs:[],users:[]},promoKw:'',promoDraft:null,
   dash:{d1:'2026-11-10',d2:'2026-12-10',org:''},
   authSel:{orgs:[],users:[]},authExp:{'总行':true},authKw:'',appQ:{kw:'',owner:'',dept:'',type:'',status:'',promo:'',sec:'',maint:''},appSort:{key:'',dir:-1},
-  logQ:{d1:'',d2:'',kw:'',action:'',end:''},
+  logQ:{d1:'',d2:'',kw:'',app:'',action:'',end:''},
   orgPop:null,userSel:[],batchDraft:null,appsTab:'emp',platQ:{kw:'',status:'',cat:''},riskMore:false,platForm:null,platUp:null,platSel:{orgs:[]},platUpFile:null,
   userDetail:null,userFrom:'users',userEditFrom:'users',userCfgFrom:'users',userEditDraft:null,userCfgDraft:null,appFromUser:null,appTab:'overview',secCat:'',rulesTab:'per',trDraft:null,
   fenceDraft:null,depDraft:null,
@@ -2456,18 +2500,30 @@ function doAppDel(reason){
 }
 
 /* ===== 推广范围选择弹窗 ===== */
+function lastShareModeOf(name){
+  const a=APPS.find(x=>x.name===name);
+  const lat=PROMOS.filter(p=>p.appName===name).sort((x,y)=>y.applyTime.localeCompare(x.applyTime))[0];
+  return (lat&&lat.shareMode)||a&&a.shareMode||'仅分享应用';
+}
 function openPromoScope(name,resub,adjust){
   const a=APPS.find(x=>x.name===name);if(!a)return;
-  ST.promoDraft={appName:name,orgs:(resub||adjust||a.promo==='推广中')&&a.scope.length?[...a.scope]:[],users:[]};
+  // 分享方式默认值：首次推广=仅分享应用；调整推广范围=回显当前生效分享方式；重新推广/重新上架=回显最近一次分享方式
+  const defMode=adjust?(a.shareMode||'仅分享应用'):lastShareModeOf(name);
+  ST.promoDraft={appName:name,shareMode:(adjust||resub||a.promo==='推广中')?defMode:'仅分享应用',orgs:(resub||adjust||a.promo==='推广中')&&a.scope.length?[...a.scope]:[],users:[]};
   ST.promoSel={orgs:[...ST.promoDraft.orgs],users:[]};
   ST.promoKw='';ST.authExp={'总行':true};
   openModal(`${mHead(resub?'重新上架':adjust?'调整推广范围':'选择推广范围')}
     <div class="mbody">
+      <div class="mrow"><label class="mlabel">分享方式</label>
+        <div style="display:flex;gap:22px">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="pShareMode" ${ST.promoDraft.shareMode==='仅分享应用'?'checked':''} onchange="ST.promoDraft.shareMode='仅分享应用'"> 仅分享应用</label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="pShareMode" ${ST.promoDraft.shareMode==='分享应用及数据'?'checked':''} onchange="ST.promoDraft.shareMode='分享应用及数据'"> 分享应用及数据</label>
+        </div></div>
       <div id="promoSelBar" style="margin-bottom:10px"></div>
       <div class="dsearch" style="margin:0 0 10px">${I('search')}<input id="promoKw" placeholder="搜索组织名称或员工姓名" oninput="ST.promoKw=this.value;renderPromoBody()"></div>
       <div class="org-tree" id="orgTree"></div>
     </div>
-    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="submitPromo(${adjust?1:0})">${adjust?'提交审核':'提交推广申请'}</button></div>`,true);
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">取 消</button><button class="btn btn-pri" onclick="submitPromo(${adjust?1:0},${resub?1:0})">${adjust?'确认调整':'确认推广'}</button></div>`,true);
   renderPromoBody();
 }
 function renderPromoBody(){renderPromoSelBar();renderOrgTree('promo')}
@@ -2484,36 +2540,24 @@ function unselPromo(type,v){
   else ST.promoSel.users=ST.promoSel.users.filter(x=>x!==v);
   renderPromoBody();
 }
-function submitPromo(adjust){
+function submitPromo(adjust,resub){
   const s=ST.promoSel,d=ST.promoDraft;
   if(!s.orgs.length&&!s.users.length)return toast('请选择推广范围','error');
   const a=APPS.find(x=>x.name===d.appName);
-  const P=AUDIT_POLICY;
   const now=new Date();
   const applyTime=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const scope=[...s.orgs,...s.users.map(id=>{const u=USERS.find(x=>x.id===id);return u?'人员：'+u.name:''})].filter(Boolean);
-  const prevScope=adjust&&a?[...a.scope]:null;
-  const prevCnt=prevScope?(()=>{const set=new Set();prevScope.forEach(o=>orgUsersIn(o).forEach(u=>set.add(u.id)));return set.size})():null;
-  // 覆盖人数：合并原生效范围与本次申请范围的去重人数
-  const allScope=new Set([...(adjust&&a?a.scope:[]),...s.orgs]);
-  let cnt=0;const seen=new Set();
-  allScope.forEach(o=>orgUsersIn(o).forEach(u=>{if(!seen.has(u.id)){seen.add(u.id);cnt++}}));
-  cnt+=s.users.length;
-  const secondOrgs=new Set(s.orgs.map(o=>o.split('/')[1]).filter(Boolean));
-  const basis=[];
-  if(P.cntOn&&cnt>P.cnt)basis.push(`推广人数${cnt}人，超过配置阈值${P.cnt}人`);
-  if(P.orgOn){const hit=P.orgs.filter(g=>s.orgs.some(o=>o.includes(g)));if(hit.length)basis.push('推广对象包含指定组织人员：'+hit.join('、'))}
-  if(P.roleOn&&s.users.length)basis.push('推广对象包含指定角色人员');
-  if(P.crossOn&&P.crossDept&&secondOrgs.size>1)basis.push('跨所属部门推广');
-  const rec={id:Math.max(0,...PROMOS.map(pp=>pp.id))+1,appName:d.appName,owner:a?a.owner:'—',org:a?(USERS.find(u=>u.name===a.owner)||{}).org||'—':'—',type:a?a.type:'—',scope,coverage:cnt,prevScope,prevCnt,basis,applyTime,status:'待审核',opinion:'',auditTime:'',adjust:!!adjust};
-  const auto=!basis.length;
-  if(auto){
-    Object.assign(rec,{status:'已通过',autoPass:true,opinion:'—',auditTime:applyTime,reviewer:'系统'});
-    if(a){if(!adjust)a.promo='推广中';a.scope=[...s.orgs];a.promoTime=applyTime}
-  }else if(a&&!adjust)a.promo='审核中';
-  PROMOS.unshift(rec);
+  const shareMode=d.shareMode||'仅分享应用';
+  // 后台管理员直接推广：不新增审批环节，确认后立即生效
+  if(a){
+    a.promo='推广中';
+    a.scope=[...s.orgs];
+    a.promoTime=applyTime;
+    a.shareMode=shareMode;
+  }
+  addLog(adjust?'调整推广范围':'推广应用',1,`管理员${adjust?'调整':'推广'}应用「${d.appName}」至 ${scope.join('、')}（${shareMode}），${adjust?'调整立即生效':'推广立即生效'}`);
   closeModal();
-  toast(rec.autoPass?'未命中审核条件，已免审通过，推广范围生效':(adjust?'范围调整申请已提交，原推广范围继续生效':'推广申请已提交，请等待审核'),'success');
+  toast(adjust?'推广范围已调整，立即生效':(resub?'应用已重新上架，推广已生效':'推广成功，推广范围已生效'),'success');
   render();
 }
 
@@ -2548,6 +2592,12 @@ function renderPolicyPage(){
         <div style="display:flex;gap:22px;padding-top:4px">
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" ${P.crossDept?'checked':''} ${P.crossOn?'':'disabled'} onchange="ST.policyEdit.crossDept=this.checked">跨所属部门</label>
         </div>
+      </div></div>
+      <div class="frow"><div class="flabel">数据分享审核：</div><div class="fctrl">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:13px;color:var(--text-1)">用户申请分享应用及数据时，必须进行人工审核。</span>
+        </div>
+        <div class="td-sub" style="margin-top:4px">行内固定审核要求，不支持修改。</div>
       </div></div>
       <div class="save-row"><button class="btn btn-pri" style="min-width:96px" onclick="savePolicy()">保 存</button></div>
     </div>
@@ -2615,7 +2665,7 @@ function renderPromos(){
         <td>${pp.scope.map(s=>`<span class="dt" style="margin:1px 4px 1px 0">${esc(s)}</span>`).join('')}</td>
         <td class="td-sub">${esc(pp.applyTime)}</td>
         <td>${promoStatusTag(pp.status)}${pp.autoPass?'<span class="tag tg-green" style="margin-left:6px">免审</span>':''}</td>
-        <td class="ops-cell"><span class="op op-tip" data-tip="${PROMO_TIP}" onclick="openPromoDrawer(${pp.id})">查看</span></td>
+        <td class="ops-cell"><span class="op" onclick="openPromoDrawer(${pp.id})">查看</span></td>
       </tr>`).join('')}
       ${list.length===0?'<tr><td colspan="7"><div class="empty">暂无符合条件的推广申请</div></td></tr>':''}
     </tbody></table></div>${pager(total,pg,'promos')}</div></div>`;
@@ -2638,13 +2688,23 @@ function openPromoDrawer(id){
         <div class="kvr"><dt>创建人</dt><dd>${esc(pp.owner)}</dd></div>
         <div class="kvr"><dt>所属组织</dt><dd>${esc(pp.org)}</dd></div>
         <div class="kvr"><dt>应用状态</dt><dd>${a?statusTag(a.status):'—'}</dd></div>
+        <div class="kvr"><dt>分享方式</dt><dd>${esc(pp.shareMode||'仅分享应用')}</dd></div>
       </div>
       <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="previewPromoApp('${esc(pp.appName)}')">${I('eye')} 应用预览</button></div>
       ${pp.prevScope?`<div class="sec">范围调整对比</div>
       <div style="display:flex;gap:12px">
-        <div style="flex:1;border:1px solid var(--border);border-radius:8px;padding:10px 14px"><div class="td-sub">原推广范围</div><div style="margin-top:6px">${esc((pp.prevScope||[]).join('、'))||'—'}</div><div class="td-sub" style="margin-top:4px">推广人数 ${pp.prevCnt||0} 人</div></div>
-        <div style="flex:1;border:1px solid var(--primary);border-radius:8px;padding:10px 14px"><div class="td-sub">申请推广范围</div><div style="margin-top:6px">${esc((pp.scope||[]).join('、'))||'—'}</div><div class="td-sub" style="margin-top:4px">预计推广人数 ${pp.coverage||0} 人</div></div>
+        <div style="flex:1;border:1px solid var(--border);border-radius:8px;padding:10px 14px"><div class="td-sub">原推广范围</div><div style="margin-top:6px">${esc((pp.prevScope||[]).join('、'))||'—'}</div><div class="td-sub" style="margin-top:4px">推广人数 ${pp.prevCnt||0} 人</div><div class="td-sub" style="margin-top:4px">分享方式 ${esc(pp.prevShareMode||'仅分享应用')}</div></div>
+        <div style="flex:1;border:1px solid var(--primary);border-radius:8px;padding:10px 14px"><div class="td-sub">申请推广范围</div><div style="margin-top:6px">${esc((pp.scope||[]).join('、'))||'—'}</div><div class="td-sub" style="margin-top:4px">预计推广人数 ${pp.coverage||0} 人</div><div class="td-sub" style="margin-top:4px">分享方式 ${esc(pp.shareMode||'仅分享应用')}</div></div>
       </div>`:`<div class="kv" style="margin:10px 0 0"><div class="kvr"><dt>本次申请覆盖人数</dt><dd>${pp.coverage||0} 人</dd></div></div>`}
+      ${pp.shareMode==='分享应用及数据'&&pp.checkDoc?`<div class="sec">数据字段核对结果</div>
+      <div style="display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:8px;padding:12px 14px">
+        <span style="width:34px;height:34px;border-radius:8px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0">${I('file','width:16px;height:16px')}</span>
+        <div style="flex:1;min-width:0">
+          <div class="cell-strong">《${esc(pp.checkDoc.name)}》</div>
+          <div class="td-sub" style="margin-top:2px">涉及字段 ${pp.checkDoc.fields.length} 个 · 强管控字段 ${pp.checkDoc.fields.filter(f=>f.r==='强管控').length} 个</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openCheckDocModal(${pp.id})">查看结果</button>
+      </div>`:''}
       ${pp.basis&&pp.basis.length?`<div class="sec">审核依据</div>
       ${pp.basis.map(x=>`<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #EDF1F7;font-size:12.5px;line-height:1.6"><span style="color:var(--primary);flex-shrink:0">·</span><span>${esc(x)}</span></div>`).join('')}`:''}
       <div class="sec">推广申请记录（共 ${records.length} 次）</div>
@@ -2662,8 +2722,8 @@ function openPromoDrawer(id){
       ${done?'':`
       <div class="mrow" style="margin-top:16px"><label class="mlabel">审核意见</label><textarea class="fin" id="promoOpinion" style="height:88px" placeholder="驳回时必填，通过时选填"></textarea><div class="merr" id="uFormErr"></div></div>
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
-        <button class="btn btn-dang op-tip" data-tip="${PROMO_TIP}" onclick="auditPromo(${pp.id},false)">审核驳回</button>
-        <button class="btn btn-pri op-tip" data-tip="${PROMO_TIP}" onclick="auditPromo(${pp.id},true)">审核通过</button>
+        <button class="btn btn-dang" onclick="auditPromo(${pp.id},false)">审核驳回</button>
+        <button class="btn btn-pri" onclick="auditPromo(${pp.id},true)">审核通过</button>
       </div>`}
     </div>`;
   $('#drawerMask').classList.add('open');$('#drawerB').classList.add('open');
@@ -2671,6 +2731,26 @@ function openPromoDrawer(id){
 function previewPromoApp(name){
   if(APPS.find(x=>x.name===name))openAccess(name);
   else toast('演示环境暂无该应用的预览链接','success');
+}
+/* ===== 数据字段核对结果弹窗（居中只读，叠加在审核详情抽屉之上） ===== */
+function openCheckDocModal(id){
+  const pp=PROMOS.find(x=>x.id===id);if(!pp||!pp.checkDoc)return;
+  const strong=pp.checkDoc.fields.filter(f=>f.r==='强管控').length;
+  $('#modalMask').style.zIndex=700;
+  openModal(`${mHead('数据字段核对结果')}
+    <div class="mbody">
+      <div style="display:flex;gap:26px;margin-bottom:12px">
+        <span class="td-sub">涉及数据字段 <b style="color:var(--text-1)">${pp.checkDoc.fields.length}</b></span>
+        <span class="td-sub">强管控字段 <b style="color:#B4741A">${strong}</b></span>
+      </div>
+      <div class="twrap" style="max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:8px">
+        <table class="tb" style="min-width:380px"><thead><tr>
+          <th style="position:sticky;top:0;z-index:1">数据字段</th><th style="width:96px;position:sticky;top:0;z-index:1">核对结果</th><th style="position:sticky;top:0;z-index:1">管控要求</th></tr></thead><tbody>
+          ${pp.checkDoc.fields.map(f=>`<tr><td>${esc(f.n)}</td><td>${f.r==='强管控'?'<span class="tag tg-orange">强管控</span>':'<span class="tag tg-gray">未命中</span>'}</td><td style="line-height:1.6;word-break:break-all;white-space:normal">${esc(f.q)}</td></tr>`).join('')}
+        </tbody></table>
+      </div>
+    </div>
+    <div class="mfoot"><button class="btn btn-ghost" onclick="closeModal()">关 闭</button></div>`,true);
 }
 function auditPromo(id,pass){
   const pp=PROMOS.find(x=>x.id===id);if(!pp||pp.status!=='待审核')return;
@@ -2682,8 +2762,10 @@ function auditPromo(id,pass){
   const a=APPS.find(x=>x.name===pp.appName);
   const isAdj=!!pp.adjust;
   if(a){
-    if(pass){a.scope=[...pp.scope];a.promoTime=pp.auditTime;if(!isAdj)a.promo='推广中';}
-    else if(!isAdj)a.promo='已驳回';
+    if(pass){a.scope=[...pp.scope];a.promoTime=pp.auditTime;a.shareMode=pp.shareMode||'仅分享应用';if(!isAdj)a.promo='推广中';
+      addLog('推广审核',1,`审核通过应用「${pp.appName}」${isAdj?'推广范围调整':'推广'}申请（${pp.shareMode||'仅分享应用'}，${pp.scope.join('、')}），分享方式及推广范围已生效`);}
+    else{if(!isAdj)a.promo='已驳回';
+      addLog('推广审核',0,`驳回应用「${pp.appName}」${isAdj?'推广范围调整':'推广'}申请：${op||'—'}（原分享方式及推广范围继续有效）`);}
   }
   closeDrawer();
   toast(pass?'审核成功':'审核已驳回','success');
@@ -2717,13 +2799,18 @@ function renderAppDetail(){
       <div class="head-tools">${tools}</div>
     </div>
     ${appHeadStrip(a,isPlat,dept)}
-    <div style="max-width:900px">
-      ${appInfoSection(a,isPlat)}
-      ${secSectionHtml(a)}
-      ${!isPlat?transferSectionHtml(a):''}
+    ${(()=>{const tab=isPlat&&ST.appTab==='transfer'?'overview':ST.appTab;return `
+    <div class="tabs" style="margin-top:2px">
+      <div class="tab${tab==='overview'?' on':''}" onclick="setAppTab('overview')">基本信息</div>
+      <div class="tab${tab==='sec'?' on':''}" onclick="setAppTab('sec')">安全检查</div>
+      ${!isPlat?`<div class="tab${tab==='transfer'?' on':''}" onclick="setAppTab('transfer')">转交记录</div>`:''}
     </div>
+    <div style="max-width:900px">
+      ${tab==='overview'?appInfoSection(a,isPlat):tab==='sec'?secSectionHtml(a):transferSectionHtml(a)}
+    </div>`})()}
   </div>`;
 }
+function setAppTab(t){ST.appTab=t;render()}
 function platDetailTools(a){
   const n=esc(a.name);
   const edit=`<button class="btn btn-ghost" onclick="openPlatModal('edit','${n}')">编 辑</button>`;
@@ -2759,6 +2846,7 @@ function appInfoSection(a,isPlat){
     promoCells+=`<div class="ig"><label>当前适用范围</label><div class="v normal">${chips(a.scope)}</div></div>`;
   }else{
     promoCells+=`<div class="ig"><label>推广状态</label><div class="v">${promoTag(a.promo)}${adjPending?'<span class="tag tg-blue" style="margin-left:8px">范围调整审核中</span>':''}</div></div>`;
+    promoCells+=`<div class="ig"><label>当前生效分享方式</label><div class="v normal">${esc(a.shareMode||'—')}</div></div>`;
     if(a.promo==='审核中'){
       const lat=PROMOS.filter(p=>p.appName===a.name).sort((x,y)=>y.applyTime.localeCompare(x.applyTime))[0];
       promoCells+=`<div class="ig"><label>本次申请的推广范围</label><div class="v normal">${chips(lat?lat.scope:[])}</div></div>`;
@@ -3352,17 +3440,18 @@ function renderDepDetail(){
 /* =====================================================
    平台使用日志
    ===================================================== */
-const LOG_ACTIONS=['登录平台','退出登录','新建应用','编辑应用','发布应用','访问应用','停用应用','启用应用','删除应用','更新应用','下架应用','上架应用','调整适用范围','同步人员','人员状态同步','授权用户','取消授权','调整应用数量额度','调整Token额度','调整存储空间额度','调整资源预警比例','批量配置资源','新增用户','编辑用户','重置密码','禁用用户','启用用户','调整存储配额','应用转交','单应用并发配置','全局并发配置','应用维护规则配置','并发限制','新建围栏','编辑围栏','删除围栏','新建依赖','编辑依赖','删除依赖'];
+const LOG_ACTIONS=['登录平台','退出登录','新建应用','编辑应用','发布应用','访问应用','停用应用','启用应用','删除应用','更新应用','下架应用','上架应用','调整适用范围','推广应用','调整推广范围','推广审核','同步人员','人员状态同步','授权用户','取消授权','调整应用数量额度','调整Token额度','调整存储空间额度','调整资源预警比例','批量配置资源','新增用户','编辑用户','重置密码','禁用用户','启用用户','调整存储配额','应用转交','单应用并发配置','全局并发配置','应用维护规则配置','并发限制','新建围栏','编辑围栏','删除围栏','新建依赖','编辑依赖','删除依赖'];
 function queryLogs(){
-  ST.logQ={d1:$('#qL1').value,d2:$('#qL2').value,kw:$('#qLKw').value.trim(),action:$('#qLAction').value,end:$('#qLEnd').value};
+  ST.logQ={d1:$('#qL1').value,d2:$('#qL2').value,kw:$('#qLKw').value.trim(),app:$('#qLApp').value.trim(),action:$('#qLAction').value,end:$('#qLEnd').value};
   ST.pager.logs=1;render();
 }
-function resetLogs(){ST.logQ={d1:'',d2:'',kw:'',action:'',end:''};ST.pager.logs=1;render()}
+function resetLogs(){ST.logQ={d1:'',d2:'',kw:'',app:'',action:'',end:''};ST.pager.logs=1;render()}
 function renderLogs(){
   const q=ST.logQ;
   const all=LOGS.map((l,i)=>({...l,idx:i,day:l.time.slice(0,10)})).filter(l=>
     (!q.d1||l.day>=q.d1)&&(!q.d2||l.day<=q.d2)&&
     (!q.kw||l.user.includes(q.kw))&&
+    (!q.app||(l.app||'').includes(q.app))&&
     (!q.action||l.action===q.action)&&(!q.end||l.end===q.end));
   const total=all.length,pg=Math.min(ST.pager.logs,Math.max(1,Math.ceil(total/10)));
   const list=all.slice((pg-1)*10,pg*10);
@@ -3371,19 +3460,20 @@ function renderLogs(){
     <div class="qbar">
       <div class="qf"><label>操作时间</label><input type="date" class="qi qi-date" id="qL1" value="${esc(q.d1)}"><span class="td-sub">至</span><input type="date" class="qi qi-date" id="qL2" value="${esc(q.d2)}"></div>
       <div class="qf"><label>操作人</label><input class="qi" style="width:180px" id="qLKw" value="${esc(q.kw)}" placeholder="请输入操作人姓名" onkeydown="if(event.key==='Enter')queryLogs()"></div>
+      <div class="qf"><label>应用名称</label><input class="qi" style="width:180px" id="qLApp" value="${esc(q.app)}" placeholder="请输入应用名称" onkeydown="if(event.key==='Enter')queryLogs()"></div>
       <div class="qf"><label>操作类型</label><select class="qi" id="qLAction"><option value="">全部</option>${opts(LOG_ACTIONS,q.action)}</select></div>
       <div class="qf"><label>操作端</label><select class="qi" id="qLEnd"><option value="">全部</option>${opts(['前台','后台'],q.end)}</select></div>
       <div class="q-tools"><button class="btn btn-pri" onclick="queryLogs()">查 询</button><button class="btn btn-ghost" onclick="resetLogs()">重 置</button></div>
     </div>
     <div class="tcard"><div class="twrap"><table class="tb" style="min-width:960px"><thead><tr>
-      <th>操作时间</th><th>操作人</th><th>所属部门</th><th>IP地址</th><th>操作端</th><th>操作内容</th><th>操作结果</th><th>操作</th></tr></thead><tbody>
+      <th>操作时间</th><th>操作人</th><th>所属部门</th><th>IP地址</th><th>操作端</th><th>操作说明</th><th>操作结果</th><th>操作</th></tr></thead><tbody>
       ${list.map(l=>`<tr>
         <td class="td-sub" style="white-space:nowrap">${esc(l.time)}</td>
         <td><div class="u-cell">${avatarHtml(l.user)}<div><div>${esc(l.user)}</div><div class="u-sub">${esc(l.user==='管理员'?'工号 A0001':'工号 '+logEmpNo(l.user))}</div></div></div></td>
         <td>${esc(l.dept)}</td>
         <td class="td-sub" style="white-space:nowrap">${esc(l.ip||'—')}</td>
         <td><span class="tag ${l.end==='前台'?'tg-blue':'tg-purple'}">${l.end}</span></td>
-        <td>${esc(l.action)}</td>
+        <td style="max-width:280px">${esc(truncStr(l.note||l.action,42))}</td>
         <td>${l.ok?'<span class="tstat-dot d-OK"></span>成功':'<span class="tstat-dot" style="background:var(--danger)"></span>失败'}</td>
         <td class="ops-cell"><span class="op" onclick="openLogDrawer(${l.idx})">查看</span></td>
       </tr>`).join('')}
@@ -3400,7 +3490,7 @@ function openLogDrawer(i){
         <div class="kvr"><dt>所属部门</dt><dd>${esc(l.dept)}</dd></div>
         <div class="kvr"><dt>IP地址</dt><dd>${esc(l.ip||'—')}</dd></div>
         <div class="kvr"><dt>操作端</dt><dd><span class="tag ${l.end==='前台'?'tg-blue':'tg-purple'}">${l.end}</span></dd></div>
-        <div class="kvr"><dt>操作内容</dt><dd>${esc(l.action)}</dd></div>
+        <div class="kvr"><dt>操作类型</dt><dd>${esc(l.action)}</dd></div>
         <div class="kvr"><dt>操作结果</dt><dd>${l.ok?'<span class="tstat-dot d-OK"></span>成功':'<span class="tstat-dot" style="background:var(--danger)"></span>失败'}</dd></div>
         <div class="kvr"><dt>操作说明</dt><dd>${esc(l.note)}</dd></div>
       </div>
