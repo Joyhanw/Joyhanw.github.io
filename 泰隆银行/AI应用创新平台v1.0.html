@@ -657,7 +657,47 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .mp-head b{font-size:15px;color:var(--text-1)}
 .mp-close{width:28px;height:28px;border-radius:7px;border:none;background:transparent;color:var(--text-3);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mp-close:hover{background:#F2F3F5;color:var(--text-1)}
-.mp-searchwrap{margin:14px 20px 4px;flex:none}
+.mp-crumbrow{display:flex;align-items:center;gap:12px;margin:14px 20px 4px;flex:none}
+.mp-crumb{font-size:13px;color:var(--text-1);font-weight:600;display:flex;align-items:center;gap:7px;min-width:0}
+.mp-crumb-root{color:var(--text-2);cursor:pointer;font-weight:500;white-space:nowrap}
+.mp-crumb-root:hover{color:var(--primary)}
+.mp-crumb-sep{color:var(--text-4);font-weight:400}
+.mp-fthumb{background:#EAF1FF;display:flex;align-items:center;justify-content:center;color:#3369FF}
+.mp-fthumb svg{width:44px;height:44px}
+.mp-fmeta{font-size:11px;color:var(--text-3);flex:none}
+.mp-loc{font-size:10.5px;color:var(--primary);background:#EAF1FF;border-radius:4px;padding:1px 6px;display:inline-block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-card.halfsel{border-color:var(--primary)}
+.mp-check.half{background:#fff;border-color:var(--primary)}
+.mp-check.half svg{opacity:0}
+.mp-check.half .ck-dash{display:block}
+.mp-check .ck-dash{display:none;width:12px;height:2.5px;border-radius:2px;background:var(--primary)}
+.mp-check.lock{opacity:.45;cursor:not-allowed}
+/* 素材库文件夹 v1.2 */
+.up-menu.down{bottom:auto;top:calc(100% + 10px)}
+.up-caret{font-size:10px;margin-left:3px;opacity:.85}
+.btn-dis{opacity:.5;cursor:not-allowed!important}
+.mat-crumb{font-size:17px;font-weight:700;color:var(--text-1);display:flex;align-items:center;gap:8px;min-width:0}
+.mat-crumb-root{color:var(--text-2);cursor:pointer;font-weight:600;white-space:nowrap}
+.mat-crumb-root:hover{color:var(--primary)}
+.mat-crumb-sep{color:var(--text-4);font-weight:400}
+.mat-crumb-cur{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mat-fthumb{background:#EAF1FF;color:#3369FF}
+.mat-fthumb svg{width:46px;height:46px}
+.mat-check.half{background:#fff;border-color:var(--primary)}
+.mat-check.half svg{display:none}
+.mat-check.half .ck-dash{display:block}
+.mat-check .ck-dash{display:none;width:12px;height:2.5px;border-radius:2px;background:var(--primary)}
+.mat-loc{font-size:11px;color:var(--primary);background:#EAF1FF;border-radius:5px;padding:2px 7px;display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mat-move{max-height:320px;overflow-y:auto}
+.mat-move-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin-bottom:8px;cursor:pointer;transition:.12s}
+.mat-move-row:hover{border-color:#B9CCFF;background:#F6F9FF}
+.mat-move-row.sel{border-color:var(--primary);background:var(--primary-light)}
+.mat-move-row.dis{opacity:.45;cursor:not-allowed;background:var(--bg-page)}
+.mat-move-radio{width:15px;height:15px;border-radius:50%;border:1.5px solid #C6CFDE;flex:none;display:flex;align-items:center;justify-content:center}
+.mat-move-row.sel .mat-move-radio{border-color:var(--primary)}
+.mat-move-row.sel .mat-move-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.mat-move-name{font-size:13px;color:var(--text-1);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mat-move-meta{font-size:11.5px;color:var(--text-3);flex:none}
 .mp-body{flex:1;overflow-y:auto;padding:12px 20px 4px}
 .mp-foot{flex:none;border-top:1px solid var(--border-light);padding:12px 20px;display:flex;align-items:center;gap:10px;background:#fff}
 .mp-count{font-size:13px;color:var(--text-2);margin-right:auto}
@@ -799,6 +839,8 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 <div class="card-menu" id="cardMenu"></div>
 
 <input type="file" id="matFileInput" accept=".jpg,.jpeg,.png,.webp" multiple style="display:none" onchange="matFilesChosen(this)">
+
+<input type="file" id="matDirInput" webkitdirectory multiple style="display:none" onchange="matDirChosen(this)">
 
 <div class="modal-mask" id="matPreviewMask">
   <div class="matpv">
@@ -1179,6 +1221,7 @@ var atchLocal = { home: [], canvas: [] }; /* 本地上传附件（不存入素�
 var matPickSel = new Set();
 var matPickCtx = 'home';
 var matPickKw = '';
+var matPickFolderId = null;
 
 /* ============ 工具函数 ============ */
 function $(s){return document.querySelector(s)}
@@ -1329,6 +1372,7 @@ function switchNav(nav){
   if(!requireGuide()) return;
   STATE.nav=nav;
   STATE.page=nav==='home'?'home':nav==='market'?'market':nav==='material'?'material':'projects';
+  if(nav==='material'){ matFolderId=null; matKw=''; }
   renderPage();
 }
 
@@ -3245,79 +3289,189 @@ const MAT_SVGS = {
   '金融服务插图.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F0F6FF"/><rect x="60" y="180" width="44" height="80" rx="6" fill="#9DBBFF"/><rect x="124" y="150" width="44" height="110" rx="6" fill="#6E92EA"/><rect x="188" y="118" width="44" height="142" rx="6" fill="#3369FF"/><rect x="252" y="90" width="44" height="170" rx="6" fill="#1A50D6"/><path d="M70 96 L160 62 L246 40 L330 22" stroke="#FA5B5F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="330" cy="22" r="8" fill="#FA5B5F"/><circle cx="318" cy="180" r="42" fill="#FFC94D"/><text x="318" y="196" font-size="44" font-weight="700" fill="#8A5A00" text-anchor="middle">¥</text></svg>',
   '客户经理工作场景.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F4F7FB"/><rect x="0" y="216" width="400" height="84" fill="#DDE6F0"/><circle cx="118" cy="118" r="34" fill="#FFD7B0"/><path d="M70 216 C70 168 96 152 118 152 C140 152 166 168 166 216 Z" fill="#3369FF"/><rect x="196" y="150" width="128" height="66" rx="8" fill="#223A6E"/><rect x="204" y="158" width="112" height="42" rx="4" fill="#7FA8FF"/><rect x="188" y="216" width="144" height="12" rx="6" fill="#B8C7DB"/><circle cx="318" cy="86" r="16" fill="#FFE08A"/><path d="M306 84 a12 12 0 0 1 24 0" stroke="#E8B84D" stroke-width="4" fill="none"/></svg>',
   '节日宣传图.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D42B36"/><stop offset="1" stop-color="#F0552F"/></linearGradient></defs><rect width="400" height="225" fill="url(#g7)"/><g><ellipse cx="86" cy="92" rx="34" ry="40" fill="#FFC94D"/><rect x="76" y="46" width="20" height="10" rx="4" fill="#E8A400"/><path d="M82 132 L82 158 M90 132 L90 158" stroke="#E8A400" stroke-width="4"/><text x="86" y="102" font-size="26" fill="#C9202E" text-anchor="middle">福</text></g><g><ellipse cx="312" cy="86" rx="28" ry="33" fill="#FFC94D"/><rect x="304" y="46" width="16" height="9" rx="4" fill="#E8A400"/><path d="M308 119 L308 142 M316 119 L316 142" stroke="#E8A400" stroke-width="4"/><text x="312" y="96" font-size="21" fill="#C9202E" text-anchor="middle">福</text></g><circle cx="200" cy="52" r="5" fill="#FFD766"/><circle cx="168" cy="120" r="4" fill="#FFE9B8"/><circle cx="240" cy="128" r="4" fill="#FFE9B8"/><rect x="130" y="180" width="140" height="30" rx="15" fill="#FFE9B8" opacity=".9"/></svg>',
-  '办公背景.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EEF2F6"/><rect x="0" y="0" width="400" height="14" fill="#DDE4EC"/><rect x="96" y="52" width="180" height="112" rx="8" fill="#223A6E"/><rect x="106" y="62" width="160" height="82" rx="4" fill="#BFD4FF"/><rect x="170" y="164" width="32" height="22" fill="#31415C"/><rect x="140" y="186" width="92" height="10" rx="5" fill="#C9D3DF"/><rect x="30" y="140" width="52" height="66" rx="6" fill="#fff" stroke="#D6DEE8"/><rect x="40" y="152" width="32" height="6" rx="3" fill="#DCE4EE"/><rect x="40" y="164" width="32" height="6" rx="3" fill="#E8EEF5"/><circle cx="332" cy="168" r="20" fill="#fff" stroke="#D6DEE8"/><path d="M322 168 h20 M332 158 v20" stroke="#B8C7DB" stroke-width="4" stroke-linecap="round"/></svg>'
+  '办公背景.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EEF2F6"/><rect x="0" y="0" width="400" height="14" fill="#DDE4EC"/><rect x="96" y="52" width="180" height="112" rx="8" fill="#223A6E"/><rect x="106" y="62" width="160" height="82" rx="4" fill="#BFD4FF"/><rect x="170" y="164" width="32" height="22" fill="#31415C"/><rect x="140" y="186" width="92" height="10" rx="5" fill="#C9D3DF"/><rect x="30" y="140" width="52" height="66" rx="6" fill="#fff" stroke="#D6DEE8"/><rect x="40" y="152" width="32" height="6" rx="3" fill="#DCE4EE"/><rect x="40" y="164" width="32" height="6" rx="3" fill="#E8EEF5"/><circle cx="332" cy="168" r="20" fill="#fff" stroke="#D6DEE8"/><path d="M322 168 h20 M332 158 v20" stroke="#B8C7DB" stroke-width="4" stroke-linecap="round"/></svg>',
+  '品牌背景.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3369FF"/><stop offset="1" stop-color="#6E92EA"/></linearGradient></defs><rect width="400" height="225" fill="url(#g9)"/><circle cx="330" cy="46" r="52" fill="#fff" opacity=".18"/><circle cx="60" cy="180" r="70" fill="#fff" opacity=".12"/><rect x="150" y="86" width="100" height="52" rx="10" fill="#fff" opacity=".85"/></svg>',
+  '品牌色卡.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#F5F8FF"/><rect x="42" y="52" width="90" height="120" rx="12" fill="#3369FF"/><rect x="150" y="52" width="90" height="120" rx="12" fill="#6E92EA"/><rect x="258" y="52" width="90" height="120" rx="12" fill="#1A2B6B"/></svg>',
+  '品牌辅助图形.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EAF1FF"/><circle cx="200" cy="112" r="62" fill="none" stroke="#3369FF" stroke-width="10"/><circle cx="200" cy="112" r="26" fill="#6E92EA"/></svg>',
+  '活动宣传图.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g10" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FA4B5F"/></linearGradient></defs><rect width="400" height="225" fill="url(#g10)"/><circle cx="86" cy="70" r="40" fill="#FFD766"/><rect x="170" y="76" width="180" height="26" rx="13" fill="#fff" opacity=".9"/><rect x="170" y="118" width="120" height="26" rx="13" fill="#fff" opacity=".6"/></svg>',
+  '营销活动Banner.png':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><defs><linearGradient id="g11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B5CFF"/><stop offset="1" stop-color="#3369FF"/></linearGradient></defs><rect width="400" height="225" fill="url(#g11)"/><rect x="46" y="64" width="200" height="34" rx="17" fill="#fff" opacity=".92"/><rect x="46" y="116" width="140" height="34" rx="17" fill="#fff" opacity=".55"/><circle cx="330" cy="150" r="42" fill="#FFD766"/></svg>',
+  '新年活动海报.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#C8283A"/><circle cx="200" cy="118" r="66" fill="#F5C344"/><rect x="192" y="40" width="16" height="22" rx="6" fill="#A31F2E"/><rect x="150" y="196" width="100" height="10" rx="5" fill="#A31F2E"/></svg>',
+  '客户服务.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EAF3FF"/><circle cx="200" cy="92" r="40" fill="#FFD7B0"/><path d="M132 190 C132 138 162 120 200 120 C238 120 268 138 268 190 Z" fill="#3369FF"/><path d="M118 96 a82 82 0 0 1 164 0" fill="none" stroke="#223A6E" stroke-width="10" stroke-linecap="round"/><rect x="104" y="88" width="18" height="30" rx="9" fill="#223A6E"/><rect x="278" y="88" width="18" height="30" rx="9" fill="#223A6E"/></svg>',
+  '会议室预约指引.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#F4F7FB"/><rect x="90" y="60" width="220" height="24" rx="8" fill="#3369FF"/><rect x="110" y="100" width="180" height="66" rx="10" fill="#BFD4FF"/><rect x="150" y="112" width="40" height="42" rx="6" fill="#6E92EA"/><rect x="210" y="112" width="40" height="42" rx="6" fill="#6E92EA"/></svg>',
+  '团队合影.jpg':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#DCE9FF"/><circle cx="140" cy="96" r="30" fill="#FFD7B0"/><path d="M92 190 C92 146 114 132 140 132 C166 132 188 146 188 190 Z" fill="#3369FF"/><circle cx="260" cy="96" r="30" fill="#F5C9A0"/><path d="M212 190 C212 146 234 132 260 132 C286 132 308 146 308 190 Z" fill="#6E92EA"/></svg>',
 };
 function matSvg(name){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(MAT_SVGS[name]); }
 function matNow(){ const t=new Date(); return t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日'; }
+/* 素材文件夹（本期仅一级目录） */
+let MAT_FOLDERS = [
+  { id:'F01', name:'品牌素材', ts:2026122001 },
+  { id:'F02', name:'营销活动', ts:2026121901 },
+  { id:'F03', name:'办公场景', ts:2026121801 },
+  { id:'F04', name:'走访记录', ts:2026121701 }, /* 空文件夹 */
+];
 let MATERIALS = [
-  { id:'M01', name:'品牌Logo.png',           src:matSvg('品牌Logo.png'),           size:'18 KB',  date:'2026年12月25日', ts:2026122501 },
-  { id:'M02', name:'首页背景图.png',         src:matSvg('首页背景图.png'),         size:'486 KB', date:'2026年12月24日', ts:2026122402 },
-  { id:'M03', name:'活动宣传背景.jpg',       src:matSvg('活动宣传背景.jpg'),       size:'322 KB', date:'2026年12月24日', ts:2026122401 },
-  { id:'M04', name:'企业宣传图.jpg',         src:matSvg('企业宣传图.jpg'),         size:'512 KB', date:'2026年12月23日', ts:2026122301 },
-  { id:'M05', name:'金融服务插图.png',       src:matSvg('金融服务插图.png'),       size:'268 KB', date:'2026年12月22日', ts:2026122201 },
-  { id:'M06', name:'客户经理工作场景.jpg',   src:matSvg('客户经理工作场景.jpg'),   size:'445 KB', date:'2026年12月21日', ts:2026122101 },
-  { id:'M07', name:'节日宣传图.jpg',         src:matSvg('节日宣传图.jpg'),         size:'396 KB', date:'2026年12月20日', ts:2026122001 },
-  { id:'M08', name:'办公背景.jpg',           src:matSvg('办公背景.jpg'),           size:'358 KB', date:'2026年12月18日', ts:2026121801 },
+  /* 品牌素材 */
+  { id:'M01', name:'品牌Logo.png',           folder:'F01', src:matSvg('品牌Logo.png'),           size:'18 KB',  date:'2026年12月25日', ts:2026122501 },
+  { id:'M09', name:'品牌背景.png',           folder:'F01', src:matSvg('品牌背景.png'),           size:'462 KB', date:'2026年12月24日', ts:2026122411 },
+  { id:'M10', name:'品牌色卡.png',           folder:'F01', src:matSvg('品牌色卡.png'),           size:'126 KB', date:'2026年12月23日', ts:2026122311 },
+  { id:'M11', name:'品牌辅助图形.png',       folder:'F01', src:matSvg('品牌辅助图形.png'),       size:'154 KB', date:'2026年12月22日', ts:2026122211 },
+  /* 营销活动 */
+  { id:'M12', name:'活动宣传图.jpg',         folder:'F02', src:matSvg('活动宣传图.jpg'),         size:'392 KB', date:'2026年12月21日', ts:2026122111 },
+  { id:'M13', name:'营销活动Banner.png',     folder:'F02', src:matSvg('营销活动Banner.png'),     size:'428 KB', date:'2026年12月20日', ts:2026122011 },
+  { id:'M03', name:'活动宣传背景.jpg',       folder:'F02', src:matSvg('活动宣传背景.jpg'),       size:'322 KB', date:'2026年12月24日', ts:2026122401 },
+  { id:'M07', name:'节日宣传图.jpg',         folder:'F02', src:matSvg('节日宣传图.jpg'),         size:'396 KB', date:'2026年12月20日', ts:2026122001 },
+  { id:'M04', name:'企业宣传图.jpg',         folder:'F02', src:matSvg('企业宣传图.jpg'),         size:'512 KB', date:'2026年12月23日', ts:2026122301 },
+  { id:'M14', name:'新年活动海报.jpg',       folder:'F02', src:matSvg('新年活动海报.jpg'),       size:'365 KB', date:'2026年12月19日', ts:2026121911 },
+  /* 办公场景 */
+  { id:'M08', name:'办公背景.jpg',           folder:'F03', src:matSvg('办公背景.jpg'),           size:'358 KB', date:'2026年12月18日', ts:2026121801 },
+  { id:'M15', name:'客户服务.jpg',           folder:'F03', src:matSvg('客户服务.jpg'),           size:'287 KB', date:'2026年12月18日', ts:2026121811 },
+  { id:'M16', name:'会议室预约指引.jpg',     folder:'F03', src:matSvg('会议室预约指引.jpg'),     size:'233 KB', date:'2026年12月17日', ts:2026121711 },
+  /* 未归类 */
+  { id:'M02', name:'首页背景图.png',         folder:null,  src:matSvg('首页背景图.png'),         size:'486 KB', date:'2026年12月24日', ts:2026122402 },
+  { id:'M05', name:'金融服务插图.png',       folder:null,  src:matSvg('金融服务插图.png'),       size:'268 KB', date:'2026年12月22日', ts:2026122201 },
+  { id:'M06', name:'客户经理工作场景.jpg',   folder:null,  src:matSvg('客户经理工作场景.jpg'),   size:'445 KB', date:'2026年12月21日', ts:2026122101 },
+  { id:'M17', name:'团队合影.jpg',           folder:null,  src:matSvg('团队合影.jpg'),           size:'401 KB', date:'2026年12月16日', ts:2026121611 },
 ];
 let matSel = new Set();
 let matKw = '';
 let matMenuId = null;
 let matUploading = false;
 let matSeq = 100;
+let matFolderSeq = 10;
+let matFolderId = null;   /* 素材库当前所在文件夹（null=根目录） */
+let matUpTarget = null;   /* 本次图片上传的存放文件夹 */
+let matUpProg = null;     /* {done,total} 批量上传进度 */
 function matEsc(str){ return String(str??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
+/* ---- 文件夹辅助 ---- */
+function matFolderCount(fid){ return MATERIALS.filter(m=>m.folder===fid).length; }
+function matFolderSize(fid){ let kb=0; MATERIALS.filter(m=>m.folder===fid).forEach(m=>{ kb += parseInt(m.size)||0; }); return kb+' KB'; }
+function matFolderByName(n){ return MAT_FOLDERS.find(f=>f.name===n); }
+function matSortDesc(arr){ return arr.slice().sort((a,b)=>b.ts-a.ts); }
+function matFolderState(fid){
+  const imgs = MATERIALS.filter(m=>m.folder===fid);
+  if(!imgs.length) return 'off';
+  const n = imgs.filter(m=>matSel.has(m.id)).length;
+  return n===imgs.length ? 'on' : (n>0 ? 'half' : 'off');
+}
+function matSelFoldersList(){ return MAT_FOLDERS.filter(f=>matFolderState(f.id)==='on'); }
+function matSelLooseCount(){
+  const sf = new Set(matSelFoldersList().map(f=>f.id));
+  let n = 0;
+  matSel.forEach(id=>{ const m=MATERIALS.find(x=>x.id===id); if(m && !(m.folder && sf.has(m.folder))) n++; });
+  return n;
+}
+const MAT_FOLDER_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>';
+const MAT_IMG_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+
 function pageMaterial(){
+  const folder = matFolderId ? MAT_FOLDERS.find(f=>f.id===matFolderId) : null;
+  const top = folder
+    ? `<div class="mat-crumb"><span class="mat-crumb-root" onclick="matExitFolder()">素材库</span><span class="mat-crumb-sep">/</span><span class="mat-crumb-cur" title="${matEsc(folder.name)}">${matEsc(folder.name)}</span></div>`
+    : `<div class="mat-title">素材库</div>`;
+  const search = `<div class="proj-search mat-search" style="margin-left:0"><span class="s-ico">🔍</span>
+        <input placeholder="${folder?'搜索素材名称':'搜索素材或文件夹名称'}" value="${matEsc(matKw)}" oninput="setMatSearch(this.value)">
+      </div>`;
+  const newBtn = folder ? '' : `<button class="btn" onclick="matFolderNew()">新建文件夹</button>`;
+  const upBtn = matUploading
+    ? `<button class="btn btn-primary" id="matUploadBtn" disabled style="opacity:.6">${matUpBtnLabel()}</button>`
+    : (folder
+        ? `<button class="btn btn-primary" id="matUploadBtn" onclick="matUpload()">上传素材</button>`
+        : `<div class="up-wrap"><button class="btn btn-primary" id="matUploadBtn" onclick="toggleUpMenu(event,'matlib')">上传素材<span class="up-caret">▾</span></button>
+            <div class="up-menu down" id="upMenu-matlib">
+              <div class="up-item" onclick="matUploadImg()">${MAT_IMG_ICON}上传图片</div>
+              <div class="up-item" onclick="matUploadFolder()">${MAT_FOLDER_ICON}上传文件夹</div>
+            </div></div>`);
   return `
   <div class="mat-page">
     <div class="mat-toolbar">
-      <div class="mat-title">素材库</div>
+      ${top}
       <div class="proj-filter" style="margin-left:auto"></div>
-      <div class="proj-search mat-search" style="margin-left:0"><span class="s-ico">🔍</span>
-        <input placeholder="搜索素材名称" value="${matEsc(matKw)}" oninput="setMatSearch(this.value)">
-      </div>
-      <button class="btn btn-primary" id="matUploadBtn" onclick="matUpload()" ${matUploading?'disabled style="opacity:.6"':''}>${matUploading?'上传中…':'上传素材'}</button>
+      ${search}
+      ${newBtn}
+      ${upBtn}
     </div>
     <div id="matGrid">${matGridHtml()}</div>
     <div id="matBar">${matBarHtml()}</div>
   </div>`;
 }
-function matFiltered(){
-  const kw = matKw.trim().toLowerCase();
-  return MATERIALS.filter(m=>!kw||m.name.toLowerCase().includes(kw))
-                  .slice().sort((a,b)=>b.ts-a.ts);
+function matFolderEmptyHtml(){
+  return `<div class="mat-empty">
+    <div class="mat-empty-ico">${MAT_FOLDER_ICON}</div>
+    <div class="mat-empty-title">暂无素材</div>
+    <div class="mat-empty-sub">上传常用图片，在生成和修改应用时快速使用</div>
+    <button class="btn btn-primary" onclick="matUpload()">上传素材</button>
+  </div>`;
 }
 function matGridHtml(){
-  if(MATERIALS.length===0){
-    return `<div class="mat-empty">
-      <div class="mat-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-      <div class="mat-empty-title">暂无素材</div>
-      <div class="mat-empty-sub">上传常用图片，在生成和修改应用时快速使用</div>
-      <button class="btn btn-primary" onclick="matUpload()">上传素材</button>
-    </div>`;
+  const kw = matKw.trim().toLowerCase();
+  const folder = matFolderId ? MAT_FOLDERS.find(f=>f.id===matFolderId) : null;
+  if(!folder){
+    if(MAT_FOLDERS.length===0 && MATERIALS.length===0){
+      return `<div class="mat-empty">
+        <div class="mat-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <div class="mat-empty-title">暂无素材</div>
+        <div class="mat-empty-sub">上传常用图片，在生成和修改应用时快速使用</div>
+        <button class="btn btn-primary" onclick="matUpload()">上传素材</button>
+      </div>`;
+    }
+    const folders = matSortDesc(kw ? MAT_FOLDERS.filter(f=>f.name.toLowerCase().includes(kw)) : MAT_FOLDERS);
+    const imgs = matSortDesc(kw ? MATERIALS.filter(m=>m.name.toLowerCase().includes(kw)) : MATERIALS.filter(m=>!m.folder));
+    if(!folders.length && !imgs.length) return `<div class="mat-nomore">未找到相关素材</div>`;
+    return `<div class="mat-grid">` + folders.map(f=>matFolderCard(f)).join('') + imgs.map(m=>matImgCard(m, !!kw)).join('') + `</div>`;
   }
-  const list = matFiltered();
-  if(list.length===0) return `<div class="mat-nomore">未找到与「${matEsc(matKw)}」相关的素材</div>`;
-  return `<div class="mat-grid">` + list.map(m=>{
-    const on = matSel.has(m.id);
-    return `<div class="mat-card ${on?'selected':''}" onclick="matToggleSel('${m.id}')">
-      <div class="mat-check ${on?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
-      <div class="mat-thumb"><img src="${m.src}" alt="${matEsc(m.name)}"></div>
-      <div class="mat-info">
-        <div class="mat-name" title="${matEsc(m.name)}">${matEsc(m.name)}</div>
-        <div class="mat-meta">${matEsc(m.size)} · ${matEsc(m.date)}</div>
-      </div>
-      <div class="mat-ops">
-        <span class="mat-op" title="预览" onclick="event.stopPropagation();openMatPreview('${m.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
-      </div>
-      <span class="mat-op more mat-more" title="更多" onclick="event.stopPropagation();toggleMatMenu(event,'${m.id}')">···</span>
-    </div>`;
-  }).join('') + `</div>`;
+  const list = matSortDesc(MATERIALS.filter(m=>m.folder===folder.id && (!kw || m.name.toLowerCase().includes(kw))));
+  if(!list.length) return kw ? `<div class="mat-nomore">未找到相关素材</div>` : matFolderEmptyHtml();
+  return `<div class="mat-grid">` + list.map(m=>matImgCard(m,false)).join('') + `</div>`;
+}
+function matFolderCard(f){
+  const st = matFolderState(f.id);
+  const n = matFolderCount(f.id);
+  const empty = n===0;
+  const cls = st==='on'?'on':(st==='half'?'half':'');
+  return `<div class="mat-card ${st!=='off'?'selected':''}" onclick="matOpenFolder('${f.id}')">
+    <div class="mat-check ${cls}" ${empty?'style="opacity:.45" title="空文件夹暂不可选择使用"':''} onclick="event.stopPropagation();matToggleFolder('${f.id}')">
+      <svg class="ck-tick" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span class="ck-dash"></span>
+    </div>
+    <div class="mat-thumb mat-fthumb">${MAT_FOLDER_ICON}</div>
+    <div class="mat-info">
+      <div class="mat-name" title="${matEsc(f.name)}">${matEsc(f.name)}</div>
+      <div class="mat-meta">${matFolderSize(f.id)}</div>
+    </div>
+    <span class="mat-op more mat-more" title="更多" onclick="event.stopPropagation();toggleMatMenu(event,'${f.id}')">···</span>
+  </div>`;
+}
+function matImgCard(m, showLoc){
+  const on = matSel.has(m.id);
+  const f = m.folder ? MAT_FOLDERS.find(x=>x.id===m.folder) : null;
+  const loc = showLoc && f ? `<span class="mat-loc" title="所属文件夹：${matEsc(f.name)}">📁 ${matEsc(f.name)}</span>` : '';
+  return `<div class="mat-card ${on?'selected':''}" onclick="matToggleSel('${m.id}')">
+    <div class="mat-check ${on?'on':''}"><svg class="ck-tick" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+    <div class="mat-thumb"><img src="${m.src}" alt="${matEsc(m.name)}"></div>
+    <div class="mat-info">
+      <div class="mat-name" title="${matEsc(m.name)}">${matEsc(m.name)}</div>
+      <div class="mat-meta">${matEsc(m.size)} · ${matEsc(m.date)}</div>
+      ${loc?`<div style="margin-top:4px">${loc}</div>`:''}
+    </div>
+    <div class="mat-ops">
+      <span class="mat-op" title="预览" onclick="event.stopPropagation();openMatPreview('${m.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    </div>
+    <span class="mat-op more mat-more" title="更多" onclick="event.stopPropagation();toggleMatMenu(event,'${m.id}')">···</span>
+  </div>`;
 }
 function matBarHtml(){
   if(matSel.size===0) return '';
+  const fs = matSelFoldersList();
+  const loose = matSelLooseCount();
+  let countTxt;
+  if(!fs.length) countTxt = `已选 <b>${matSel.size}</b> 个素材`;
+  else if(!loose) countTxt = `已选 <b>${fs.length}</b> 个文件夹，共<b>${matSel.size}</b>张图片`;
+  else countTxt = `已选 <b>${fs.length}</b> 个文件夹、<b>${loose}</b> 张图片，共<b>${matSel.size}</b>张图片`;
+  const moveBlocked = fs.length>0;
   return `<div class="mat-bar">
-    <span class="mat-bar-count">已选择 <b>${matSel.size}</b> 个素材</span>
+    <span class="mat-bar-count">${countTxt}</span>
     <span class="mat-bar-cancel" onclick="matClearSel()">取消选择</span>
+    <button class="btn ${moveBlocked?'btn-dis':''}" ${moveBlocked?'title="暂不支持移动文件夹" onclick="matMoveBlocked()"':'onclick="openMatMove([...matSel])"'}>移动至</button>
     <button class="btn btn-primary" onclick="matUseSelected()">使用</button>
   </div>`;
 }
@@ -3428,6 +3582,7 @@ function openMatPicker(ctx){
   matPickCtx = ctx;
   matPickSel = new Set();
   matPickKw = '';
+  matPickFolderId = null;
   if(!$('#matPickMask')){
     const div = document.createElement('div');
     div.id = 'matPickMask';
@@ -3438,8 +3593,10 @@ function openMatPicker(ctx){
           <b>选择素材</b>
           <button class="mp-close" onclick="closeMatPicker()">✕</button>
         </div>
-        <div class="mp-searchwrap proj-search" style="margin-left:0"><span class="s-ico">🔍</span>
-          <input placeholder="搜索素材名称" id="mpSearch" oninput="matPickSearch(this.value)">
+        <div class="mp-crumbrow"><div class="mp-crumb" id="mpCrumb"><span>全部素材</span></div>
+          <div class="proj-search mat-search" style="margin-left:auto"><span class="s-ico">🔍</span>
+            <input placeholder="搜索素材或文件夹名称" id="mpSearch" oninput="matPickSearch(this.value)">
+          </div>
         </div>
         <div class="mp-body"><div class="mp-grid" id="mpGrid"></div><div id="mpEmpty"></div></div>
         <div class="mp-foot">
@@ -3459,38 +3616,89 @@ function closeMatPicker(){
   const m = $('#matPickMask');
   if(m) m.classList.remove('open');
 }
-function matPickList(){
-  const kw = matPickKw.trim().toLowerCase();
-  return MATERIALS.filter(m=>!kw||m.name.toLowerCase().includes(kw)).slice().sort((a,b)=>b.ts-a.ts);
+function matPickGo(fid){
+  matPickFolderId = fid||null; matPickKw='';
+  const si=$('#mpSearch'); if(si) si.value='';
+  matPickRender();
+}
+function matPickFolderState(fid){
+  const imgs=MATERIALS.filter(m=>m.folder===fid);
+  if(!imgs.length) return 'off';
+  const n=imgs.filter(m=>matPickSel.has(m.id)).length;
+  return n===imgs.length?'on':(n>0?'half':'off');
+}
+function matPickToggleFolder(fid){
+  const imgs=MATERIALS.filter(m=>m.folder===fid);
+  if(!imgs.length){ showToast('空文件夹不可选择使用','warning'); return; }
+  const all=imgs.every(m=>matPickSel.has(m.id));
+  if(all) imgs.forEach(m=>matPickSel.delete(m.id));
+  else imgs.forEach(m=>matPickSel.add(m.id));
+  matPickRender();
 }
 function matPickRender(){
-  const grid = $('#mpGrid'), empty = $('#mpEmpty'), ok = $('#mpOk'), cnt = $('#mpCount');
+  const grid=$('#mpGrid'), empty=$('#mpEmpty'), ok=$('#mpOk'), cnt=$('#mpCount'), crumb=$('#mpCrumb');
   if(!grid) return;
-  if(MATERIALS.length===0){
-    grid.innerHTML = '';
-    empty.innerHTML = `<div class="mp-empty"><div class="mp-empty-t">暂无图片素材</div><div class="mp-empty-s">可前往素材库上传图片后使用。</div></div>`;
-  } else {
-    const list = matPickList();
-    if(!list.length){
-      grid.innerHTML = '';
-      empty.innerHTML = `<div class="mp-empty"><div class="mp-empty-t">未找到相关素材</div></div>`;
+  const kw=matPickKw.trim().toLowerCase();
+  const folder=matPickFolderId?MAT_FOLDERS.find(f=>f.id===matPickFolderId):null;
+  if(crumb){
+    crumb.innerHTML = folder
+      ? `<span class="mp-crumb-root" onclick="matPickGo(null)">全部素材</span><span class="mp-crumb-sep">/</span><span title="${matEsc(folder.name)}">${matEsc(folder.name)}</span>`
+      : `<span>全部素材</span>`;
+  }
+  if(!folder){
+    if(MAT_FOLDERS.length===0 && MATERIALS.length===0){
+      grid.innerHTML='';
+      empty.innerHTML=`<div class="mp-empty"><div class="mp-empty-t">暂无图片素材</div><div class="mp-empty-s">可前往素材库上传图片后使用。</div></div>`;
     } else {
-      empty.innerHTML = '';
-      grid.innerHTML = list.map(m=>{
-        const on = matPickSel.has(m.id);
-        return `<div class="mp-card ${on?'selected':''}" onclick="matPickToggle('${m.id}')">
-          <div class="mp-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
-          <div class="mp-thumb"><img src="${m.src}" alt="${matEsc(m.name)}"></div>
-          <div class="mp-name"><span class="mp-nm" title="${matEsc(m.name)}">${matEsc(m.name)}</span>
-            <button class="mp-eye" title="预览" onclick="event.stopPropagation();openMatPreview('${m.id}')">${MATPICK_EYE}</button>
-          </div>
-        </div>`;
-      }).join('');
+      const folders=matSortDesc(kw?MAT_FOLDERS.filter(f=>f.name.toLowerCase().includes(kw)):MAT_FOLDERS);
+      const imgs=matSortDesc(kw?MATERIALS.filter(m=>m.name.toLowerCase().includes(kw)):MATERIALS.filter(m=>!m.folder));
+      if(!folders.length && !imgs.length){
+        grid.innerHTML='';
+        empty.innerHTML=`<div class="mp-empty"><div class="mp-empty-t">未找到相关素材</div></div>`;
+      } else {
+        empty.innerHTML='';
+        grid.innerHTML=folders.map(f=>matPickFolderCard(f)).join('') + imgs.map(m=>matPickImgCard(m,!!kw)).join('');
+      }
+    }
+  } else {
+    const imgs=matSortDesc(MATERIALS.filter(m=>m.folder===folder.id&&(!kw||m.name.toLowerCase().includes(kw))));
+    if(!imgs.length){
+      grid.innerHTML='';
+      empty.innerHTML=`<div class="mp-empty"><div class="mp-empty-t">${kw?'未找到相关素材':'暂无素材'}</div></div>`;
+    } else {
+      empty.innerHTML='';
+      grid.innerHTML=imgs.map(m=>matPickImgCard(m,false)).join('');
     }
   }
-  cnt.innerHTML = `已选 <b>${matPickSel.size}</b> 个素材`;
-  if(matPickSel.size){ ok.disabled = false; ok.style.opacity = '1'; ok.style.cursor = 'pointer'; }
-  else { ok.disabled = true; ok.style.opacity = '.5'; ok.style.cursor = 'not-allowed'; }
+  const ids=[...matPickSel].filter(id=>MATERIALS.some(m=>m.id===id));
+  cnt.innerHTML=`已选 <b>${ids.length}</b> 张图片`;
+  if(ids.length){ ok.disabled=false; ok.style.opacity='1'; ok.style.cursor='pointer'; }
+  else { ok.disabled=true; ok.style.opacity='.5'; ok.style.cursor='not-allowed'; }
+}
+function matPickFolderCard(f){
+  const st=matPickFolderState(f.id);
+  const n=matFolderCount(f.id);
+  const emptyF=n===0;
+  return `<div class="mp-card ${st==='on'?'selected':(st==='half'?'halfsel':'')}" onclick="matPickGo('${f.id}')">
+    <div class="mp-check ${st==='half'?'half':''} ${emptyF?'lock':''}" ${emptyF?'title="空文件夹暂不可选择使用"':''} onclick="event.stopPropagation();matPickToggleFolder('${f.id}')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span class="ck-dash"></span>
+    </div>
+    <div class="mp-thumb mp-fthumb">${MAT_FOLDER_ICON}</div>
+    <div class="mp-name"><span class="mp-nm" title="${matEsc(f.name)}">${matEsc(f.name)}</span><span class="mp-fmeta">${n} 张图片</span></div>
+  </div>`;
+}
+function matPickImgCard(m, showLoc){
+  const on=matPickSel.has(m.id);
+  const f=m.folder?MAT_FOLDERS.find(x=>x.id===m.folder):null;
+  const loc=showLoc&&f?`<span class="mp-loc" title="所属文件夹：${matEsc(f.name)}">📁 ${matEsc(f.name)}</span>`:'';
+  return `<div class="mp-card ${on?'selected':''}" onclick="matPickToggle('${m.id}')">
+    <div class="mp-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+    <div class="mp-thumb"><img src="${m.src}" alt="${matEsc(m.name)}"></div>
+    <div class="mp-name"><span class="mp-nm" title="${matEsc(m.name)}">${matEsc(m.name)}</span>
+      <button class="mp-eye" title="预览" onclick="event.stopPropagation();openMatPreview('${m.id}')">${MATPICK_EYE}</button>
+    </div>
+    ${loc?`<div style="padding:0 10px 8px">${loc}</div>`:''}
+  </div>`;
 }
 function matPickToggle(id){
   if(matPickSel.has(id)) matPickSel.delete(id); else matPickSel.add(id);
@@ -3500,7 +3708,7 @@ function matPickSearch(v){ matPickKw = v||''; matPickRender(); }
 function matPickConfirm(){
   const ctx = matPickCtx;
   let added = 0;
-  MATERIALS.filter(m=>matPickSel.has(m.id)).forEach(m=>{
+  matSortDesc(MATERIALS.filter(m=>matPickSel.has(m.id))).forEach(m=>{
     if(!atchMat[ctx].some(x=>x.id===m.id)){ atchMat[ctx].push({id:m.id,name:m.name,src:m.src}); added++; }
   });
   closeMatPicker();
@@ -3508,35 +3716,222 @@ function matPickConfirm(){
   if(added) showToast(`已添加 ${added} 个素材引用`,'success');
 }
 /* ---- 上传 ---- */
-function matUpload(){ if(matUploading) return; $('#matFileInput').click(); }
-function matFilesChosen(inp){
-  const files = Array.from(inp.files||[]);
-  inp.value='';
-  if(!files.length) return;
-  const ok = [], bad = [];
+function matUpload(){
+  if(matUploading) return;
+  matUpTarget = matFolderId;
+  $('#matFileInput').click();
+}
+function matUploadImg(){ closeUpMenus(); matUpload(); }
+function matUploadFolder(){
+  closeUpMenus();
+  if(matUploading) return;
+  if(matFolderId){ showToast('请在素材库根目录上传文件夹','warning'); return; }
+  $('#matDirInput').click();
+}
+function matUpBtnLabel(){
+  if(!matUploading) return '上传素材';
+  return matUpProg ? `正在上传素材（${matUpProg.done}/${matUpProg.total}）` : '上传中…';
+}
+function matSyncUpBtn(){ const b=$('#matUploadBtn'); if(b) b.textContent=matUpBtnLabel(); }
+function matPushMaterial(name,src,size,folderId){
+  matSeq += 1;
+  MATERIALS.unshift({ id:'M'+matSeq, name:name, src:src, size:(size/1024<1?'1 KB':Math.round(size/1024)+' KB'), date:matNow(), ts:Date.now()+matSeq, folder:folderId||null });
+}
+function matValidateImages(files){
+  const ok=[], bad=[];
   files.forEach(f=>{
-    const ext = (f.name.split('.').pop()||'').toLowerCase();
+    const ext=(f.name.split('.').pop()||'').toLowerCase();
     if(['jpg','jpeg','png','webp'].includes(ext)) ok.push(f); else bad.push(f.name);
   });
-  if(bad.length) showToast('上传失败：'+bad[0]+' 格式不支持，仅支持 JPG/JPEG/PNG/WebP','error');
-  if(!ok.length){ renderMatArea(); return; }
-  matUploading = true; renderPage();
-  let done = 0;
-  ok.forEach(f=>{
-    const rd = new FileReader();
-    rd.onload = e=>{
-      matSeq += 1;
-      MATERIALS.unshift({ id:'M'+matSeq, name:f.name, src:e.target.result, size:(f.size/1024<1?'1 KB':Math.round(f.size/1024)+' KB'), date:matNow(), ts:Date.now()+matSeq });
-      done += 1;
-      if(done===ok.length){
-        matUploading = false;
-        renderPage();
-        showToast('素材上传成功','success');
-      }
-    };
-    rd.onerror = ()=>{ done += 1; if(done===ok.length){ matUploading=false; renderPage(); showToast('素材上传失败','error'); } };
-    rd.readAsDataURL(f);
+  return {ok, bad};
+}
+/* 上传图片（根目录=存根目录，文件夹内=存当前文件夹） */
+function matFilesChosen(inp){
+  const files = Array.from(inp.files||[]).map(f=>({name:f.name,size:f.size,file:f}));
+  inp.value='';
+  if(!files.length) return;
+  const v = matValidateImages(files);
+  if(v.bad.length) showToast('上传失败：'+v.bad[0]+' 格式不支持，仅支持 JPG/JPEG/PNG/WebP','error');
+  if(!v.ok.length){ renderMatArea(); return; }
+  matUploadRun(v.ok, matUpTarget, null, 0, v.bad.length);
+}
+/* 批量入库：items=[{name,size,file?}]；newFolderName 非空时新建文件夹存放（上传文件夹） */
+function matUploadRun(items, folderId, newFolderName, deepCount, badCount){
+  matUploading = true; matUpProg = {done:0,total:items.length};
+  let fid = folderId||null;
+  if(newFolderName){
+    matFolderSeq += 1; fid = 'F'+matFolderSeq;
+    MAT_FOLDERS.push({id:fid, name:newFolderName, ts:Date.now()});
+  }
+  renderPage();
+  let done=0, rdFail=0;
+  const finish=()=>{
+    matUploading=false; matUpProg=null;
+    matKw='';
+    if(newFolderName) matFolderId=null;
+    renderPage();
+    if(newFolderName){
+      const okN=items.length-rdFail, failN=badCount+rdFail;
+      showToast(failN>0 ? `成功上传${okN}张图片，${failN}张图片上传失败。` : `上传成功，共上传${okN}张图片。`, failN>0?'warning':'success');
+      if(deepCount>0) setTimeout(()=>showToast(`仅导入所选文件夹直接包含的图片，子文件夹内的${deepCount}张图片未导入`,'warning'),2600);
+    } else {
+      showToast(rdFail>0?'素材上传失败':'素材上传成功', rdFail>0?'error':'success');
+    }
+  };
+  items.forEach(it=>{
+    if(it.src){ matPushMaterial(it.name,it.src,it.size,fid); matUpProg.done++; matSyncUpBtn(); if(++done===items.length) finish(); return; }
+    const rd=new FileReader();
+    rd.onload=e=>{ matPushMaterial(it.name,e.target.result,it.size,fid); matUpProg.done++; matSyncUpBtn(); if(++done===items.length) finish(); };
+    rd.onerror=()=>{ rdFail++; matUpProg.done++; matSyncUpBtn(); if(++done===items.length) finish(); };
+    rd.readAsDataURL(it.file);
   });
+}
+/* 上传文件夹（根目录）：仅导入所选文件夹直接包含的图片 */
+function matDirChosen(inp){
+  const files=Array.from(inp.files||[]);
+  inp.value='';
+  if(!files.length) return;
+  const rel=f=>f.webkitRelativePath||f.name;
+  const top=rel(files[0]).split('/')[0];
+  const direct=files.filter(f=>rel(f).split('/').length===2);
+  const deep=files.length-direct.length;
+  matBeginFolderUpload(top, direct.map(f=>({name:f.name,size:f.size,file:f})), deep);
+}
+function matBeginFolderUpload(name, items, deepCount){
+  const v = matValidateImages(items);
+  if(v.bad.length && v.ok.length) showToast(`${v.bad[0]} 格式不支持，已跳过`,'warning');
+  if(!v.ok.length){ showToast('该文件夹中暂无支持上传的图片','warning'); renderMatArea(); return; }
+  const run=(fname)=>matUploadRun(v.ok, null, fname, deepCount, v.bad.length);
+  if(matFolderByName(name)){
+    openModal('文件夹重名',
+      `<div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-bottom:12px">素材库中已存在同名文件夹「${matEsc(name)}」，请修改新文件夹名称后继续上传。</div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:13px;color:var(--text-2);margin-bottom:6px"><span style="color:var(--danger)">*</span> 文件夹名称</div>
+        <input id="matDirNameInput" placeholder="请输入文件夹名称" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none" oninput="matNameWatch(this)">
+      </div>`,
+      ()=>{
+        const val=($('#matDirNameInput')||{}).value?.trim()||'';
+        if(!val){ showToast('请输入文件夹名称','warning'); return false; }
+        if(matFolderByName(val)){ showToast('文件夹名称已存在，请修改','warning'); return false; }
+        run(val);
+      });
+    setTimeout(()=>{ const i=$('#matDirNameInput'); if(i) i.focus(); },50);
+    return;
+  }
+  run(name);
+}
+
+/* ---- 文件夹：进入/返回/勾选 ---- */
+function matOpenFolder(fid){ matFolderId=fid; matKw=''; renderPage(); }
+function matExitFolder(){ matFolderId=null; matKw=''; renderPage(); }
+function matToggleFolder(fid){
+  const imgs = MATERIALS.filter(m=>m.folder===fid);
+  if(!imgs.length){ showToast('空文件夹不可选择使用','warning'); return; }
+  const all = imgs.every(m=>matSel.has(m.id));
+  if(all) imgs.forEach(m=>matSel.delete(m.id));
+  else imgs.forEach(m=>matSel.add(m.id));
+  renderMatArea();
+}
+
+/* ---- 新建 / 重命名 / 删除文件夹 ---- */
+function matNameWatch(inp){
+  const box=$('#modalFoot'); if(!box) return;
+  const b=box.querySelector('.btn-primary'); if(!b) return;
+  const okv=!!(inp.value||'').trim();
+  b.disabled=!okv; b.style.opacity=okv?'1':'.5'; b.style.cursor=okv?'pointer':'not-allowed';
+  inp.style.borderColor=okv?'var(--border)':'var(--danger)';
+}
+function matFolderModal(title, val, cb){
+  openModal(title, `
+    <div style="margin-bottom:14px">
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:6px"><span style="color:var(--danger)">*</span> 文件夹名称</div>
+      <input id="matFolderNameInput" value="${matEsc(val)}" placeholder="请输入文件夹名称" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none" oninput="matNameWatch(this)">
+    </div>`, cb);
+  setTimeout(()=>{ const i=$('#matFolderNameInput'); if(i){ i.focus(); if(val) i.select(); matNameWatch(i); } },50);
+}
+function matFolderNew(){
+  matFolderModal('新建文件夹','', ()=>{
+    const val=($('#matFolderNameInput')||{}).value?.trim()||'';
+    if(!val){ showToast('请输入文件夹名称','warning'); return false; }
+    if(matFolderByName(val)){ showToast('文件夹名称已存在，请修改','warning'); return false; }
+    matFolderSeq += 1;
+    MAT_FOLDERS.push({id:'F'+matFolderSeq, name:val, ts:Date.now()});
+    renderPage();
+    showToast('文件夹创建成功','success');
+  });
+}
+function matFolderRename(fid){
+  closeMatMenu();
+  const f=MAT_FOLDERS.find(x=>x.id===fid);
+  if(!f) return;
+  matFolderModal('重命名文件夹', f.name, ()=>{
+    const val=($('#matFolderNameInput')||{}).value?.trim()||'';
+    if(!val){ showToast('请输入文件夹名称','warning'); return false; }
+    if(f.name!==val && matFolderByName(val)){ showToast('文件夹名称已存在，请修改','warning'); return false; }
+    f.name=val;
+    renderPage();
+    showToast('修改成功','success');
+  });
+}
+function matFolderDelete(fid){
+  closeMatMenu();
+  const f=MAT_FOLDERS.find(x=>x.id===fid);
+  if(!f) return;
+  const n=matFolderCount(fid);
+  const body = n===0
+    ? `<div style="font-size:13px;color:var(--text-2);line-height:1.8">确定删除该文件夹吗？</div>`
+    : `<div style="font-size:13px;color:var(--text-2);line-height:1.8">确定删除“${matEsc(f.name)}”文件夹吗？文件夹内的${n}张图片将移至素材库，不会被删除。</div>`;
+  openModal('删除文件夹', body, ()=>{
+    MATERIALS.forEach(m=>{ if(m.folder===fid) m.folder=null; });
+    MAT_FOLDERS = MAT_FOLDERS.filter(x=>x.id!==fid);
+    if(matFolderId===fid) matFolderId=null;
+    renderPage();
+    showToast('文件夹删除成功','success');
+  }, {okLabel:'确认删除'});
+  const btn=$('#modalFoot').querySelector('.btn-primary');
+  if(btn){ btn.classList.remove('btn-primary'); btn.classList.add('btn-danger'); }
+}
+
+/* ---- 移动素材（单个 / 批量） ---- */
+function matMoveSingle(id){
+  closeMatMenu();
+  openMatMove([id]);
+}
+function matMoveBlocked(){ showToast('暂不支持移动文件夹','warning'); }
+function openMatMove(ids){
+  const imgs=(ids||[]).map(id=>MATERIALS.find(m=>m.id===id)).filter(Boolean);
+  if(!imgs.length) return;
+  const locs=new Set(imgs.map(m=>m.folder||'ROOT'));
+  window._matMoveIds=imgs.map(m=>m.id);
+  window._matMoveTarget=null;
+  const rows=[{id:'ROOT',name:'素材库根目录'}].concat(matSortDesc(MAT_FOLDERS).map(f=>({id:f.id,name:f.name})));
+  openModal('移动至',
+    `<div class="mat-move">` + rows.map(r=>{
+      const cur=locs.size===1 && locs.has(r.id);
+      const meta=`${r.id==='ROOT'?MATERIALS.filter(m=>!m.folder).length:matFolderCount(r.id)} 张图片`;
+      return `<div class="mat-move-row ${cur?'dis':''}" ${cur?'':`onclick="matMovePick(this,'${r.id}')"`}>
+        <span class="mat-move-radio"></span>
+        <span class="mat-move-name">${matEsc(r.name)}</span>
+        <span class="mat-move-meta">${meta}</span>
+      </div>`;
+    }).join('') + `</div>`,
+    ()=>{
+      if(!window._matMoveTarget){ showToast('请选择目标位置','warning'); return false; }
+      const fid=window._matMoveTarget==='ROOT'?null:window._matMoveTarget;
+      const n=window._matMoveIds.length;
+      window._matMoveIds.forEach(id=>{ const m=MATERIALS.find(x=>x.id===id); if(m) m.folder=fid; matSel.delete(id); });
+      renderMatArea();
+      showToast(`已移动 ${n} 个素材`,'success');
+    });
+  const b=$('#modalFoot').querySelector('.btn-primary');
+  if(b){ b.disabled=true; b.style.opacity='.5'; b.style.cursor='not-allowed'; }
+}
+function matMovePick(el,fid){
+  document.querySelectorAll('.mat-move-row').forEach(r=>r.classList.remove('sel'));
+  el.classList.add('sel');
+  window._matMoveTarget=fid;
+  const b=$('#modalFoot').querySelector('.btn-primary');
+  if(b){ b.disabled=false; b.style.opacity='1'; b.style.cursor='pointer'; }
 }
 
 /* ---- 预览 ---- */
@@ -3566,8 +3961,12 @@ function toggleMatMenu(e,id){
   if(!menu) return;
   if(matMenuId===id){ closeMatMenu(); return; }
   matMenuId = id;
-  menu.innerHTML = `
+  const isFolder = !!MAT_FOLDERS.find(f=>f.id===id);
+  menu.innerHTML = isFolder ? `
+    <div class="card-menu-item" onclick="matFolderRename('${id}')">重命名</div>
+    <div class="card-menu-item danger" onclick="matFolderDelete('${id}')">删除</div>` : `
     <div class="card-menu-item" onclick="matRename('${id}')">重命名</div>
+    <div class="card-menu-item" onclick="matMoveSingle('${id}')">移动至</div>
     <div class="card-menu-item danger" onclick="matDelete('${id}')">删除</div>`;
   const r = e.currentTarget.getBoundingClientRect();
   menu.classList.add('open');
