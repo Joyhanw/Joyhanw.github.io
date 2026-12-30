@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小鱼泡泡×AI应用创新平台融合原型V2.2</title>
+<title>小鱼泡泡×AI应用创新平台融合原型V1.0</title>
 <style>
 /* ============ 全局变量（品牌主色 #3369FF） ============ */
 :root{
@@ -881,7 +881,7 @@ function renderGovDoc(){
       ${topRight}
     </div>
     <div class="gov-scroll">
-      ${strong>0?`<div class="gov-note">当前应用涉及强管控字段，请遵守行内数据安全管理要求，谨慎进行数据应用分享。</div>`:''}
+      ${strong>0?`<div class="gov-note">当前应用涉及强管控字段，请遵守行内数据安全管理要求，谨慎共享业务数据。</div>`:''}
       <div class="gov-stats">
         <div class="gov-stat"><b>${rows.length}</b><span>涉及数据字段</span></div>
         <div class="gov-stat"><b>${strong}</b><span>强管控字段</span></div>
@@ -1570,7 +1570,6 @@ function renderRecDrawer(){
         ${kv('应用名称',`<span style="font-weight:600">${esc(a.name)}</span>`)}
         ${kv('应用类型',`<span class="tag ${TYPE_TAG_CLS[a.type]||'tag-primary'}">${TYPE_LABEL[a.type]}</span>`)}
         ${kv('申请类型',r.type)}
-        ${kv('分享方式',`<span class="tag ${(r.shareWay||'').includes('数据应用分享')?'tag-warning':'tag-primary'}">${r.shareWay||'工具应用分享'}</span>`)}
         ${kv('申请时间',(r.applyTime||'—').slice(0,16))}
         ${kv('分享范围',scopeText(r.scope))}
         ${kv('分享人数',r.count+' 人')}
@@ -1812,7 +1811,7 @@ function buildHelpDoc(){
     <div class="hc-sec2" id="help-sec-s2"><h3>二、修改应用</h3><p class="hc-p">在应用开发详情右侧AI助手中描述修改需求，修改成功后系统自动保存。</p></div>
     <div class="hc-sec2" id="help-sec-s3"><h3>三、历史会话及版本</h3><p class="hc-p">通过代码开发历史记录继续开发应用，通过历史版本查看及恢复之前的应用内容。</p></div>
     <div class="hc-sec2" id="help-sec-s4"><h3>四、发布应用</h3><p class="hc-p">点击发布，签署承诺书并通过安全扫描后完成发布。</p></div>
-    <div class="hc-sec2" id="help-sec-s5"><h3>五、分享应用</h3><p class="hc-p">平台提供两种分享方式：工具应用分享适用于计算器等无需保存业务数据的应用；数据应用分享适用于客户管理、回访登记等支持业务数据录入、保存及管理的应用，分享时需进行数据安全核对。</p><div class="hc-step"><span class="n">1</span><span>选择分享方式及分享范围。</span></div><div class="hc-step"><span class="n">2</span><span>数据应用分享需确认字段分类分级管控结果，并签署风险提示及数据分享承诺。</span></div><div class="hc-step"><span class="n">3</span><span>完成安全扫描后提交审核申请，审核通过后分享生效。</span></div></div>
+    <div class="hc-sec2" id="help-sec-s5"><h3>五、分享应用</h3><p class="hc-p">系统根据应用是否具备业务数据存储能力，自动执行对应的数据字段核对及安全检查、审核流程，无需手动选择分享方式。</p><div class="hc-step"><span class="n">1</span><span>选择分享范围。</span></div><div class="hc-step"><span class="n">2</span><span>涉及业务数据的应用需确认字段分类分级管控结果，并签署风险提示及数据分享承诺。</span></div><div class="hc-step"><span class="n">3</span><span>完成安全扫描后提交审核申请，审核通过后分享生效。</span></div></div>
     <div class="hc-sec2" id="help-sec-s6"><h3>六、我的应用</h3><p class="hc-p">通过应用抽屉查看及管理自己创建的应用。</p></div>
     <div class="hc-sec2" id="help-sec-s7"><h3>七、应用市场</h3><p class="hc-p">查找、访问或复用具有使用权限的应用。</p></div>
     <div class="hc-sec2" id="help-sec-s8"><h3>八、使用应用</h3><p class="hc-p">通过左侧应用列表打开已发布的应用。</p></div>
@@ -3105,7 +3104,7 @@ function requirePledge(cb,opts){
   STATE.pledgeMode=risk?'risk':(sharedata?'sharedata':'pledge');
   STATE.pledgeCb=cb;
   $('#pledgeTitle').textContent=sharedata?'分享风险提示及数据分享承诺':(risk?'风险提示':'AI应用平台使用承诺书');
-  $('#pledgeLead').textContent=sharedata?'您即将进行数据应用分享并共享业务数据，请确认以下风险事项及数据分享承诺内容：':(risk?'您即将对 AI 辅助生成的应用执行该操作，请确认以下风险事项：':'为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。');
+  $('#pledgeLead').textContent=sharedata?'您即将分享应用并共享业务数据，请确认以下风险事项及数据分享承诺内容：':(risk?'您即将对 AI 辅助生成的应用执行该操作，请确认以下风险事项：':'为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。');
   const b=$('#pledgeBody');
   b.innerHTML=sharedata?(RISK_HTML+DATA_PLEDGE_HTML):(risk?RISK_HTML:PLEDGE_HTML);
   b.scrollTop=0;
@@ -3162,7 +3161,7 @@ function shareBtnState(app){
   if(mapStatus(app)==='已停用') return {dis:true,tip:'应用已停用，暂不支持分享'};
   const s=app.shareStatus||'none';
   if(s==='审核中') return {dis:true,tip:'分享申请审核中'};
-  if(s==='分享中') return app.pendingAdjust?{dis:false,tip:'调整分享方式及范围审核中'}:{dis:false,tip:'查看或调整分享方式及范围'};
+  if(s==='分享中') return app.pendingAdjust?{dis:false,tip:'调整分享范围审核中'}:{dis:false,tip:'查看或调整分享范围'};
   if(s==='审核驳回') return {dis:false,tip:'重新分享'};
   if(s==='已下架') return {dis:false,tip:'重新分享'};
   return {dis:false,tip:'分享应用'};
@@ -3216,9 +3215,9 @@ function renderShareModal(){
   const app=_share.app,mode=_share.mode;
   const head=`<div style="font-size:14px;font-weight:600;color:var(--text-1);display:flex;align-items:center;gap:8px;margin-bottom:4px">${app.icon||'📦'} ${esc(app.name)} <span class="tag tag-primary">${TYPE_FULL[app.type]||TYPE_LABEL[app.type]}</span>${mode==='adjusting'?'<span class="tag tag-warning">调整审核中</span>':''}${mode==='rejected'?'<span class="tag tag-danger">审核驳回</span>':''}${mode==='offshelf'?'<span class="tag tag-gray">已下架</span>':''}${mode==='sharing'&&!app.pendingAdjust?'<span class="tag tag-success">分享中</span>':''}</div>`;
   const tipText={
-    sharing:app.pendingAdjust?'分享调整审核中，审核通过前原分享方式及范围继续生效。':'',
-    adjusting:'分享调整审核中，审核通过前原分享方式及范围继续生效。',
-    rejected:'分享申请审核驳回，请调整分享方式及范围后重新提交申请。',
+    sharing:app.pendingAdjust?'分享范围调整审核中，审核通过前原分享范围继续生效。':'',
+    adjusting:'分享范围调整审核中，审核通过前原分享范围继续生效。',
+    rejected:'分享申请审核驳回，请调整分享范围后重新提交申请。',
     offshelf:'分享已被下架，重新提交申请并通过审核后可恢复分享。'
   }[mode];
   const wayEditable=!(mode==='adjusting');
@@ -3254,34 +3253,31 @@ function renderShareModal(){
     $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="submitFirstShare()">确认分享</button></div>`;
   }else if(mode==='sharing'){
     const cur=app.activeShare||{scope:[],count:0,effectiveTime:'—'};
-    const curWay=cur.shareWay||'工具应用分享';
     $('#shareScopeBody').innerHTML=head
       +`<div class="cur-share-block">
           <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
           <div class="di-row"><span>分享状态</span><span class="tag tag-success">分享中</span></div>
-          <div class="di-row"><span>当前分享方式</span><span>${curWay}</span></div>
           <div class="di-row"><span>当前分享范围</span><span>${cur.scope.map(s=>`<span class="scope-chip-in">${s}</span>`).join(' ')}</span></div>
           <div class="di-row"><span>分享人数</span><span>${cur.count} 人</span></div>
           <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${cur.effectiveTime}</span></div>
         </div>
         <div style="font-size:13px;font-weight:600;margin:14px 0 8px">调整分享方式及范围</div>`
       +scopeBlock
-      +(changed?`<div style="font-size:12px;color:var(--text-3);margin-top:8px">本次调整生效前，原分享方式及分享范围继续有效。</div>`:`<div style="font-size:12px;color:var(--text-4);margin-top:8px">分享方式及范围未变化，如需调整请重新选择。</div>`);
+      +(changed?`<div style="font-size:12px;color:var(--text-3);margin-top:8px">本次调整生效前，原分享范围继续有效。</div>`:`<div style="font-size:12px;color:var(--text-4);margin-top:8px">分享范围未变化，如需调整请重新选择。</div>`);
     $('#shareScopeFoot').innerHTML=`${changed?est:''}<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" ${changed?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="submitAdjustShare()">确认调整</button></div>`;
   }else if(mode==='adjusting'){
     const pa=app.pendingAdjust;
     $('#shareScopeBody').innerHTML=head
-      +`<div style="font-size:12px;color:#DC6803;background:#FFF7E8;border-radius:8px;padding:8px 12px;margin-bottom:12px">分享调整审核中，审核通过前原分享方式及分享范围继续生效。</div>`
+      +`<div style="font-size:12px;color:#DC6803;background:#FFF7E8;border-radius:8px;padding:8px 12px;margin-bottom:12px">分享范围调整审核中，审核通过前原分享范围继续生效。</div>`
       +`<div class="cur-share-block">
           <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
-          <div class="di-row"><span>当前分享方式</span><span>${app.activeShare?(app.activeShare.shareWay||'工具应用分享'):'工具应用分享'}</span></div>
           <div class="di-row"><span>当前分享范围</span><span>${(app.activeShare?app.activeShare.scope:[]).map(s=>`<span class="scope-chip-in">${s}</span>`).join(' ')}</span></div>
           <div class="di-row"><span>分享人数</span><span>${app.activeShare?app.activeShare.count:0} 人</span></div>
           <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${app.activeShare?app.activeShare.effectiveTime:'—'}</span></div>
         </div>
         <div style="font-size:13px;font-weight:600;margin:14px 0 8px">本次申请调整的内容</div>`
       +scopeBlock.replace(/<input type="checkbox"/g,'<input type="checkbox" disabled')
-      +`<div style="font-size:12px;color:var(--text-2);margin-top:8px">本次申请分享方式 ${pa?(pa.shareWay||'工具应用分享'):'—'} · 调整后预计分享人数 <strong>${pa?pa.count:0}</strong> 人 · 申请时间 ${pa?pa.applyTime:'—'}</div>`;
+      +`<div style="font-size:12px;color:var(--text-2);margin-top:8px">调整后预计分享人数 <strong>${pa?pa.count:0}</strong> 人 · 申请时间 ${pa?pa.applyTime:'—'}</div>`;
     $('#shareScopeFoot').innerHTML=`<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">关闭</button></div>`;
   }else if(mode==='rejected'){
     const ai=app.auditInfo||{};
