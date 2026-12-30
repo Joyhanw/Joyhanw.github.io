@@ -393,7 +393,10 @@ input,textarea,select{font-family:inherit;font-size:13px;outline:none}
 .way-item.on .way-radio{border-color:var(--primary)}
 .way-item.on .way-radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--primary)}
 .way-item b{font-size:13px;color:var(--text-1)}
-.way-tip{font-size:11.5px;color:var(--text-3);margin-top:2px;line-height:1.5}
+.way-name{display:flex;align-items:center;gap:6px;min-width:0}
+.way-help{position:relative;width:14px;height:14px;border-radius:50%;background:#C9CDD4;color:#fff;font-size:10px;font-weight:700;line-height:14px;text-align:center;flex-shrink:0;cursor:default;user-select:none}
+.way-help:hover::after{content:attr(data-tip);position:absolute;left:-10px;top:22px;width:240px;background:#1D2129;color:#fff;padding:8px 10px;border-radius:6px;font-size:11.5px;line-height:1.6;white-space:normal;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.2);text-align:left}
+.way-help:hover::before{content:'';position:absolute;left:-5px;top:17px;border:5px solid transparent;border-bottom-color:#1D2129;z-index:61}
 .gov-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
 .gov-tbl th{background:#F7F8FA;color:var(--text-2);font-weight:600;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
 .gov-tbl td{padding:8px 10px;border-bottom:1px solid var(--border-light);color:var(--text-1);line-height:1.6}
@@ -636,7 +639,7 @@ const DATA = {
       {name:'外部资源检查',result:'未通过',reason:'检测到未经授权的外部资源，请移除或替换。',advice:'请移除或替换。'},
       {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, rejectReason:'分享范围超出试行范围，请调整分享范围后重新提交', lastApply:{scope:['全行'],count:200,time:'2026-12-11 09:30'}, auditInfo:{time:'2026-12-11 10:00',auditor:'管理员',result:'审核驳回',note:'分享范围超出试行范围，请调整分享范围后重新提交'}},
     {id:'APP-006', name:'理财到期提醒', ver:'v1.1.0', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'💰', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-12 11:30', users:120, calls:2100, rating:4.5, desc:'到期自动提醒续期推荐', scene:'finance', scan:{result:'pass',time:'2026-12-12 11:20',version:'v1.1.0'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00'}},
-    {id:'APP-007', name:'网点业绩周报看板', ver:'v1.0.2', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'📊', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-14 09:00', users:89, calls:1560, rating:4.7, desc:'网点业绩数据周报汇总', scene:'finance', scan:{result:'pass',time:'2026-12-13 17:00',version:'v1.0.2'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00'}, pendingAdjust:{scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00'}},
+    {id:'APP-007', name:'网点业绩周报看板', ver:'v1.0.2', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'pc', icon:'📊', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-14 09:00', users:89, calls:1560, rating:4.7, desc:'网点业绩数据周报汇总', scene:'finance', scan:{result:'pass',time:'2026-12-13 17:00',version:'v1.0.2'}, activeShare:{scope:['城东支行','零售金融部'],count:36,effectiveTime:'2026-12-12 11:00',shareWay:'数据应用分享'}, pendingAdjust:{scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00',shareWay:'数据应用分享'}},
     {id:'APP-008', name:'旧版积分商城', ver:'v1.3.0', appStatus:'已发布', shareStatus:'已下架', status:'已发布', type:'h5', icon:'🛍', color:'#86909C', bg:'linear-gradient(135deg,#86909C,#A9B4C4)', updatedAt:'2026-11-28 09:00', users:210, calls:980, rating:4.0, desc:'旧版积分兑换商城', scene:'event', scan:{result:'pass',time:'2026-11-19 14:00',version:'v1.3.0'}, lastApply:{scope:['宁波分行'],count:80,time:'2026-11-20 14:00'}},
     {id:'APP-011', name:'贷款资料核验工具', ver:'v1.1.0', appStatus:'已发布', shareStatus:'none', status:'已发布', type:'pc', icon:'📄', color:'#1A66FF', bg:'linear-gradient(135deg,#1A66FF,#5B8FFF)', updatedAt:'2026-12-17 10:20', users:45, calls:860, rating:4.5, desc:'贷款申请资料在线核验与缺失项检查', scene:'survey', scan:{result:'pass',time:'2026-12-17 10:15',version:'v1.1.0'}},
     {id:'APP-012', name:'客户分群管理', ver:'v1.0.2', appStatus:'已发布', shareStatus:'none', status:'已发布', type:'pc', icon:'🧭', color:'#722ED1', bg:'linear-gradient(135deg,#722ED1,#9254DE)', updatedAt:'2026-12-17 09:35', users:32, calls:540, rating:4.4, desc:'客户群体分群策略配置与管理', scene:'finance', scan:{result:'pass',time:'2026-12-17 09:30',version:'v1.0.2'}},
@@ -646,7 +649,7 @@ const DATA = {
     {id:'APP-009', name:'员工积分工具', ver:'v0.6.0', appStatus:'停用', shareStatus:'none', status:'已停用', type:'mini', icon:'⭐', color:'#86909C', bg:'linear-gradient(135deg,#A9B4C4,#C9CDD4)', updatedAt:'2026-11-15 10:00', users:0, calls:0, rating:0, desc:'员工积分记录小工具（已停用）', scene:'event', scan:{result:'pass',time:'2026-11-10 10:00',version:'v0.6.0'}},
     {id:'APP-010', name:'员工积分商城', ver:'v1.0.0', appStatus:'已发布', shareStatus:'分享中', status:'已发布', type:'h5', icon:'🎁', color:'#FF7D00', bg:'linear-gradient(135deg,#FF7D00,#FFB65D)', updatedAt:'2026-12-13 20:00', users:66, calls:520, rating:4.3, desc:'员工积分兑换商城（新版编辑扫描未通过，线上版本正常）', scene:'event', scan:{result:'fail',time:'2026-12-13 19:50',version:'v1.1.0编辑版',failItems:[
       {name:'外部资源检查',result:'未通过',reason:'新版本引用未经授权的外部图片资源',advice:'请移除或替换。'},
-      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, activeShare:{scope:['城东支行'],count:36,effectiveTime:'2026-12-10 15:00'}}
+      {name:'应用权限检查',result:'通过',reason:'—'}]}, scanPresetFail:true, activeShare:{scope:['城东支行'],count:36,effectiveTime:'2026-12-10 15:00',shareWay:'数据应用分享'}}
   ]
 };
 function mapStatus(a){
@@ -698,23 +701,23 @@ const MARKET_APPS=[
 ];
 /* ============ 分享申请记录（沿用） ============ */
 const SHARE_RECORDS=[
-  {id:'SR-001',appId:'APP-001',type:'首次分享',scope:['杭州分行'],count:120,applyTime:'2026-12-14 10:30',audit:'已撤销',auditTime:null,auditor:null,note:null,shareWay:'仅分享应用',pledge:{name:'分享风险提示',time:'2026-12-14 10:29',who:'唯安'},preShareStatus:'none',timeline:[
+  {id:'SR-001',appId:'APP-006',type:'首次分享',scope:['杭州分行'],count:120,applyTime:'2026-12-14 10:30',audit:'已撤销',auditTime:null,auditor:null,note:null,shareWay:'工具应用分享',pledge:{name:'分享风险提示',time:'2026-12-14 10:29',who:'唯安'},preShareStatus:'none',timeline:[
     {op:'提交分享申请',who:'唯安',time:'2026-12-14 10:30',note:'安全扫描通过'},
     {op:'撤销申请',who:'唯安',time:'2026-12-14 11:00',note:'范围调整，主动撤销'}]},
-  {id:'SR-002',appId:'APP-006',type:'首次分享',scope:['城东支行','零售金融部'],count:36,applyTime:'2026-12-12 10:30',audit:'审核通过',auditTime:'2026-12-12 11:00',auditor:'管理员',note:'范围合理，同意',shareWay:'仅分享应用',pledge:{name:'分享风险提示',time:'2026-12-12 10:29',who:'唯安'},timeline:[
+  {id:'SR-002',appId:'APP-006',type:'首次分享',scope:['城东支行','零售金融部'],count:36,applyTime:'2026-12-12 10:30',audit:'审核通过',auditTime:'2026-12-12 11:00',auditor:'管理员',note:'范围合理，同意',shareWay:'工具应用分享',pledge:{name:'分享风险提示',time:'2026-12-12 10:29',who:'唯安'},timeline:[
     {op:'提交分享申请',who:'唯安',time:'2026-12-12 10:30',note:'安全扫描通过'},
     {op:'审核通过',who:'管理员',time:'2026-12-12 11:00',note:'范围合理，同意'}]},
-  {id:'SR-002B',appId:'APP-012',type:'首次分享',scope:['城西支行'],count:36,applyTime:'2026-12-13 15:20',audit:'审核通过',auditTime:'2026-12-13 15:40',auditor:'管理员',note:'范围合理，同意',shareWay:'仅分享应用',pledge:{name:'分享风险提示',time:'2026-12-13 15:19',who:'唯安'},timeline:[
+  {id:'SR-002B',appId:'APP-012',type:'首次分享',scope:['城西支行'],count:36,applyTime:'2026-12-13 15:20',audit:'审核通过',auditTime:'2026-12-13 15:40',auditor:'管理员',note:'范围合理，同意',shareWay:'工具应用分享',pledge:{name:'分享风险提示',time:'2026-12-13 15:19',who:'唯安'},timeline:[
     {op:'提交分享申请',who:'唯安',time:'2026-12-13 15:20',note:'安全扫描及审核策略匹配通过，自动审核通过'}]},
-  {id:'SR-002C',appId:'APP-001',type:'首次分享',scope:['城西支行'],count:36,applyTime:'2026-12-13 10:00',audit:'审核通过',auditTime:'2026-12-13 16:20',auditor:'管理员',note:'数据字段管控要求已确认，同意',shareWay:'分享应用及数据',pledge:{name:'数据分享承诺书',time:'2026-12-13 10:05',who:'唯安'},timeline:[
+  {id:'SR-002C',appId:'APP-001',type:'首次分享',scope:['城西支行'],count:36,applyTime:'2026-12-13 10:00',audit:'审核通过',auditTime:'2026-12-13 16:20',auditor:'管理员',note:'数据字段管控要求已确认，同意',shareWay:'数据应用分享',pledge:{name:'数据分享承诺书',time:'2026-12-13 10:05',who:'唯安'},timeline:[
     {op:'提交分享申请',who:'唯安',time:'2026-12-13 10:06',note:'安全扫描及数据字段核对通过，提交人工审核'},
     {op:'审核通过',who:'管理员',time:'2026-12-13 16:20',note:'数据字段管控要求已确认，同意'}]},
   {id:'SR-003',appId:'APP-005',type:'首次分享',scope:['全行'],count:200,applyTime:'2026-12-11 09:30',audit:'审核驳回',auditTime:'2026-12-11 10:00',auditor:'管理员',note:'分享范围超出试行范围，请调整后重新提交',timeline:[
     {op:'提交分享申请',who:'唯安',time:'2026-12-11 09:30',note:'安全扫描未通过，本次未提交成功'},
     {op:'审核驳回',who:'管理员',time:'2026-12-11 10:00',note:'分享范围超出试行范围'}]},
-  {id:'SR-004',appId:'APP-007',type:'调整分享范围',scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00',audit:'审核中',auditTime:null,auditor:null,note:null,shareWay:'仅分享应用',prevScope:['城东支行','零售金融部'],prevCount:36,timeline:[
+  {id:'SR-004',appId:'APP-007',type:'调整分享范围',scope:['城东支行','城西支行','零售金融部'],count:64,applyTime:'2026-12-14 09:00',audit:'审核中',auditTime:null,auditor:null,note:null,shareWay:'数据应用分享',prevScope:['城东支行','零售金融部'],prevCount:36,timeline:[
     {op:'提交范围调整申请',who:'唯安',time:'2026-12-14 09:00',note:'安全扫描通过'}]},
-  {id:'SR-008',appId:'APP-012',type:'调整分享范围',scope:['城东支行','零售金融部'],count:78,applyTime:'2026-12-15 14:00',audit:'审核通过',auditTime:'2026-12-15 15:00',auditor:'管理员',note:'数据字段管控要求已确认，同意',shareWay:'仅分享应用 → 分享应用及数据',prevScope:['城西支行'],prevCount:42,timeline:[
+  {id:'SR-008',appId:'APP-012',type:'调整分享范围',scope:['城东支行','零售金融部'],count:78,applyTime:'2026-12-15 14:00',audit:'审核通过',auditTime:'2026-12-15 15:00',auditor:'管理员',note:'数据字段管控要求已确认，同意',shareWay:'工具应用分享 → 数据应用分享',prevScope:['城西支行'],prevCount:42,timeline:[
     {op:'提交范围调整申请',who:'唯安',time:'2026-12-15 14:00',note:'安全扫描及数据字段核对通过，提交人工审核'},
     {op:'审核通过',who:'管理员',time:'2026-12-15 15:00',note:'数据字段管控要求已确认，同意'}]},
   {id:'SR-005',appId:'APP-008',type:'首次分享',scope:['宁波分行'],count:80,applyTime:'2026-11-20 14:00',audit:'审核通过',auditTime:'2026-11-20 15:00',auditor:'管理员',note:'同意',timeline:[
@@ -829,18 +832,18 @@ function govAfterModify(sess,text){
   return null;
 }
 function confirmGov(){
-  /* 仅分享应用及数据阶段使用：确认后自动进入风险提示及承诺签署，无需再次点击分享按钮 */
+  /* 数据应用分享阶段使用：确认后自动进入风险提示及承诺签署，无需再次点击分享按钮 */
   const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
   if(!sess||!sess.gov||sess.gov.confirmed) return;
   const g=sess.gov;
   if(STATE.govViewVer&&STATE.govViewVer!==g.ver) return; /* 历史文档仅查看，不触发分享流程 */
   g.confirmed=true;g.pending=false;g.updatedAt=fmtNow();
   const flow=g.shareFlow||null;
-  const msg={role:'bot',text:'数据字段核对结果已确认，请完成分享风险提示及数据分享承诺签署。'};
+  const msg={role:'bot',text:'字段分类分级管控结果已确认，请完成分享风险提示及数据分享承诺签署。'};
   sess.msgs.push(msg);
   if(STATE.canvasSessionId===sess.id) STATE.chatMsgsCanvas.push(msg);
   renderAll();scrollCanvasDown();
-  showToast('数据字段核对结果已确认','success');
+  showToast('字段分类分级管控结果已确认','success');
   if(flow){
     g.shareFlow=null;
     requirePledge(()=>{
@@ -859,7 +862,7 @@ function govRowsOf(g,ver){
 function renderGovDoc(){
   const sess=STATE.canvasSessionId?DEV_SESSIONS.find(x=>x.id===STATE.canvasSessionId):null;
   const g=sess&&sess.gov;
-  if(!g) return `<div class="canvas-empty"><div class="ce-ico">📊</div><div class="ce-title">暂无数据字段核对结果</div></div>`;
+  if(!g) return `<div class="canvas-empty"><div class="ce-ico">📊</div><div class="ce-title">暂无字段分类分级管控结果</div></div>`;
   const ver=STATE.govViewVer||g.ver;
   const rows=govRowsOf(g,ver);
   const isLatest=ver===g.ver;
@@ -874,11 +877,11 @@ function renderGovDoc(){
     </div>`;
   return `<div class="gov-doc">
     <div class="gov-top">
-      <span style="font-size:15px">📊</span><span class="gov-title">数据字段核对结果</span><span class="gov-ver">${ver}</span>
+      <span style="font-size:15px">📊</span><span class="gov-title">字段分类分级管控结果</span><span class="gov-ver">${ver}</span>
       ${topRight}
     </div>
     <div class="gov-scroll">
-      ${strong>0?`<div class="gov-note">当前应用涉及强管控字段，请遵守行内数据安全管理要求，谨慎分享应用及数据。</div>`:''}
+      ${strong>0?`<div class="gov-note">当前应用涉及强管控字段，请遵守行内数据安全管理要求，谨慎进行数据应用分享。</div>`:''}
       <div class="gov-stats">
         <div class="gov-stat"><b>${rows.length}</b><span>涉及数据字段</span></div>
         <div class="gov-stat"><b>${strong}</b><span>强管控字段</span></div>
@@ -895,17 +898,18 @@ function renderGovDoc(){
   </div>`;
 }
 function govShareDataAvail(app){
-  /* 演示口径：应用存在核对结果或需求涉及后端数据时，视为存在可共享业务数据；文档是否已确认不作为判断条件 */
+  /* 演示口径：应用具备业务数据存储能力即支持数据应用分享（开发会话含核对结果、需求涉及数据管理类场景、或存在数据应用分享记录）；当前是否已录入业务数据、文档是否已确认不作为判断条件 */
   if(!app) return false;
   const sess=devSessOfApp(app);
   if(sess&&sess.gov) return true;
+  if(SHARE_RECORDS.some(r=>r.appId===app.id&&(r.shareWay||'').includes('数据应用分享'))) return true;
   return govDetectBackend(app.name+' '+(app.desc||''));
 }
 function devSessOfApp(app){
   return app?DEV_SESSIONS.find(x=>x.appId===app.id):null;
 }
 function ensureGovForShare(app,flow){
-  /* 分享应用及数据：优先复用开发阶段维护的核对结果（字段无变化不重复生成新版本）；本次分享需用户确认 */
+  /* 数据应用分享：优先复用开发阶段维护的核对结果（字段无变化不重复生成新版本）；本次分享需用户确认 */
   let sess=devSessOfApp(app);
   if(!sess){
     sess={id:'DS-SHARE-'+app.id,title:app.name,appId:app.id,status:'generated',type:app.type||'pc',createdAt:fmtNow(),updatedAt:fmtNow(),msgs:[]};
@@ -917,6 +921,7 @@ function ensureGovForShare(app,flow){
   }
   sess.gov.confirmed=false;sess.gov.pending=true;sess.gov.updatedAt=fmtNow();
   sess.gov.shareFlow=flow;
+  STATE.canvasSessionId=sess.id; /* 无开发会话的应用分享时补绑画布会话，保证核对文档可渲染及确认 */
   const msg={role:'bot',text:'已完成本次分享涉及的数据字段核对，请查看核对结果并确认相关管控要求。',govDoc:true,govVer:sess.gov.ver};
   sess.msgs.push(msg);
   if(STATE.canvasSessionId===sess.id) STATE.chatMsgsCanvas.push(msg);
@@ -924,10 +929,10 @@ function ensureGovForShare(app,flow){
 }
 function submitDataShare(flow){
   const app=flow.app;
-  createShareRecord(app,flow.type,flow.scope,flow.count,flow.prev,{shareWay:flow.wayLabel||'分享应用及数据',pledge:{name:'分享风险提示及数据分享承诺',time:fmtNow(),who:STATE.user}});
+  createShareRecord(app,flow.type,flow.scope,flow.count,flow.prev,{shareWay:flow.wayLabel||'数据应用分享',pledge:{name:'分享风险提示及数据分享承诺',time:fmtNow(),who:STATE.user}});
   if(flow.type==='调整分享范围'){
     /* 调整申请：原分享中状态继续保留，新申请单独展示为调整审核中 */
-    app.pendingAdjust={scope:flow.scope,count:flow.count,applyTime:fmtNow(),shareWay:'分享应用及数据'};
+    app.pendingAdjust={scope:flow.scope,count:flow.count,applyTime:fmtNow(),shareWay:'数据应用分享'};
   }else{
     app.shareStatus='审核中';
     app.lastApply={scope:flow.scope,count:flow.count,time:fmtNow(),shareWay:'data'};
@@ -1565,7 +1570,7 @@ function renderRecDrawer(){
         ${kv('应用名称',`<span style="font-weight:600">${esc(a.name)}</span>`)}
         ${kv('应用类型',`<span class="tag ${TYPE_TAG_CLS[a.type]||'tag-primary'}">${TYPE_LABEL[a.type]}</span>`)}
         ${kv('申请类型',r.type)}
-        ${kv('分享方式',`<span class="tag ${(r.shareWay||'').includes('分享应用及数据')?'tag-warning':'tag-primary'}">${r.shareWay||'仅分享应用'}</span>`)}
+        ${kv('分享方式',`<span class="tag ${(r.shareWay||'').includes('数据应用分享')?'tag-warning':'tag-primary'}">${r.shareWay||'工具应用分享'}</span>`)}
         ${kv('申请时间',(r.applyTime||'—').slice(0,16))}
         ${kv('分享范围',scopeText(r.scope))}
         ${kv('分享人数',r.count+' 人')}
@@ -1807,7 +1812,7 @@ function buildHelpDoc(){
     <div class="hc-sec2" id="help-sec-s2"><h3>二、修改应用</h3><p class="hc-p">在应用开发详情右侧AI助手中描述修改需求，修改成功后系统自动保存。</p></div>
     <div class="hc-sec2" id="help-sec-s3"><h3>三、历史会话及版本</h3><p class="hc-p">通过代码开发历史记录继续开发应用，通过历史版本查看及恢复之前的应用内容。</p></div>
     <div class="hc-sec2" id="help-sec-s4"><h3>四、发布应用</h3><p class="hc-p">点击发布，签署承诺书并通过安全扫描后完成发布。</p></div>
-    <div class="hc-sec2" id="help-sec-s5"><h3>五、分享应用</h3><p class="hc-p">签署承诺书、选择分享范围并完成安全扫描后，提交审核申请。</p></div>
+    <div class="hc-sec2" id="help-sec-s5"><h3>五、分享应用</h3><p class="hc-p">平台提供两种分享方式：工具应用分享适用于计算器等无需保存业务数据的应用；数据应用分享适用于客户管理、回访登记等支持业务数据录入、保存及管理的应用，分享时需进行数据安全核对。</p><div class="hc-step"><span class="n">1</span><span>选择分享方式及分享范围。</span></div><div class="hc-step"><span class="n">2</span><span>数据应用分享需确认字段分类分级管控结果，并签署风险提示及数据分享承诺。</span></div><div class="hc-step"><span class="n">3</span><span>完成安全扫描后提交审核申请，审核通过后分享生效。</span></div></div>
     <div class="hc-sec2" id="help-sec-s6"><h3>六、我的应用</h3><p class="hc-p">通过应用抽屉查看及管理自己创建的应用。</p></div>
     <div class="hc-sec2" id="help-sec-s7"><h3>七、应用市场</h3><p class="hc-p">查找、访问或复用具有使用权限的应用。</p></div>
     <div class="hc-sec2" id="help-sec-s8"><h3>八、使用应用</h3><p class="hc-p">通过左侧应用列表打开已发布的应用。</p></div>
@@ -2584,7 +2589,7 @@ function renderCanvasMsg(m){
       ${m.text?`<div class="canvas-chat-bubble" style="max-width:100%;white-space:pre-line;margin-bottom:8px">${esc(m.text)}</div>`:''}
       <div class="doc-chip" onclick="openGovDoc('${ver}')">
         <span class="dc-ico">📊</span>
-        <div class="dc-txt"><div class="dc-name">数据字段核对结果</div><div class="dc-meta">${ver} · ${badge}</div></div>
+        <div class="dc-txt"><div class="dc-name">字段分类分级管控结果</div><div class="dc-meta">${ver} · ${badge}</div></div>
         <span class="dc-view">查看文档 ›</span>
       </div>
     </div>`;
@@ -2656,7 +2661,7 @@ function pageCanvas(){
         <div class="canvas-toolbar-row">
           <div class="canvas-tabs">
             <div class="ctab ${STATE.canvasTab!=='doc'?'on':''}" onclick="switchCanvasTab('preview')">▤ 应用预览</div>
-            ${STATE.docTabOpen?`<div class="ctab ${STATE.canvasTab==='doc'?'on':''}" onclick="switchCanvasTab('doc')">${STATE.docType==='gov'?'📊 数据字段核对结果':'📄 需求说明书'}<span class="ctab-x" onclick="event.stopPropagation();closeDocTab()" title="关闭文档">✕</span></div>`:''}
+            ${STATE.docTabOpen?`<div class="ctab ${STATE.canvasTab==='doc'?'on':''}" onclick="switchCanvasTab('doc')">${STATE.docType==='gov'?'📊 字段分类分级管控结果':'📄 需求说明书'}<span class="ctab-x" onclick="event.stopPropagation();closeDocTab()" title="关闭文档">✕</span></div>`:''}
           </div>
           <div class="canvas-toolbar" ${STATE.canvasTab==='doc'?'style="display:none"':''}>
             <button class="ct-btn ${STATE.pickMode?'active':''}" onclick="togglePickMode()" ${disabled||!scene?'disabled style="opacity:.5;cursor:not-allowed"':''} title="选中画布元素进行局部修改"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg> 对话修改</button>
@@ -3093,14 +3098,14 @@ const PLEDGE_HTML=`<div class="pledge-sec"><div class="pledge-sec-title">一、�
 const DATA_PLEDGE_HTML=`<div class="pledge-sec"><div class="pledge-sec-title">一、数据用途约束</div><p>本次共享的业务数据仅用于所分享应用范围内的业务办理与展示，不用于任何其他用途，不对外传输或二次开发。</p></div><div class="pledge-sec"><div class="pledge-sec-title">二、授权范围约束</div><p>仅在已确认的分享范围内使用共享数据，审核通过前不扩大数据访问权限，范围调整须重新履行确认与审批流程。</p></div><div class="pledge-sec"><div class="pledge-sec-title">三、管控要求遵从</div><p>已阅读并知晓本次分享涉及的数据字段及管控要求，对命中强管控的字段按要求执行脱敏等管控措施。</p></div><div class="pledge-sec"><div class="pledge-sec-title">四、数据安全责任</div><p>对因违反上述承诺造成的数据安全事件承担相应责任，并配合行内开展数据安全检查与审计。</p></div>`;
 const RISK_HTML=`<div class="pledge-sec"><div class="pledge-sec-title">一、功能与展示风险</div><p>应用由 AI 辅助生成，可能存在功能缺陷或页面展示偏差，操作前请自行完成功能验证。</p></div><div class="pledge-sec"><div class="pledge-sec-title">二、数据安全风险</div><p>应用涉及客户信息或业务数据时，请确认已按行内规范完成数据脱敏与合规检查。</p></div><div class="pledge-sec"><div class="pledge-sec-title">三、业务影响责任</div><p>操作生效后应用将服务所选范围人员，由此产生的业务影响由应用负责人承担。</p></div><div class="pledge-sec"><div class="pledge-sec-title">四、使用范围要求</div><p>请确保使用范围在授权范围内，未经批准不对范围外人员开放。</p></div>`;
 function requirePledge(cb,opts){
-  /* 生成=承诺书（滚动解锁）；发布/分享=风险提示（勾选即可）；分享应用及数据=风险提示+数据分享承诺（同窗一次签署，勾选即可）；取消均终止本次操作 */
+  /* 生成=承诺书（滚动解锁）；发布/分享=风险提示（勾选即可）；数据应用分享=风险提示+数据分享承诺（同窗一次签署，勾选即可）；取消均终止本次操作 */
   opts=opts||{};
   const risk=opts.mode==='risk';
   const sharedata=opts.mode==='sharedata';
   STATE.pledgeMode=risk?'risk':(sharedata?'sharedata':'pledge');
   STATE.pledgeCb=cb;
   $('#pledgeTitle').textContent=sharedata?'分享风险提示及数据分享承诺':(risk?'风险提示':'AI应用平台使用承诺书');
-  $('#pledgeLead').textContent=sharedata?'您即将分享应用及共享数据，请确认以下风险事项及数据分享承诺内容：':(risk?'您即将对 AI 辅助生成的应用执行该操作，请确认以下风险事项：':'为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。');
+  $('#pledgeLead').textContent=sharedata?'您即将进行数据应用分享并共享业务数据，请确认以下风险事项及数据分享承诺内容：':(risk?'您即将对 AI 辅助生成的应用执行该操作，请确认以下风险事项：':'为规范AI应用平台的使用，保障应用及数据安全，使用人员需阅读并确认相关承诺事项。');
   const b=$('#pledgeBody');
   b.innerHTML=sharedata?(RISK_HTML+DATA_PLEDGE_HTML):(risk?RISK_HTML:PLEDGE_HTML);
   b.scrollTop=0;
@@ -3175,9 +3180,8 @@ function shareCanvas(){
 }
 function openShareModal(app){
   const mode=shareModeOf(app);
-  const prevRaw=app.activeShare?app.activeShare.shareWay:(app.lastApply?app.lastApply.shareWay:null);
-  const prevWay=prevRaw==='data'||prevRaw==='分享应用及数据'?'data':'app';
-  _share={app,mode,kw:'',expanded:new Set(['全行','杭州分行']),selOrgs:new Set(),selPeople:new Set(),shareWay:prevWay};
+  /* 分享方式由应用是否具备业务数据存储能力决定，与当前是否已录入业务数据无关 */
+  _share={app,mode,kw:'',expanded:new Set(['全行','杭州分行']),selOrgs:new Set(),selPeople:new Set(),shareWay:govShareDataAvail(app)?'data':'app'};
   const pre=mode==='adjusting'?(app.pendingAdjust?app.pendingAdjust.scope:[]):(mode==='sharing')?(app.activeShare?app.activeShare.scope:[]):(app.lastApply?app.lastApply.scope:[]);
   (pre||[]).forEach(n=>{
     if(ORG_TREE_json_has(n)) _share.selOrgs.add(n);
@@ -3218,17 +3222,17 @@ function renderShareModal(){
     offshelf:'分享已被下架，重新提交申请并通过审核后可恢复分享。'
   }[mode];
   const wayEditable=!(mode==='adjusting');
-  const hasData=govShareDataAvail(app);
+  /* 演示口径：两种分享方式均可自由选择，提交后按所选方式进入对应流程 */
   const wayBlock=`
     <div style="font-size:13px;font-weight:600;margin-bottom:8px">分享方式</div>
     <div class="way-grid">
       <div class="way-item ${_share.shareWay!=='data'?'on':''} ${wayEditable?'':'dis'}" onclick="${wayEditable?"pickShareWay('app')":''}">
         <div class="way-radio"></div>
-        <div><b>仅分享应用</b><div class="way-tip">仅分享应用功能，不共享您的应用数据，其他用户可独立使用应用。</div></div>
+        <div class="way-name"><b>工具应用分享</b><span class="way-help" data-tip="适用于计算器等无需保存业务数据的应用，其他人可以直接使用应用功能。">!</span></div>
       </div>
-      <div class="way-item ${_share.shareWay==='data'?'on':''} ${(!hasData)?'dis':''}" onclick="${wayEditable&&hasData?"pickShareWay('data')":''}">
+      <div class="way-item ${_share.shareWay==='data'?'on':''} ${wayEditable?'':'dis'}" onclick="${wayEditable?"pickShareWay('data')":''}">
         <div class="way-radio"></div>
-        <div><b>分享应用及数据</b><div class="way-tip">${hasData?'同时分享应用功能及应用数据，需确认数据管控要求并提交人工审核。':'当前应用无可共享数据'}</div></div>
+        <div class="way-name"><b>数据应用分享</b><span class="way-help" data-tip="适用于客户管理、回访登记等支持业务数据录入、保存及管理的应用，分享时需进行数据安全核对。">!</span></div>
       </div>
     </div>`;
   const scopeBlock=wayBlock+`
@@ -3250,9 +3254,7 @@ function renderShareModal(){
     $('#shareScopeFoot').innerHTML=`${est}<div style="display:flex;gap:8px"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" onclick="submitFirstShare()">确认分享</button></div>`;
   }else if(mode==='sharing'){
     const cur=app.activeShare||{scope:[],count:0,effectiveTime:'—'};
-    const curWay=cur.shareWay||'仅分享应用';
-    const downTip=(_share.shareWay==='app'&&curWay==='分享应用及数据')
-      ?`<div style="font-size:12px;color:#DC6803;background:#FFF7E8;border-radius:8px;padding:8px 12px;margin-top:8px">本次调整生效后，原共享数据访问权限将关闭，仅可使用应用功能；如需立即停止共享数据，可通过取消分享处理。</div>`:'';
+    const curWay=cur.shareWay||'工具应用分享';
     $('#shareScopeBody').innerHTML=head
       +`<div class="cur-share-block">
           <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
@@ -3264,7 +3266,6 @@ function renderShareModal(){
         </div>
         <div style="font-size:13px;font-weight:600;margin:14px 0 8px">调整分享方式及范围</div>`
       +scopeBlock
-      +downTip
       +(changed?`<div style="font-size:12px;color:var(--text-3);margin-top:8px">本次调整生效前，原分享方式及分享范围继续有效。</div>`:`<div style="font-size:12px;color:var(--text-4);margin-top:8px">分享方式及范围未变化，如需调整请重新选择。</div>`);
     $('#shareScopeFoot').innerHTML=`${changed?est:''}<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">取消</button><button class="btn btn-primary" ${changed?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="submitAdjustShare()">确认调整</button></div>`;
   }else if(mode==='adjusting'){
@@ -3273,14 +3274,14 @@ function renderShareModal(){
       +`<div style="font-size:12px;color:#DC6803;background:#FFF7E8;border-radius:8px;padding:8px 12px;margin-bottom:12px">分享调整审核中，审核通过前原分享方式及分享范围继续生效。</div>`
       +`<div class="cur-share-block">
           <div style="font-size:13px;font-weight:600;margin-bottom:8px">当前分享信息</div>
-          <div class="di-row"><span>当前分享方式</span><span>${app.activeShare?(app.activeShare.shareWay||'仅分享应用'):'仅分享应用'}</span></div>
+          <div class="di-row"><span>当前分享方式</span><span>${app.activeShare?(app.activeShare.shareWay||'工具应用分享'):'工具应用分享'}</span></div>
           <div class="di-row"><span>当前分享范围</span><span>${(app.activeShare?app.activeShare.scope:[]).map(s=>`<span class="scope-chip-in">${s}</span>`).join(' ')}</span></div>
           <div class="di-row"><span>分享人数</span><span>${app.activeShare?app.activeShare.count:0} 人</span></div>
           <div class="di-row" style="margin-bottom:0"><span>生效时间</span><span>${app.activeShare?app.activeShare.effectiveTime:'—'}</span></div>
         </div>
         <div style="font-size:13px;font-weight:600;margin:14px 0 8px">本次申请调整的内容</div>`
       +scopeBlock.replace(/<input type="checkbox"/g,'<input type="checkbox" disabled')
-      +`<div style="font-size:12px;color:var(--text-2);margin-top:8px">本次申请分享方式 ${pa?(pa.shareWay||'仅分享应用'):'—'} · 调整后预计分享人数 <strong>${pa?pa.count:0}</strong> 人 · 申请时间 ${pa?pa.applyTime:'—'}</div>`;
+      +`<div style="font-size:12px;color:var(--text-2);margin-top:8px">本次申请分享方式 ${pa?(pa.shareWay||'工具应用分享'):'—'} · 调整后预计分享人数 <strong>${pa?pa.count:0}</strong> 人 · 申请时间 ${pa?pa.applyTime:'—'}</div>`;
     $('#shareScopeFoot').innerHTML=`<div style="display:flex;gap:8px;margin-left:auto"><button class="btn" onclick="cancelShareScope()">关闭</button></div>`;
   }else if(mode==='rejected'){
     const ai=app.auditInfo||{};
@@ -3314,8 +3315,8 @@ function pickShareWay(w){
 function shareApplyChanged(){
   /* 分享方式或分享范围任一发生变化即视为有调整；均未变化时不允许重复提交 */
   const app=_share.app;
-  const curWay=app.activeShare?(app.activeShare.shareWay||'仅分享应用'):'仅分享应用';
-  const wayChanged=(curWay==='分享应用及数据')!==(_share.shareWay==='data');
+  const curWay=app.activeShare?(app.activeShare.shareWay||'工具应用分享'):'工具应用分享';
+  const wayChanged=(curWay==='数据应用分享')!==(_share.shareWay==='data');
   if(wayChanged) return true;
   const cur=new Set(app.activeShare?app.activeShare.scope:[]);
   const now=new Set([..._share.selOrgs,..._share.selPeople]);
@@ -3354,7 +3355,7 @@ function createShareRecord(app,type,scope,count,prev,extra){
     auditTime:auto?fmtNow():null,
     auditor:auto?'系统（审核策略）':null,
     note:auto?(extra.autoNote||'匹配审核策略：本部门范围内自动审核通过'):null,
-    shareWay:extra.shareWay||'仅分享应用',
+    shareWay:extra.shareWay||'工具应用分享',
     pledge:extra.pledge||null,
     prevScope:prev?prev.scope:null,prevCount:prev?prev.count:null,
     preShareStatus:type==='调整分享范围'?null:(app.shareStatus||'none'),
@@ -3380,11 +3381,11 @@ function submitFirstShare(){
   if(!_share.selOrgs.size&&!_share.selPeople.size){showToast('请先选择分享范围','warning');return;}
   if(STATE.shareBusy) return;
   const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
-  const way=_share.shareWay==='data'?'分享应用及数据':'仅分享应用';
+  const way=_share.shareWay==='data'?'数据应用分享':'工具应用分享';
   const flow={app,scope,count,type:'首次分享',prev:null,wayLabel:way,way:(_share.shareWay==='data'?'data':'app')};
   STATE.shareBusy=true;
   closeShareScopeKeepState();
-  if(way==='仅分享应用'){
+  if(way==='工具应用分享'){
     /* 场景一/二：关闭分享弹窗 → 签署分享风险提示 → 安全扫描Loading → 匹配后台审核策略 */
     requireRisk(()=>{
       runScan(app,'canvas',()=>{
@@ -3422,14 +3423,14 @@ function submitAdjustShare(){
   if(STATE.shareBusy) return;
   const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
   const prev=app.activeShare;
-  const prevWay=prev?(prev.shareWay||'仅分享应用'):'仅分享应用';
-  const way=_share.shareWay==='data'?'分享应用及数据':'仅分享应用';
+  const prevWay=prev?(prev.shareWay||'工具应用分享'):'工具应用分享';
+  const way=_share.shareWay==='data'?'数据应用分享':'工具应用分享';
   const wayLabel=prevWay!==way?(prevWay+' → '+way):way;
   const flow={app,scope,count,type:'调整分享范围',prev,wayLabel:wayLabel,way:(_share.shareWay==='data'?'data':'app')};
   STATE.shareBusy=true;
   closeShareScopeKeepState();
-  if(way==='仅分享应用'){
-    /* 调整为仅分享应用：签署风险提示 → 安全扫描 → 匹配审核策略（统一以本次选择执行） */
+  if(way==='工具应用分享'){
+    /* 调整为工具应用分享：签署风险提示 → 安全扫描 → 匹配审核策略（统一以本次选择执行） */
     requireRisk(()=>{
       runScan(app,'canvas',()=>{
         if(shareAutoApprove(scope)){
@@ -3448,7 +3449,7 @@ function submitAdjustShare(){
       },'正在进行安全扫描',()=>{STATE.shareBusy=false;});
     },'确认调整');
   }else{
-    /* 调整为分享应用及数据：核对Loading → 用户确认 → 签署 → 安全扫描 → 人工审核 */
+    /* 调整为数据应用分享：核对Loading → 用户确认 → 签署 → 安全扫描 → 人工审核 */
     runLoading('正在进行数据字段核对','正在识别应用涉及的数据字段及相关管控要求...',1500,()=>{
       if(app.govCheckFail){
         STATE.shareBusy=false;
@@ -3466,11 +3467,11 @@ function resubmitShare(){
   if(!_share.selOrgs.size&&!_share.selPeople.size){showToast('请先选择分享范围','warning');return;}
   if(STATE.shareBusy) return;
   const app=_share.app,scope=[..._share.selOrgs,..._share.selPeople],count=estimateShareCount();
-  const way=_share.shareWay==='data'?'分享应用及数据':'仅分享应用';
+  const way=_share.shareWay==='data'?'数据应用分享':'工具应用分享';
   const flow={app,scope,count,type:'重新分享',prev:null,wayLabel:way,way:(_share.shareWay==='data'?'data':'app')};
   STATE.shareBusy=true;
   closeShareScopeKeepState();
-  if(way==='仅分享应用'){
+  if(way==='工具应用分享'){
     /* 重新分享（仅应用）：先签署风险提示，再安全扫描，按本次范围匹配审核策略 */
     requireRisk(()=>{
       runScan(app,'canvas',()=>{
