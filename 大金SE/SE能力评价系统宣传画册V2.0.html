@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SE能力评价系统 · 产品宣传画册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M44 22a16 16 0 1 0 2 12' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='white'/%3E%3C/svg%3E">
+<style>
+/* ============ 基础 ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g700:#047857; --g600:#059669; --g500:#10B981; --g400:#34D399; --g300:#6EE7B7; --g200:#A7F3D0; --g100:#D1FAE5; --g50:#ECFDF5;
+  --ink:#0C1F17; --ink2:#31443B; --ink3:#3D5048; --mut:#7A8B82; --line:#E3EDE7;
+  --bg-soft:#F5F9F7; --dark:#062B1F; --dark2:#0B3D2C;
+  --wrap:1220px; --nav-h:56px;
+  --shadow-sm:0 6px 18px -10px rgba(6,43,31,.12);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.static{scroll-behavior:auto}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+img,svg{display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit;font-size:inherit}
+::selection{background:#B9EED8;color:#062B1F}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 30px}
+
+/* ============ 顶部导航（仅两个入口，居中） ============ */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 8px 26px -20px rgba(6,43,31,.25)}
+.nav-in{display:flex;align-items:center;justify-content:center;height:100%}
+.nav-links{display:flex;gap:44px}
+.nl{position:relative;padding:5px 0;font-weight:600;font-size:15px;color:var(--ink2);transition:color .25s}
+.nl::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--g600);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nl:hover{color:var(--g700)}
+.nl.on{color:var(--g700)}
+.nl.on::after{transform:scaleX(1)}
+
+/* ============ 视图切换 ============ */
+.view{display:none}
+.view.on{display:block}
+
+/* ============ 首屏（左文右图） ============ */
+.hero{position:relative;padding:var(--nav-h) 0 0;background:linear-gradient(180deg,#FBFDFC,#F5FAF7)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:45fr 55fr;align-items:center;column-gap:36px;min-height:calc(100vh - var(--nav-h))}
+.hero-l{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;opacity:0;animation:fadeUp .9s cubic-bezier(.2,.65,.25,1) .05s forwards}
+.hero-h1{font-size:clamp(34px,3.2vw,50px);font-weight:800;letter-spacing:.01em;line-height:1.18;color:var(--ink)}
+.hero-slogan{margin-top:14px;font-size:clamp(17px,1.6vw,22px);font-weight:700;color:var(--g700);letter-spacing:.02em}
+.hero-cta{margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#059669,#0BA672);color:#fff;font-weight:700;font-size:15.5px;padding:13px 30px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(5,150,105,.5);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -16px rgba(5,150,105,.55)}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn.light{background:#fff;color:var(--g700);box-shadow:none}
+.hero-vis{min-width:0;opacity:0;animation:fadeUp .9s cubic-bezier(.2,.65,.25,1) .16s forwards}
+.hero-vis .hero-svg{width:100%;height:auto;display:block}
+@media (max-width:1020px){
+ .hero-in{grid-template-columns:1fr;justify-items:center;row-gap:0;padding:36px 0 6px;min-height:0}
+ .hero-l{align-items:center;text-align:center}
+ .hero-vis{margin-top:26px;width:88%;max-width:640px}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<style>
+/* ============ 通用区块 ============ */
+.sec{padding:92px 0}
+.sec.soft{background:linear-gradient(180deg,#F6FAF8,#F1F6F3)}
+.sec.dark{background:linear-gradient(180deg,#0A3626,#072A1E)}
+.sec.dark .h2{color:#F3FBF7}
+.sec.dark .lead{color:#A9C7BA}
+.sec.dark .kick{color:#7CEBC0}
+.sec-head{max-width:860px}
+.sec-head.center{margin:0 auto;text-align:center}
+.sec-head.center .kick{justify-content:center}
+.sec-head.center .lead{margin-left:auto;margin-right:auto}
+.kick{display:inline-flex;align-items:center;gap:11px;color:var(--g700);font-weight:700;letter-spacing:.14em;font-size:13px}
+.kick::before{content:'';width:24px;height:2px;border-radius:2px;background:var(--g600)}
+.h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1.26;letter-spacing:.01em;color:var(--ink);margin-top:18px}
+.lead{color:var(--mut);font-size:16.3px;line-height:1.95;margin-top:18px}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.65,.25,1)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ============ 建设背景：成长阶梯（台阶式递进） ============ */
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;align-items:start;margin-top:56px}
+.lstep{display:block;width:56px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#34D399,#059669);margin-bottom:0}
+.lad:nth-child(1) .lstep{height:16px}
+.lad:nth-child(2) .lstep{height:32px}
+.lad:nth-child(3) .lstep{height:48px}
+.lad{padding:16px 0 4px;border-top:2px solid var(--line);position:relative}
+.lad::before{content:'';position:absolute;top:-2px;left:0;width:58px;height:2px;background:var(--g600);border-radius:2px}
+.lad:nth-child(1){margin-top:44px}
+.lad:nth-child(2){margin-top:22px}
+.lad:nth-child(3){margin-top:0}
+.lad h3{font-size:18.5px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.lad ul li{color:var(--ink2);font-size:14.3px;line-height:1.65;display:flex;gap:9px;padding:4px 0}
+.lad ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g500);margin-top:9px;flex:none}
+.lad-note{margin-top:32px;color:var(--mut);font-size:14.5px;display:flex;align-items:center;gap:10px}
+.lad-note svg{flex:none;color:var(--g600)}
+
+/* ============ 70/20/10（三列等宽 + 底部比例条） ============ */
+.pct-band{margin-top:60px;background:#F2F8F5;border-radius:28px;padding:44px 48px}
+.pct-t{font-weight:800;font-size:21px;color:var(--ink)}
+.pct-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:28px}
+.pn{background:#fff;border-radius:18px;padding:24px 26px;text-align:left}
+.pn .num{font-size:clamp(36px,4vw,56px);font-weight:800;color:var(--g600);line-height:1}
+.pn .num i{font-style:normal;font-size:.44em;font-weight:700;margin-left:2px}
+.pn:nth-child(2) .num{color:#0BA672}
+.pn:nth-child(3) .num{color:#5FC49A}
+.pn .lb{font-weight:800;color:var(--ink);margin-top:12px;font-size:17px}
+.pn .ds{color:var(--mut);font-size:14px;margin-top:7px;line-height:1.7}
+.pct-bar{margin-top:22px;height:12px;border-radius:999px;overflow:hidden;display:flex}
+.pct-bar .s70{width:70%;background:linear-gradient(90deg,#059669,#0BA672)}
+.pct-bar .s20{width:20%;background:#34D399}
+.pct-bar .s10{width:10%;background:#A7F3D0}
+
+/* ============ 建设目标：痛点 → 目标（轻量对照） ============ */
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:46px auto 0}
+.gcard{background:#fff;border-radius:16px;padding:26px 28px 24px;min-width:0}
+.gicon{width:44px;height:44px;border-radius:12px;background:#EFF7F2;color:var(--g600);display:grid;place-items:center;flex:none}
+.gicon svg{width:22px;height:22px}
+.gc-t{margin-top:14px;font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.gc-d{margin-top:8px;color:var(--ink3);font-size:14.5px;line-height:1.75}
+.goal-sum{margin-top:60px;text-align:center}
+.gs-t{font-size:clamp(21px,2.5vw,28px);font-weight:800;color:var(--ink);position:relative;display:inline-block;padding-top:18px}
+.gs-t::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:3px;border-radius:3px;background:var(--g600)}
+</style>
+<style>
+/* ============ 核心价值：横向大卡 ============ */
+.vcar-wrap{position:relative;margin-top:50px}
+.vcar{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 22px;scrollbar-width:none}
+.vcar::-webkit-scrollbar{display:none}
+.vcard{flex:0 0 min(740px,82%);scroll-snap-align:center;border-radius:30px;padding:44px 48px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.vc1{background:linear-gradient(150deg,#F2FAF6,#E7F4ED)}
+.vc2{background:#fff}
+.vc3{background:linear-gradient(155deg,#0C4030,#07281D);border-color:rgba(110,231,183,.18)}
+.vcard-in{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;position:relative;z-index:2}
+.vcard-in>div{min-width:0}
+.vtag{display:inline-flex;align-items:center;gap:9px;color:var(--g700);font-weight:800;font-size:13px;letter-spacing:.1em}
+.vtag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--g500)}
+.vc3 .vtag{color:var(--g300)}
+.vh3{font-size:clamp(25px,2.6vw,32px);font-weight:800;margin:14px 0 15px;color:var(--ink)}
+.vc3 .vh3{color:#fff}
+.vlead{color:var(--mut);line-height:1.9;font-size:15px}
+.vc3 .vlead{color:#B7D4C6}
+.vlist{margin-top:20px;display:grid;gap:10px}
+.vlist li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink2);font-weight:600;line-height:1.55}
+.vlist li svg{flex:none;margin-top:2px;color:var(--g600)}
+.vc3 .vlist li{color:#DCF2E6}
+.vc3 .vlist li svg{color:var(--g300)}
+.vvis svg{width:100%;height:auto}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px -12px rgba(6,43,31,.28);display:grid;place-items:center;color:var(--ink2);z-index:5;transition:color .25s,border-color .25s}
+.car-btn:hover{color:var(--g600);border-color:var(--g200)}
+.car-btn.l{left:-23px}
+.car-btn.r{right:-23px}
+.car-btn.off{opacity:.3;pointer-events:none}
+.car-dots{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.cd{width:8px;height:8px;border-radius:999px;background:#CFE4D9;transition:.3s;border:none;padding:0}
+.cd.on{width:24px;background:var(--g600)}
+
+/* ============ 业务全景（深绿·简洁） ============ */
+.pan-top{text-align:center;margin-top:50px}
+.pan-entry{display:inline-flex;align-items:center;gap:12px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#D9FBEA;border-radius:999px;padding:12px 28px;font-weight:700;font-size:15.5px;text-align:left}
+.pan-entry b{color:#fff}
+.pan-entry .sub{color:#8FD9BC;font-weight:500;font-size:13.5px}
+.pan-down{margin:16px auto 8px;color:var(--g300)}
+.pan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:46px;margin-top:12px}
+.pnode{background:rgba(255,255,255,.045);border:1px solid rgba(110,231,183,.15);border-radius:20px;padding:24px 22px;position:relative;min-width:0}
+.pnode:not(:last-child)::after{content:'';position:absolute;right:-33px;top:50%;margin-top:-7px;width:14px;height:14px;border-top:2.5px solid rgba(110,231,183,.55);border-right:2.5px solid rgba(110,231,183,.55);transform:rotate(45deg)}
+.pn-t{font-size:17.5px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.45}
+.pn-list li{color:#BFD9CD;font-size:13.6px;line-height:1.9;display:flex;gap:9px;align-items:flex-start}
+.pn-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g400);margin-top:10px;flex:none}
+.pan-ret{position:relative;margin:24px 0 0}
+.pan-ret svg{width:100%;height:72px;display:block}
+.pan-ret .lb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);color:#8FE8C4;font-size:13.8px;background:rgba(7,42,30,.72);padding:4px 18px;border-radius:999px;border:1px solid rgba(110,231,183,.22);max-width:94%;text-align:center}
+.pan-base{margin-top:26px;border-top:1px solid rgba(110,231,183,.22);padding:20px 8px 4px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pb-t{color:#fff;font-weight:800;font-size:15px}
+.pb-i{color:#9FD8C0;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:9px}
+.pb-i::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g400)}
+.pb-sep{width:1px;height:16px;background:rgba(159,216,192,.3)}
+.pan-cta{text-align:center;margin-top:44px}
+</style>
+<style>
+/* ============ 功能详情页 ============ */
+.fhead{padding:calc(var(--nav-h) + 42px) 0 12px;text-align:center;background:radial-gradient(880px 320px at 50% -8%,rgba(16,185,129,.1),transparent 66%)}
+.fhead .h1{font-size:clamp(27px,3vw,38px);font-weight:800;color:var(--ink);line-height:1.25}
+.mods-sentinel{height:2px}
+.mods-wrap{position:sticky;top:var(--nav-h);z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.mods{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 0 10px;transition:padding .25s}
+.mod{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:14px;min-width:0;transition:.25s}
+.mod .mi{width:44px;height:44px;border-radius:14px;background:#EEF6F1;display:grid;place-items:center;color:var(--ink2);transition:.25s}
+.mt{font-size:14.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.mod:hover .mi{background:#E2F1E9}
+.mod.on .mi{background:var(--g600);color:#fff}
+.mod.on .mt{color:var(--g700);font-weight:800}
+.mods-wrap.stuck .mods{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;padding:4px 0}
+.mods-wrap.stuck .mod{flex:0 0 auto;flex-direction:row;gap:6px;padding:5px 14px}
+.mods-wrap.stuck .mi{display:none}
+.mods-wrap.stuck .mt{font-size:14px}
+.mods-wrap.stuck .mod.on .mt{color:var(--g700)}
+
+/* ============ 模块内容 ============ */
+.panels{padding-bottom:24px}
+.panel{display:none;padding:34px 0 8px}
+.panel.on{display:block;animation:fadeIn .5s ease}
+.fblock{padding:30px 0 4px}
+.fblock.tight{padding-top:24px}
+.ftxt2{max-width:820px}
+.fh3{font-size:clamp(24px,2.3vw,29px);font-weight:800;color:var(--ink);line-height:1.4}
+.fdesc{color:var(--ink3);font-size:clamp(16px,1.35vw,17px);line-height:1.85;margin-top:9px;max-width:780px}
+.ivt{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--g700);margin-bottom:8px}
+.fblock .mslot{margin-top:20px;max-width:1000px}
+
+/* 线上考试：横向功能卡片切换 */
+.ecards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 6px;max-width:900px}
+.ecard{padding:13px 10px;text-align:center;border-radius:13px;font-weight:600;font-size:15px;color:var(--ink2);transition:.2s;white-space:nowrap}
+.ecard:hover{color:var(--g700)}
+.ecard.on{background:#F0F8F4;color:var(--g700);font-weight:800}
+
+/* 面谈与答辩：横向大卡片 */
+.icar-wrap{position:relative;margin-top:24px}
+.icar{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:none}
+.icar::-webkit-scrollbar{display:none}
+.icard{flex:0 0 min(1020px,90%);scroll-snap-align:center;background:linear-gradient(150deg,#F7FBF9,#EFF6F2);border:1px solid #E8F0EB;border-radius:28px;padding:28px 32px 30px;position:relative;min-width:0}
+.icard-in{display:block}
+.icard-in .mslot{margin-top:20px}
+.icard .fdesc{margin-top:10px}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#F5F8F6;border:1px solid #E3ECE7;box-shadow:0 8px 22px -12px rgba(6,43,31,.25);display:grid;place-items:center;color:var(--ink2);z-index:5;transition:color .25s,border-color .25s,background .25s}
+.car-btn:hover{color:var(--g600);border-color:var(--g200);background:#fff}
+.car-btn.l{left:-22px}
+.car-btn.r{right:-22px}
+.car-btn.off{opacity:.3;pointer-events:none}
+.car-dots{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.cd{width:8px;height:8px;border-radius:999px;background:#CFE4D9;transition:.3s;border:none;padding:0}
+.cd.on{width:24px;background:var(--g600)}
+
+/* ============ 展示素材（无浏览器外框，真实素材 contain 完整展示） ============ */
+.mslot{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid #E7EFEA;
+ background:linear-gradient(160deg,#F6FAF8,#EDF4F0)}
+.mslot .motif{position:absolute;inset:0;display:grid;place-items:center;padding:36px 44px 30px;z-index:2}
+.mslot .motif svg{width:100%;height:100%}
+.mslot img,.mslot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;z-index:4}
+.mediaset{position:absolute;inset:0;z-index:4;background:#fff}
+.mitem{display:none;width:100%;height:100%}
+.mitem.on{display:block;animation:fadeIn .3s ease}
+.mitem img,.mitem video{width:100%;height:100%;object-fit:contain;background:#fff}
+.mdots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:7px;justify-content:center;z-index:6}
+.md{width:8px;height:8px;border-radius:999px;background:#D5E6DD;border:none;padding:0}
+.md.on{width:22px;background:var(--g600)}
+.marr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#F5F8F6;border:1px solid #E3ECE7;box-shadow:0 8px 22px -12px rgba(6,43,31,.25);display:grid;place-items:center;color:var(--ink2);z-index:9;padding:0;cursor:pointer;transition:color .25s,border-color .25s,background .25s}
+.marr:hover{color:var(--g600);border-color:var(--g200);background:#fff}
+.marr.ml{left:16px}
+.marr.mr{right:16px}
+.lb-x{position:absolute;top:22px;right:26px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;padding:0;transition:background .2s}
+.lb-x:hover{background:rgba(255,255,255,.24)}
+.mslot.filled{aspect-ratio:auto}
+.mslot.filled img,.mslot.filled video{position:static;width:100%;height:auto;display:block}
+.mslot.filled .mediaset{position:relative;inset:auto;background:transparent}
+.mslot.filled .mitem{height:auto}
+.mslot.filled .mitem img,.mslot.filled .mitem video{height:auto}
+.phone .mslot.filled img,.phone .mslot.filled video{position:absolute;inset:0;height:100%;object-fit:contain}
+.lightbox{position:fixed;inset:0;background:rgba(6,27,20,.88);display:none;align-items:center;justify-content:center;padding:48px;z-index:300;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff}
+
+/* 媒体画廊（基础管理能力） */
+.gal-name{font-size:clamp(24px,2.3vw,29px);font-weight:800;color:var(--ink);line-height:1.35}
+.gal-desc{color:var(--ink3);font-size:clamp(16px,1.35vw,17px);line-height:1.8;margin-top:8px;max-width:720px}
+.gal-media{position:relative}
+.gal-media .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#F5F8F6;border:1px solid #E3ECE7;box-shadow:0 8px 22px -12px rgba(6,43,31,.25);display:grid;place-items:center;color:var(--ink2);z-index:8;padding:0;transition:color .25s,border-color .25s,background .25s}
+.gal-media .gbtn:hover{color:var(--g600);border-color:var(--g200);background:#fff}
+.gal-media .gbtn.gl{left:18px}
+.gal-media .gbtn.gr{right:18px}
+.gal.one .gbtn,.gal.one .gdots{display:none}
+.gal .mslot{margin-top:20px;aspect-ratio:16/8.6;max-width:none}
+.gdots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.gd{width:8px;height:8px;border-radius:999px;background:#CFE4D9;transition:.3s;border:none;padding:0}
+.gd.on{width:24px;background:var(--g600)}
+.gswap{animation:fadeIn .35s ease}
+
+/* PC + 手机组合 */
+.duo2{display:grid;grid-template-columns:1.6fr .72fr;gap:28px;align-items:start;margin-top:22px}
+.dcol{min-width:0}
+.phone{width:min(218px,64%);margin:0 auto;aspect-ratio:9/18.6;border-radius:38px;background:linear-gradient(160deg,#0C4030,#07281D);padding:10px;box-shadow:0 24px 54px -28px rgba(6,43,31,.35);position:relative}
+.phone::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#07281D;border-radius:0 0 14px 14px;z-index:5}
+.phone .scr{position:relative;height:100%;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+ background:linear-gradient(170deg,#F6FBF8,#EBF4EF)}
+.phone .mslot{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;border:none;background:none;box-shadow:none}
+.phone .mslot .motif{padding:42px 14px 14px}
+.dcap{margin-top:16px;text-align:center}
+.dcap h4{font-size:15.5px;font-weight:800;color:var(--ink)}
+.dcap p{color:var(--mut);font-size:13.8px;line-height:1.7;margin:6px auto 0;max-width:430px}
+
+/* 切换面板 */
+.swp{display:none}
+.swp.on{display:block;animation:fadeIn .4s ease}
+</style>
+<style>
+/* ============ 技术等级认证（顶部深绿重点区·紧凑） ============ */
+.m4dark{background:linear-gradient(170deg,#0B3D2C,#072A1E);border-radius:32px;padding:40px 46px 36px;margin-top:30px}
+.conv{display:grid;grid-template-columns:1fr 148px 1.08fr;gap:18px;align-items:center;margin:0}
+.conv-srcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.csc{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.055);border:1px solid rgba(110,231,183,.18);border-radius:14px;padding:12px 16px;color:#DDF2E7;font-size:14.3px;font-weight:700}
+.csc i{width:8px;height:8px;border-radius:50%;background:var(--g400);box-shadow:0 0 10px rgba(52,211,153,.8);flex:none}
+.conv-mid svg{width:100%;height:auto}
+.conv-node{border-radius:24px;padding:38px 30px;text-align:center;background:radial-gradient(150% 130% at 50% 0%,rgba(52,211,153,.28),rgba(52,211,153,.06) 60%),rgba(255,255,255,.05);border:1px solid rgba(52,211,153,.5);box-shadow:0 0 56px -22px rgba(52,211,153,.55);position:relative}
+.conv-node::after{content:'';position:absolute;inset:9px;border-radius:16px;border:1px dashed rgba(110,231,183,.28);pointer-events:none}
+.cn-t1{font-size:clamp(21px,2.1vw,25px);font-weight:800;color:#fff}
+
+/* ============ 数据看板：左侧切换 + 右侧大画面 ============ */
+.dashv{display:grid;grid-template-columns:300px 1fr;gap:44px;margin-top:30px;align-items:start}
+.dnav{display:grid;gap:6px;position:sticky;top:calc(var(--nav-h) + 80px)}
+.dn{display:block;text-align:left;padding:13px 18px;border-radius:13px;transition:.2s;border:1px solid transparent}
+.dn:hover{background:#F4F9F6}
+.dn.on{background:#EFF7F2;border-color:#DCEDE4}
+.dnt{display:block;font-weight:800;font-size:16px;color:var(--ink2)}
+.dn.on .dnt{color:var(--g700)}
+.dnd{display:none;color:var(--mut);font-size:13.3px;line-height:1.65;margin-top:5px}
+.dn.on .dnd{display:block;color:var(--ink3)}
+.db{display:none}
+.db.on{display:block;animation:fadeIn .45s ease}
+
+/* ============ 基础管理能力 ============ */
+.base{display:grid;grid-template-columns:240px 1fr;gap:44px;margin-top:30px;align-items:start}
+.btabs{position:sticky;top:calc(var(--nav-h) + 80px);display:grid;gap:4px}
+.btab{display:block;text-align:left;padding:11px 16px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink2);transition:.2s}
+.btab:hover{background:#F4F9F6}
+.btab.on{background:#EFF7F2;color:var(--g700);font-weight:800}
+.bp{display:none}
+.bp.on{display:block}
+
+/* ============ 响应式 ============ */
+@media (max-width:1180px){
+ .mods{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+ .mods::-webkit-scrollbar{display:none}
+ .mod{flex:0 0 auto;min-width:118px;scroll-snap-align:start}
+ .conv{grid-template-columns:1fr;gap:14px}
+ .conv-mid{display:none}
+ .ecards{max-width:none}
+}
+@media (max-width:1020px){
+ .pan-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .pnode::after{display:none}
+ .vcard{padding:36px 32px}
+ .vcard-in{grid-template-columns:1fr;gap:26px}
+ .icard{padding:30px 28px}
+ .icard-in{grid-template-columns:1fr;gap:24px}
+ .m4dark{padding:34px 30px 30px;border-radius:28px}
+}
+@media (max-width:900px){
+ .goal-grid{grid-template-columns:1fr}
+ .dashv{grid-template-columns:1fr;gap:22px}
+ .dnav{position:static;display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}
+ .dnav::-webkit-scrollbar{display:none}
+ .dn{flex:0 0 auto;white-space:nowrap;padding:10px 16px}
+ .base{grid-template-columns:1fr;gap:22px}
+ .btabs{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}
+ .btabs::-webkit-scrollbar{display:none}
+ .btab{white-space:nowrap;flex:0 0 auto}
+ .duo2{grid-template-columns:1fr;gap:36px}
+ .icard{flex-basis:94%}
+ .ladder{grid-template-columns:1fr;gap:0}
+ .lad{margin-top:0!important}
+ .car-btn.l{left:-6px}.car-btn.r{right:-6px}
+}
+@media (max-width:640px){
+ .wrap{padding:0 20px}
+ .sec{padding:70px 0}
+ .pct-band{padding:32px 24px}
+ .pct-nums{grid-template-columns:1fr;gap:14px}
+ .pan-grid{grid-template-columns:1fr}
+ .hero{padding-top:calc(var(--nav-h) + 44px)}
+ .nav-links{gap:26px}
+ .m4dark{padding:30px 22px;border-radius:24px}
+ .panel{padding:36px 0 8px}
+ .fblock{padding:28px 0 4px}
+ .ecards{grid-template-columns:1fr 1fr;gap:8px}
+ .gal-header{flex-direction:column;align-items:flex-start;gap:10px}
+}
+/* 静态截图模式 & 减少动态 */
+html.static *,html.static *::before,html.static *::after{animation:none!important;transition:none!important}
+html.static [data-reveal]{opacity:1!important;transform:none!important}
+html.static .hero-in>*{opacity:1!important;animation:none!important}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ [data-reveal]{opacity:1;transform:none}
+ .hero-in>*{opacity:1}
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+ <div class="wrap nav-in">
+  <div class="nav-links">
+   <a class="nl" data-nav="home" href="#/">产品介绍</a>
+   <a class="nl" data-nav="feat" href="#/features">产品功能</a>
+  </div>
+ </div>
+</nav>
+
+
+
+<main id="view-home" class="view">
+<header class="hero">
+ <div class="wrap hero-in">
+  <div class="hero-l">
+   <h1 class="hero-h1">SE能力评价系统</h1>
+   <p class="hero-slogan">让能力可量化，让成长有方向。</p>
+   <div class="hero-cta">
+    <a class="btn" href="#/features">探索产品功能<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+  </div>
+  <div class="hero-vis" aria-hidden="true">
+   <svg class="hero-svg" viewBox="0 0 920 620" fill="none">
+    <defs>
+     <radialGradient id="hg1"><stop offset="0" stop-color="#34D399" stop-opacity=".26"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient>
+     <linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+     <radialGradient id="orb"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#34D399"/></radialGradient>
+     <marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+    </defs>
+    <ellipse cx="460" cy="300" rx="320" ry="290" fill="url(#hg1)"/>
+    <ellipse cx="460" cy="516" rx="248" ry="44" stroke="#9CC8B4" stroke-opacity=".45"/>
+    <ellipse cx="460" cy="516" rx="170" ry="29" stroke="#9CC8B4" stroke-opacity=".3"/>
+    <ellipse cx="460" cy="516" rx="92" ry="15" fill="#D9EFE4" fill-opacity=".55"/>
+    <circle cx="460" cy="280" r="215" stroke="#10B981" stroke-opacity=".26" stroke-dasharray="3 10"/>
+    <circle cx="668" cy="206" r="4.5" fill="#10B981"/>
+    <polygon points="650,280 556,441 364,441 260,280 364,119 556,119" stroke="#059669" stroke-opacity=".2" stroke-width="1.5"/>
+    <polygon points="606,280 533,405 387,405 314,280 387,155 533,155" stroke="#059669" stroke-opacity=".28" stroke-width="1.5"/>
+    <polygon points="561,280 510,366 410,366 359,280 410,194 510,194" stroke="#059669" stroke-opacity=".36" stroke-width="1.5"/>
+    <polygon points="516,280 487,330 433,330 404,280 433,230 487,230" stroke="#059669" stroke-opacity=".45" stroke-width="1.5"/>
+    <g stroke="#A7D9C2" stroke-opacity=".28">
+     <line x1="460" y1="280" x2="650" y2="280"/><line x1="460" y1="280" x2="556" y2="441"/>
+     <line x1="460" y1="280" x2="364" y2="441"/><line x1="460" y1="280" x2="260" y2="280"/>
+     <line x1="460" y1="280" x2="364" y2="119"/><line x1="460" y1="280" x2="556" y2="119"/>
+    </g>
+    <polygon points="516,280 466,326 428,310 398,280 440,232 500,246" fill="url(#lgp)" fill-opacity=".15"/>
+    <polygon points="552,280 498,356 428,330 360,280 436,202 526,218" fill="#059669" fill-opacity=".17" stroke="#059669" stroke-opacity=".5" stroke-width="1.5"/>
+    <polygon points="590,280 520,390 428,374 330,280 444,180 538,192" fill="#047857" fill-opacity=".14" stroke="#047857" stroke-opacity=".55" stroke-width="2"/>
+    <g fill="#fff" stroke="#059669" stroke-width="2">
+     <circle cx="590" cy="280" r="5.5"/><circle cx="520" cy="390" r="5.5"/><circle cx="428" cy="374" r="5.5"/>
+     <circle cx="330" cy="280" r="5.5"/><circle cx="444" cy="180" r="5.5"/><circle cx="538" cy="192" r="5.5"/>
+    </g>
+    <g fill="none" stroke="#10B981" stroke-opacity=".55" stroke-width="2">
+     <circle cx="590" cy="280" r="10"/>
+     <circle cx="444" cy="180" r="10"/>
+     <circle cx="428" cy="374" r="10"/>
+    </g>
+    <circle cx="460" cy="280" r="8" fill="#059669"/>
+    <circle cx="460" cy="280" r="15" stroke="#059669" stroke-opacity=".32"/>
+    <circle cx="140" cy="130" r="12" fill="url(#orb)"/>
+    <circle cx="140" cy="130" r="19" stroke="#34D399" stroke-opacity=".4"/>
+    <circle cx="790" cy="108" r="15" fill="url(#orb)"/>
+    <circle cx="790" cy="108" r="24" stroke="#34D399" stroke-opacity=".35"/>
+    <circle cx="812" cy="416" r="9" fill="url(#orb)"/>
+    <circle cx="112" cy="452" r="12" fill="url(#orb)"/>
+    <g stroke="#7FBFA5" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
+     <path d="M215 82h14M222 75v14"/><path d="M700 50h14M707 43v14"/><path d="M856 286h14M863 279v14"/>
+     <path d="M84 286h14M91 279v14"/><path d="M640 540h14M647 533v14"/>
+    </g>
+    <rect x="126" y="490" width="70" height="44" rx="10" fill="#A7F3D0" fill-opacity=".8"/>
+    <rect x="204" y="458" width="70" height="76" rx="10" fill="#6EE7B7" fill-opacity=".85"/>
+    <rect x="282" y="420" width="70" height="114" rx="10" fill="url(#lgp)" fill-opacity=".9"/>
+    <path d="M359 442C390 416 400 398 414 374" stroke="#059669" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#marr)"/>
+    <g transform="translate(682,150) rotate(-6)">
+     <rect width="76" height="46" rx="12" fill="#FFFFFF" fill-opacity=".78" stroke="#CBE7DA"/>
+     <rect x="14" y="24" width="8" height="10" rx="2" fill="#10B981" fill-opacity=".65"/>
+     <rect x="28" y="18" width="8" height="16" rx="2" fill="#10B981" fill-opacity=".85"/>
+     <rect x="42" y="12" width="8" height="22" rx="2" fill="#059669"/>
+     <circle cx="62" cy="18" r="5" fill="#A7F3D0"/>
+    </g>
+    <g transform="translate(190,346) rotate(5)">
+     <rect width="76" height="46" rx="12" fill="#FFFFFF" fill-opacity=".78" stroke="#CBE7DA"/>
+     <circle cx="17" cy="23" r="7" fill="#34D399" fill-opacity=".9"/>
+     <rect x="31" y="15" width="33" height="6" rx="3" fill="#A7D9C2"/>
+     <rect x="31" y="27" width="23" height="6" rx="3" fill="#CBE7DA"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-head" data-reveal>
+   <span class="kick">系统建设背景</span>
+   <h2 class="h2">从经验积累，到体系化能力成长。</h2>
+   <p class="lead">大金售后服务体系通过专业培训、现场实践及技术指导，持续培养SE技术人员，推动其从基础技能学习逐步成长为能够独立作业、开展技术支援及人才培养的专业技术人员。</p>
+  </div>
+  <div class="ladder" data-reveal>
+   <div class="lad">
+    <span class="lstep"></span>
+    <h3>新人阶段</h3>
+    <ul>
+     <li>基础技能及安全培训</li>
+     <li>维修现场观摩学习</li>
+     <li>获取必备资格证书、通过相关考核</li>
+    </ul>
+   </div>
+   <div class="lad">
+    <span class="lstep"></span>
+    <h3>维修主力</h3>
+    <ul>
+     <li>独立接单与现场故障诊断</li>
+     <li>节能改造技术提案</li>
+     <li>协力店技术支援</li>
+    </ul>
+   </div>
+   <div class="lad">
+    <span class="lstep"></span>
+    <h3>资深SE</h3>
+    <ul>
+     <li>技术经验传承与新人带教</li>
+     <li>疑难技术问题处理</li>
+     <li>协力店管理及技术支援</li>
+    </ul>
+   </div>
+  </div>
+  <p class="lad-note" data-reveal><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>管理与专业双通道并行发展，能力培养覆盖保养、维修、工事、水机等业务分组。</p>
+  <div class="pct-band" data-reveal>
+   <div class="pct-t">70 / 20 / 10 能力培养模式</div>
+   <div class="pct-nums">
+    <div class="pn"><div class="num">70<i>%</i></div><div class="lb">维修现场带教</div><div class="ds">在真实作业场景中积累技术经验。</div></div>
+    <div class="pn"><div class="num">20<i>%</i></div><div class="lb">经验交流</div><div class="ds">通过导师指导和技术交流提升能力。</div></div>
+    <div class="pn"><div class="num">10<i>%</i></div><div class="lb">课程培训</div><div class="ds">通过专业课程夯实理论基础。</div></div>
+   </div>
+   <div class="pct-bar"><span class="s70"></span><span class="s20"></span><span class="s10"></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec soft">
+ <div class="wrap">
+  <div class="sec-head" data-reveal>
+   <span class="kick">系统建设目标</span>
+   <h2 class="h2">从分散管理，走向统一评价。</h2>
+  </div>
+  <div class="goal-grid" data-reveal>
+   <div class="gcard">
+    <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+    <div class="gc-t">能力数据集中归集</div>
+    <p class="gc-d">解决数据分散、人工统计成本高的问题。</p>
+   </div>
+   <div class="gcard">
+    <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h5M7 12h4"/></svg></span>
+    <div class="gc-t">评价业务全流程线上化</div>
+    <p class="gc-d">减少考核及认证过程中的人工组织成本。</p>
+   </div>
+   <div class="gcard">
+    <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-2.6L17 21l-1.5-7"/><path d="M9.7 9.2l1.6 1.6 3.1-3.3"/></svg></span>
+    <div class="gc-t">建立标准化评价体系</div>
+    <p class="gc-d">统一评价标准，实现评价依据可追溯。</p>
+   </div>
+   <div class="gcard">
+    <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2"/><circle cx="17" cy="9.2" r="2.7"/><path d="M16.4 14.4c2.7.4 4.6 2.5 4.6 5.6"/></svg></span>
+    <div class="gc-t">多维能力画像与人才分析</div>
+    <p class="gc-d">清晰掌握团队能力及个人成长方向。</p>
+   </div>
+  </div>
+  <div class="goal-sum" data-reveal>
+   <p class="gs-t">建立统一的SE能力评价数字化底座</p>
+  </div>
+ </div>
+</section>
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-head center" data-reveal>
+   <span class="kick">产品核心价值</span>
+   <h2 class="h2">三大核心价值</h2>
+  </div>
+  <div class="vcar-wrap" data-reveal>
+   <div class="vcar" id="vcar">
+    <article class="vcard vc1">
+     <div class="vcard-in">
+      <div>
+       <span class="vtag">管理业务效率提升</span>
+       <h3 class="vh3">让管理，更高效。</h3>
+       <p class="vlead">通过业务数据集中管理及评价流程线上化，减少人工统计、跨系统汇总及重复核验工作，为不同层级的管理人员提供高效的业务管理工具。</p>
+       <ul class="vlist">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>减少人工统计与报表制作</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>提升年度等级认证效率</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>支撑针对性培训及人才管理</li>
+       </ul>
+      </div>
+      <div class="vvis" aria-hidden="true">
+       <svg viewBox="0 0 400 300" fill="none">
+        <defs><marker id="marr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><linearGradient id="lgp2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+        <g stroke="#9CC3B2" fill="#FFFFFF">
+         <rect x="16" y="52" width="52" height="66" rx="9" transform="rotate(-8 42 85)"/>
+         <rect x="38" y="118" width="52" height="66" rx="9" transform="rotate(6 64 151)"/>
+         <rect x="18" y="188" width="52" height="66" rx="9" transform="rotate(-5 44 221)"/>
+        </g>
+        <g stroke="#C3DED1" stroke-width="4" stroke-linecap="round">
+         <path d="M30 76h24M30 90h16"/><path d="M52 142h24M52 156h16"/><path d="M32 212h24M32 226h16"/>
+        </g>
+        <path d="M116 74 L214 118 L214 182 L116 226 Z" fill="#D1FAE5" fill-opacity=".55" stroke="#34D399"/>
+        <g stroke="#059669" stroke-width="2" stroke-linecap="round" marker-end="url(#marr2)">
+         <path d="M82 96 C 100 96, 104 102, 118 108"/>
+         <path d="M96 152 C 108 152, 110 152, 118 152"/>
+         <path d="M82 210 C 100 210, 104 202, 118 196"/>
+        </g>
+        <rect x="242" y="80" width="136" height="140" rx="18" fill="#FFFFFF" stroke="#059669" stroke-opacity=".4"/>
+        <path d="M258 110h72M258 134h100M258 158h86" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-opacity=".85"/>
+        <path d="M258 182h64" stroke="#A7F3D0" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="352" cy="196" r="15" fill="#059669"/>
+        <path d="M345 196l5 5 9-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+       </svg>
+      </div>
+     </div>
+    </article>
+    <article class="vcard vc2">
+     <div class="vcard-in">
+      <div>
+       <span class="vtag">数据实时性与完整度提升</span>
+       <h3 class="vh3">让数据，更有价值。</h3>
+       <p class="vlead">统一归集资质、学习、考试、业绩及评价数据，建立统一的能力评价口径，使人员能力信息更加完整、透明、可追溯。</p>
+       <ul class="vlist">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>多源能力数据集中归集</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>统一评价标准及评分口径</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>支撑能力分析、人才培养及管理决策</li>
+       </ul>
+      </div>
+      <div class="vvis" aria-hidden="true">
+       <svg viewBox="0 0 400 300" fill="none">
+        <g fill="#10B981">
+         <circle cx="34" cy="52" r="7"/><circle cx="26" cy="102" r="7"/><circle cx="26" cy="152" r="7"/>
+         <circle cx="26" cy="202" r="7"/><circle cx="34" cy="252" r="7"/>
+        </g>
+        <g stroke="#059669" stroke-opacity=".45" stroke-width="1.8" stroke-dasharray="4 6" fill="none">
+         <path d="M46 56C120 60 150 130 186 142"/><path d="M38 104C110 112 150 136 184 146"/>
+         <path d="M38 150H184"/><path d="M38 198C110 190 150 166 184 156"/><path d="M46 246C120 242 150 172 186 160"/>
+        </g>
+        <circle cx="222" cy="150" r="52" stroke="#10B981" stroke-opacity=".3" stroke-dasharray="3 8"/>
+        <circle cx="222" cy="150" r="38" fill="url(#lgp2)"/>
+        <path d="M208 150l10 10 18-20" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#059669" stroke-width="2" stroke-linecap="round" marker-end="url(#marr2)">
+         <path d="M266 128C286 112 292 104 300 98"/><path d="M270 150h26"/><path d="M266 172C286 188 292 196 300 202"/>
+        </g>
+        <g fill="#FFFFFF" stroke="#059669" stroke-opacity=".45">
+         <rect x="304" y="76" width="80" height="42" rx="11"/><rect x="304" y="129" width="80" height="42" rx="11"/><rect x="304" y="182" width="80" height="42" rx="11"/>
+        </g>
+        <g stroke="#34D399" stroke-width="5" stroke-linecap="round">
+         <path d="M318 92h36M318 104h24"/><path d="M318 145h36M318 157h24"/><path d="M318 198h36M318 210h24"/>
+        </g>
+       </svg>
+      </div>
+     </div>
+    </article>
+    <article class="vcard vc3">
+     <div class="vcard-in">
+      <div>
+       <span class="vtag">SE软技能量化</span>
+       <h3 class="vh3">让能力，有据可依。</h3>
+       <p class="vlead">通过标准化的面谈与答辩评价，将沟通能力、逻辑思维及管理能力等主观能力转化为可记录、可量化、可追溯的评价数据。</p>
+       <ul class="vlist">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>统一评价维度</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>面谈评价过程留痕</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>持续跟踪个人能力表现</li>
+       </ul>
+      </div>
+      <div class="vvis" aria-hidden="true">
+       <svg viewBox="0 0 400 300" fill="none">
+        <rect x="30" y="52" width="128" height="70" rx="18" stroke="#6EE7B7" fill="#6EE7B7" fill-opacity=".13"/>
+        <path d="M56 122l-8 18 22-18" fill="#6EE7B7" fill-opacity=".35" stroke="#6EE7B7"/>
+        <path d="M52 78h72M52 94h48" stroke="#A7F3D0" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>
+        <rect x="96" y="146" width="128" height="70" rx="18" stroke="#6EE7B7" fill="#FFFFFF" fill-opacity=".07"/>
+        <path d="M124 216l-9 18 26-18" fill="#FFFFFF" fill-opacity=".16" stroke="#6EE7B7"/>
+        <g fill="#6EE7B7"><circle cx="120" cy="172" r="4"/><circle cx="136" cy="172" r="4"/><circle cx="152" cy="172" r="4"/></g>
+        <path d="M256 208A84 84 0 0 1 396 208" stroke="#6EE7B7" stroke-opacity=".2" stroke-width="12" stroke-linecap="round"/>
+        <path d="M262 208A66 66 0 0 1 326 142" stroke="#34D399" stroke-width="12" stroke-linecap="round"/>
+        <path d="M326 208L326 150" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="326" cy="208" r="9" fill="#34D399"/>
+        <g fill="#6EE7B7"><circle cx="262" cy="258" r="5"/><circle cx="284" cy="258" r="5"/><circle cx="306" cy="258" r="5" fill="#A7F3D0"/><circle cx="328" cy="258" r="5"/><circle cx="350" cy="258" r="5"/></g>
+       </svg>
+      </div>
+     </div>
+    </article>
+   </div>
+   <button class="car-btn l" id="vprev" aria-label="上一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+   <button class="car-btn r" id="vnext" aria-label="下一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="car-dots" id="vdots"><button class="cd on" aria-label="第1张"></button><button class="cd" aria-label="第2张"></button><button class="cd" aria-label="第3张"></button></div>
+ </div>
+</section>
+
+<section class="sec dark">
+ <div class="wrap">
+  <div class="sec-head center" data-reveal>
+   <span class="kick">产品业务全景</span>
+   <h2 class="h2">一套贯通能力成长与人才管理的评价体系。</h2>
+  </div>
+  <div class="pan-top" data-reveal>
+   <span class="pan-entry">统一业务入口<b>首页 · 消息中心</b><span class="sub">多角色应用</span></span>
+   <svg class="pan-down" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="pan-grid" data-reveal>
+   <div class="pnode">
+    <div class="pn-t">能力数据积累</div>
+    <ul class="pn-list"><li>资质证书</li><li>售后大学</li><li>个人业绩</li><li>KPI及实操数据</li></ul>
+   </div>
+   <div class="pnode">
+    <div class="pn-t">考核与能力评价</div>
+    <ul class="pn-list"><li>线上考试</li><li>面谈与答辩</li></ul>
+   </div>
+   <div class="pnode">
+    <div class="pn-t">综合评价与技术等级认证</div>
+    <ul class="pn-list"><li>能力测算</li><li>等级认定</li><li>认证审批</li></ul>
+   </div>
+   <div class="pnode">
+    <div class="pn-t">人才盘点与管理分析</div>
+    <ul class="pn-list"><li>个人能力画像</li><li>团队及各类数据看板</li><li>月度能力评价</li></ul>
+   </div>
+  </div>
+  <div class="pan-ret" data-reveal>
+   <svg viewBox="0 0 1160 74" fill="none" preserveAspectRatio="none">
+    <defs><marker id="panarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker></defs>
+    <path d="M1092 6 C 1092 60, 68 60, 68 18" stroke="#34D399" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 8" marker-end="url(#panarr)"/>
+   </svg>
+   <span class="lb">评价结果反哺学习培训与人才培养</span>
+  </div>
+  <div class="pan-base" data-reveal>
+   <span class="pb-t">基础管理能力</span>
+   <span class="pb-sep"></span>
+   <span class="pb-i">台账管理</span><span class="pb-sep"></span>
+   <span class="pb-i">组织与人员</span><span class="pb-sep"></span>
+   <span class="pb-i">权限与配置</span><span class="pb-sep"></span>
+   <span class="pb-i">系统运营</span>
+  </div>
+  <div class="pan-cta" data-reveal>
+   <a class="btn light" href="#/features">查看完整功能<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+ </div>
+</section>
+</main><main id="view-feat" class="view">
+<section class="fhead">
+ <div class="wrap">
+  <h1 class="h1">探索产品功能</h1>
+ </div>
+</section>
+<div class="mods-sentinel" id="modSentinel"></div>
+<div class="mods-wrap" id="modsWrap">
+ <div class="wrap">
+  <div class="mods" id="mods">
+   <button class="mod on" data-mod="tech">
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3z"/><circle cx="12" cy="12" r="3"/><path d="M12 12l4.2-5.4"/></svg></span>
+    <span class="mt">个人能力管理</span>
+   </button>
+   <button class="mod" data-mod="exam">
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h3"/><path d="M9.5 16.5l1.8 1.8 3.4-3.6"/></svg></span>
+    <span class="mt">线上考试</span>
+   </button>
+   <button class="mod" data-mod="iv">
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9l-4 3.5V7z"/><path d="M19 10.5h.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H19v2.5L16 16.5"/></svg></span>
+    <span class="mt">面谈与答辩</span>
+   </button>
+   <button class="mod" data-mod="cert">
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9.5 13.2L8 21l4-2.4L16 21l-1.5-7.8"/></svg></span>
+    <span class="mt">技术等级认证</span>
+   </button>
+   <button class="mod" data-mod="dash">
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-8M12 20V5M19 20v-5"/><path d="M3.5 20h17"/></svg></span>
+    <span class="mt">数据看板</span>
+   </button>
+   <button class="mod" data-mod="base">
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+    <span class="mt">基础管理能力</span>
+   </button>
+  </div>
+ </div>
+</div>
+
+<div class="wrap panels">
+
+<!-- 个人能力管理 -->
+<section class="panel on" id="mod-tech">
+ <div class="fblock" data-reveal>
+  <div class="ftxt2">
+   <h3 class="fh3">我的技术力</h3>
+   <p class="fdesc">多维度展示个人综合能力、技术等级及能力表现。</p>
+  </div>
+  <div class="mslot" data-media="tech" data-motif="radar"></div>
+ </div>
+
+ <div class="fblock tight" data-reveal>
+  <div class="ftxt2">
+   <h3 class="fh3">我的证书</h3>
+   <p class="fdesc">集中管理个人资质证书及有效期。</p>
+  </div>
+  <div class="mslot" data-media="cert" data-motif="cert"></div>
+ </div>
+
+ <div class="fblock tight" data-reveal>
+  <div class="ftxt2">
+   <h3 class="fh3">我的业绩</h3>
+   <p class="fdesc">展示个人业务实绩、工单统计及KPI表现。</p>
+  </div>
+  <div class="mslot" data-media="perf" data-motif="perf"></div>
+ </div>
+</section>
+
+<!-- 线上考试 -->
+<section class="panel" id="mod-exam">
+ <div class="fblock" style="padding-top:16px" data-reveal>
+  <div class="ecards" id="examTabs">
+   <button class="ecard on" data-ex="0">题库管理</button>
+   <button class="ecard" data-ex="1">考试计划</button>
+   <button class="ecard" data-ex="2">在线考试</button>
+   <button class="ecard" data-ex="3">成绩与阅卷</button>
+  </div>
+  <div id="examPanes">
+   <div class="swp on">
+    <p class="fdesc">支持多题型维护、Excel及Word试题导入、AI阅卷采分点配置。</p>
+    <div class="mslot" data-media="exam-bank" data-motif="bank"></div>
+   </div>
+   <div class="swp">
+    <p class="fdesc">支持考试计划创建、试题选择、人员范围及考试发布。</p>
+    <div class="mslot" data-media="exam-plan" data-motif="plan"></div>
+   </div>
+   <div class="swp">
+    <div class="duo2">
+     <div class="dcol">
+      <div class="mslot" data-media="exam-pc" data-motif="examui"></div>
+      <div class="dcap"><h4>PC端考试</h4><p>参加正式考试、在线答题、查看考试结果及自主练习。</p></div>
+     </div>
+     <div class="dcol">
+      <div class="phone"><div class="scr"><div class="mslot" data-media="exam-h5" data-motif="examh5"></div></div></div>
+      <div class="dcap"><h4>移动端考试</h4><p>社外考生通过H5考试入口便捷参加考试。</p></div>
+     </div>
+    </div>
+   </div>
+   <div class="swp">
+    <p class="fdesc">支持成绩管理、自动判分、AI辅助阅卷及人工复核。</p>
+    <div class="mslot" data-media="exam-score" data-motif="score"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<!-- 面谈与答辩：横向大卡片 -->
+<section class="panel" id="mod-iv">
+ <div class="icar-wrap" data-reveal>
+  <div class="icar" id="icar">
+   <article class="icard">
+    <div class="icard-in">
+     <div>
+      <div class="ivt">管理端</div>
+      <h3 class="fh3">AI答辩面谈</h3>
+      <p class="fdesc">统一组织考核任务、安排人员并开展在线评价。</p>
+     </div>
+     <div class="mslot" data-media="iv-ai" data-motif="dialog"></div>
+    </div>
+   </article>
+   <article class="icard">
+    <div class="icard-in">
+     <div>
+      <div class="ivt">工程师端</div>
+      <h3 class="fh3">我的面谈/答辩</h3>
+      <p class="fdesc">查看个人考核任务、参与面谈答辩及查询评价结果。</p>
+     </div>
+     <div class="mslot" data-media="iv-my" data-motif="mytask"></div>
+    </div>
+   </article>
+  </div>
+  <button class="car-btn l" id="iprev" aria-label="上一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="car-btn r" id="inext" aria-label="下一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+ </div>
+ <div class="car-dots" id="idots"><button class="cd on" aria-label="管理端"></button><button class="cd" aria-label="工程师端"></button></div>
+</section>
+
+<!-- 技术等级认证 -->
+<section class="panel" id="mod-cert">
+ <div class="m4dark" data-reveal>
+  <div class="conv">
+   <div class="conv-srcs">
+    <span class="csc"><i></i>资质证书</span>
+    <span class="csc"><i></i>售后大学</span>
+    <span class="csc"><i></i>考试与实操</span>
+    <span class="csc"><i></i>个人业绩</span>
+    <span class="csc"><i></i>KPI表现</span>
+    <span class="csc"><i></i>面谈与答辩</span>
+   </div>
+   <div class="conv-mid" aria-hidden="true">
+    <svg viewBox="0 0 170 170" fill="none" preserveAspectRatio="xMidYMid meet">
+     <defs><marker id="carr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker></defs>
+     <g stroke="#34D399" stroke-opacity=".8" stroke-width="1.8" fill="none">
+      <path d="M0 15C90 15 115 84 162 84" marker-end="url(#carr)"/>
+      <path d="M0 42C90 42 115 84 162 84" marker-end="url(#carr)"/>
+      <path d="M0 68C90 68 115 85 162 85" marker-end="url(#carr)"/>
+      <path d="M0 95C90 95 115 86 162 86" marker-end="url(#carr)"/>
+      <path d="M0 122C90 122 115 87 162 87" marker-end="url(#carr)"/>
+      <path d="M0 150C90 150 115 88 162 88" marker-end="url(#carr)"/>
+     </g>
+    </svg>
+   </div>
+   <div class="conv-node">
+    <div class="cn-t1">能力评价与等级测算</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="fblock" data-reveal>
+  <div class="ftxt2">
+   <h3 class="fh3">技术等级认证</h3>
+   <p class="fdesc">支持认证任务管理、能力数据测算及技术等级结果查询。</p>
+  </div>
+  <div class="mslot" data-media="cert-level" data-motif="rank"></div>
+ </div>
+
+ <div class="fblock tight" data-reveal>
+  <div class="ftxt2">
+   <h3 class="fh3">审批列表</h3>
+   <p class="fdesc">支持认证依据核验、必要条件查看及在线审批。</p>
+  </div>
+  <div class="mslot" data-media="cert-approve" data-motif="approve"></div>
+ </div>
+</section>
+<!-- 数据看板 -->
+<section class="panel" id="mod-dash">
+ <div class="dashv" data-reveal>
+  <div class="dnav" id="dashTabs">
+   <button class="dn on" data-dash="0"><span class="dnt">综合看板</span><span class="dnd">掌握整体人才能力结构与技术等级分布。</span></button>
+   <button class="dn" data-dash="1"><span class="dnt">团队看板</span><span class="dnd">分析团队能力表现及人员排名，识别团队优势与短板。</span></button>
+   <button class="dn" data-dash="2"><span class="dnt">协力店看板</span><span class="dnd">掌握协力店业务表现、相关人员及能力评价数据。</span></button>
+   <button class="dn" data-dash="3"><span class="dnt">月度评分看板</span><span class="dnd">持续跟踪月度综合评分及各项业务指标表现。</span></button>
+  </div>
+  <div class="dstage">
+   <div class="db on">
+    <div class="mslot" data-media="dash-all" data-motif="map"></div>
+   </div>
+   <div class="db">
+    <div class="mslot" data-media="dash-team" data-motif="team"></div>
+   </div>
+   <div class="db">
+    <div class="mslot" data-media="dash-partner" data-motif="store"></div>
+   </div>
+   <div class="db">
+    <div class="mslot" data-media="dash-month" data-motif="month"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 基础管理能力 -->
+<section class="panel" id="mod-base">
+ <div class="base" data-reveal>
+  <div class="btabs" id="baseTabs">
+   <button class="btab on" data-base="0">公共能力</button>
+   <button class="btab" data-base="1">台账管理</button>
+   <button class="btab" data-base="2">组织与人员</button>
+   <button class="btab" data-base="3">权限与配置</button>
+   <button class="btab" data-base="4">系统运营</button>
+  </div>
+  <div class="bpanels" id="basePanels">
+   <div class="bp on">
+    <div class="gal" data-gal="g-public"></div>
+   </div>
+   <div class="bp">
+    <div class="gal" data-gal="g-ledger"></div>
+   </div>
+   <div class="bp">
+    <div class="gal" data-gal="g-org"></div>
+   </div>
+   <div class="bp">
+    <div class="gal" data-gal="g-auth"></div>
+   </div>
+   <div class="bp">
+    <div class="gal" data-gal="g-ops"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</div>
+</main>
+<script>
+/* =====================================================================
+   SE能力评价系统宣传画册 V4.0
+   ---------------------------------------------------------------------
+   展示素材配置（后续接入正式截图 / 录屏时使用）：
+   在下方 MEDIA 中按 key 配置即可自动替换对应展示区域的占位视觉，
+   无需调整页面结构：
+     MEDIA['tech'] = {type:'image', src:'./shots/tech.png'}            // 截图（object-fit:contain 完整展示）
+     MEDIA['tech'] = {type:'video', src:'./videos/tech.mp4'}           // 视频（自动渲染播放控件）
+     MEDIA['dash-all'] = [{type:'image',src:'a.png'},{type:'image',src:'b.png'}] // 多张素材自动轮播（圆点切换）
+   可用 key 见各展示区域 data-media 属性（tech / cert / perf / exam-bank /
+   exam-plan / exam-score / exam-pc / exam-h5 / iv-ai / iv-my / cert-level /
+   cert-approve / dash-all / dash-team / dash-partner / dash-month /
+   base-public / base-ledger / base-org / base-auth / base-ops）。
+   第一批已接入：tech/cert=功能演示视频，perf=两张标注截图（多图画廊）。其余保持为空，展示区域呈现原创概念视觉。
+   ===================================================================== */
+var MEDIA = {
+ tech:{type:'video',src:'我的技术力_功能演示.mp4'},
+ cert:{type:'video',src:'我的证书_功能演示.mp4'},
+ perf:[
+  {type:'image',src:'我的业绩_业绩数据.png'},
+  {type:'image',src:'我的业绩_KPI数据.png'}
+ ]
+};
+
+var MOTIFS = {
+radar:'<svg viewBox="96 26 208 188" fill="none"><g stroke="#059669"><polygon points="200,46 278,92 278,148 200,194 122,148 122,92" stroke-opacity=".32"/><polygon points="200,70 256,103 256,137 200,170 144,137 144,103" stroke-opacity=".18"/></g><polygon points="256,120 230,150 200,138 170,120 186,96 236,92" fill="#10B981" fill-opacity=".22" stroke="#059669" stroke-opacity=".6" stroke-width="1.5"/><g fill="#fff" stroke="#059669" stroke-width="1.6"><circle cx="256" cy="120" r="4"/><circle cx="230" cy="150" r="4"/><circle cx="200" cy="138" r="4"/><circle cx="170" cy="120" r="4"/><circle cx="186" cy="96" r="4"/><circle cx="236" cy="92" r="4"/></g><circle cx="200" cy="120" r="5.5" fill="#059669"/></svg>',
+cert:'<svg viewBox="0 0 400 240" fill="none"><rect x="98" y="52" width="180" height="122" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M118 82h96M118 104h130M118 124h72" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-opacity=".85"/><circle cx="243" cy="138" r="27" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/><circle cx="243" cy="138" r="13" fill="#059669"/><path d="M231 162l-9 30 14-8 8 12 7-30" fill="#A7F3D0" stroke="#059669" stroke-opacity=".5"/><path d="M312 70h44M312 90h32" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/></svg>',
+perf:'<svg viewBox="0 0 400 240" fill="none"><rect x="112" y="130" width="34" height="66" rx="8" fill="#A7F3D0"/><rect x="162" y="106" width="34" height="90" rx="8" fill="#6EE7B7"/><rect x="212" y="80" width="34" height="116" rx="8" fill="#059669"/><path d="M122 96L182 72 232 52" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff" stroke="#059669" stroke-width="2"><circle cx="122" cy="96" r="5"/><circle cx="182" cy="72" r="5"/><circle cx="232" cy="52" r="5"/></g><path d="M92 204h200" stroke="#C3DED1" stroke-width="2" stroke-linecap="round"/></svg>',
+bank:'<svg viewBox="0 0 400 240" fill="none"><g fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"><rect x="86" y="66" width="96" height="118" rx="10" transform="rotate(-7 134 125)"/><rect x="128" y="56" width="96" height="118" rx="10"/><rect x="170" y="66" width="96" height="118" rx="10" transform="rotate(6 218 125)"/></g><path d="M148 84h56M148 104h72M148 124h44" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/><rect x="268" y="64" width="62" height="32" rx="16" fill="#059669"/><text x="299" y="86" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="inherit">AI</text><path d="M330 116l7 14 15 2-11 11 3 15-14-7-13 7 3-15-11-11 15-2z" fill="#34D399" fill-opacity=".8"/></svg>',
+plan:'<svg viewBox="0 0 400 240" fill="none"><rect x="104" y="52" width="192" height="138" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M104 66a14 14 0 0 1 14-14h164a14 14 0 0 1 14 14v18H104z" fill="#D1FAE5"/><circle cx="126" cy="68" r="4" fill="#059669"/><circle cx="142" cy="68" r="4" fill="#059669" fill-opacity=".4"/><g fill="#A7F3D0"><rect x="122" y="104" width="38" height="22" rx="6"/><rect x="172" y="104" width="38" height="22" rx="6"/><rect x="222" y="104" width="38" height="22" rx="6"/><rect x="122" y="138" width="38" height="22" rx="6"/><rect x="172" y="138" width="38" height="22" rx="6"/></g><rect x="222" y="138" width="38" height="22" rx="6" fill="#059669"/><path d="M234 149l5 5 9-10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 176l24 12" stroke="#059669" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>',
+examui:'<svg viewBox="0 0 400 240" fill="none"><rect x="52" y="36" width="296" height="52" rx="10" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M72 58h180M72 74h120" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/><g><rect x="52" y="104" width="296" height="34" rx="9" fill="#D1FAE5" stroke="#059669" stroke-opacity=".45"/><circle cx="72" cy="121" r="7" fill="#059669"/><path d="M92 121h150" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-opacity=".55"/></g><g fill="#fff" stroke="#9CC3B2"><rect x="52" y="148" width="296" height="34" rx="9"/><rect x="52" y="192" width="296" height="34" rx="9"/></g><g fill="#9CC3B2"><circle cx="72" cy="165" r="7"/><circle cx="72" cy="209" r="7"/></g><path d="M92 165h130M92 209h96" stroke="#A7D9C2" stroke-width="4" stroke-linecap="round"/></svg>',
+examh5:'<svg viewBox="0 0 240 420" fill="none"><rect x="26" y="60" width="188" height="30" rx="15" fill="#D1FAE5"/><path d="M44 75h96" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity=".7"/><rect x="26" y="106" width="188" height="64" rx="12" fill="#fff" stroke="#059669" stroke-opacity=".35"/><path d="M44 128h130M44 148h92" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/><g fill="#fff" stroke="#9CC3B2"><rect x="26" y="184" width="188" height="42" rx="12"/><rect x="26" y="236" width="188" height="42" rx="12"/><rect x="26" y="288" width="188" height="42" rx="12"/></g><rect x="26" y="184" width="188" height="42" rx="12" fill="#D1FAE5" stroke="#059669" stroke-opacity=".45"/><circle cx="48" cy="205" r="8" fill="#059669"/><g fill="#9CC3B2"><circle cx="48" cy="257" r="8"/><circle cx="48" cy="309" r="8"/></g><path d="M66 205h110" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-opacity=".5"/><rect x="58" y="356" width="124" height="38" rx="19" fill="#059669"/></svg>',
+score:'<svg viewBox="0 0 400 240" fill="none"><rect x="104" y="46" width="192" height="148" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M104 62a14 14 0 0 1 14-14h164a14 14 0 0 1 14 14v16H104z" fill="#D1FAE5"/><g><circle cx="130" cy="100" r="9" fill="#059669"/><path d="M126 100l3 3 6-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M152 100h104" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/><circle cx="130" cy="132" r="9" fill="#34D399" fill-opacity=".6"/><path d="M152 132h84" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="164" r="9" fill="#A7F3D0"/><path d="M152 164h112" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/></g><circle cx="316" cy="170" r="24" fill="#D1FAE5" stroke="#059669" stroke-opacity=".5"/><path d="M305 170l8 8 14-16" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+</script>
+<script>
+MOTIFS.dialog='<svg viewBox="0 0 400 240" fill="none"><rect x="46" y="44" width="152" height="70" rx="17" fill="#fff" stroke="#059669" stroke-opacity=".45" stroke-width="1.6"/><path d="M70 114l-8 20 24-20" fill="#fff" stroke="#059669" stroke-opacity=".45"/><path d="M66 68h96M66 88h64" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/><rect x="130" y="136" width="152" height="70" rx="17" fill="#D1FAE5" fill-opacity=".55" stroke="#059669" stroke-opacity=".35"/><path d="M124 206l-9 18 26-18" fill="#D1FAE5" fill-opacity=".7"/><g fill="#059669" fill-opacity=".7"><circle cx="152" cy="164" r="5"/><circle cx="172" cy="164" r="5"/><circle cx="192" cy="164" r="5"/><circle cx="212" cy="164" r="5"/><circle cx="232" cy="164" r="5"/></g><path d="M152 186h96" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-opacity=".4"/></svg>';
+MOTIFS.mytask='<svg viewBox="0 0 400 240" fill="none"><rect x="76" y="42" width="248" height="158" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M76 84h248M76 126h248M76 168h248" stroke="#DFF0E7" stroke-width="1.6"/><g><circle cx="102" cy="64" r="6" fill="#059669"/><path d="M120 64h110" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-opacity=".75"/><circle cx="102" cy="106" r="6" fill="#34D399" fill-opacity=".7"/><path d="M120 106h88" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/><circle cx="102" cy="148" r="6" fill="#A7F3D0"/><path d="M120 148h120" stroke="#A7D9C2" stroke-width="5" stroke-linecap="round"/><circle cx="102" cy="190" r="6" fill="#C3DED1"/><path d="M120 190h70" stroke="#C3DED1" stroke-width="5" stroke-linecap="round"/></g><circle cx="300" cy="106" r="15" fill="#D1FAE5" stroke="#059669" stroke-opacity=".5"/><path d="M293 106l5 5 9-10" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+MOTIFS.rank='<svg viewBox="0 0 400 240" fill="none"><rect x="76" y="150" width="70" height="54" rx="10" fill="#A7F3D0"/><rect x="162" y="124" width="70" height="80" rx="10" fill="#6EE7B7"/><rect x="248" y="98" width="70" height="106" rx="10" fill="#059669"/><g fill="#fff" fill-opacity=".9"><circle cx="111" cy="177" r="9"/><circle cx="197" cy="164" r="11"/><circle cx="283" cy="151" r="13"/></g><path d="M283 146l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z" fill="#059669"/><path d="M76 60C130 44 220 40 316 62" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/><g fill="#fff" stroke="#059669" stroke-width="1.8"><circle cx="76" cy="60" r="6"/><circle cx="196" cy="46" r="6"/><circle cx="316" cy="62" r="6"/></g></svg>';
+MOTIFS.approve='<svg viewBox="0 0 400 240" fill="none"><rect x="88" y="46" width="150" height="150" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M108 78h84M108 100h110M108 122h64" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-opacity=".8"/><circle cx="206" cy="168" r="26" fill="none" stroke="#059669" stroke-opacity=".5" stroke-dasharray="5 6"/><path d="M262 96l34 12v26c0 24-14 44-34 52-20-8-34-28-34-52v-26z" fill="#059669" fill-opacity=".14" stroke="#059669" stroke-width="2"/><path d="M246 132l12 12 20-22" stroke="#059669" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M296 190l22 10" stroke="#059669" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>';
+MOTIFS.map='<svg viewBox="0 0 400 240" fill="none"><ellipse cx="200" cy="126" rx="158" ry="86" fill="#D1FAE5" fill-opacity=".35"/><g fill="#10B981"><circle cx="130" cy="92" r="12" fill-opacity=".85"/><circle cx="200" cy="70" r="9" fill-opacity=".7"/><circle cx="268" cy="96" r="14"/><circle cx="172" cy="150" r="10" fill-opacity=".75"/><circle cx="252" cy="162" r="8" fill-opacity=".6"/><circle cx="312" cy="140" r="7" fill-opacity=".5"/></g><g fill="#fff" stroke="#059669" stroke-width="1.6"><circle cx="130" cy="92" r="4"/><circle cx="268" cy="96" r="4.5"/><circle cx="172" cy="150" r="4"/></g><path d="M130 92L200 70M200 70L268 96M172 150L252 162M130 92L172 150M268 96L312 140" stroke="#059669" stroke-opacity=".3" stroke-dasharray="3 6"/><g><rect x="60" y="196" width="86" height="24" rx="12" fill="#fff" stroke="#C3DED1"/><circle cx="76" cy="208" r="5" fill="#059669"/><rect x="254" y="196" width="86" height="24" rx="12" fill="#fff" stroke="#C3DED1"/><circle cx="270" cy="208" r="5" fill="#6EE7B7"/></g></svg>';
+MOTIFS.team='<svg viewBox="0 0 400 240" fill="none"><g><rect x="60" y="52" width="240" height="24" rx="12" fill="#059669"/><rect x="60" y="92" width="200" height="24" rx="12" fill="#34D399" fill-opacity=".75"/><rect x="60" y="132" width="164" height="24" rx="12" fill="#6EE7B7" fill-opacity=".8"/><rect x="60" y="172" width="120" height="24" rx="12" fill="#A7F3D0"/></g><g fill="#fff" fill-opacity=".95"><circle cx="76" cy="64" r="7"/><circle cx="76" cy="104" r="7"/><circle cx="76" cy="144" r="7"/><circle cx="76" cy="184" r="7"/></g><path d="M316 64h24M296 104h44M272 144h32M244 184h20" stroke="#C3DED1" stroke-width="4" stroke-linecap="round"/></svg>';
+MOTIFS.store='<svg viewBox="0 0 400 240" fill="none"><path d="M40 190h320" stroke="#C3DED1" stroke-width="2" stroke-linecap="round"/><g fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"><rect x="56" y="76" width="84" height="104" rx="12"/><rect x="158" y="60" width="84" height="120" rx="12"/><rect x="260" y="88" width="84" height="92" rx="12"/></g><rect x="158" y="60" width="84" height="120" rx="12" fill="#D1FAE5" fill-opacity=".5"/><g fill="#059669"><circle cx="98" cy="100" r="7"/><circle cx="200" cy="84" r="7"/><circle cx="302" cy="112" r="7"/></g><g fill="#34D399"><circle cx="84" cy="130" r="4"/><circle cx="98" cy="130" r="4"/><circle cx="112" cy="130" r="4"/><circle cx="126" cy="130" r="4"/><circle cx="140" cy="130" r="4"/></g><g fill="#34D399" fill-opacity=".7"><circle cx="186" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="214" cy="114" r="4"/><circle cx="228" cy="114" r="4"/></g><path d="M186 140h40M288 140h28" stroke="#A7D9C2" stroke-width="4" stroke-linecap="round"/><path d="M98 180v10M200 180v10M302 180v10" stroke="#9CC3B2" stroke-width="2"/></svg>';
+MOTIFS.month='<svg viewBox="0 0 400 240" fill="none"><path d="M56 196V60" stroke="#DFF0E7" stroke-width="2"/><path d="M56 196h296" stroke="#DFF0E7" stroke-width="2"/><path d="M56 150C96 150 116 96 156 96s60 44 96 40 60-52 104-58" stroke="#059669" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M56 150C96 150 116 96 156 96s60 44 96 40 60-52 104-58V196H56z" fill="#D1FAE5" fill-opacity=".4"/><g fill="#fff" stroke="#059669" stroke-width="2"><circle cx="156" cy="96" r="5"/><circle cx="252" cy="136" r="5"/><circle cx="356" cy="78" r="5"/></g><g stroke="#C3DED1" stroke-width="2" stroke-linecap="round"><path d="M96 196v8M136 196v8M176 196v8M216 196v8M256 196v8M296 196v8M336 196v8"/></g></svg>';
+</script>
+<script>
+MOTIFS.portal='<svg viewBox="0 0 400 240" fill="none"><g fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"><rect x="92" y="46" width="100" height="70" rx="14"/><rect x="208" y="46" width="100" height="70" rx="14"/><rect x="92" y="128" width="100" height="70" rx="14"/><rect x="208" y="128" width="100" height="70" rx="14"/></g><rect x="208" y="46" width="100" height="70" rx="14" fill="#D1FAE5" fill-opacity=".55"/><g stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M130 96l12-10 12 10M126 96v10h32v-10"/><circle cx="258" cy="76" r="8"/><path d="M244 100c2-8 8-12 14-12s12 4 14 12"/><path d="M114 158h56M114 172h36"/><circle cx="258" cy="156" r="8"/><path d="M246 182a12 12 0 0 1 24 0"/></g></svg>';
+MOTIFS.ledger='<svg viewBox="0 0 400 240" fill="none"><defs><marker id="carr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs><rect x="110" y="48" width="220" height="148" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M110 62a14 14 0 0 1 14-14h192a14 14 0 0 1 14 14v20H110z" fill="#D1FAE5"/><path d="M110 110h220M110 146h220M110 182h220" stroke="#DFF0E7" stroke-width="1.6"/><g fill="#059669" fill-opacity=".75"><circle cx="128" cy="96" r="5"/><circle cx="128" cy="128" r="5"/><circle cx="128" cy="164" r="5"/></g><path d="M148 96h150M148 128h120M148 164h136" stroke="#A7D9C2" stroke-width="4" stroke-linecap="round"/><path d="M64 120h34" stroke="#059669" stroke-width="2.5" stroke-linecap="round" marker-end="url(#carr2)"/><path d="M56 96v48" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".5"/></svg>';
+MOTIFS.org='<svg viewBox="0 0 400 240" fill="none"><circle cx="200" cy="58" r="16" fill="#059669"/><circle cx="200" cy="58" r="24" stroke="#059669" stroke-opacity=".3"/><path d="M200 82v22M200 104H96v18M200 104h104v18M200 104v18" stroke="#059669" stroke-opacity=".45" stroke-width="1.8"/><g fill="#10B981" fill-opacity=".85"><circle cx="96" cy="132" r="11"/><circle cx="200" cy="132" r="11"/><circle cx="304" cy="132" r="11"/></g><path d="M96 143v14M200 143v14M304 143v14" stroke="#059669" stroke-opacity=".35" stroke-width="1.6"/><g fill="#fff" stroke="#059669" stroke-opacity=".4"><rect x="72" y="160" width="48" height="22" rx="7"/><rect x="176" y="160" width="48" height="22" rx="7"/><rect x="280" y="160" width="48" height="22" rx="7"/><rect x="72" y="192" width="48" height="22" rx="7" stroke-opacity=".25"/><rect x="176" y="192" width="48" height="22" rx="7" stroke-opacity=".25"/><rect x="280" y="192" width="48" height="22" rx="7" stroke-opacity=".25"/></g></svg>';
+MOTIFS.auth='<svg viewBox="0 0 400 240" fill="none"><path d="M200 38l72 24v48c0 44-30 78-72 94-42-16-72-50-72-94V62z" fill="#059669" fill-opacity=".1" stroke="#059669" stroke-width="2.2"/><path d="M166 108h68M166 136h68M166 164h46" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-opacity=".85"/><g fill="#fff" stroke="#059669" stroke-width="2"><circle cx="216" cy="108" r="8"/><circle cx="188" cy="136" r="8"/><circle cx="200" cy="164" r="8"/></g><path d="M292 84l26 8M292 108l34 10" stroke="#A7D9C2" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="126" cy="120" r="14" fill="#D1FAE5"/><path d="M119 120l5 5 9-10" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+MOTIFS.ops='<svg viewBox="0 0 400 240" fill="none"><rect x="96" y="46" width="208" height="150" rx="14" fill="#fff" stroke="#059669" stroke-opacity=".4" stroke-width="1.6"/><path d="M96 62a14 14 0 0 1 14-14h180a14 14 0 0 1 14 14v14H96z" fill="#D1FAE5"/><g><circle cx="118" cy="98" r="5" fill="#059669"/><path d="M136 98h118" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-opacity=".7"/><circle cx="118" cy="126" r="5" fill="#34D399" fill-opacity=".6"/><path d="M136 126h96" stroke="#A7D9C2" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="154" r="5" fill="#6EE7B7"/><path d="M136 154h132" stroke="#A7D9C2" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="182" r="5" fill="#C3DED1"/><path d="M136 182h72" stroke="#C3DED1" stroke-width="4" stroke-linecap="round"/></g><g fill="none" stroke="#059669" stroke-width="2"><circle cx="318" cy="182" r="16" fill="#D1FAE5"/><path d="M318 174v8l6 4" stroke-linecap="round"/></g></svg>';
+</script>
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var navEl=$('#nav');
+var isStatic=/[?&]static=1/.test(location.search);
+if(isStatic) document.documentElement.classList.add('static');
+if(/[?&]shrink=1/.test(location.search)) document.documentElement.classList.add('shrink');
+
+/* ---------- 概念占位（真实素材接入后自动替换） ---------- */
+function renderMotif(el){
+ el.innerHTML='<div class="motif">'+(MOTIFS[el.dataset.motif]||'')+'</div>';
+}
+function decorateSlots(){
+ $$('.mslot[data-motif]').forEach(function(el){
+  if(el.dataset.done) return;
+  el.dataset.done='1';
+  renderMotif(el);
+ });
+}
+function pauseAllMedia(){ $$('video').forEach(function(v){ if(!v.paused) v.pause(); }); }
+/* ---------- 播放互斥：任一视频开始播放即暂停其余 ---------- */
+document.addEventListener('play',function(e){
+ var t=e.target;
+ if(t&&t.tagName==='VIDEO'){
+  $$('video').forEach(function(v){ if(v!==t&&!v.paused) v.pause(); });
+ }
+},true);
+
+/* ---------- 展示素材接入（截图 / 视频，contain 完整展示，点击图片放大） ---------- */
+function mediaInner(it){
+ return it.type==='video'
+  ?'<video src="'+it.src+'"'+(it.poster?' poster="'+it.poster+'"':'')+' controls playsinline preload="metadata"></video>'
+  :'<img src="'+it.src+'" alt="">';
+}
+function fillMedia(ms,items,motif){
+ if(!items.length){ ms.innerHTML=motif?'<div class="motif">'+motif+'</div>':''; return; }
+ ms.classList.add('filled');
+ if(items.length===1){ ms.innerHTML=mediaInner(items[0]); return; }
+ var h='<div class="mediaset">';
+ items.forEach(function(it,i){h+='<div class="mitem'+(i?'':' on')+'">'+mediaInner(it)+'</div>';});
+ h+='</div>'
+  +'<button class="marr ml" aria-label="上一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>'
+  +'<button class="marr mr" aria-label="下一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'
+  +'<div class="mdots">';
+ items.forEach(function(_,i){h+='<button class="md'+(i?'':' on')+'" data-i="'+i+'" aria-label="素材'+(i+1)+'"></button>';});
+ h+='</div>';
+ ms.innerHTML=h;
+ var mi=0;
+ function mshow(k){
+  mi=(k+items.length)%items.length;
+  $$('.mitem',ms).forEach(function(d,i){d.classList.toggle('on',i===mi)});
+  $$('.md',ms).forEach(function(d,i){d.classList.toggle('on',i===mi)});
+  pauseAllMedia();
+ }
+ $$('.md',ms).forEach(function(b){b.addEventListener('click',function(){mshow(+b.dataset.i)})});
+ var mml=$('.marr.ml',ms), mmr=$('.marr.mr',ms);
+ if(mml) mml.addEventListener('click',function(){mshow(mi-1)});
+ if(mmr) mmr.addEventListener('click',function(){mshow(mi+1)});
+}
+function applyMedia(){
+ $$('.mslot[data-media]').forEach(function(el){
+  var key=el.dataset.media, cfg=MEDIA[key];
+  if(!cfg) return;
+  var items=(Array.isArray(cfg)?cfg:[cfg]).filter(function(x){return x&&x.src});
+  if(!items.length) return;
+  fillMedia(el,items,'');
+ });
+}
+
+/* ---------- 图片点击放大 ---------- */
+var lb=null;
+function ensureLB(){
+ if(lb) return;
+ lb=document.createElement('div'); lb.className='lightbox';
+ lb.innerHTML='<button class="lb-x" aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lbin"></div>';
+ lb.addEventListener('click',function(){ closeLB(); });
+ document.body.appendChild(lb);
+}
+function closeLB(){
+ if(!lb||!lb.classList.contains('on')) return;
+ lb.classList.remove('on');
+ var v=lb.querySelector('video'); if(v&&!v.paused) v.pause();
+ setTimeout(function(){ if(lb) lb.querySelector('.lbin').innerHTML=''; },250);
+}
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape') closeLB();
+});
+document.addEventListener('click',function(e){
+ var img=e.target.closest ? e.target.closest('.mslot img,.mitem img,.lbin img') : null;
+ if(img && !lb){ ensureLB(); }
+ if(img){ lb.querySelector('.lbin').innerHTML='<img src="'+img.getAttribute('src')+'" alt="">'; lb.classList.add('on'); }
+});
+
+/* ---------- 媒体画廊（基础管理能力） ---------- */
+var GALLERIES={
+'g-public':[
+ {m:'portal',k:'base-public',n:'首页',d:'根据不同角色提供对应的业务入口及工作内容。'},
+ {m:'mytask',k:'base-public-msg',n:'消息中心',d:'集中展示系统消息、业务待办及公告通知。'}],
+'g-ledger':[
+ {m:'ledger',k:'base-ledger',n:'售后大学台账',d:'集中维护课程学习及等级完成情况。'},
+ {m:'perf',k:'base-ledger-perf',n:'业绩台账',d:'统一归集工单及业务实绩数据。'},
+ {m:'team',k:'base-ledger-kpi',n:'KPI台账',d:'集中维护业务考核指标数据。'},
+ {m:'bank',k:'base-ledger-prac',n:'实操台账',d:'沉淀专业技能及实操考核记录。'},
+ {m:'month',k:'base-ledger-month',n:'月度评分辅助台账',d:'补充月度能力评价所需业务数据。'}],
+'g-org':[
+ {m:'org',k:'base-org',n:'组织架构',d:'建立统一的多层级组织管理体系。'},
+ {m:'portal',k:'base-org-office',n:'事务所管理',d:'统一维护事务所及维修小组。'},
+ {m:'store',k:'base-org-partner',n:'协力店管理',d:'建立统一的协力店管理档案。'},
+ {m:'mytask',k:'base-org-person',n:'人员管理',d:'集中维护人员档案及组织归属。'}],
+'g-auth':[
+ {m:'auth',k:'base-auth',n:'角色管理',d:'分级授权及数据权限管理。'},
+ {m:'ledger',k:'base-auth-dict',n:'字典配置',d:'统一维护基础业务分类与标准数据。'},
+ {m:'plan',k:'base-auth-param',n:'参数配置',d:'集中管理证书、考试、业绩、等级及面谈答辩等业务规则。'},
+ {m:'month',k:'base-auth-month',n:'月度评分规则配置',d:'维护月度评分模型及各类评分规则。'},
+ {m:'dialog',k:'base-auth-i18n',n:'多语言配置',d:'集中配置多语言资源，支持多语言环境使用。'}],
+'g-ops':[
+ {m:'mytask',k:'base-ops',n:'系统公告',d:'统一创建、维护及发布系统公告。'},
+ {m:'ops',k:'base-ops-log',n:'操作日志',d:'记录系统操作行为，支撑操作追溯。'}]
+};
+function initGalleries(){
+ $$('.gal[data-gal]').forEach(function(el){
+  var slides=GALLERIES[el.dataset.gal]||[];
+  if(!slides.length||el.dataset.done) return;
+  el.dataset.done='1';
+  if(slides.length<2) el.classList.add('one');
+  el.innerHTML=
+   '<div class="gal-header"><div class="gal-name"></div><div class="gal-desc"></div></div>'+
+   '<div class="gal-media"><div class="mslot"><div class="motif"></div></div>'+
+   '<button class="gbtn gl" aria-label="上一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>'+
+   '<button class="gbtn gr" aria-label="下一张"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
+   '<div class="gdots"></div>';
+  var idx=0;
+  function render(){
+   var sl=slides[idx];
+   el.querySelector('.gal-name').textContent=sl.n;
+   el.querySelector('.gal-desc').textContent=sl.d;
+   var ms=el.querySelector('.mslot');
+   var cfg=MEDIA[sl.k];
+   var items=cfg?(Array.isArray(cfg)?cfg:[cfg]).filter(function(x){return x&&x.src}):[];
+   fillMedia(ms,items,MOTIFS[sl.m]||'');
+   var gd=el.querySelector('.gdots'); gd.innerHTML='';
+   slides.forEach(function(_,i){
+    var b=document.createElement('button');
+    b.className='gd'+(i===idx?' on':'');
+    b.setAttribute('aria-label','第'+(i+1)+'张');
+    b.addEventListener('click',function(){ idx=i; render(); });
+    gd.appendChild(b);
+   });
+   pauseAllMedia();
+  }
+  el.querySelector('.gl').addEventListener('click',function(){ idx=(idx-1+slides.length)%slides.length; render(); });
+  el.querySelector('.gr').addEventListener('click',function(){ idx=(idx+1)%slides.length; render(); });
+  render();
+ });
+}
+
+/* ---------- 视图路由 ---------- */
+function navH(){ return navEl?navEl.offsetHeight:56; }
+function showView(which){
+ closeLB();
+ pauseAllMedia();
+ $('#view-home').classList.toggle('on',which==='home');
+ $('#view-feat').classList.toggle('on',which==='feat');
+ $$('.nl').forEach(function(a){a.classList.toggle('on',a.dataset.nav===(which==='home'?'home':'feat'))});
+ window.scrollTo(0,0);
+ syncStuck();
+}
+var MOD_IDS=['tech','exam','iv','cert','dash','base'];
+function setMod(id,scrollToPanel){
+ if(MOD_IDS.indexOf(id)<0) id='tech';
+ $$('.mod').forEach(function(b){b.classList.toggle('on',b.dataset.mod===id)});
+ $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='mod-'+id);});
+ pauseAllMedia();
+ if(scrollToPanel){
+  var p=$('#mod-'+id);
+  var mw=$('#modsWrap');
+  var top=p.getBoundingClientRect().top+window.pageYOffset;
+  var offset=navH()+(mw?mw.offsetHeight:0)+12;
+  var need=window.pageYOffset+offset;
+  if(top<need||window.pageYOffset>top){
+   try{window.scrollTo({top:Math.max(0,top-offset),behavior:isStatic?'auto':'smooth'});}catch(e){window.scrollTo(0,Math.max(0,top-offset));}
+  }
+ }
+}
+function route(){
+ var h=location.hash.replace(/^#\/?/,'');
+ var parts=h.split('/');
+ if(parts[0]==='features'){ showView('feat'); setMod(parts[1]||'tech',false); }
+ else{ showView('home'); }
+ syncStuck();
+}
+window.addEventListener('hashchange',route);
+$$('.mod').forEach(function(b){
+ b.addEventListener('click',function(){
+  setMod(b.dataset.mod,true);
+  try{history.replaceState(null,'','#/features/'+b.dataset.mod);}catch(e){}
+ });
+});
+
+/* ---------- 吸顶导航 & 模块栏 ---------- */
+var mwEl=$('#modsWrap');
+function syncStuck(){
+ navEl.classList.toggle('scrolled',window.pageYOffset>8);
+ if(!mwEl) return;
+ var featOn=$('#view-feat').classList.contains('on');
+ mwEl.classList.toggle('stuck',featOn && mwEl.getBoundingClientRect().top<=navH()+0.5);
+}
+window.addEventListener('scroll',syncStuck,{passive:true});
+window.addEventListener('resize',syncStuck);
+
+/* ---------- 滚动进入动效 ---------- */
+var revealEls=$$('[data-reveal]');
+if(isStatic||!('IntersectionObserver' in window)){
+ revealEls.forEach(function(el){el.classList.add('in')});
+}else{
+ var rio=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } });
+ },{threshold:.12,rootMargin:'0px 0px -36px 0px'});
+ revealEls.forEach(function(el){rio.observe(el)});
+}
+
+/* ---------- 核心价值横向卡片 ---------- */
+var vcar=$('#vcar');
+if(vcar){
+ var vcards=$$('.vcard',vcar), vprev=$('#vprev'), vnext=$('#vnext'), vdots=$$('#vdots .cd');
+ function vStep(){ return vcards.length>1 ? vcards[1].offsetLeft-vcards[0].offsetLeft : vcar.clientWidth; }
+ function vGo(i){ vcar.scrollTo({left:vStep()*i,behavior:isStatic?'auto':'smooth'}); }
+ function vSync(){
+  var max=vcar.scrollWidth-vcar.clientWidth;
+  var over=max>4;
+  vprev.classList.toggle('off',vcar.scrollLeft<=2);
+  vnext.classList.toggle('off',vcar.scrollLeft>=max-2);
+  vprev.style.display=vnext.style.display=over?'':'none';
+  $('#vdots').style.display=over?'':'none';
+  var idx=Math.round(vcar.scrollLeft/Math.max(1,vStep()));
+  vdots.forEach(function(d,i){d.classList.toggle('on',i===idx)});
+ }
+ vprev.addEventListener('click',function(){vGo(Math.max(0,Math.round(vcar.scrollLeft/vStep())-1))});
+ vnext.addEventListener('click',function(){vGo(Math.min(vcards.length-1,Math.round(vcar.scrollLeft/vStep())+1))});
+ vdots.forEach(function(d,i){d.addEventListener('click',function(){vGo(i)})});
+ var vt=null;
+ vcar.addEventListener('scroll',function(){ if(vt)cancelAnimationFrame(vt); vt=requestAnimationFrame(vSync); },{passive:true});
+ window.addEventListener('resize',vSync);
+ vSync();
+}
+
+/* ---------- 面谈与答辩：横向大卡片 ---------- */
+var icar=$('#icar');
+if(icar){
+ var icards=$$('.icard',icar), iprev=$('#iprev'), inext=$('#inext'), idots=$$('#idots .cd');
+ function iStep(){ return icards.length>1 ? icards[1].offsetLeft-icards[0].offsetLeft : icar.clientWidth; }
+ function iGo(i){ icar.scrollTo({left:iStep()*i,behavior:isStatic?'auto':'smooth'}); }
+ function iSync(){
+  var max=icar.scrollWidth-icar.clientWidth;
+  iprev.classList.toggle('off',icar.scrollLeft<=2);
+  inext.classList.toggle('off',icar.scrollLeft>=max-2);
+  var idx=Math.round(icar.scrollLeft/Math.max(1,iStep()));
+  idots.forEach(function(d,i){d.classList.toggle('on',i===idx)});
+  pauseAllMedia();
+ }
+ iprev.addEventListener('click',function(){iGo(Math.max(0,Math.round(icar.scrollLeft/iStep())-1))});
+ inext.addEventListener('click',function(){iGo(Math.min(icards.length-1,Math.round(icar.scrollLeft/iStep())+1))});
+ idots.forEach(function(d,i){d.addEventListener('click',function(){iGo(i)})});
+ var it2=null;
+ icar.addEventListener('scroll',function(){ if(it2)cancelAnimationFrame(it2); it2=requestAnimationFrame(iSync); },{passive:true});
+ window.addEventListener('resize',iSync);
+ iSync();
+}
+
+/* ---------- 线上考试：功能卡片切换 ---------- */
+var stabs=$$('#examTabs .ecard'), swps=$$('#examPanes .swp');
+function setExam(i){
+ stabs.forEach(function(t,k){t.classList.toggle('on',k===i)});
+ swps.forEach(function(d,k){d.classList.toggle('on',k===i)});
+ pauseAllMedia();
+}
+stabs.forEach(function(t,i){t.addEventListener('click',function(){setExam(i)})});
+
+/* ---------- 数据看板：左侧切换 ---------- */
+var dtabs=$$('#dashTabs .dn'), dbs=$$('#mod-dash .db');
+function setDash(i){
+ dtabs.forEach(function(t,k){t.classList.toggle('on',k===i)});
+ dbs.forEach(function(d,k){d.classList.toggle('on',k===i)});
+ pauseAllMedia();
+}
+dtabs.forEach(function(t,i){t.addEventListener('click',function(){setDash(i)})});
+
+/* ---------- 基础管理能力类别切换 ---------- */
+var btabs=$$('#baseTabs .btab'), bps=$$('#basePanels .bp');
+btabs.forEach(function(t,i){
+ t.addEventListener('click',function(){
+  btabs.forEach(function(x,k){x.classList.toggle('on',k===i)});
+  bps.forEach(function(x,k){x.classList.toggle('on',k===i)});
+  pauseAllMedia();
+ });
+});
+
+/* ---------- 初始化 ---------- */
+decorateSlots();
+initGalleries();
+applyMedia();
+route();
+if(isStatic){
+ var m=location.search.match(/[?&]y=(\d+)/);
+ if(m){ setTimeout(function(){window.scrollTo(0,+m[1]);},80); }
+ var mm=location.search.match(/[?&]mod=(\w+)/);
+ if(mm){ setMod(mm[1],false); }
+ var ee=location.search.match(/[?&]ex=(\d)/);
+ if(ee){ setExam(+ee[1]); }
+ var dd=location.search.match(/[?&]dash=(\d)/);
+ if(dd){ setDash(+dd[1]); }
+ var bb=location.search.match(/[?&]base=(\d)/);
+ if(bb){ btabs[+bb[1]].click(); }
+ if(/[?&]lb=1/.test(location.search)){ var im=$('#mod-tech .mitem.on img')||$('#mod-tech .mslot img'); if(im) im.click(); }
+}
+})();
+</script>
+</body>
+</html>
