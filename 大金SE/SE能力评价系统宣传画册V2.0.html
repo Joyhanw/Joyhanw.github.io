@@ -200,8 +200,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .mods-wrap.stuck .mod.on .mt{color:var(--g700)}
 
 /* ============ 模块内容 ============ */
-.panels{padding-bottom:24px}
-.panel{display:none;padding:34px 0 8px}
+.panel{display:none;padding:34px 0 32px}
 .panel.on{display:block;animation:fadeIn .5s ease}
 .fblock{padding:30px 0 4px}
 .fblock.tight{padding-top:24px}
@@ -210,6 +209,21 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .fdesc{color:var(--ink3);font-size:clamp(16px,1.35vw,17px);line-height:1.85;margin-top:9px;max-width:780px}
 .ivt{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--g700);margin-bottom:8px}
 .fblock .mslot{margin-top:20px;max-width:1000px}
+/* 个人能力管理：全宽价值色块（仅 mod-tech 使用） */
+.vname{color:var(--g600);font-size:clamp(16px,1.4vw,17px);font-weight:600;letter-spacing:.02em}
+.vtitle{font-size:clamp(32px,3.3vw,42px);font-weight:800;color:var(--ink);line-height:1.32;letter-spacing:.01em;margin-top:14px}
+.vhead{text-align:center}
+.vfoot{display:grid;grid-template-columns:35fr 65fr;column-gap:44px;align-items:center;margin-top:36px}
+.vhl{color:var(--g600);font-size:clamp(24px,2.3vw,30px);font-weight:700;line-height:1.45}
+.vimp{color:var(--ink3);font-size:clamp(16px,1.35vw,17px);line-height:1.85}
+#mod-tech{padding:0}
+.band{padding:72px 0 76px}
+.band .mslot{max-width:1000px;margin:36px auto 0}
+.band .vfoot{max-width:1000px;margin-left:auto;margin-right:auto}
+.band-g{background:#F0F6F3}
+.band-w{background:#fff}
+.band-gy{background:#F3F5F6}
+@media (max-width:860px){.vfoot{grid-template-columns:1fr;row-gap:10px}.band{padding:52px 0}}
 
 /* 线上考试：横向功能卡片切换 */
 .ecards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 6px;max-width:900px}
@@ -372,7 +386,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
  .hero{padding-top:calc(var(--nav-h) + 44px)}
  .nav-links{gap:26px}
  .m4dark{padding:30px 22px;border-radius:24px}
- .panel{padding:36px 0 8px}
+ .panel{padding:36px 0 32px}
  .fblock{padding:28px 0 4px}
  .ecards{grid-template-columns:1fr 1fr;gap:8px}
  .gal-header{flex-direction:column;align-items:flex-start;gap:10px}
@@ -767,34 +781,50 @@ html.static .hero-in>*{opacity:1!important;animation:none!important}
  </div>
 </div>
 
-<div class="wrap panels">
-
-<!-- 个人能力管理 -->
+<!-- 个人能力管理：全宽背景色块 -->
 <section class="panel on" id="mod-tech">
- <div class="fblock" data-reveal>
-  <div class="ftxt2">
-   <h3 class="fh3">我的技术力</h3>
-   <p class="fdesc">多维度展示个人综合能力、技术等级及能力表现。</p>
+ <div class="band band-g" data-reveal>
+  <div class="wrap">
+   <div class="vhead">
+    <p class="vname">我的技术力</p>
+    <h3 class="vtitle">看得见能力，找得到成长方向。</h3>
+   </div>
+   <div class="mslot" data-media="tech" data-motif="radar"></div>
+   <div class="vfoot">
+    <p class="vhl">多维能力画像</p>
+    <p class="vimp">集中呈现各维度能力评价结果，帮助工程师识别自身优势与短板，明确学习及技术成长方向。</p>
+   </div>
   </div>
-  <div class="mslot" data-media="tech" data-motif="radar"></div>
  </div>
-
- <div class="fblock tight" data-reveal>
-  <div class="ftxt2">
-   <h3 class="fh3">我的证书</h3>
-   <p class="fdesc">集中管理个人资质证书及有效期。</p>
+ <div class="band band-w" data-reveal>
+  <div class="wrap">
+   <div class="vhead">
+    <p class="vname">我的证书</p>
+    <h3 class="vtitle">每一份专业资质，都清晰可查。</h3>
+   </div>
+   <div class="mslot" data-media="cert" data-motif="cert"></div>
+   <div class="vfoot">
+    <p class="vhl">资质集中管理</p>
+    <p class="vimp">统一管理个人证书及有效期，通过证书状态展示与到期提醒，减少人工核对及资质管理遗漏。</p>
+   </div>
   </div>
-  <div class="mslot" data-media="cert" data-motif="cert"></div>
  </div>
-
- <div class="fblock tight" data-reveal>
-  <div class="ftxt2">
-   <h3 class="fh3">我的业绩</h3>
-   <p class="fdesc">展示个人业务实绩、工单统计及KPI表现。</p>
+ <div class="band band-gy" data-reveal>
+  <div class="wrap">
+   <div class="vhead">
+    <p class="vname">我的业绩</p>
+    <h3 class="vtitle">让每一份业务实绩，都有数据支撑。</h3>
+   </div>
+   <div class="mslot" data-media="perf" data-motif="perf"></div>
+   <div class="vfoot">
+    <p class="vhl">业绩量化呈现</p>
+    <p class="vimp">集中展示工单、产值及KPI表现，减少分散查询与人工统计，让个人业务表现更加直观。</p>
+   </div>
   </div>
-  <div class="mslot" data-media="perf" data-motif="perf"></div>
  </div>
 </section>
+
+<div class="wrap panels">
 
 <!-- 线上考试 -->
 <section class="panel" id="mod-exam">
